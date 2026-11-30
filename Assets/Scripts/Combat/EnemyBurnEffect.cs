@@ -491,38 +491,41 @@ public class EnemyBurnEffect : MonoBehaviour
 
             tex.Apply();
             s_pixelFireFrames[frame] = Sprite.Create(tex, new Rect(0, 0, W, H), new Vector2(0.5f, 0.08f), 40f, 0, SpriteMeshType.FullRect);
-        }
+    }
+}
+
+/// <summary>
+/// Quản lý chuyển động tàn lửa pixel bay bổng và tan dần theo thời gian.
+/// Dùng chung cho cả EnemyBurnEffect và PlayerBurnDebuff.
+/// </summary>
+public class RisingPixelEmberMover : MonoBehaviour
+{
+    private float elapsed = 0f;
+    private float lifetime = 0.28f;
+    private Vector3 velocity;
+    private SpriteRenderer sr;
+    private Color baseColor;
+
+    void Awake()
+    {
+        sr = GetComponent<SpriteRenderer>();
+        if (sr != null) baseColor = sr.color;
+        velocity = new Vector3(Random.Range(-0.22f, 0.22f), Random.Range(0.65f, 1.15f), 0f);
     }
 
-    private class RisingPixelEmberMover : MonoBehaviour
+    void Update()
     {
-        private float elapsed = 0f;
-        private float lifetime = 0.28f;
-        private Vector3 velocity;
-        private SpriteRenderer sr;
-        private Color baseColor;
-
-        void Awake()
+        float dt = Time.deltaTime;
+        elapsed += dt;
+        transform.position += velocity * dt;
+        if (sr != null)
         {
-            sr = GetComponent<SpriteRenderer>();
-            if (sr != null) baseColor = sr.color;
-            velocity = new Vector3(Random.Range(-0.22f, 0.22f), Random.Range(0.65f, 1.15f), 0f);
+            float alpha = Mathf.Clamp01(1f - (elapsed / lifetime));
+            sr.color = new Color(baseColor.r, baseColor.g, baseColor.b, baseColor.a * alpha);
         }
-
-        void Update()
+        if (elapsed >= lifetime)
         {
-            float dt = Time.deltaTime;
-            elapsed += dt;
-            transform.position += velocity * dt;
-            if (sr != null)
-            {
-                float alpha = Mathf.Clamp01(1f - (elapsed / lifetime));
-                sr.color = new Color(baseColor.r, baseColor.g, baseColor.b, baseColor.a * alpha);
-            }
-            if (elapsed >= lifetime)
-            {
-                Destroy(gameObject);
-            }
+            Destroy(gameObject);
         }
     }
 }
