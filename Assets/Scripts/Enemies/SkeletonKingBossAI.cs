@@ -41,6 +41,7 @@ public class SkeletonKingBossAI : MonoBehaviour, IDamageable, IEnemyHealth
     public bool IsDead => isDead;
     private bool isDead = false;
     private Rect homeRoomBounds;
+    private GameObject enrageAuraObj = null;
 
     // Animator Hashes
     private static readonly int IsMovingHash = Animator.StringToHash("IsMoving");
@@ -51,6 +52,11 @@ public class SkeletonKingBossAI : MonoBehaviour, IDamageable, IEnemyHealth
 
     void Awake()
     {
+        if (GameDifficultyManager.CurrentDifficulty == GameDifficulty.Nightmare)
+        {
+            totalBossPhases = 4;
+        }
+
         phaseMaxHealth = MapScalingManager.ScaleBossHealth(phaseMaxHealth, phases: 2);
         meleeDamage = MapScalingManager.ScaleBossDamage(meleeDamage, isSpecialSkill: false);
         slamDamage = MapScalingManager.ScaleBossDamage(slamDamage, isSpecialSkill: true);
@@ -106,6 +112,7 @@ public class SkeletonKingBossAI : MonoBehaviour, IDamageable, IEnemyHealth
     void Start()
     {
         FindPlayer();
+        DifficultyEnemyAffix.Attach(gameObject);
         StartCoroutine(InitBossHealthBarRoutine());
         TriggerBossIntro();
     }
@@ -738,6 +745,33 @@ public class SkeletonKingBossAI : MonoBehaviour, IDamageable, IEnemyHealth
         if (cam != null) cam.Shake(0.5f, 0.7f);
 
         DamagePopup.CreateText(transform.position + Vector3.up * 2f, LocalizationManager.T("CUỒNG NỘ!", "ENRAGED!"), Color.red);
+        SoundManager.EnsureInstance()?.PlayBossWarning();
+        SoundManager.EnsureInstance()?.PlayEyeFlareGlint();
+
+        if (enrageAuraObj == null)
+        {
+            enrageAuraObj = new GameObject("SkeletonKing_EnrageAura");
+            enrageAuraObj.transform.SetParent(transform, false);
+            enrageAuraObj.transform.localPosition = new Vector3(0f, 0.6f, 0f);
+            var light = enrageAuraObj.AddComponent<UnityEngine.Rendering.Universal.Light2D>();
+            if (light != null)
+            {
+                light.lightType = UnityEngine.Rendering.Universal.Light2D.LightType.Point;
+                light.color = (currentBossPhase >= 3) ? new Color(1f, 0.1f, 0.1f, 1f) : new Color(0.9f, 0.3f, 1f, 1f);
+                light.intensity = 3.2f;
+                light.pointLightInnerRadius = 0.8f;
+                light.pointLightOuterRadius = 4.5f;
+            }
+        }
+        else
+        {
+            var light = enrageAuraObj.GetComponent<UnityEngine.Rendering.Universal.Light2D>();
+            if (light != null)
+            {
+                light.color = new Color(1f, 0.1f, 0.1f, 1f);
+                light.intensity = 4.0f;
+            }
+        }
 
         moveSpeed += 0.5f;
         meleeCooldown = Mathf.Max(1.0f, meleeCooldown - 0.2f);
@@ -774,7 +808,7 @@ public class SkeletonKingBossAI : MonoBehaviour, IDamageable, IEnemyHealth
                 MiniSpiderMinion.Spawn(ClampToValidArena(transform.position + Vector3.right * 2.0f, 0.8f));
             }
         }
-        else if (currentBossPhase == 3)
+        else if (currentBossPhase >= 3)
         {
             MiniSpiderMinion.Spawn(ClampToValidArena(transform.position + Vector3.left * 2.0f, 0.8f));
             if (ActiveMinionCount < MAX_ACTIVE_MINIONS)
@@ -784,6 +818,10 @@ public class SkeletonKingBossAI : MonoBehaviour, IDamageable, IEnemyHealth
             if (ActiveMinionCount < MAX_ACTIVE_MINIONS)
             {
                 MiniSpiderMinion.Spawn(ClampToValidArena(transform.position + Vector3.up * 1.8f, 0.8f));
+            }
+            if (currentBossPhase >= 4 && ActiveMinionCount < MAX_ACTIVE_MINIONS)
+            {
+                MiniSpiderMinion.Spawn(ClampToValidArena(transform.position + Vector3.down * 1.8f, 0.8f));
             }
         }
     }
@@ -802,6 +840,8 @@ public class SkeletonKingBossAI : MonoBehaviour, IDamageable, IEnemyHealth
     {
         if (isDead) return;
         isDead = true;
+
+        if (enrageAuraObj != null) Destroy(enrageAuraObj);
 
         rb.linearVelocity = Vector2.zero;
         if (col != null) col.enabled = false;

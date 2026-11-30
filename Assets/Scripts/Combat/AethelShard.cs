@@ -79,6 +79,7 @@ public class AethelShard : MonoBehaviour
         {
             lastBonusCheckTime = Time.unscaledTime;
             EquipmentSocketManager.GetActiveEquippedSocketBonus(out _, out _, out _, out _, out _, out cachedBonusPct, out _);
+            cachedBonusPct += SanctuaryTalentManager.GetBonusShardPercent();
         }
         return cachedBonusPct;
     }
@@ -203,6 +204,13 @@ public class AethelShard : MonoBehaviour
                 if (shardBonusPct > 0f)
                 {
                     finalShards = Mathf.Max(1, Mathf.RoundToInt(shardValue * (1f + shardBonusPct)));
+                }
+
+                // KHUẾCH ĐẠI LINH HỒN THEO CẤP ĐỘ KHÓ (Khó x1.6, Cực Khó x3.0)
+                float diffShardMult = GameDifficultyManager.ShardsMultiplier;
+                if (diffShardMult > 1.01f)
+                {
+                    finalShards = Mathf.Max(1, Mathf.RoundToInt(finalShards * diffShardMult));
                 }
 
                 playerInventory?.AddShards(finalShards);

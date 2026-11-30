@@ -205,8 +205,8 @@ public class PlayerCombat : MonoBehaviour
     public float BaseCritChance => baseCritChance;
     public float BonusCritChance => bonusCritChance;
     // NO LIMIT: Tỉ lệ chí mạng không bị chặn ở 95%, người chơi có thể vượt 100% thoải mái
-    public float TotalCritChance => Mathf.Max(0.05f, baseCritChance + bonusCritChance + augBonusCrit);
-    public float CritMultiplier => critMultiplier + augBonusCritDmg;
+    public float TotalCritChance => Mathf.Max(0.05f, baseCritChance + bonusCritChance + augBonusCrit + SanctuaryTalentManager.GetBonusCritChance());
+    public float CritMultiplier => critMultiplier + augBonusCritDmg + SanctuaryTalentManager.GetBonusCritDamage();
 
     public bool RollCritical(float extraChance, out float multiplier)
     {
@@ -449,7 +449,8 @@ public class PlayerCombat : MonoBehaviour
                          (curHero == CharacterManager.CHAR_AZURE_BLADE || GetComponent<AzureBladeSkill>() != null) ? 18.0f : 24.0f;
 
         ultiCooldownReduction = upUltiCd + (baseUlti * (cdReduc + augBonusCDR));
-        skillCooldown = Mathf.Max(3.0f, baseUlti - ultiCooldownReduction);
+        float talentSkillCdRed = SanctuaryTalentManager.GetSkillCooldownReduction();
+        skillCooldown = Mathf.Max(3.0f, (baseUlti - ultiCooldownReduction) * (1f - talentSkillCdRed));
 
         var ronin = GetComponent<GaleRoninSkill>();
         if (ronin != null)
@@ -501,10 +502,12 @@ public class PlayerCombat : MonoBehaviour
     public int Attack2Damage => attack2Damage;
 
     // Sát thương Vật Lý (ATK) tổng thể: Với tướng AD là Base ATK + Bonus ATK; với tướng AP là bonus vật lý (hoặc 0)
-    public int TotalPhysicalDamage => IsAPHero ? bonusPhysAtk : (attack1Damage + bonusPhysAtk);
+    // Tự động cộng dồn hệ số % Sát Thương từ Bảng Ngọc Chòm Sao (Sanctuary Talent Tree)
+    public int TotalPhysicalDamage => Mathf.RoundToInt((IsAPHero ? bonusPhysAtk : (attack1Damage + bonusPhysAtk)) * (1f + SanctuaryTalentManager.GetBonusDamagePercent()));
 
     // Sát thương Phép (AP) tổng thể: Với tướng AP là Base AP + Bonus AP; với tướng AD là bonus phép (hoặc 0)
-    public int TotalMagicDamage => IsAPHero ? (attack1Damage + bonusMagicAtk) : bonusMagicAtk;
+    // Tự động cộng dồn hệ số % Sát Thương từ Bảng Ngọc Chòm Sao (Sanctuary Talent Tree)
+    public int TotalMagicDamage => Mathf.RoundToInt((IsAPHero ? (attack1Damage + bonusMagicAtk) : bonusMagicAtk) * (1f + SanctuaryTalentManager.GetBonusDamagePercent()));
 
     // Sát thương đòn đánh chính: Tự động thích ứng theo bản chất của tướng (AP vs AD)
     public int TotalAttackDamage => IsAPHero ? TotalMagicDamage : TotalPhysicalDamage;
@@ -1105,6 +1108,13 @@ public class PlayerCombat : MonoBehaviour
                     isCrit = true;
                     critMult = Mathf.Max(critMult, 2.2f);
                 }
+                if (CombatJuiceManager.Instance != null && CombatJuiceManager.Instance.ConsumeRiposteEmpower())
+                {
+                    isCrit = true;
+                    critMult = Mathf.Max(critMult, 2.5f);
+                    DamagePopup.CreateText(transform.position + Vector3.up * 1.8f, LocalizationManager.T("PHẢN KÍCH BẠO KÍCH!", "RIPOSTE CRIT!"), new Color(1f, 0.85f, 0.1f));
+                }
+                CombatJuiceManager.Instance?.TriggerHitStop(isCrit, curStep == 2);
                 SoundManager.EnsureInstance()?.PlayHitImpact(isCrit, curStep == 2);
                 int finalPhys = 0;
                 int finalMagic = 0;
@@ -1121,6 +1131,50 @@ public class PlayerCombat : MonoBehaviour
                     finalMagic = (bonusMagicAtk > 0) ? Mathf.RoundToInt(bonusMagicAtk * critMult) : 0;
                 }
                 int finalTrue = (bonusTrueAtk > 0) ? Mathf.RoundToInt(bonusTrueAtk * critMult) : 0;
+
+                // Thiên Phú Thánh Điện - Lưỡi Gươm Cổ Ngữ (Might): Tăng % Sát thương toàn diện
+                float talentAtkBonus = SanctuaryTalentManager.GetBonusDamagePercent();
+                if (talentAtkBonus > 0f)
+                {
+                    if (finalPhys > 0) finalPhys = Mathf.RoundToInt(finalPhys * (1f + talentAtkBonus));
+                    if (finalMagic > 0) finalMagic = Mathf.RoundToInt(finalMagic * (1f + talentAtkBonus));
+                    if (finalTrue > 0) finalTrue = Mathf.RoundToInt(finalTrue * (1f + talentAtkBonus));
+                }
+
+                // Keystone: HUYẾT NỘ TITAN (Titan's Bloodlust - Lifesteal & +35% DMG khi dưới 45% HP)
+                if (SanctuaryTalentManager.HasKeystone(SanctuaryTalentManager.KEYSTONE_TITAN_BLOODLUST))
+                {
+                    var ph = GetComponent<PlayerHealth>();
+                    if (ph != null && ph.CurrentHealth <= Mathf.RoundToInt(ph.MaxHealth * 0.45f))
+                    {
+                        if (finalPhys > 0) finalPhys = Mathf.RoundToInt(finalPhys * 1.35f);
+                        if (finalMagic > 0) finalMagic = Mathf.RoundToInt(finalMagic * 1.35f);
+                        int healAmt = Mathf.Max(1, Mathf.RoundToInt((finalPhys + finalMagic) * 0.06f));
+                        ph.Heal(healAmt);
+                    }
+                }
+
+                // Keystone: THÁNH QUANG PHÁN QUYẾT (Vaelstrider - 3rd attack strikes holy thunder for 220 AOE damage)
+                if (curStep == 2 && SanctuaryTalentManager.HasKeystone(SanctuaryTalentManager.KEYSTONE_VAEL_HOLY))
+                {
+                    if (finalTrue > 0) finalTrue += 220; else finalTrue = 220;
+                    DamagePopup.CreateText(col.transform.position + Vector3.up * 1.2f, "THÁNH QUANG!", new Color(1f, 0.9f, 0.2f));
+                }
+
+                // Keystone: VŨ ĐIỆU SONG ĐAO CHỮ X (Dune Assassin - Bleeds 8% Max HP)
+                if (SanctuaryTalentManager.HasKeystone(SanctuaryTalentManager.KEYSTONE_DUNE_XCUT))
+                {
+                    int maxHp = EnemyHealthHelper.GetMaxHealth(col.gameObject);
+                    int bleedDmg = Mathf.Clamp(Mathf.RoundToInt(maxHp * 0.08f), 20, 350);
+                    finalTrue += bleedDmg;
+                    DamagePopup.CreateText(col.transform.position + Vector3.up * 0.8f, "CHẢY MÁU X!", Color.red);
+                }
+
+                // Keystone: SIÊU TÂN TINH DI TÍCH (Astral Cataclysm - Kích hoạt sao băng khi kết liễu đòn)
+                if (curStep == 2 && SanctuaryTalentManager.HasKeystone(SanctuaryTalentManager.KEYSTONE_ASTRAL_NOVA))
+                {
+                    CombatJuiceManager.Instance?.TriggerAstralMeteors(transform.position);
+                }
 
                 int actualPhys = (finalPhys > 0) ? AugmentManager.ProcessOutgoingDamage(gameObject, col.gameObject, finalPhys, DamageType.Physical) : 0;
                 int actualMagic = (finalMagic > 0) ? AugmentManager.ProcessOutgoingDamage(gameObject, col.gameObject, finalMagic, DamageType.Magic) : 0;
@@ -1164,7 +1218,7 @@ public class PlayerCombat : MonoBehaviour
             }
         }
 
-        // ─── NỘI TẠI PLAYER 1 (VAELSTRIDER): MỖI 3 ĐÒN ĐÁNH TÍCH GIÁP ẢO VĨNH VIỄN 30% SÁT THƯƠNG ───
+        // ─── NỘI TẠI PLAYER 1 (VAELSTRIDER): MỖI 3 ĐÒN ĐÁNH TÍCH GIÁP ẢO VĨNH VIỄN 200% SÁT THƯƠNG ───
         if (enemyCount > 0 && totalDamageThisSwing > 0)
         {
             string selectedChar = CharacterManager.EnsureInstance() != null ? CharacterManager.EnsureInstance().GetSelectedCharacterId() : "";
@@ -1179,7 +1233,7 @@ public class PlayerCombat : MonoBehaviour
                 if (vaelstriderAttackHitCount >= 3)
                 {
                     vaelstriderAttackHitCount = 0;
-                    int shieldGain = Mathf.Max(1, Mathf.RoundToInt(totalDamageThisSwing * 0.30f));
+                    int shieldGain = Mathf.Max(1, totalDamageThisSwing); // 100% Sát thương chuyển hóa thành Giáp Ảo
                     var pHealth = playerHealth != null ? playerHealth : (GetComponent<PlayerHealth>() ?? PlayerHealth.Instance);
                     if (pHealth != null)
                     {

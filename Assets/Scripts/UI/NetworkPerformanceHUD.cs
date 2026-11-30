@@ -45,29 +45,15 @@ public class NetworkPerformanceHUD : MonoBehaviour
     // Cache Sprite
     private static Sprite _whitePixelSprite;
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    // AutoInit đã bị vô hiệu hóa theo yêu cầu dự án Game Offline (Không hiển thị FPS/Wifi/Ping)
     private static void AutoInit()
     {
-        if (Instance == null)
-        {
-            var go = new GameObject("NetworkPerformanceHUD_AutoInit");
-            Instance = go.AddComponent<NetworkPerformanceHUD>();
-            DontDestroyOnLoad(go);
-        }
     }
 
     private void Awake()
     {
-        if (Instance == null)
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
-            BuildUI();
-        }
-        else if (Instance != this)
-        {
-            Destroy(gameObject);
-        }
+        // Vô hiệu hóa HUD FPS / Ping / Wifi cho game Offline
+        Destroy(gameObject);
     }
 
     private void BuildUI()

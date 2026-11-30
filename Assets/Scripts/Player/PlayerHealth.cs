@@ -388,7 +388,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         HeroCostumeManager.GetEquippedCostumeBonus(CharacterManager.EnsureInstance()?.GetSelectedCharacterId() ?? "", out int costumeHp, out _, out _, out _);
 
         int oldMax = maxHealth;
-        maxHealth = baseMaxHealth + upHp + armorHp + weaponHp + sockHp + costumeHp + augmentBonusHp;
+        maxHealth = baseMaxHealth + upHp + armorHp + weaponHp + sockHp + costumeHp + augmentBonusHp + SanctuaryTalentManager.GetBonusHealth();
 
         // 1. Nếu đang trong giai đoạn khởi tạo map mới:
         if (isSceneInitializing)
@@ -447,7 +447,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     /// <summary>
     /// Giáp Ảo màu trắng (White Shield) ĐỘC QUYỀN RIÊNG CHO PLAYER 1 (Vaelstrider):
-    /// Cứ mỗi 3 đòn đánh trúng kẻ địch tích lũy vĩnh viễn 30% sát thương gây ra thành Giáp Ảo.
+    /// Cứ mỗi 3 đòn đánh trúng kẻ địch tích lũy vĩnh viễn 200% sát thương gây ra thành Giáp Ảo.
     /// Không giới hạn trần (No Limit), tồn tại vĩnh viễn, bảo lưu qua các map mới.
     /// </summary>
     public void AddPlayer1WhiteShield(int amount)
@@ -465,6 +465,22 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     public void AddShield(int amount, bool isPermanent = true, float duration = 0f)
     {
         AddPlayer1WhiteShield(amount);
+    }
+
+    /// <summary>
+    /// Phá hủy toàn bộ Giáp Ảo (White Shield) và Máu Ảo (Virtual Health) của Player về 0.
+    /// Kích hoạt bởi kỹ năng Trảm Phá Khiên của Boss ở Phase 2 chế độ Siêu Khó (Nightmare).
+    /// </summary>
+    public void WipeAllVirtualShields()
+    {
+        if (isDead) return;
+        player1WhiteShield = 0;
+        currentVirtualHealth = 0;
+        isVirtualHealthActive = false;
+        virtualHealthTimer = 0f;
+        PlayerPrefs.SetInt("Saved_P1_WhiteShield", 0);
+        PlayerPrefs.SetInt("Saved_VirtualHealth", 0);
+        PlayerPrefs.Save();
     }
 
     [Header("Virtual Health / Máu Ảo Từ Lõi Nâng Cấp (Augments / Overheal)")]
@@ -644,6 +660,19 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         // Tuyệt đối miễn nhiễm mọi sát thương khi đang chọn Lõi Nâng Cấp, mở Shop NPC hoặc khi trò chơi đang Tạm dừng
         if (LevelUpChoiceUI.IsShowing || Time.timeScale <= 0f || IsAnyShopOrModalOpen()) return;
 
+        // Kiểm tra Né Hoàn Hảo (Universal Perfect Evade) khi đang Dash của tất cả các Tướng
+        var pc = GetComponent<PlayerController>();
+        if (pc != null && pc.IsDashing())
+        {
+            var pCombat = GetComponent<PlayerCombat>();
+            if (pCombat != null && pCombat.IsRadiantRiposteDashing)
+            {
+                pCombat.OnRadiantRiposteTriggered();
+            }
+            CombatJuiceManager.EnsureInstance()?.TriggerPerfectEvade(transform.position, pc.GetFacingDirection());
+            return; // Miễn nhiễm 100% sát thương, kích hoạt Bullet Time và cường hóa đòn đánh tiếp theo!
+        }
+
         // Kiểm tra Thánh Thuẫn Phản Đòn khi Dash của Hiệp Sĩ Vaelstrider
         var playerCombat = GetComponent<PlayerCombat>();
         if (playerCombat != null && playerCombat.IsRadiantRiposteDashing)
@@ -705,6 +734,13 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if (AugmentManager.Instance != null && AugmentManager.Instance.HasAugment(AugmentDatabase.AugmentType.GlassCannonTitan))
         {
             damage = Mathf.RoundToInt(damage * 1.30f);
+        }
+
+        // Thiên Phú Thánh Điện - Ý Chí Kiên Định (Iron Will): Giảm thêm % sát thương nhận vào
+        float talentDmgReduct = SanctuaryTalentManager.GetDamageReductionPercent();
+        if (talentDmgReduct > 0f)
+        {
+            damage = Mathf.Max(1, Mathf.RoundToInt(damage * (1f - talentDmgReduct)));
         }
 
         // Kiểm tra Lõi Thánh Khiên Hộ Mệnh (Divine Aegis) & Bất Diệt Cuồng Vương (Undying Sovereign)

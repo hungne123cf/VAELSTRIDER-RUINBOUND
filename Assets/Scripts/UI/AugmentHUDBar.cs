@@ -1703,11 +1703,11 @@ public class AugmentHUDBar : MonoBehaviour
                 int bossCap = 600 * rank;
                 if (isVi)
                 {
-                    desc = $"<color=#55EFC4><b>[LỢI ÍCH]</b></color> Gây thêm sát thương bằng <color=#FFEAA7><b>{mobPercent}% Máu Hiện Tại</b></color> của quái vật.\n<color=#FDCB6E><b>[HẠN CHẾ]</b></color> Sát thương lên Boss là <color=#FDCB6E><b>{bossPercent}% Máu</b></color> (trần {bossCap} dmg).";
+                    desc = $"<color=#55EFC4><b>LỢI ÍCH:</b></color> Gây thêm sát thương bằng <color=#FFEAA7><b>{mobPercent}% Máu Hiện Tại</b></color> của quái vật.\n<color=#FDCB6E><b>HẠN CHẾ:</b></color> Sát thương lên Boss là <color=#FDCB6E><b>{bossPercent}% Máu</b></color> (trần {bossCap} dmg).";
                 }
                 else
                 {
-                    desc = $"<color=#55EFC4><b>[BENEFIT]</b></color> Deals bonus damage equal to <color=#FFEAA7><b>{mobPercent}% Target Current HP</b></color> on monsters.\n<color=#FDCB6E><b>[LIMIT]</b></color> Deals <color=#FDCB6E><b>{bossPercent}% HP</b></color> on Bosses (max {bossCap} dmg).";
+                    desc = $"<color=#55EFC4><b>BENEFIT:</b></color> Deals bonus damage equal to <color=#FFEAA7><b>{mobPercent}% Target Current HP</b></color> on monsters.\n<color=#FDCB6E><b>LIMIT:</b></color> Deals <color=#FDCB6E><b>{bossPercent}% HP</b></color> on Bosses (max {bossCap} dmg).";
                 }
             }
         }

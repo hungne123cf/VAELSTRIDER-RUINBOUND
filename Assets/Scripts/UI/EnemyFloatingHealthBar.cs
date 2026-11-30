@@ -18,6 +18,7 @@ public class EnemyFloatingHealthBar : MonoBehaviour
 
     private Image healthFill;
     private Image ghostFill;
+    private Image shieldFill;
 
     private Transform targetTransform;
     private Collider2D cachedCol;
@@ -161,6 +162,24 @@ public class EnemyFloatingHealthBar : MonoBehaviour
         healthFill.fillOrigin = (int)Image.OriginHorizontal.Left;
         healthFill.color = new Color(0.92f, 0.16f, 0.20f, 1f);
         healthFill.fillAmount = 1f;
+
+        // 4. Virtual Shield Fill (Cyan / Icy Silver for Hard & Nightmare)
+        GameObject shieldObj = new GameObject("ShieldFill", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        shieldObj.transform.SetParent(bgObj.transform, false);
+        RectTransform shieldRt = shieldObj.GetComponent<RectTransform>();
+        shieldRt.anchorMin = Vector2.zero;
+        shieldRt.anchorMax = Vector2.one;
+        shieldRt.offsetMin = new Vector2(0.8f, 0.8f);
+        shieldRt.offsetMax = new Vector2(-0.8f, -0.8f);
+
+        shieldFill = shieldObj.GetComponent<Image>();
+        shieldFill.sprite = solidWhiteSprite;
+        shieldFill.type = Image.Type.Filled;
+        shieldFill.fillMethod = Image.FillMethod.Horizontal;
+        shieldFill.fillOrigin = (int)Image.OriginHorizontal.Left;
+        shieldFill.color = new Color(0.35f, 0.88f, 1.0f, 0.95f);
+        shieldFill.fillAmount = 1f;
+        shieldObj.SetActive(false);
     }
 
     public void UpdateHealth(int current, int max)
@@ -173,6 +192,19 @@ public class EnemyFloatingHealthBar : MonoBehaviour
         if (healthFill != null)
         {
             healthFill.fillAmount = targetFillAmount;
+        }
+
+        if (shieldFill != null && targetTransform != null)
+        {
+            if (DifficultyEnemyAffix.GetVirtualShield(targetTransform.gameObject, out int curS, out int maxS) && curS > 0 && maxS > 0)
+            {
+                shieldFill.gameObject.SetActive(true);
+                shieldFill.fillAmount = Mathf.Clamp01((float)curS / maxS);
+            }
+            else
+            {
+                shieldFill.gameObject.SetActive(false);
+            }
         }
 
         // Tinh tế hóa hiển thị Giáp: Đổi viền sang ánh thép bạc nếu quái có giáp phòng ngự

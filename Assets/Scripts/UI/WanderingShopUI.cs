@@ -464,8 +464,8 @@ public class WanderingShopUI : MonoBehaviour
         toastRt.anchorMin = new Vector2(0.5f, 0f);
         toastRt.anchorMax = new Vector2(0.5f, 0f);
         toastRt.pivot = new Vector2(0.5f, 0f);
-        toastRt.sizeDelta = new Vector2(680f, 38f);
-        toastRt.anchoredPosition = new Vector2(0f, 80f);
+        toastRt.sizeDelta = new Vector2(680f, 40f);
+        toastRt.anchoredPosition = new Vector2(0f, 135f);
 
         var toastBg = toastObj.GetComponent<Image>();
         toastBg.sprite = GetStoneBtnSprite();
@@ -854,8 +854,8 @@ public class WanderingShopUI : MonoBehaviour
             iconName = "Attack",
             augmentType = AugmentDatabase.AugmentType.PercentCurrentHpExecute,
             titleVN = "Trảm Sát Trảm Kích", titleEN = "Guillotine Execute",
-            descVN = "<color=#55EFC4><b>[LỢI ÍCH]</b></color> Đòn đánh gây thêm sát thương bằng <color=#FFEAA7><b>50% Máu Hiện Tại</b></color> của kẻ địch.\n<color=#FDCB6E><b>[HẠN CHẾ]</b></color> Sát thương lên Boss tối đa <color=#FDCB6E><b>15% Max HP</b></color> (trần 1200 dmg).",
-            descEN = "<color=#55EFC4><b>[BENEFIT]</b></color> Attacks deal bonus damage equal to <color=#FFEAA7><b>50% Target Current HP</b></color>.\n<color=#FDCB6E><b>[LIMIT]</b></color> Capped at <color=#FDCB6E><b>15% Max HP</b></color> on Bosses (max 1200 dmg).",
+            descVN = "<color=#55EFC4><b>LỢI ÍCH:</b></color> Đòn đánh gây thêm sát thương bằng <color=#FFEAA7><b>50% Máu Hiện Tại</b></color> của kẻ địch.\n<color=#FDCB6E><b>HẠN CHẾ:</b></color> Sát thương lên Boss tối đa <color=#FDCB6E><b>15% Max HP</b></color> (trần 1200 dmg).",
+            descEN = "<color=#55EFC4><b>BENEFIT:</b></color> Attacks deal bonus damage equal to <color=#FFEAA7><b>50% Target Current HP</b></color>.\n<color=#FDCB6E><b>LIMIT:</b></color> Capped at <color=#FDCB6E><b>15% Max HP</b></color> on Bosses (max 1200 dmg).",
             flavorVN = "\"Một trảm đoạn tuyệt sinh cơ, vạn vật quy về cát bụi.\"",
             flavorEN = "\"A single cleave that severs life itself, regardless of armor.\"",
             cost = 380,
@@ -875,8 +875,8 @@ public class WanderingShopUI : MonoBehaviour
             iconName = "Hero",
             augmentType = AugmentDatabase.AugmentType.GoldenSanctuary,
             titleVN = "Kim Thân Bất Hoại", titleEN = "Golden Sanctuary",
-            descVN = "<color=#55EFC4><b>[LỢI ÍCH]</b></color> Mỗi <color=#FFEAA7><b>10 Giây</b></color> ban Hào Quang Vàng bọc thân, <color=#55EFC4><b>Miễn Nhiễm 100% Khống Chế</b></color> (Choáng, Băng, Nhện).\n<color=#FDCB6E><b>[CƠ CHẾ]</b></color> Tự động kích hoạt khi trúng đòn khống chế, sau đó đếm ngược 10s hồi lại.",
-            descEN = "<color=#55EFC4><b>[BENEFIT]</b></color> Every <color=#FFEAA7><b>10s</b></color> grants Golden Aura, <color=#55EFC4><b>100% Immunity to CC</b></color> (Stun, Freeze, Web).\n<color=#FDCB6E><b>[MECHANIC]</b></color> Consumed on trigger, recharges after 10s cooldown.",
+            descVN = "<color=#55EFC4><b>LỢI ÍCH:</b></color> Mỗi <color=#FFEAA7><b>10 Giây</b></color> ban Hào Quang Vàng bọc thân, <color=#55EFC4><b>Miễn Nhiễm 100% Khống Chế</b></color> (Choáng, Băng, Nhện).\n<color=#FDCB6E><b>CƠ CHẾ:</b></color> Tự động kích hoạt khi trúng đòn khống chế, sau đó đếm ngược 10s hồi lại.",
+            descEN = "<color=#55EFC4><b>BENEFIT:</b></color> Every <color=#FFEAA7><b>10s</b></color> grants Golden Aura, <color=#55EFC4><b>100% Immunity to CC</b></color> (Stun, Freeze, Web).\n<color=#FDCB6E><b>MECHANIC:</b></color> Consumed on trigger, recharges after 10s cooldown.",
             flavorVN = "\"Thân như kim cương bất hoại, vạn tà bất xâm.\"",
             flavorEN = "\"Body forged in diamond brilliance, impervious to all afflictions.\"",
             cost = 350,
@@ -896,8 +896,8 @@ public class WanderingShopUI : MonoBehaviour
             iconName = "Attack",
             augmentType = AugmentDatabase.AugmentType.CursedMight,
             titleVN = "Khế Ước Cuồng Nộ", titleEN = "Cursed Might",
-            descVN = "<color=#55EFC4><b>[LỢI ÍCH]</b></color> Nhận vĩnh viễn <color=#FFEAA7><b>+100 Sát Thương Đòn Đánh (ATK)</b></color>.\n<color=#FF7675><b>[BẤT LỢI]</b></color> Toàn bộ Quái vật & Boss tăng thêm <color=#FF7675><b>+50% Máu Tối Đa & Hiện Tại</b></color>.",
-            descEN = "<color=#55EFC4><b>[BENEFIT]</b></color> Permanently gain <color=#FFEAA7><b>+100 Attack Damage (ATK)</b></color>.\n<color=#FF7675><b>[CURSE]</b></color> All Enemies & Bosses permanently gain <color=#FF7675><b>+50% Max HP</b></color>.",
+            descVN = "<color=#55EFC4><b>LỢI ÍCH:</b></color> Nhận vĩnh viễn <color=#FFEAA7><b>+100 Sát Thương Đòn Đánh (ATK)</b></color>.\n<color=#FF7675><b>BẤT LỢI:</b></color> Toàn bộ Quái vật & Boss tăng thêm <color=#FF7675><b>+50% Máu Tối Đa & Hiện Tại</b></color>.",
+            descEN = "<color=#55EFC4><b>BENEFIT:</b></color> Permanently gain <color=#FFEAA7><b>+100 Attack Damage (ATK)</b></color>.\n<color=#FF7675><b>CURSE:</b></color> All Enemies & Bosses permanently gain <color=#FF7675><b>+50% Max HP</b></color>.",
             flavorVN = "\"Sức mạnh hủy diệt đổi lấy sự thức tỉnh của bầy quái hung bạo.\"",
             flavorEN = "\"Catastrophic power granted at the cost of awakening monstrosities.\"",
             cost = 320,
@@ -917,8 +917,8 @@ public class WanderingShopUI : MonoBehaviour
             iconName = "Hero",
             augmentType = AugmentDatabase.AugmentType.IroncladPact,
             titleVN = "Minh Ước Hắc Thiết", titleEN = "Ironclad Pact",
-            descVN = "<color=#55EFC4><b>[LỢI ÍCH]</b></color> Nhận thêm <color=#74B9FF><b>+50 Giáp Phòng Thủ</b></color>.\n<color=#FF7675><b>[BẤT LỢI]</b></color> Quái & Lính nhận thêm <color=#FF7675><b>5% Miễn Thương</b></color> vĩnh viễn.",
-            descEN = "<color=#55EFC4><b>[BENEFIT]</b></color> Gain <color=#74B9FF><b>+50 Armor Defense</b></color>.\n<color=#FF7675><b>[CURSE]</b></color> All Minions & Monsters gain <color=#FF7675><b>+5% Damage Reduction</b></color>.",
+            descVN = "<color=#55EFC4><b>LỢI ÍCH:</b></color> Nhận thêm <color=#74B9FF><b>+50 Giáp Phòng Thủ</b></color>.\n<color=#FF7675><b>BẤT LỢI:</b></color> Quái & Lính nhận thêm <color=#FF7675><b>5% Miễn Thương</b></color> vĩnh viễn.",
+            descEN = "<color=#55EFC4><b>BENEFIT:</b></color> Gain <color=#74B9FF><b>+50 Armor Defense</b></color>.\n<color=#FF7675><b>CURSE:</b></color> All Minions & Monsters gain <color=#FF7675><b>+5% Damage Reduction</b></color>.",
             flavorVN = "\"Lớp giáp dày như thành lũy rèn từ quặng hắc thiết bị nguyền rủa.\"",
             flavorEN = "\"Impenetrable fortress armor forged with cursed black iron.\"",
             cost = 240,
@@ -938,8 +938,8 @@ public class WanderingShopUI : MonoBehaviour
             iconName = "Star",
             augmentType = AugmentDatabase.AugmentType.ChronoStasis,
             titleVN = "Đầm Lầy Thời Không", titleEN = "Chrono Stasis",
-            descVN = "<color=#55EFC4><b>[LỢI ÍCH]</b></color> Trong <color=#FFEAA7><b>60 Giây</b></color>, toàn bộ quái vật bị <color=#00CEC9><b>Làm Chậm 35%</b></color> tốc đánh, đạn bay và di chuyển.\n<color=#FF7675><b>[BẤT LỢI]</b></color> Bản thân bị <color=#FF7675><b>Giảm 50% Tốc Chạy</b></color> trong thời gian hiệu lực.",
-            descEN = "<color=#55EFC4><b>[BENEFIT]</b></color> For <color=#FFEAA7><b>60s</b></color>, all enemies suffer <color=#00CEC9><b>-35% Attack & Projectile Speed & Move Speed</b></color>.\n<color=#FF7675><b>[CURSE]</b></color> Hero's Move Speed is <color=#FF7675><b>Reduced by 50%</b></color> for the duration.",
+            descVN = "<color=#55EFC4><b>LỢI ÍCH:</b></color> Trong <color=#FFEAA7><b>60 Giây</b></color>, toàn bộ quái vật bị <color=#00CEC9><b>Làm Chậm 35%</b></color> tốc đánh, đạn bay và di chuyển.\n<color=#FF7675><b>BẤT LỢI:</b></color> Bản thân bị <color=#FF7675><b>Giảm 50% Tốc Chạy</b></color> trong thời gian hiệu lực.",
+            descEN = "<color=#55EFC4><b>BENEFIT:</b></color> For <color=#FFEAA7><b>60s</b></color>, all enemies suffer <color=#00CEC9><b>-35% Attack & Projectile Speed & Move Speed</b></color>.\n<color=#FF7675><b>CURSE:</b></color> Hero's Move Speed is <color=#FF7675><b>Reduced by 50%</b></color> for the duration.",
             flavorVN = "\"Dòng chảy thời gian bị bóp méo, từng bước chân như chìm trong đầm lầy hắc ám.\"",
             flavorEN = "\"Time itself turns viscous, drowning footsteps in the eternal mire.\"",
             cost = 250,
@@ -959,8 +959,8 @@ public class WanderingShopUI : MonoBehaviour
             iconName = "Attack",
             augmentType = AugmentDatabase.AugmentType.BloodTitheBlade,
             titleVN = "Ma Kiếm Huyết Tế", titleEN = "Blood Tithe Blade",
-            descVN = "<color=#55EFC4><b>[LỢI ÍCH]</b></color> Nhận <color=#FFEAA7><b>+40 ATK</b></color> và <color=#55EFC4><b>+40% Hút Máu Toàn Phần</b></color>.\n<color=#FF7675><b>[BẤT LỢI]</b></color> Ma kiếm ăn mòn sinh lực, <color=#FF7675><b>Mất 1% Máu mỗi giây</b></color> (tối thiểu 1 HP).",
-            descEN = "<color=#55EFC4><b>[BENEFIT]</b></color> Gain <color=#FFEAA7><b>+40 ATK</b></color> and <color=#55EFC4><b>+40% Omnivamp</b></color>.\n<color=#FF7675><b>[CURSE]</b></color> Drains <color=#FF7675><b>1% Max HP per second</b></color> (caps at 1 HP).",
+            descVN = "<color=#55EFC4><b>LỢI ÍCH:</b></color> Nhận <color=#FFEAA7><b>+40 ATK</b></color> và <color=#55EFC4><b>+40% Hút Máu Toàn Phần</b></color>.\n<color=#FF7675><b>BẤT LỢI:</b></color> Ma kiếm ăn mòn sinh lực, <color=#FF7675><b>Mất 1% Máu mỗi giây</b></color> (tối thiểu 1 HP).",
+            descEN = "<color=#55EFC4><b>BENEFIT:</b></color> Gain <color=#FFEAA7><b>+40 ATK</b></color> and <color=#55EFC4><b>+40% Omnivamp</b></color>.\n<color=#FF7675><b>CURSE:</b></color> Drains <color=#FF7675><b>1% Max HP per second</b></color> (caps at 1 HP).",
             flavorVN = "\"Lưỡi kiếm uống máu của kẻ thù lẫn sinh lực của chủ nhân.\"",
             flavorEN = "\"A thirsting blade that feeds equally upon its foes and bearer.\"",
             cost = 260,
@@ -980,8 +980,8 @@ public class WanderingShopUI : MonoBehaviour
             iconName = "Star",
             augmentType = AugmentDatabase.AugmentType.GlassCannonTitan,
             titleVN = "Bản Thể Thủy Tinh", titleEN = "Glass Cannon Titan",
-            descVN = "<color=#55EFC4><b>[LỢI ÍCH]</b></color> Nhận <color=#FFEAA7><b>+75% Tỉ Lệ Crit</b></color> và <color=#FFEAA7><b>+80% Sát Thương Crit</b></color>.\n<color=#FF7675><b>[BẤT LỢI]</b></color> Thân thể pha lê: <color=#FF7675><b>Nhận Thêm +30% Sát Thương</b></color> từ kẻ địch.",
-            descEN = "<color=#55EFC4><b>[BENEFIT]</b></color> Gain <color=#FFEAA7><b>+75% Crit</b></color> and <color=#FFEAA7><b>+80% Crit DMG</b></color>.\n<color=#FF7675><b>[CURSE]</b></color> Fragile body takes <color=#FF7675><b>+30% More Damage</b></color> from enemies.",
+            descVN = "<color=#55EFC4><b>LỢI ÍCH:</b></color> Nhận <color=#FFEAA7><b>+75% Tỉ Lệ Crit</b></color> và <color=#FFEAA7><b>+80% Sát Thương Crit</b></color>.\n<color=#FF7675><b>BẤT LỢI:</b></color> Thân thể pha lê: <color=#FF7675><b>Nhận Thêm +30% Sát Thương</b></color> từ kẻ địch.",
+            descEN = "<color=#55EFC4><b>BENEFIT:</b></color> Gain <color=#FFEAA7><b>+75% Crit</b></color> and <color=#FFEAA7><b>+80% Crit DMG</b></color>.\n<color=#FF7675><b>CURSE:</b></color> Fragile body takes <color=#FF7675><b>+30% More Damage</b></color> from enemies.",
             flavorVN = "\"Sắc bén khôn cùng nhưng mỏng manh tựa pha lê trước đòn thù.\"",
             flavorEN = "\"Unmatched lethality encased in fragile crystalline glass.\"",
             cost = 330,
@@ -1001,8 +1001,8 @@ public class WanderingShopUI : MonoBehaviour
             iconName = "Star",
             augmentType = AugmentDatabase.AugmentType.PhantomRush,
             titleVN = "Bóng Ma Cuồng Nộ", titleEN = "Phantom Rush",
-            descVN = "<color=#55EFC4><b>[LỢI ÍCH]</b></color> Nhận thêm <color=#74B9FF><b>+50% Hồi Chiêu (CDR)</b></color> mọi kỹ năng.\n<color=#FF7675><b>[BẤT LỢI]</b></color> Hy sinh vĩnh viễn <color=#FF7675><b>25% Máu Tối Đa</b></color>.",
-            descEN = "<color=#55EFC4><b>[BENEFIT]</b></color> Gain <color=#74B9FF><b>+50% Cooldown Reduction</b></color> across all abilities.\n<color=#FF7675><b>[CURSE]</b></color> Permanently sacrifice <color=#FF7675><b>25% Max HP</b></color>.",
+            descVN = "<color=#55EFC4><b>LỢI ÍCH:</b></color> Nhận thêm <color=#74B9FF><b>+50% Hồi Chiêu (CDR)</b></color> mọi kỹ năng.\n<color=#FF7675><b>BẤT LỢI:</b></color> Hy sinh vĩnh viễn <color=#FF7675><b>25% Máu Tối Đa</b></color>.",
+            descEN = "<color=#55EFC4><b>BENEFIT:</b></color> Gain <color=#74B9FF><b>+50% Cooldown Reduction</b></color> across all abilities.\n<color=#FF7675><b>CURSE:</b></color> Permanently sacrifice <color=#FF7675><b>25% Max HP</b></color>.",
             flavorVN = "\"Tốc biến xuất quỷ nhập thần đổi lấy sinh mệnh hao gầy.\"",
             flavorEN = "\"Ghostly haste achieved by shaving away mortal vitality.\"",
             cost = 270,
@@ -1022,8 +1022,8 @@ public class WanderingShopUI : MonoBehaviour
             iconName = "Hero",
             augmentType = AugmentDatabase.AugmentType.SoulHarvesterMultiplier,
             titleVN = "Linh Hồn Bội Thu", titleEN = "Soul Abundance",
-            descVN = "<color=#55EFC4><b>[LỢI ÍCH]</b></color> Nhận thêm <color=#00FFFF><b>+50% Linh Hồn (x1.5 Lần)</b></color> từ mọi nguồn thu thập trong trận đấu.",
-            descEN = "<color=#55EFC4><b>[BENEFIT]</b></color> Gain <color=#00FFFF><b>+50% More Shards (x1.5 Multiplier)</b></color> from all soul drops in battle.",
+            descVN = "<color=#55EFC4><b>LỢI ÍCH:</b></color> Nhận thêm <color=#00FFFF><b>+50% Linh Hồn (x1.5 Lần)</b></color> từ mọi nguồn thu thập trong trận đấu.",
+            descEN = "<color=#55EFC4><b>BENEFIT:</b></color> Gain <color=#00FFFF><b>+50% More Shards (x1.5 Multiplier)</b></color> from all soul drops in battle.",
             flavorVN = "\"Linh khí đất trời hội tụ, mỗi tàn hồn tiêu tán đều kết tinh thành bảo vật.\"",
             flavorEN = "\"Spiritual aether converges, condensing every fallen essence into crystal bounty.\"",
             cost = 280,
@@ -1043,8 +1043,8 @@ public class WanderingShopUI : MonoBehaviour
             iconName = "Ulti",
             augmentType = AugmentDatabase.AugmentType.SkillSoulSurge,
             titleVN = "Khai Hoa Linh Hồn", titleEN = "Skill Soul Surge",
-            descVN = "<color=#55EFC4><b>[LỢI ÍCH]</b></color> Mỗi khi thi triển <color=#FFEAA7><b>Tuyệt Kỹ / Kỹ Năng</b></color>, có <color=#A29BFE><b>50% Tỉ Lệ</b></color> khai mở bộc phát rơi ra <color=#00FFFF><b>3 đến 6 Mảnh Linh Hồn</b></color>.",
-            descEN = "<color=#55EFC4><b>[BENEFIT]</b></color> Whenever casting a <color=#FFEAA7><b>Special Skill</b></color>, have a <color=#A29BFE><b>50% Chance</b></color> to surge and burst forth <color=#00FFFF><b>3-6 Aethel Shards</b></color>.",
+            descVN = "<color=#55EFC4><b>LỢI ÍCH:</b></color> Mỗi khi thi triển <color=#FFEAA7><b>Tuyệt Kỹ / Kỹ Năng</b></color>, có <color=#A29BFE><b>50% Tỉ Lệ</b></color> khai mở bộc phát rơi ra <color=#00FFFF><b>3 đến 6 Mảnh Linh Hồn</b></color>.",
+            descEN = "<color=#55EFC4><b>BENEFIT:</b></color> Whenever casting a <color=#FFEAA7><b>Special Skill</b></color>, have a <color=#A29BFE><b>50% Chance</b></color> to surge and burst forth <color=#00FFFF><b>3-6 Aethel Shards</b></color>.",
             flavorVN = "\"Tuyệt kỹ xé rách ranh giới hư vô, giải phóng nguồn linh hồn ẩn sâu trong vạn vật.\"",
             flavorEN = "\"Supreme prowess sunders the veil, releasing boundless dormant souls into the realm.\"",
             cost = 360,
@@ -2285,6 +2285,7 @@ public class WanderingShopUI : MonoBehaviour
     public void ShowShopToast(string message, Color accentColor)
     {
         if (toastObj == null || toastText == null || toastCg == null) return;
+        toastObj.transform.SetAsLastSibling();
 
         if (toastCoroutine != null)
         {

@@ -42,7 +42,46 @@ public class PlayerLevelSystem : MonoBehaviour
 
     [Header("EXP per Kill")]
     [SerializeField] private int expNormalEnemy = 1;
-    [SerializeField] private int expBossEnemy   = 10;
+    [SerializeField] private int expBossEnemy   = 100;
+
+    /// <summary>
+    /// Hệ số nhân kinh nghiệm theo Map, Thời Tiết (Calamity Realms) & Cấp độ Ác Mộng (Nightmare):
+    /// - Map 1 (Đầu): Lính 1 EXP, Boss 100 EXP
+    /// - Map 2: Lính 2 EXP, Boss 200 EXP
+    /// - Map Ác Mộng (Void Nightmare): Lính 2 EXP, Boss 200 EXP
+    /// - Các map thời tiết tiếp theo (Magma: x3, Acid: x4, Frostfall: x5): tăng theo cấp số nhân!
+    /// </summary>
+    public static int GetCurrentExpMultiplier()
+    {
+        int multiplier = 1;
+        string sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+        if (sceneName.Contains("Map3") || sceneName.Contains("Forgotten") || sceneName.Contains("Ancient"))
+        {
+            multiplier = 3;
+        }
+        else if (sceneName.Contains("Map2") || sceneName.Contains("Valley"))
+        {
+            multiplier = 2;
+        }
+
+        if (CorruptedCycleManager.IsCorruptedActive)
+        {
+            int realmIndex = (int)CorruptedCycleManager.CurrentRealm;
+            if (realmIndex >= 2)
+            {
+                multiplier = Mathf.Max(multiplier, realmIndex);
+            }
+        }
+        else if (GameDifficultyManager.CurrentDifficulty == GameDifficulty.Nightmare)
+        {
+            multiplier = Mathf.Max(multiplier, 2);
+        }
+
+        return Mathf.Max(1, multiplier);
+    }
+
+    public int GetNormalEnemyExp() => expNormalEnemy * GetCurrentExpMultiplier();
+    public int GetBossEnemyExp() => expBossEnemy * GetCurrentExpMultiplier();
 
     // ─── State ─────────────────────────────────────────────────────────────────
     private int currentLevel = 1;
@@ -54,16 +93,17 @@ public class PlayerLevelSystem : MonoBehaviour
     public int ExpRequired  => expRequired;
 
     // Cached delegates để có thể unsubscribe chính xác
-    private Action<GoblinAI>           _onGoblinDied;
-    private Action<SkeletonAI>         _onSkeletonDied;
-    private Action<SlimeAI>            _onSlimeDied;
-    private Action<BloodMonsterAI>     _onBloodDied;
-    private Action<BotWheelAI>         _onBotDied;
-    private Action<ValleyBeastAI>      _onBeastDied;
-    private Action<ValleySpitterAI>    _onSpitterDied;
-    private Action<ValleyGolemBossAI>  _onGolemDied;
-    private Action<SkeletonKingBossAI> _onSkeletonKingDied;
-    private Action<MiniSpiderMinion>   _onSpiderDied;
+    private Action<GoblinAI>                _onGoblinDied;
+    private Action<SkeletonAI>              _onSkeletonDied;
+    private Action<SlimeAI>                 _onSlimeDied;
+    private Action<BloodMonsterAI>          _onBloodDied;
+    private Action<BotWheelAI>              _onBotDied;
+    private Action<ValleyBeastAI>           _onBeastDied;
+    private Action<ValleySpitterAI>         _onSpitterDied;
+    private Action<ValleyGolemBossAI>       _onGolemDied;
+    private Action<SkeletonKingBossAI>      _onSkeletonKingDied;
+    private Action<ShadowDoppelgangerBoss>  _onDoppelgangerDied;
+    private Action<MiniSpiderMinion>        _onSpiderDied;
 
     void Awake()
     {
@@ -132,44 +172,44 @@ public class PlayerLevelSystem : MonoBehaviour
 
     private void SubscribeToEnemyDeaths()
     {
-        int n = expNormalEnemy;
-        int b = expBossEnemy;
+        _onGoblinDied          = _ => AddExp(GetNormalEnemyExp());
+        _onSkeletonDied        = _ => AddExp(GetNormalEnemyExp());
+        _onSlimeDied           = _ => AddExp(GetNormalEnemyExp());
+        _onBloodDied           = _ => AddExp(GetNormalEnemyExp());
+        _onBotDied             = _ => AddExp(GetNormalEnemyExp());
+        _onBeastDied           = _ => AddExp(GetNormalEnemyExp());
+        _onSpitterDied         = _ => AddExp(GetNormalEnemyExp());
+        _onGolemDied           = _ => AddExp(GetBossEnemyExp());
+        _onSkeletonKingDied    = _ => AddExp(GetBossEnemyExp());
+        _onDoppelgangerDied    = _ => AddExp(GetBossEnemyExp());
+        _onSpiderDied          = _ => AddExp(GetNormalEnemyExp());
 
-        _onGoblinDied          = _ => AddExp(n);
-        _onSkeletonDied        = _ => AddExp(n);
-        _onSlimeDied           = _ => AddExp(n);
-        _onBloodDied           = _ => AddExp(n);
-        _onBotDied             = _ => AddExp(n);
-        _onBeastDied           = _ => AddExp(n);
-        _onSpitterDied         = _ => AddExp(n);
-        _onGolemDied           = _ => AddExp(b);
-        _onSkeletonKingDied    = _ => AddExp(b);
-        _onSpiderDied          = _ => AddExp(n);
-
-        GoblinAI.OnEnemyDied           += _onGoblinDied;
-        SkeletonAI.OnEnemyDied         += _onSkeletonDied;
-        SlimeAI.OnEnemyDied            += _onSlimeDied;
-        BloodMonsterAI.OnEnemyDied     += _onBloodDied;
-        BotWheelAI.OnEnemyDied        += _onBotDied;
-        ValleyBeastAI.OnEnemyDied      += _onBeastDied;
-        ValleySpitterAI.OnEnemyDied    += _onSpitterDied;
-        ValleyGolemBossAI.OnEnemyDied  += _onGolemDied;
-        SkeletonKingBossAI.OnBossDied  += _onSkeletonKingDied;
-        MiniSpiderMinion.OnEnemyDied   += _onSpiderDied;
+        GoblinAI.OnEnemyDied                  += _onGoblinDied;
+        SkeletonAI.OnEnemyDied                += _onSkeletonDied;
+        SlimeAI.OnEnemyDied                   += _onSlimeDied;
+        BloodMonsterAI.OnEnemyDied            += _onBloodDied;
+        BotWheelAI.OnEnemyDied               += _onBotDied;
+        ValleyBeastAI.OnEnemyDied             += _onBeastDied;
+        ValleySpitterAI.OnEnemyDied           += _onSpitterDied;
+        ValleyGolemBossAI.OnEnemyDied         += _onGolemDied;
+        SkeletonKingBossAI.OnBossDied         += _onSkeletonKingDied;
+        ShadowDoppelgangerBoss.OnBossDied     += _onDoppelgangerDied;
+        MiniSpiderMinion.OnEnemyDied          += _onSpiderDied;
     }
 
     private void UnsubscribeFromEnemyDeaths()
     {
-        GoblinAI.OnEnemyDied           -= _onGoblinDied;
-        SkeletonAI.OnEnemyDied         -= _onSkeletonDied;
-        SlimeAI.OnEnemyDied            -= _onSlimeDied;
-        BloodMonsterAI.OnEnemyDied     -= _onBloodDied;
-        BotWheelAI.OnEnemyDied        -= _onBotDied;
-        ValleyBeastAI.OnEnemyDied      -= _onBeastDied;
-        ValleySpitterAI.OnEnemyDied    -= _onSpitterDied;
-        ValleyGolemBossAI.OnEnemyDied  -= _onGolemDied;
-        SkeletonKingBossAI.OnBossDied  -= _onSkeletonKingDied;
-        MiniSpiderMinion.OnEnemyDied   -= _onSpiderDied;
+        GoblinAI.OnEnemyDied                  -= _onGoblinDied;
+        SkeletonAI.OnEnemyDied                -= _onSkeletonDied;
+        SlimeAI.OnEnemyDied                   -= _onSlimeDied;
+        BloodMonsterAI.OnEnemyDied            -= _onBloodDied;
+        BotWheelAI.OnEnemyDied               -= _onBotDied;
+        ValleyBeastAI.OnEnemyDied             -= _onBeastDied;
+        ValleySpitterAI.OnEnemyDied           -= _onSpitterDied;
+        ValleyGolemBossAI.OnEnemyDied         -= _onGolemDied;
+        SkeletonKingBossAI.OnBossDied         -= _onSkeletonKingDied;
+        ShadowDoppelgangerBoss.OnBossDied     -= _onDoppelgangerDied;
+        MiniSpiderMinion.OnEnemyDied          -= _onSpiderDied;
     }
 
     // ─── Core Logic ────────────────────────────────────────────────────────────

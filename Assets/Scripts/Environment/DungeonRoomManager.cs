@@ -246,12 +246,13 @@ public class DungeonRoomManager : MonoBehaviour
         if (waveSpawner == null) waveSpawner = FindAnyObjectByType<WaveSpawner>();
         var waveUI = FindAnyObjectByType<WaveUI>();
 
-        // Phòng 2: Điều phối 4 Đợt quái (Đợt 1 đến Đợt 4 / 10) - Nhân số lượng quái theo số người chơi Co-op (tối đa x4)
+        // Phòng 2: Điều phối 4 Đợt quái (Đợt 1 đến Đợt 4 / 10) - Nhân số lượng quái theo Co-op và Cấp Độ Khó (Khó +35%, Cực Khó +75%)
         int coopMult2 = PvPMatchManager.GetCurrentCoopPlayerMultiplier();
+        float diffSpawnMult2 = GameDifficultyManager.SpawnCountMultiplier;
         for (int w = 1; w <= 4; w++)
         {
             int baseCount = 2 + w; // Đợt 1: 3, Đợt 2: 4, Đợt 3: 5, Đợt 4: 6
-            int count = baseCount * coopMult2;
+            int count = Mathf.Max(baseCount, Mathf.RoundToInt(baseCount * coopMult2 * diffSpawnMult2));
             List<Vector3> spawns = GenerateRoomSpawns(room, count);
 
             string wavePrefix = LocalizationManager.Get("HUD_WAVE");
@@ -292,12 +293,13 @@ public class DungeonRoomManager : MonoBehaviour
         if (waveSpawner == null) waveSpawner = FindAnyObjectByType<WaveSpawner>();
         var waveUI = FindAnyObjectByType<WaveUI>();
 
-        // Phòng 3: Điều phối 5 Đợt quái (Đợt 5 đến Đợt 9 / 10) - Nhân số lượng quái theo số người chơi Co-op (tối đa x4)
+        // Phòng 3: Điều phối 5 Đợt quái (Đợt 5 đến Đợt 9 / 10) - Nhân số lượng quái theo Co-op và Cấp Độ Khó
         int coopMult3 = PvPMatchManager.GetCurrentCoopPlayerMultiplier();
+        float diffSpawnMult3 = GameDifficultyManager.SpawnCountMultiplier;
         for (int w = 5; w <= 9; w++)
         {
             int baseCount = Mathf.Clamp(4 + (w - 4), 5, 8); // Đợt 5: 5, Đợt 6: 6, Đợt 7: 7, Đợt 8: 8, Đợt 9: 8
-            int count = baseCount * coopMult3;
+            int count = Mathf.Max(baseCount, Mathf.RoundToInt(baseCount * coopMult3 * diffSpawnMult3));
             List<Vector3> spawns = GenerateRoomSpawns(room, count);
 
             string wavePrefix = LocalizationManager.Get("HUD_WAVE");
@@ -347,10 +349,12 @@ public class DungeonRoomManager : MonoBehaviour
 
         int coopMult4 = PvPMatchManager.GetCurrentCoopPlayerMultiplier();
         List<Vector3> spawns = new List<Vector3> { room.roomCenter };
-        if (coopMult4 > 1)
+        int minionCount = (coopMult4 > 1) ? (coopMult4 - 1) * 2 : 0;
+        // Thêm hộ vệ Tinh Anh bảo vệ Boss theo Cấp Độ Khó (Khó +2, Cực Khó +4)
+        if (GameDifficultyManager.CurrentDifficulty == GameDifficulty.Hard) minionCount += 2;
+        else if (GameDifficultyManager.CurrentDifficulty == GameDifficulty.Nightmare) minionCount += 4;
+        if (minionCount > 0)
         {
-            // Thêm hộ vệ bảo vệ Boss tỉ lệ theo số lượng người chơi (2 người: +2, 3 người: +4, 4 người: +6)
-            int minionCount = (coopMult4 - 1) * 2;
             spawns.AddRange(GenerateRoomSpawns(room, minionCount));
         }
 

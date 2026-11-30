@@ -227,5 +227,13 @@ public class EnemyArmor : MonoBehaviour
             basePhysicalArmor = 30;
             baseMagicArmor = 20;
         }
+
+        // Tự động khuếch đại Giáp & Kháng Phép theo Cấp Độ Chinh Phạt (Hard x1.5, Nightmare x2.2)
+        float diffArmorMult = GameDifficultyManager.ArmorMultiplier;
+        if (diffArmorMult > 1.01f)
+        {
+            basePhysicalArmor = Mathf.RoundToInt(basePhysicalArmor * diffArmorMult);
+            baseMagicArmor = Mathf.RoundToInt(baseMagicArmor * diffArmorMult);
+        }
     }
 }

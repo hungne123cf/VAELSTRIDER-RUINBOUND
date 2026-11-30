@@ -55,6 +55,7 @@ public class AugmentManager : MonoBehaviour
     private int berserkerStacks     = 0;
     private const int MAX_BERSERKER = 25;
     private bool hasBerserker       = false;
+    private int berserkerCopies     = 0;
 
     // Kill-heal & Max HP gain (SoulHarvest)
     private int soulHarvestHp       = 0;
@@ -340,6 +341,7 @@ public class AugmentManager : MonoBehaviour
         augBonusDef = 0;
         berserkerStacks = 0;
         hasBerserker = false;
+        berserkerCopies = 0;
         hasSoulHarvest = false;
         soulHarvestHp = 0;
         hasEchoStrike = false;
@@ -650,6 +652,13 @@ public class AugmentManager : MonoBehaviour
     public static int ProcessOutgoingDamage(GameObject attacker, GameObject targetEnemy, int rawDamage, DamageType damageType = DamageType.Physical)
     {
         if (targetEnemy == null) return rawDamage;
+
+        // MIỄN NHIỄM 100% SÁT THƯƠNG KHI QUÁI ĐANG TRONG TRẠNG THÁI BẤT TỬ 3S (CỰC KHÓ)
+        if (DifficultyEnemyAffix.IsEnemyInvulnerable(targetEnemy))
+        {
+            return 0;
+        }
+
         float mult = 1.0f;
 
         // 1. Hiệu ứng Nọc Độc Ăn Mòn (PoisonTouch / Corrosive Venom: +20% Sát Thương)
@@ -698,9 +707,12 @@ public class AugmentManager : MonoBehaviour
             var armor = EnemyArmor.EnsureArmor(targetEnemy);
             if (armor != null)
             {
-                return armor.MitigateDamage(augmentedDamage, damageType, attacker);
+                augmentedDamage = armor.MitigateDamage(augmentedDamage, damageType, attacker);
             }
         }
+
+        // 5. GIÁP ẢO (VIRTUAL SHIELD) CỦA QUÁI VÀ BOSS Ở CHẾ ĐỘ KHÓ & SIÊU KHÓ
+        augmentedDamage = DifficultyEnemyAffix.ProcessDamage(targetEnemy, augmentedDamage);
 
         return augmentedDamage;
     }
@@ -926,10 +938,12 @@ public class AugmentManager : MonoBehaviour
                 augBonusSpeed += augment.value * 0.01f;
                 augBonusDef += 15;
                 FlushStatsToController();
+                FlushStatsToCombat();
                 break;
 
             case AugmentDatabase.AugmentType.BonusCritChance:
                 augBonusCrit += augment.value * 0.01f;
+                augBonusCritDmg += 0.15f; // Chuẩn hóa theo mô tả (+15% Sát Thương Chí Mạng)
                 FlushStatsToCombat();
                 break;
 
@@ -961,6 +975,7 @@ public class AugmentManager : MonoBehaviour
             case AugmentDatabase.AugmentType.BonusDefense:
             case AugmentDatabase.AugmentType.IronBastion:
                 augBonusDef += Mathf.RoundToInt(augment.value);
+                FlushStatsToCombat();
                 break;
 
             // ─── TFT-style Mechanics ───
@@ -1031,16 +1046,18 @@ public class AugmentManager : MonoBehaviour
             // ── Kill-based / stackable ──────────────────────────────────────
             case AugmentDatabase.AugmentType.BerserkerMode:
                 hasBerserker = true;
+                berserkerCopies++;
+                FlushStatsToCombat();
                 break;
 
             case AugmentDatabase.AugmentType.SoulHarvest:
                 hasSoulHarvest = true;
-                soulHarvestHp = Mathf.RoundToInt(augment.value);
+                soulHarvestHp += Mathf.RoundToInt(augment.value);
                 break;
 
             case AugmentDatabase.AugmentType.EchoStrike:
                 hasEchoStrike = true;
-                echoStrikeChance = augment.value * 0.01f;
+                echoStrikeChance = Mathf.Clamp01(echoStrikeChance + augment.value * 0.01f);
                 break;
 
             case AugmentDatabase.AugmentType.ComboMastery:
@@ -1088,7 +1105,7 @@ public class AugmentManager : MonoBehaviour
                 break;
 
             case AugmentDatabase.AugmentType.StaticOverload:
-                augBonusAtk += Mathf.RoundToInt(augment.value);
+                augBonusAP += Mathf.RoundToInt(augment.value); // Chuẩn hóa theo mô tả (+AP Sát Thương Phép)
                 augBonusAttackSpeed += 0.15f; // +15% Tốc Độ Đánh
                 hasEchoStrike = true;
                 echoStrikeChance = Mathf.Max(echoStrikeChance, 0.25f);
@@ -1117,6 +1134,7 @@ public class AugmentManager : MonoBehaviour
                 augBonusDef += Mathf.RoundToInt(augment.value);
                 augBonusHp += 150;
                 FlushStatsToHealth();
+                FlushStatsToCombat();
                 break;
 
             case AugmentDatabase.AugmentType.BattleFrenzy:
@@ -1151,7 +1169,7 @@ public class AugmentManager : MonoBehaviour
 
             case AugmentDatabase.AugmentType.EchoingVoid:
                 augBonusCDR += augment.value * 0.01f;
-                augBonusAtk += 45;
+                augBonusAP += 45; // Chuẩn hóa theo mô tả (+45 AP Sát Thương Phép)
                 FlushStatsToCombat();
                 break;
 
@@ -1409,7 +1427,7 @@ public class AugmentManager : MonoBehaviour
     // ─── Public accessors (read by PlayerCombat / health) ─────────────────────
     public int GetAugBonusAtk()
     {
-        int total = augBonusAtk + berserkerStacks * 3;
+        int total = augBonusAtk + berserkerStacks * 3 * Mathf.Max(1, berserkerCopies);
         // Undying Sovereign: tăng tới +80% sát thương khi máu thấp
         if (hasUndyingSovereign && PlayerHealth.Instance != null)
         {
@@ -1423,7 +1441,17 @@ public class AugmentManager : MonoBehaviour
     public float GetAugAttackSpeed()
     {
         float total = augBonusAttackSpeed;
-        if (hasBerserker && berserkerStacks >= MAX_BERSERKER) total += 0.25f; // Đạt max 25 stack Cuồng Nộ -> +25% Tốc Đánh
+        if (hasBerserker && berserkerCopies > 0)
+        {
+            // Mỗi bản sao Cuồng Bạo Bất Tận:
+            // + Ngay khi chọn nhận ngay +10% Tốc Đánh cơ bản mỗi bản sao (kích hoạt tức thì trên bảng chỉ số HUD)
+            // + Mỗi tầng hạ gục (tối đa 25 tầng) nhận thêm +0.6% Tốc Đánh mỗi bản sao
+            // -> Ở tối đa 25 tầng: +10% + (25 * 0.6%) = +25% Tốc Đánh chuẩn 100% theo mô tả!
+            // Khi sở hữu 2 lõi (x2): Ngay khi chọn có +20% Tốc Đánh, max 25 tầng có +50% Tốc Đánh!
+            float baseBerserkAS = 0.10f * berserkerCopies;
+            float stackBerserkAS = (float)berserkerStacks / MAX_BERSERKER * 0.15f * berserkerCopies;
+            total += baseBerserkAS + stackBerserkAS;
+        }
         return total;
     }
 

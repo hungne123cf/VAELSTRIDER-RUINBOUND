@@ -24,6 +24,8 @@ public static class AugmentIconHelper
             // ─── Tấn công & Sát thương ───
             case AugmentDatabase.AugmentType.BonusAttack:
                 return "sword_slash.png";
+            case AugmentDatabase.AugmentType.BonusAttackSpeed:
+                return "lightning_bolt.png";
             case AugmentDatabase.AugmentType.LaceratingEdge:
                 return "lacerating_edge.png";
             case AugmentDatabase.AugmentType.HeavyImpact:

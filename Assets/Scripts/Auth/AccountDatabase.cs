@@ -333,42 +333,24 @@ public static class AccountDatabase
 
     /// <summary>
     /// Đảm bảo luôn có một session lưu trữ offline hợp lệ để người chơi vào thẳng game không cần đăng nhập/đăng ký.
-    /// Tự động loại bỏ hoàn toàn các chuỗi tên "HUNG" hoặc "hung" trước đây.
+    /// Tuyệt đối bảo toàn tên người chơi và dữ liệu tài khoản hiện có, không can thiệp hay xóa bỏ dữ liệu của người dùng.
     /// </summary>
     public static void EnsureOfflineSession()
     {
         EnsureDatabaseLoaded();
         string activeUser = PlayerPrefs.GetString(PREF_CURRENT_USER, "");
 
-        // Tự động chuyển đổi và dọn sạch tên "HUNG" hoặc "hung" sang hồ sơ offline chuẩn "Player"
-        if (dbCache != null && dbCache.accounts != null)
+        if (string.IsNullOrEmpty(activeUser))
         {
-            bool modified = false;
-            foreach (var a in dbCache.accounts)
+            if (dbCache != null && dbCache.accounts != null && dbCache.accounts.Count > 0)
             {
-                if (a.username != null && a.username.ToLower().Contains("hung"))
-                {
-                    a.username = "Player";
-                    a.displayName = "Player";
-                    modified = true;
-                }
-                else if (a.displayName != null && a.displayName.ToLower().Contains("hung"))
-                {
-                    a.displayName = "Player";
-                    modified = true;
-                }
+                activeUser = dbCache.accounts[0].username;
             }
-            if (modified)
+            else
             {
-                SaveDatabase();
+                activeUser = "Player";
             }
-        }
-
-        if (string.IsNullOrEmpty(activeUser) || activeUser.ToLower().Contains("hung"))
-        {
-            activeUser = "Player";
-            PlayerPrefs.SetString(PREF_CURRENT_USER, "Player");
-            PlayerPrefs.SetString("Player_Name", "Player");
+            PlayerPrefs.SetString(PREF_CURRENT_USER, activeUser);
             PlayerPrefs.Save();
         }
 
@@ -485,12 +467,13 @@ public static class AccountDatabase
         // Nhân vật đã chọn & Tướng đã mở khóa: Chỉ mở Vaelstrider cho tân thủ, các tướng khác chỉ mở khi đã mua
         PlayerPrefs.SetInt("Char_Unlocked_" + CharacterManager.CHAR_VAELSTRIDER, 1);
 
-        bool hasRonin = (acc.unlockedHeroes != null && (acc.unlockedHeroes.Contains("ronin") || acc.unlockedHeroes.Contains(CharacterManager.CHAR_GALE_RONIN))) || PlayerPrefs.GetInt("Char_Unlocked_" + CharacterManager.CHAR_GALE_RONIN, 0) == 1;
-        bool hasAzure = (acc.unlockedHeroes != null && (acc.unlockedHeroes.Contains("azure") || acc.unlockedHeroes.Contains(CharacterManager.CHAR_AZURE_BLADE))) || PlayerPrefs.GetInt("Char_Unlocked_" + CharacterManager.CHAR_AZURE_BLADE, 0) == 1;
-        bool hasTitan = (acc.unlockedHeroes != null && (acc.unlockedHeroes.Contains("titan") || acc.unlockedHeroes.Contains(CharacterManager.CHAR_TITAN_BERSERKER))) || PlayerPrefs.GetInt("Char_Unlocked_" + CharacterManager.CHAR_TITAN_BERSERKER, 0) == 1;
-        bool hasDune  = (acc.unlockedHeroes != null && (acc.unlockedHeroes.Contains("dune")  || acc.unlockedHeroes.Contains(CharacterManager.CHAR_DUNE_ASSASSIN))) || PlayerPrefs.GetInt("Char_Unlocked_" + CharacterManager.CHAR_DUNE_ASSASSIN, 0) == 1;
-        bool hasMage  = (acc.unlockedHeroes != null && (acc.unlockedHeroes.Contains("mage")  || acc.unlockedHeroes.Contains(CharacterManager.CHAR_CELESTIAL_MAGE))) || PlayerPrefs.GetInt("Char_Unlocked_" + CharacterManager.CHAR_CELESTIAL_MAGE, 0) == 1;
-        bool hasMech  = (acc.unlockedHeroes != null && (acc.unlockedHeroes.Contains("mech")  || acc.unlockedHeroes.Contains(CharacterManager.CHAR_ABYSSAL_MECH))) || PlayerPrefs.GetInt("Char_Unlocked_" + CharacterManager.CHAR_ABYSSAL_MECH, 0) == 1;
+        var cmInst = CharacterManager.EnsureInstance();
+        bool hasRonin = (acc.unlockedHeroes != null && (acc.unlockedHeroes.Contains("ronin") || acc.unlockedHeroes.Contains(CharacterManager.CHAR_GALE_RONIN))) || (cmInst != null && cmInst.IsCharacterPurchased(CharacterManager.CHAR_GALE_RONIN));
+        bool hasAzure = (acc.unlockedHeroes != null && (acc.unlockedHeroes.Contains("azure") || acc.unlockedHeroes.Contains(CharacterManager.CHAR_AZURE_BLADE))) || (cmInst != null && cmInst.IsCharacterPurchased(CharacterManager.CHAR_AZURE_BLADE));
+        bool hasTitan = (acc.unlockedHeroes != null && (acc.unlockedHeroes.Contains("titan") || acc.unlockedHeroes.Contains(CharacterManager.CHAR_TITAN_BERSERKER))) || (cmInst != null && cmInst.IsCharacterPurchased(CharacterManager.CHAR_TITAN_BERSERKER));
+        bool hasDune  = (acc.unlockedHeroes != null && (acc.unlockedHeroes.Contains("dune")  || acc.unlockedHeroes.Contains(CharacterManager.CHAR_DUNE_ASSASSIN))) || (cmInst != null && cmInst.IsCharacterPurchased(CharacterManager.CHAR_DUNE_ASSASSIN));
+        bool hasMage  = (acc.unlockedHeroes != null && (acc.unlockedHeroes.Contains("mage")  || acc.unlockedHeroes.Contains(CharacterManager.CHAR_CELESTIAL_MAGE))) || (cmInst != null && cmInst.IsCharacterPurchased(CharacterManager.CHAR_CELESTIAL_MAGE));
+        bool hasMech  = (acc.unlockedHeroes != null && (acc.unlockedHeroes.Contains("mech")  || acc.unlockedHeroes.Contains(CharacterManager.CHAR_ABYSSAL_MECH))) || (cmInst != null && cmInst.IsCharacterPurchased(CharacterManager.CHAR_ABYSSAL_MECH));
 
         PlayerPrefs.SetInt("Char_Unlocked_" + CharacterManager.CHAR_GALE_RONIN, hasRonin ? 1 : 0);
         PlayerPrefs.SetInt("Char_Unlocked_" + CharacterManager.CHAR_AZURE_BLADE, hasAzure ? 1 : 0);
@@ -881,8 +864,33 @@ public static class AccountDatabase
             {
                 acc.unlockedHeroes.Add(alias);
             }
+            if (!acc.unlockedHeroes.Contains(normHeroId))
+            {
+                acc.unlockedHeroes.Add(normHeroId);
+            }
             SaveDatabase();
         }
+    }
+
+    /// <summary>
+    /// Kiểm tra vị tướng đã từng được mở khóa trong bất kỳ hồ sơ tài khoản local nào hay chưa (bảo vệ chống mất dữ liệu đa tầng)
+    /// </summary>
+    public static bool IsHeroUnlockedInAnyAccount(string normHeroId, string alias)
+    {
+        EnsureDatabaseLoaded();
+        if (dbCache != null && dbCache.accounts != null)
+        {
+            for (int i = 0; i < dbCache.accounts.Count; i++)
+            {
+                var a = dbCache.accounts[i];
+                if (a != null && a.unlockedHeroes != null)
+                {
+                    if (a.unlockedHeroes.Contains(alias) || a.unlockedHeroes.Contains(normHeroId))
+                        return true;
+                }
+            }
+        }
+        return false;
     }
 
     /// <summary>
@@ -958,19 +966,18 @@ public static class AccountDatabase
             targetAcc.equippedBagId = PlayerPrefs.GetInt("Equipped_Slot_Bag", targetAcc.equippedBagId);
             targetAcc.unlockedCostumes = HeroCostumeManager.GetUnlockedCostumeIds();
 
-            // Lưu danh sách tướng đã mở khóa
+            // Lưu danh sách tướng đã mở khóa (BẢO TOÀN TUYỆT ĐỐI TIẾN TRÌNH - KHÔNG BAO GIỜ CLEAR XÓA BỎ)
             if (targetAcc.unlockedHeroes == null) targetAcc.unlockedHeroes = new List<string>();
-            targetAcc.unlockedHeroes.Clear();
-            targetAcc.unlockedHeroes.Add("vael");
+            if (!targetAcc.unlockedHeroes.Contains("vael")) targetAcc.unlockedHeroes.Add("vael");
 
             if (cm != null)
             {
-                if (cm.IsCharacterPurchased(CharacterManager.CHAR_GALE_RONIN)) targetAcc.unlockedHeroes.Add("ronin");
-                if (cm.IsCharacterPurchased(CharacterManager.CHAR_AZURE_BLADE)) targetAcc.unlockedHeroes.Add("azure");
-                if (cm.IsCharacterPurchased(CharacterManager.CHAR_TITAN_BERSERKER)) targetAcc.unlockedHeroes.Add("titan");
-                if (cm.IsCharacterPurchased(CharacterManager.CHAR_DUNE_ASSASSIN)) targetAcc.unlockedHeroes.Add("dune");
-                if (cm.IsCharacterPurchased(CharacterManager.CHAR_CELESTIAL_MAGE)) targetAcc.unlockedHeroes.Add("mage");
-                if (cm.IsCharacterPurchased(CharacterManager.CHAR_ABYSSAL_MECH)) targetAcc.unlockedHeroes.Add("mech");
+                if (cm.IsCharacterPurchased(CharacterManager.CHAR_GALE_RONIN) && !targetAcc.unlockedHeroes.Contains("ronin")) targetAcc.unlockedHeroes.Add("ronin");
+                if (cm.IsCharacterPurchased(CharacterManager.CHAR_AZURE_BLADE) && !targetAcc.unlockedHeroes.Contains("azure")) targetAcc.unlockedHeroes.Add("azure");
+                if (cm.IsCharacterPurchased(CharacterManager.CHAR_TITAN_BERSERKER) && !targetAcc.unlockedHeroes.Contains("titan")) targetAcc.unlockedHeroes.Add("titan");
+                if (cm.IsCharacterPurchased(CharacterManager.CHAR_DUNE_ASSASSIN) && !targetAcc.unlockedHeroes.Contains("dune")) targetAcc.unlockedHeroes.Add("dune");
+                if (cm.IsCharacterPurchased(CharacterManager.CHAR_CELESTIAL_MAGE) && !targetAcc.unlockedHeroes.Contains("mage")) targetAcc.unlockedHeroes.Add("mage");
+                if (cm.IsCharacterPurchased(CharacterManager.CHAR_ABYSSAL_MECH) && !targetAcc.unlockedHeroes.Contains("mech")) targetAcc.unlockedHeroes.Add("mech");
             }
 
             // Lưu trữ cấp độ và điểm EXP thật sự của tất cả 7 vị tướng

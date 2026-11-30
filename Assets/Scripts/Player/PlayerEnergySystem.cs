@@ -35,7 +35,7 @@ public class PlayerEnergySystem : MonoBehaviour
         bonusEnergyRegenRate = bonus;
     }
 
-    public float GetEnergyRegenRate() => baseEnergyRegenRate + bonusEnergyRegenRate;
+    public float GetEnergyRegenRate() => (baseEnergyRegenRate + bonusEnergyRegenRate) * (1f + SanctuaryTalentManager.GetEnergyRegenBonus());
 
     public void RefreshSocketAndEquipmentEnergyBonus()
     {

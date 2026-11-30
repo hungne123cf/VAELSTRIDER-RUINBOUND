@@ -49,14 +49,16 @@ public class PlayerController : MonoBehaviour
     public void SetBaseSpeed(float newBaseSpeed)
     {
         baseMoveSpeed = newBaseSpeed;
-        moveSpeed = baseMoveSpeed + bonusSpeed;
+        float talentSpd = SanctuaryTalentManager.GetBonusMoveSpeedPercent();
+        moveSpeed = (baseMoveSpeed + bonusSpeed) * (1f + talentSpd);
     }
 
     public void ApplyUpgradeBonus(float speedBonus, float dashCdReduction)
     {
         bonusSpeed = speedBonus;
         dashCooldownReduction = dashCdReduction;
-        moveSpeed = baseMoveSpeed + bonusSpeed + augSpeedBonus;
+        float talentSpd = SanctuaryTalentManager.GetBonusMoveSpeedPercent();
+        moveSpeed = (baseMoveSpeed + bonusSpeed + augSpeedBonus) * (1f + talentSpd);
         dashCooldown = Mathf.Max(1.0f, baseDashCooldown - dashCooldownReduction);
     }
 
@@ -66,7 +68,8 @@ public class PlayerController : MonoBehaviour
     public void ApplyAugmentBonus(float speedBonusFraction)
     {
         augSpeedBonus = baseMoveSpeed * speedBonusFraction;
-        moveSpeed = baseMoveSpeed + bonusSpeed + augSpeedBonus;
+        float talentSpd = SanctuaryTalentManager.GetBonusMoveSpeedPercent();
+        moveSpeed = (baseMoveSpeed + bonusSpeed + augSpeedBonus) * (1f + talentSpd);
     }
 
 
@@ -346,6 +349,13 @@ public class PlayerController : MonoBehaviour
         {
             baseMoveSpeed += costumeSpd;
             moveSpeed += costumeSpd;
+        }
+
+        // Tự động kích hoạt % Tốc chạy từ Bảng Ngọc Chòm Sao Thánh Điện
+        float startTalentSpd = SanctuaryTalentManager.GetBonusMoveSpeedPercent();
+        if (startTalentSpd > 0f)
+        {
+            moveSpeed = (baseMoveSpeed + bonusSpeed + augSpeedBonus) * (1f + startTalentSpd);
         }
 
         // Bat buoc dash cooldown mo dau la 5s
@@ -744,7 +754,8 @@ public class PlayerController : MonoBehaviour
             }
             else
             {
-                dashCooldownTimer = dashCooldown;
+                float talentCdReduction = SanctuaryTalentManager.GetDashCooldownReduction();
+                dashCooldownTimer = Mathf.Max(1.2f, dashCooldown - talentCdReduction);
             }
 
             // Hồi ngay đòn đánh thường cho Lam Kiếm Sĩ khi Dash

@@ -203,8 +203,8 @@ public class GameOverUI : MonoBehaviour
         if (respawnStatusText != null) respawnStatusText.font = GameFontManager.HeaderFont;
 
         // 1. Phân bổ và bố cục các nút bấm tùy theo chế độ Co-op hoặc Solo
-        bool canRespawnSolo = !isCoop && (RespawnsUsedInCurrentMap < MAX_RESPAWNS_PER_MAP);
-        bool showRespawnBtn = isCoop || canRespawnSolo;
+        // Solo: Tắt hoàn toàn nút Hồi Sinh Tại Chỗ (đúng chuẩn Roguelike/Soulslike, chết là hết lượt)
+        bool showRespawnBtn = isCoop;
 
         if (respawnButton != null)
         {
@@ -217,15 +217,13 @@ public class GameOverUI : MonoBehaviour
                 var rRt = respawnButton.GetComponent<RectTransform>();
                 if (rRt != null)
                 {
-                    rRt.anchoredPosition = isCoop ? new Vector2(0f, -102f) : new Vector2(0f, -78f);
-                    rRt.sizeDelta = isCoop ? new Vector2(720f, 80f) : new Vector2(720f, 66f);
+                    rRt.anchoredPosition = new Vector2(0f, -102f);
+                    rRt.sizeDelta = new Vector2(720f, 80f);
                 }
 
                 if (respawnBtnText != null)
                 {
-                    respawnBtnText.text = isCoop 
-                        ? (isVi ? "HỒI SINH TIẾP TỤC CHIẾN ĐẤU" : "REVIVE & CONTINUE") 
-                        : (isVi ? "HỒI SINH TẠI CHỖ (CÒN 1 LẦN)" : "REVIVE IN PLACE (1 LEFT)");
+                    respawnBtnText.text = isVi ? "HỒI SINH TIẾP TỤC CHIẾN ĐẤU" : "REVIVE & CONTINUE";
                     WhiteIconLoader.SetButtonIconAndText(respawnButton, "Check", respawnBtnText.text, new Color(0.35f, 1f, 0.55f), Color.white, true);
                     respawnButton.transform.Find("FrameBorder")?.SetAsLastSibling();
                 }
@@ -268,8 +266,8 @@ public class GameOverUI : MonoBehaviour
                 var rstRt = restartButton.GetComponent<RectTransform>();
                 if (rstRt != null)
                 {
-                    rstRt.anchoredPosition = canRespawnSolo ? new Vector2(0f, -154f) : new Vector2(0f, -102f);
-                    rstRt.sizeDelta = canRespawnSolo ? new Vector2(720f, 66f) : new Vector2(720f, 80f);
+                    rstRt.anchoredPosition = new Vector2(0f, -102f);
+                    rstRt.sizeDelta = new Vector2(720f, 80f);
                 }
             }
         }
@@ -292,8 +290,8 @@ public class GameOverUI : MonoBehaviour
             var mmRt = mainMenuButton.GetComponent<RectTransform>();
             if (mmRt != null)
             {
-                mmRt.anchoredPosition = (!isCoop && canRespawnSolo) ? new Vector2(0f, -230f) : new Vector2(0f, -200f);
-                mmRt.sizeDelta = (!isCoop && canRespawnSolo) ? new Vector2(720f, 66f) : new Vector2(720f, 80f);
+                mmRt.anchoredPosition = new Vector2(0f, -200f);
+                mmRt.sizeDelta = new Vector2(720f, 80f);
             }
         }
         if (mainMenuBtnText != null)

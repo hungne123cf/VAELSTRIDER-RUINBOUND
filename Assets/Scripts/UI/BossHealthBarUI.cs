@@ -345,7 +345,17 @@ public class BossHealthBarUI : MonoBehaviour
         if (healthSlider != null) healthSlider.value = norm;
         if (hpPercentText != null)
         {
-            hpPercentText.text = $"{Mathf.CeilToInt(norm * 100f)}%";
+            int pct = Mathf.CeilToInt(norm * 100f);
+            GameObject bossGo = trackedBossObject;
+            if (bossGo == null && currentBoss != null) bossGo = currentBoss.gameObject;
+            if (bossGo != null && DifficultyEnemyAffix.GetVirtualShield(bossGo, out int curS, out _))
+            {
+                hpPercentText.text = $"{pct}% <color=#55FFFF>(+{curS})</color>";
+            }
+            else
+            {
+                hpPercentText.text = $"{pct}%";
+            }
             hpPercentText.fontSize = 26f;
             hpPercentText.alignment = TextAlignmentOptions.Center;
         }
@@ -368,7 +378,13 @@ public class BossHealthBarUI : MonoBehaviour
         currentPhase = phase;
         if (healthFillImage != null)
         {
-            if (phase == 3)
+            if (phase >= 4)
+            {
+                healthFillImage.sprite = SoulslikeHUDStyler.GetRubyFillSprite();
+                healthFillImage.type = Image.Type.Sliced;
+                healthFillImage.color = new Color(1f, 0.12f, 0.25f, 1f); // Phase 4 Cuồng Nộ Tối Thượng
+            }
+            else if (phase == 3)
             {
                 healthFillImage.sprite = SoulslikeHUDStyler.GetRubyFillSprite();
                 healthFillImage.type = Image.Type.Sliced;

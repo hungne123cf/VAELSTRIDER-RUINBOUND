@@ -387,7 +387,7 @@ public class PlayerStatPanelUI : MonoBehaviour
         if (cCtrl != null) moveTxt.text = cCtrl.MoveSpeed.ToString("0.0");
 
         // Giáp hiển thị tổng hợp: Giáp cơ bản của tướng đã chọn + Đồ trang bị + Lõi nâng cấp
-        string curCharId = CharacterManager.EnsureInstance()?.GetSelectedCharacterId() ?? "";
+        string curCharId = CharacterManager.EnsureInstance()?.GetSelectedCharacterId() ?? CharacterManager.CHAR_VAELSTRIDER;
         var cData = CharacterManager.EnsureInstance()?.GetCharacter(curCharId);
         int baseDef = cData != null ? cData.baseDefense : 20;
         ArmorShopUI.GetEquippedArmorBonus(out _, out float armorDef, out _);

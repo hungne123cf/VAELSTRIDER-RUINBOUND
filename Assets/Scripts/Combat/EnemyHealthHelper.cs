@@ -112,6 +112,9 @@ public static class EnemyHealthHelper
         {
             EnemyBurrowEntrance.Attach(enemy, Random.Range(0.85f, 1.15f));
         }
+
+        // ÁP DỤNG CÁC BẤT LỢI & CƯỜNG HÓA THEO CẤP ĐỘ KHÓ (Khiên Hộ Thể, Bất Tử 3s khi hấp hối, Nổ Huyết Thiêu)
+        DifficultyEnemyAffix.Attach(enemy);
     }
 }
 

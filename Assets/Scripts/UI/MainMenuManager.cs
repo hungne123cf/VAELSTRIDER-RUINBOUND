@@ -37,12 +37,14 @@ public class MainMenuManager : MonoBehaviour
     private Button _btnModeCreateRoom;
     private Button _btnModeJoinRoom;
     private Button _btnModeBotPractice;
+    private Button _btnSanctuary;
 
     private TextMeshProUGUI _txtModeStory;
     private TextMeshProUGUI _txtModeQuickMatch;
     private TextMeshProUGUI _txtModeCreateRoom;
     private TextMeshProUGUI _txtModeJoinRoom;
     private TextMeshProUGUI _txtModeBotPractice;
+    private TextMeshProUGUI _txtSanctuary;
     private Button _btnRankLeaderboard;
     private TextMeshProUGUI _txtRankLeaderboard;
     private Button _btnFriendsLobby;
@@ -703,6 +705,12 @@ public class MainMenuManager : MonoBehaviour
         {
             _txtModeQuickMatch.text = LocalizationManager.T("TỔ ĐỘI CO-OP\n<size=20><color=#FFD54F>(COMING SOON)</color></size>", "CO-OP SQUAD\n<size=20><color=#FFD54F>(COMING SOON)</color></size>");
             _txtModeQuickMatch.fontSize = 28f;
+        }
+
+        // 3. THÁNH ĐIỆN CỔ XƯA: Đã chuyển vào trong mục Chọn Tướng (Hero Carousel Modal) theo yêu cầu thiết kế
+        if (_btnSanctuary != null)
+        {
+            _btnSanctuary.gameObject.SetActive(false);
         }
 
         // Ẩn Tạo Phòng & Tìm Phòng PIN riêng lẻ trên Main Menu (Đã tích hợp trọn vẹn vào 1 Trang Sảnh Chờ Co-op duy nhất)
@@ -1759,6 +1767,36 @@ public class MainMenuManager : MonoBehaviour
         rosterActionBtnText.alignment = TextAlignmentOptions.Center;
         rosterActionBtnText.color = Color.white;
         rosterActionBtnText.raycastTarget = false;
+
+        // Button BẢNG NGỌC / CÂY KỸ NĂNG (Hero Constellation Talents)
+        GameObject talBtnObj = new GameObject("Btn_RosterTalents", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+        talBtnObj.transform.SetParent(actionsGroup.transform, false);
+        RectTransform talRt = talBtnObj.GetComponent<RectTransform>();
+        talRt.sizeDelta = new Vector2(170f, 38f);
+        Image talImg = talBtnObj.GetComponent<Image>();
+        talImg.color = new Color(0.12f, 0.22f, 0.35f, 1f);
+        var talOutl = talBtnObj.AddComponent<Outline>();
+        talOutl.effectColor = new Color(0.35f, 0.85f, 1f, 0.90f);
+        talOutl.effectDistance = new Vector2(1.5f, -1.5f);
+        Button talBtn = talBtnObj.GetComponent<Button>();
+        talBtn.targetGraphic = talImg;
+        talBtn.onClick.AddListener(() =>
+        {
+            if (SoundManager.Instance != null) SoundManager.Instance.PlayButtonClick();
+            SanctuaryTalentUI.OpenSanctuaryForHero(inspectedHeroId);
+        });
+
+        GameObject talTxtObj = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer));
+        talTxtObj.transform.SetParent(talBtnObj.transform, false);
+        RectTransform talTxtRt = talTxtObj.GetComponent<RectTransform>();
+        talTxtRt.anchorMin = Vector2.zero; talTxtRt.anchorMax = Vector2.one; talTxtRt.sizeDelta = Vector2.zero;
+        var talTxt = talTxtObj.AddComponent<TextMeshProUGUI>();
+        talTxt.fontSize = 15f;
+        talTxt.fontStyle = FontStyles.Bold;
+        talTxt.alignment = TextAlignmentOptions.Center;
+        talTxt.color = new Color(0.4f, 0.95f, 1f, 1f);
+        talTxt.text = LocalizationManager.T("BẢNG NGỌC", "TALENTS");
+        talTxt.raycastTarget = false;
 
         // =============================================================
         // TAB 1: BỘ KỸ NĂNG & THÔNG SỐ (SKILLS & STATS TAB)
@@ -5153,12 +5191,17 @@ public class MainMenuManager : MonoBehaviour
             return;
         }
 
-        PvPMatchManager.IsPvPModeActive = false;
-        CorruptedCycleManager.ResetToNormalCycle();
-        PlayerHealth.ResetRunPreservedHealth();
-        MatchTimerUI.ResetRunTimer();
-        Time.timeScale = 1.0f;
-        RealmTransitionManager.LoadSceneWithTransition("Map1_Thestart", RealmTransitionManager.TransitionTheme.DeployBattle);
+        // Mở Popup Lựa chọn Độ Khó (Bình Thường / Khó / Cực Khó) trước khi xuất trận
+        DifficultySelectionModalUI.Open(() =>
+        {
+            if (heroSelectCarouselModal != null) heroSelectCarouselModal.SetActive(false);
+            PvPMatchManager.IsPvPModeActive = false;
+            CorruptedCycleManager.ResetToNormalCycle();
+            PlayerHealth.ResetRunPreservedHealth();
+            MatchTimerUI.ResetRunTimer();
+            Time.timeScale = 1.0f;
+            RealmTransitionManager.LoadSceneWithTransition("Map1_Thestart", RealmTransitionManager.TransitionTheme.DeployBattle);
+        });
     }
 
     private string GetHeroAlias(string normHeroId)
@@ -5758,8 +5801,8 @@ public class MainMenuManager : MonoBehaviour
         cfbRt.anchorMin = new Vector2(1f, 0.5f);
         cfbRt.anchorMax = new Vector2(1f, 0.5f);
         cfbRt.pivot = new Vector2(1f, 0.5f);
-        cfbRt.anchoredPosition = new Vector2(-35f, 0f);
-        cfbRt.sizeDelta = new Vector2(360f, 96f);
+        cfbRt.anchoredPosition = new Vector2(-30f, 0f);
+        cfbRt.sizeDelta = new Vector2(320f, 96f);
 
         Image cfbImg = confirmBtnObj.GetComponent<Image>();
         cfbImg.sprite = SoulslikeHUDStyler.GetStoneButtonSprite();
@@ -5805,6 +5848,73 @@ public class MainMenuManager : MonoBehaviour
         subTxt.fontSize = 18f;
         subTxt.fontStyle = FontStyles.Bold;
         subTxt.alignment = TextAlignmentOptions.Center;
+        subTxt.color = new Color(0.85f, 0.90f, 0.95f, 0.90f);
+        subTxt.raycastTarget = false;
+        carouselConfirmBtnSubText = subTxt;
+
+        // Button BẢNG NGỌC (Hero Constellation Talents) nằm ngay cạnh nút XUẤT TRẬN
+        GameObject talentBtnObj = new GameObject("Btn_HeroTalents", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+        talentBtnObj.transform.SetParent(btmBar.transform, false);
+        RectTransform talRt = talentBtnObj.GetComponent<RectTransform>();
+        talRt.anchorMin = new Vector2(1f, 0.5f);
+        talRt.anchorMax = new Vector2(1f, 0.5f);
+        talRt.pivot = new Vector2(1f, 0.5f);
+        talRt.anchoredPosition = new Vector2(-365f, 0f);
+        talRt.sizeDelta = new Vector2(240f, 96f);
+
+        Image tbImg = talentBtnObj.GetComponent<Image>();
+        tbImg.sprite = SoulslikeHUDStyler.GetStoneButtonSprite();
+        tbImg.type = Image.Type.Sliced;
+        tbImg.color = new Color(0.10f, 0.18f, 0.28f, 0.98f);
+        var tbOutline = talentBtnObj.AddComponent<Outline>();
+        tbOutline.effectColor = new Color(0.35f, 0.85f, 1f, 0.95f);
+        tbOutline.effectDistance = new Vector2(2.5f, -2.5f);
+
+        Button talentBtn = talentBtnObj.GetComponent<Button>();
+        talentBtn.onClick.AddListener(() =>
+        {
+            if (SoundManager.Instance != null) SoundManager.Instance.PlayButtonClick();
+            if (currentCarouselIdx >= 0 && currentCarouselIdx < carouselHeroIds.Length)
+            {
+                SanctuaryTalentUI.OpenSanctuaryForHero(carouselHeroIds[currentCarouselIdx]);
+            }
+        });
+
+        GameObject tbTxtObj = new GameObject("TitleText", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+        tbTxtObj.transform.SetParent(talentBtnObj.transform, false);
+        RectTransform tbtRt = tbTxtObj.GetComponent<RectTransform>();
+        tbtRt.anchorMin = new Vector2(0f, 0.5f);
+        tbtRt.anchorMax = new Vector2(1f, 0.5f);
+        tbtRt.pivot = new Vector2(0.5f, 0.5f);
+        tbtRt.anchoredPosition = new Vector2(0f, 10f);
+        tbtRt.sizeDelta = new Vector2(0f, 36f);
+
+        var tbTitleTxt = tbTxtObj.GetComponent<TextMeshProUGUI>();
+        tbTitleTxt.text = LocalizationManager.T("BẢNG NGỌC", "TALENTS");
+        tbTitleTxt.fontSize = 28f;
+        tbTitleTxt.fontStyle = FontStyles.Bold;
+        tbTitleTxt.alignment = TextAlignmentOptions.Center;
+        tbTitleTxt.color = new Color(0.35f, 0.95f, 1f, 1f);
+        SoulslikeHUDStyler.SetSafeOutline(tbTitleTxt, 0.35f, Color.black);
+        tbTitleTxt.raycastTarget = false;
+
+        GameObject tbSubObj = new GameObject("SubText", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+        tbSubObj.transform.SetParent(talentBtnObj.transform, false);
+        RectTransform tbSubRt = tbSubObj.GetComponent<RectTransform>();
+        tbSubRt.anchorMin = new Vector2(0f, 0.5f);
+        tbSubRt.anchorMax = new Vector2(1f, 0.5f);
+        tbSubRt.pivot = new Vector2(0.5f, 0.5f);
+        tbSubRt.anchoredPosition = new Vector2(0f, -16f);
+        tbSubRt.sizeDelta = new Vector2(0f, 26f);
+
+        var tbSubTxt = tbSubObj.GetComponent<TextMeshProUGUI>();
+        tbSubTxt.text = LocalizationManager.T("THIÊN PHÚ TƯỚNG", "CONSTELLATION");
+        tbSubTxt.fontSize = 16f;
+        tbSubTxt.fontStyle = FontStyles.Bold;
+        tbSubTxt.alignment = TextAlignmentOptions.Center;
+        tbSubTxt.color = new Color(0.80f, 0.92f, 1f, 0.90f);
+        SoulslikeHUDStyler.SetSafeOutline(tbSubTxt, 0.25f, Color.black);
+        tbSubTxt.raycastTarget = false;
         subTxt.color = new Color(0.85f, 0.90f, 0.95f, 0.90f);
         subTxt.raycastTarget = false;
         carouselConfirmBtnSubText = subTxt;
@@ -6597,13 +6707,16 @@ public class MainMenuManager : MonoBehaviour
     {
         if (string.IsNullOrEmpty(sceneName) || sceneName == "SampleScene") sceneName = "Map1_Thestart";
 
-        PlayerInventory.ResetRunShards();
-        LevelUpChoiceUI.ResetMatchRerolls();
-        MatchTimerUI.ResetRunTimer();
-        PlayerHealth.ResetRunPreservedHealth();
-        if (SoundManager.Instance != null) SoundManager.Instance.PlayButtonClick();
-        Time.timeScale = 1.0f;
-        RealmTransitionManager.LoadSceneWithTransition(sceneName, RealmTransitionManager.TransitionTheme.Auto);
+        DifficultySelectionModalUI.Open(() =>
+        {
+            PlayerInventory.ResetRunShards();
+            LevelUpChoiceUI.ResetMatchRerolls();
+            MatchTimerUI.ResetRunTimer();
+            PlayerHealth.ResetRunPreservedHealth();
+            if (SoundManager.Instance != null) SoundManager.Instance.PlayButtonClick();
+            Time.timeScale = 1.0f;
+            RealmTransitionManager.LoadSceneWithTransition(sceneName, RealmTransitionManager.TransitionTheme.Auto);
+        });
     }
 
     private void OnMailboxClicked()

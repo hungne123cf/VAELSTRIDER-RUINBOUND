@@ -58,6 +58,7 @@ public class GameAutoBootstrap : MonoBehaviour
         if (currentScene == "MainMenuScene")
         {
             SoundManager.EnsureInstance();
+            SanctuaryTalentManager.EnsureInstance();
             MainMenuManager.EnsureInstance();
             GameFontManager.ApplyFontsToAllCanvases();
             RuinboundVisualLanguage.ApplyToAllCanvases();
@@ -85,6 +86,8 @@ public class GameAutoBootstrap : MonoBehaviour
             PlayerEnergyUI.EnsureUIExists();
             CoopPartyListHUD.EnsureUIExists();
             PlayerUpgradeManager.EnsureInstance();
+            CombatJuiceManager.EnsureInstance();
+            SanctuaryTalentManager.EnsureInstance();
             ChestLootPopupUI.EnsureUIExists();
             PortalConfirmationPopupUI.EnsureUIExists();
             RemoveAncientShrine();
@@ -140,6 +143,8 @@ public class GameAutoBootstrap : MonoBehaviour
             PlayerEnergyUI.EnsureUIExists();
             CoopPartyListHUD.EnsureUIExists();
             PlayerUpgradeManager.EnsureInstance();
+            CombatJuiceManager.EnsureInstance();
+            SanctuaryTalentManager.EnsureInstance();
             ChestLootPopupUI.EnsureUIExists();
             PortalConfirmationPopupUI.EnsureUIExists();
             RemoveAncientShrine();

@@ -492,7 +492,11 @@ public class BossIntroCutsceneUI : MonoBehaviour
             return;
         }
 
-        if (ui.activeRoutine != null) ui.StopCoroutine(ui.activeRoutine);
+        if (ui.activeRoutine != null)
+        {
+            ui.StopCoroutine(ui.activeRoutine);
+            ui.SetGameplayHUDVisible(true);
+        }
         ui.activeRoutine = ui.StartCoroutine(ui.PlayIntroRoutine(data, bossTransform, onFinished));
     }
 
@@ -768,16 +772,28 @@ public class BossIntroCutsceneUI : MonoBehaviour
             if (cg != null) cg.alpha = visible ? 1f : 0f;
         }
 
-        // Ẩn/Hiện Phím Lướt & Phím Đánh ảo trên Mobile
-        var mobileBtns = Object.FindObjectsByType<MobileActionButton>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+        // Ẩn/Hiện Phím Lướt & Phím Đánh ảo trên Mobile (Khôi phục đầy đủ alpha, interactable và raycast)
+        var mobileBtns = Object.FindObjectsByType<MobileActionButton>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        float opacity = PlayerPrefs.GetFloat("Game_Controls_Opacity", 1.0f);
         foreach (var mb in mobileBtns)
         {
             if (mb != null && mb.gameObject != null)
             {
+                mb.gameObject.SetActive(visible);
                 var cg = mb.GetComponent<CanvasGroup>();
                 if (cg == null) cg = mb.gameObject.AddComponent<CanvasGroup>();
-                if (cg != null) cg.alpha = visible ? 1f : 0f;
+                if (cg != null)
+                {
+                    cg.alpha = visible ? opacity : 0f;
+                    cg.interactable = visible;
+                    cg.blocksRaycasts = visible;
+                }
             }
+        }
+
+        if (visible)
+        {
+            MobileActionButton.ApplyToAllButtons();
         }
     }
 

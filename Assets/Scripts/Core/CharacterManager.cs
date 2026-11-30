@@ -338,13 +338,79 @@ public class CharacterManager : MonoBehaviour
     {
         string normId = NormalizeHeroId(id);
         if (normId == CHAR_VAELSTRIDER) return true;
-        return PlayerPrefs.GetInt(UNLOCKED_PREFIX + normId, 0) == 1;
+
+        string alias = GetHeroAliasStatic(normId);
+
+        // 1. Kiểm tra trực tiếp key PlayerPrefs chuẩn
+        if (PlayerPrefs.GetInt(UNLOCKED_PREFIX + normId, 0) == 1) return true;
+        if (!string.IsNullOrEmpty(alias) && PlayerPrefs.GetInt(UNLOCKED_PREFIX + alias, 0) == 1) return true;
+
+        // 2. Kiểm tra các key backup Offline & Permanent lưu trữ phòng vệ
+        if (PlayerPrefs.GetInt("Offline_Hero_Unlocked_" + normId, 0) == 1)
+        {
+            PlayerPrefs.SetInt(UNLOCKED_PREFIX + normId, 1);
+            PlayerPrefs.Save();
+            return true;
+        }
+        if (!string.IsNullOrEmpty(alias) && PlayerPrefs.GetInt("Offline_Hero_Unlocked_" + alias, 0) == 1)
+        {
+            PlayerPrefs.SetInt(UNLOCKED_PREFIX + normId, 1);
+            PlayerPrefs.Save();
+            return true;
+        }
+
+        string activeUser = PlayerPrefs.GetString(AccountDatabase.PREF_CURRENT_USER, "Player");
+        if (PlayerPrefs.GetInt($"Permanent_Hero_Unlocked_{activeUser}_{normId}", 0) == 1 ||
+            PlayerPrefs.GetInt($"Permanent_Hero_Unlocked_Player_{normId}", 0) == 1 ||
+            (!string.IsNullOrEmpty(alias) && (PlayerPrefs.GetInt($"Permanent_Hero_Unlocked_{activeUser}_{alias}", 0) == 1 || PlayerPrefs.GetInt($"Permanent_Hero_Unlocked_Player_{alias}", 0) == 1)))
+        {
+            PlayerPrefs.SetInt(UNLOCKED_PREFIX + normId, 1);
+            PlayerPrefs.Save();
+            return true;
+        }
+
+        // 3. Kiểm tra danh sách tướng đã mở khóa trong Database Account (cả active và cached profiles)
+        if (AccountDatabase.IsHeroUnlockedInAnyAccount(normId, alias))
+        {
+            PlayerPrefs.SetInt(UNLOCKED_PREFIX + normId, 1);
+            PlayerPrefs.Save();
+            return true;
+        }
+
+        // 4. Kiểm tra Hero Level & EXP: Nếu tướng đã từng lên cấp hoặc có EXP, chắc chắn đã được sở hữu!
+        if (PlayerPrefs.GetInt("HeroLevel_" + normId, 1) > 1 || PlayerPrefs.GetInt("HeroExp_" + normId, 0) > 0 ||
+            (!string.IsNullOrEmpty(alias) && (PlayerPrefs.GetInt("HeroLevel_" + alias, 1) > 1 || PlayerPrefs.GetInt("HeroExp_" + alias, 0) > 0)))
+        {
+            PlayerPrefs.SetInt(UNLOCKED_PREFIX + normId, 1);
+            PlayerPrefs.Save();
+            AccountDatabase.SyncHeroUnlock(normId);
+            return true;
+        }
+
+        return false;
     }
 
     public bool UnlockCharacter(string id)
     {
         string normId = NormalizeHeroId(id);
+        string alias = GetHeroAliasStatic(normId);
+
         PlayerPrefs.SetInt(UNLOCKED_PREFIX + normId, 1);
+        if (!string.IsNullOrEmpty(alias)) PlayerPrefs.SetInt(UNLOCKED_PREFIX + alias, 1);
+
+        // Lưu đa tầng phòng ngừa bug data loss trên di động
+        PlayerPrefs.SetInt("Offline_Hero_Unlocked_" + normId, 1);
+        if (!string.IsNullOrEmpty(alias)) PlayerPrefs.SetInt("Offline_Hero_Unlocked_" + alias, 1);
+
+        string activeUser = PlayerPrefs.GetString(AccountDatabase.PREF_CURRENT_USER, "Player");
+        PlayerPrefs.SetInt($"Permanent_Hero_Unlocked_{activeUser}_{normId}", 1);
+        PlayerPrefs.SetInt($"Permanent_Hero_Unlocked_Player_{normId}", 1);
+        if (!string.IsNullOrEmpty(alias))
+        {
+            PlayerPrefs.SetInt($"Permanent_Hero_Unlocked_{activeUser}_{alias}", 1);
+            PlayerPrefs.SetInt($"Permanent_Hero_Unlocked_Player_{alias}", 1);
+        }
+
         PlayerPrefs.Save();
         AccountDatabase.SyncHeroUnlock(normId);
         Debug.Log($"<color=green>[CHARACTER]</color> Đã mở khóa thành công tướng: {normId}");

@@ -65,7 +65,7 @@ public static class MapScalingManager
     // ─── SCALE QUÁI THƯỜNG (GẤP ~2 LẦN SỨC MẠNH PLAYER) ──────────────────────
     public static int ScaleHealth(int baseHealth)
     {
-        float mapMult = GetCurrentMultiplier() * CorruptedCycleManager.HealthMultiplier;
+        float mapMult = GetCurrentMultiplier() * CorruptedCycleManager.HealthMultiplier * GameDifficultyManager.EnemyHealthMultiplier;
         // Lõi Khế Ước Cuồng Nộ (CursedMight): Toàn bộ Quái vật tăng thêm 50% HP
         if (AugmentManager.Instance != null && AugmentManager.Instance.HasAugment(AugmentDatabase.AugmentType.CursedMight))
         {
@@ -85,7 +85,7 @@ public static class MapScalingManager
 
     public static int ScaleDamage(int baseDamage)
     {
-        float mapMult = GetCurrentMultiplier() * CorruptedCycleManager.DamageMultiplier;
+        float mapMult = GetCurrentMultiplier() * CorruptedCycleManager.DamageMultiplier * GameDifficultyManager.EnemyDamageMultiplier;
         float growth = GetPlayerPowerGrowth();
 
         float scaled = baseDamage * mapMult * (1f + (growth - 1f) * 1.4f);
@@ -105,12 +105,13 @@ public static class MapScalingManager
     // ─── SCALE TRÙM / BOSS (GẤP ~5 LẦN PLAYER CẢ VỀ SÁT THƯƠNG LẪN MÁU) ──────
     /// <summary>
     /// Cân bằng Máu Boss: Tổng lượng máu Boss qua các Phase gấp ~5 lần Max HP của Player!
+    /// Tự động scale theo Cấp Độ Chinh Phạt (Bình thường x1.0, Khó x1.85, Cực Khó x3.0)
     /// </summary>
     public static int ScaleBossHealth(int baseHealth, int phases = 1)
     {
         phases = Mathf.Max(1, phases);
         int pMaxHp = GetPlayerMaxHealth();
-        float mapMult = GetCurrentMultiplier() * CorruptedCycleManager.HealthMultiplier;
+        float mapMult = GetCurrentMultiplier() * CorruptedCycleManager.HealthMultiplier * GameDifficultyManager.BossHealthMultiplier;
         // Lõi Khế Ước Cuồng Nộ (CursedMight): Boss tăng thêm 50% HP
         if (AugmentManager.Instance != null && AugmentManager.Instance.HasAugment(AugmentDatabase.AugmentType.CursedMight))
         {
@@ -132,7 +133,7 @@ public static class MapScalingManager
     public static int ScaleBossDamage(int baseDamage, bool isSpecialSkill = false)
     {
         int pMaxHp = GetPlayerMaxHealth();
-        float mapMult = GetCurrentMultiplier() * CorruptedCycleManager.DamageMultiplier;
+        float mapMult = GetCurrentMultiplier() * CorruptedCycleManager.DamageMultiplier * GameDifficultyManager.EnemyDamageMultiplier;
 
         // Sát thương chiêu đặc biệt (Slam, Địa chấn, Hư không): ~30% Player HP. Đòn thường: ~16% Player HP.
         float targetDmg = isSpecialSkill ? (pMaxHp * 0.30f * mapMult) : (pMaxHp * 0.16f * mapMult);

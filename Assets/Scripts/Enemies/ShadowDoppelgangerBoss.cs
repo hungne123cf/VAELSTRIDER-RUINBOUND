@@ -25,6 +25,7 @@ public class ShadowDoppelgangerBoss : MonoBehaviour, IDamageable, IEnemyHealth
 {
     private static ShadowDoppelgangerBoss activeBoss;
     public static ShadowDoppelgangerBoss ActiveBoss => activeBoss;
+    public static event Action<ShadowDoppelgangerBoss> OnBossDied;
 
     [Header("Boss Identity")]
     private string copiedHeroId = "vaelstrider";
@@ -213,8 +214,14 @@ public class ShadowDoppelgangerBoss : MonoBehaviour, IDamageable, IEnemyHealth
         // Hiển thị thanh máu Boss 3 Phase
         UpdateBossHealthUI();
 
-        // Kích hoạt Màn Giới Thiệu Boss Hư Không chuẩn Soul Knight
-        BossIntroCutsceneUI.PlayShadowDoppelganger(transform);
+        // Kích hoạt Màn Giới Thiệu Boss Hư Không chuẩn Soul Knight (Bảo đảm phục hồi UI nút hành động Mobile sau intro)
+        BossIntroCutsceneUI.PlayShadowDoppelganger(transform, () => {
+            GameAutoBootstrap.SetGameplayHUDVisible(true);
+            MobileActionButton.ApplyToAllButtons();
+        });
+
+        // Áp dụng Cường hóa theo độ khó (Giáp ảo, Phá giáp ảo Phase 2 ở Nightmare)
+        DifficultyEnemyAffix.Attach(gameObject);
 
         // Xuất hiện hào quang bùng nổ
         StartCoroutine(IntroShockwaveRoutine());
@@ -492,9 +499,15 @@ public class ShadowDoppelgangerBoss : MonoBehaviour, IDamageable, IEnemyHealth
             {
                 sr.flipX = (dirToPlayer.x > 0);
             }
-            else
+            else if (copiedHeroId == "dune")
             {
                 sr.flipX = (dirToPlayer.x < 0);
+            }
+            else
+            {
+                // Vaelstrider (Player 1), Ronin, Azure, Titan dùng Animator với 4 hướng riêng biệt (Left, Right, Up, Down).
+                // Giữ sr.flipX = false để tránh bị lật ngược hoạt ảnh dẫn đến lỗi boss đi lùi!
+                sr.flipX = false;
             }
         }
 
@@ -1304,6 +1317,13 @@ public class ShadowDoppelgangerBoss : MonoBehaviour, IDamageable, IEnemyHealth
 
         BossHealthBarUI.EnsureInstance()?.HideBoss();
         SoundManager.EnsureInstance()?.PlayBossDeath();
+
+        // Kích hoạt sự kiện Boss chết (được PlayerLevelSystem nhận diện để thưởng EXP Boss theo cấp số nhân)
+        OnBossDied?.Invoke(this);
+
+        // Bảo đảm khôi phục hoàn toàn HUD Mobile nếu cutscene bị gián đoạn
+        GameAutoBootstrap.SetGameplayHUDVisible(true);
+        MobileActionButton.ApplyToAllButtons();
 
         var cam = FindAnyObjectByType<CameraFollow>();
         if (cam != null) cam.Shake(0.8f, 1.2f);

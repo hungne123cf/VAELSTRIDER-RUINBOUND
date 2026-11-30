@@ -32,6 +32,9 @@ public class ValleyGolemBossAI : MonoBehaviour, IDamageable, IEnemyHealth
     private bool isCasting = false;
     public bool IsCasting => isCasting;
     private int attackCycle = 0;
+    private bool isEnraged = false;
+    public bool IsEnraged => isEnraged;
+    private GameObject enrageAuraObj = null;
 
     // Visual warning indicators
     private GameObject redCircleIndicator;
@@ -106,6 +109,7 @@ public class ValleyGolemBossAI : MonoBehaviour, IDamageable, IEnemyHealth
     {
         FindPlayer();
         IgnorePlayerCollision();
+        DifficultyEnemyAffix.Attach(gameObject);
         BossIntroCutsceneUI.PlayValleyGolem(transform);
 
         var bossUI = BossHealthBarUI.EnsureInstance();
@@ -541,18 +545,62 @@ public class ValleyGolemBossAI : MonoBehaviour, IDamageable, IEnemyHealth
         (BossHealthBarUI.Instance ?? BossHealthBarUI.EnsureInstance())?.UpdateHealth(currentHealth, maxHealth, 1);
         StartCoroutine(HitFlashRoutine());
 
+        // Kích hoạt Cuồng Nộ Phase 2 khi HP <= 45%
+        if (!isEnraged && currentHealth > 0 && currentHealth <= Mathf.RoundToInt(maxHealth * 0.45f))
+        {
+            StartCoroutine(TriggerEnragePhaseRoutine());
+        }
+
         if (currentHealth <= 0)
         {
             Die();
         }
     }
 
+    private IEnumerator TriggerEnragePhaseRoutine()
+    {
+        isEnraged = true;
+        isCasting = true;
+        rb.linearVelocity = Vector2.zero;
+
+        SoundManager.EnsureInstance()?.PlayBossWarning();
+        DamagePopup.CreateText(transform.position + Vector3.up * 2.2f, LocalizationManager.T("VALLEY GOLEM CUỒNG NỘ!", "VALLEY GOLEM ENRAGED!"), new Color(1f, 0.2f, 0.1f, 1f));
+
+        // Tăng chỉ số Cuồng Nộ
+        moveSpeed = 2.6f;        // +45% tốc độ truy đuổi
+        skillCooldown = 3.0f;    // Giảm 40% thời gian nghỉ giữa các chiêu
+        slamDamage = 32;         // Tăng sát thương dập đất
+        stoneDamage = 14;        // Tăng sát thương đạn đá
+
+        // Tạo vòng hào quang đỏ rực và ánh sáng ma thuật xung quanh Golem
+        if (enrageAuraObj == null)
+        {
+            enrageAuraObj = new GameObject("Golem_EnrageAura");
+            enrageAuraObj.transform.SetParent(transform, false);
+            enrageAuraObj.transform.localPosition = new Vector3(0f, 0.5f, 0f);
+
+            var light = enrageAuraObj.AddComponent<UnityEngine.Rendering.Universal.Light2D>();
+            if (light != null)
+            {
+                light.lightType = UnityEngine.Rendering.Universal.Light2D.LightType.Point;
+                light.color = new Color(1f, 0.2f, 0.1f, 1f);
+                light.intensity = 3.0f;
+                light.pointLightInnerRadius = 0.8f;
+                light.pointLightOuterRadius = 4.2f;
+            }
+        }
+
+        // Khựng lại 0.6 giây để tạo điểm nhấn cao trào
+        yield return new WaitForSeconds(0.6f);
+        isCasting = false;
+    }
+
     private IEnumerator HitFlashRoutine()
     {
         Color original = sr.color;
-        sr.color = new Color(1f, 0.35f, 0.35f, 1f);
+        sr.color = isEnraged ? new Color(1f, 0.2f, 0.2f, 1f) : new Color(1f, 0.35f, 0.35f, 1f);
         yield return new WaitForSeconds(0.12f);
-        sr.color = original;
+        sr.color = isEnraged ? new Color(1f, 0.65f, 0.65f, 1f) : original;
     }
 
     private void Die()
@@ -562,6 +610,7 @@ public class ValleyGolemBossAI : MonoBehaviour, IDamageable, IEnemyHealth
 
         (BossHealthBarUI.Instance ?? BossHealthBarUI.EnsureInstance())?.HideBoss();
         if (redCircleIndicator != null) Destroy(redCircleIndicator);
+        if (enrageAuraObj != null) Destroy(enrageAuraObj);
         if (myCol != null) myCol.enabled = false;
         rb.linearVelocity = Vector2.zero;
 

@@ -638,6 +638,8 @@ public class SoundManager : MonoBehaviour
     public void PlayBossSlam() => PlayHitImpact(false, true);
     public void PlayBossSkill() { }
     public void PlayParrySuccess() => PlayHitImpact(false, true);
+    public void PlayShieldDeflect() => PlayHitImpact(false, true);
+    public void PlayBattleHorn() => PlayBossWarning();
 
     private void PlaySynthFallback(float frequency, float duration)
     {
