@@ -491,6 +491,7 @@ public class EnemyBurnEffect : MonoBehaviour
 
             tex.Apply();
             s_pixelFireFrames[frame] = Sprite.Create(tex, new Rect(0, 0, W, H), new Vector2(0.5f, 0.08f), 40f, 0, SpriteMeshType.FullRect);
+        }
     }
 }
 
