@@ -370,7 +370,7 @@ public class EnemyBurnEffect : MonoBehaviour
 
     // ─── PIXEL-ART SPRITE LOADER & PROCEDURAL PIXEL FALLBACK ──────────────────
     private static Sprite s_pixelSquare;
-    private static Sprite GetPixelSquareSprite()
+    public static Sprite GetPixelSquareSprite()
     {
         if (s_pixelSquare != null) return s_pixelSquare;
         Texture2D tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
@@ -381,6 +381,12 @@ public class EnemyBurnEffect : MonoBehaviour
         tex.Apply();
         s_pixelSquare = Sprite.Create(tex, new Rect(0, 0, 2, 2), new Vector2(0.5f, 0.5f), 16f);
         return s_pixelSquare;
+    }
+
+    public static Sprite[] GetPixelFireFrames()
+    {
+        EnsurePixelFireSprites();
+        return s_pixelFireFrames;
     }
 
     private static void EnsurePixelFireSprites()

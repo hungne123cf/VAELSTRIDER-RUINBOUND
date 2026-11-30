@@ -215,6 +215,10 @@ public class SettingsUI : MonoBehaviour
                     btn.onClick.RemoveAllListeners();
                     btn.onClick.AddListener(() =>
                     {
+                        if ((PlayerHealth.Instance != null && PlayerHealth.Instance.IsDead) ||
+                            (GameOverUI.Instance != null && GameOverUI.Instance.IsShown()))
+                            return;
+
                         if (Instance != null) Instance.OpenSettings();
                         else EnsureUIExists()?.OpenSettings();
                     });
@@ -244,6 +248,10 @@ public class SettingsUI : MonoBehaviour
                 btn.targetGraphic = btnImg;
                 btn.onClick.AddListener(() =>
                 {
+                    if ((PlayerHealth.Instance != null && PlayerHealth.Instance.IsDead) ||
+                        (GameOverUI.Instance != null && GameOverUI.Instance.IsShown()))
+                        return;
+
                     if (Instance != null) Instance.OpenSettings();
                     else EnsureUIExists()?.OpenSettings();
                 });
@@ -1270,6 +1278,13 @@ public class SettingsUI : MonoBehaviour
 
     public void OpenSettings()
     {
+        // Tuyệt đối không mở Settings khi người chơi đã tử trận hoặc màn hình GameOver đang hiện diện
+        if ((PlayerHealth.Instance != null && PlayerHealth.Instance.IsDead) ||
+            (GameOverUI.Instance != null && GameOverUI.Instance.IsShown()))
+        {
+            return;
+        }
+
         if (SoundManager.Instance != null) SoundManager.Instance.PlayMenuOpen();
 
         Canvas rootCanvas = GameAutoBootstrap.GetMainGameplayCanvas();

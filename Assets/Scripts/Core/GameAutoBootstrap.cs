@@ -1554,12 +1554,19 @@ public class GameLifecycleManager : MonoBehaviour
         bool isMultiplayer = (PvPMatchManager.IsCoopModeActive || PvPMatchManager.IsPvPModeActive) 
             && (PvPNetworkManager.Instance != null && PvPNetworkManager.Instance.IsRunning);
 
+        bool isGameOver = (PlayerHealth.Instance != null && PlayerHealth.Instance.IsDead) ||
+                          (GameOverUI.Instance != null && GameOverUI.Instance.IsShown());
+
         if (paused)
         {
             if (!isMultiplayer)
             {
-                Time.timeScale = 0f;
                 AudioListener.pause = true;
+
+                // Nếu người chơi đã tử trận hoặc màn hình GameOver đang hiện -> Tuyệt đối không mở Settings đè lên!
+                if (isGameOver) return;
+
+                Time.timeScale = 0f;
                 MatchTimerUI.PauseRunTimer();
 
                 var settings = SettingsUI.EnsureUIExists();
@@ -1571,6 +1578,12 @@ public class GameLifecycleManager : MonoBehaviour
         }
         else
         {
+            if (isGameOver)
+            {
+                AudioListener.pause = false;
+                return;
+            }
+
             var settings = SettingsUI.Instance;
             if (settings == null || !settings.IsOpen())
             {

@@ -167,20 +167,13 @@ public class LoginManager : MonoBehaviour
             }
         }
 
-        // CHUẨN LIÊN QUÂN MOBILE:
-        // Phần Đăng Nhập / Đăng Ký xuất hiện TRƯỚC phần "BẮT ĐẦU TRÒ CHƠI"!
-        // Khi nào đăng nhập & đặt tên hiển thị xong hết mới hiện màn hình "BẮT ĐẦU TRÒ CHƠI" kèm Tên hiển thị!
-        var pf = PlayFabClientService.EnsureInstance();
-        if (!pf.IsLoggedIn)
-        {
-            SetTapToStartReadyState(false);
-            Canvas rootCanvas = GetComponentInParent<Canvas>() ?? Object.FindAnyObjectByType<Canvas>();
-            PlayFabAuthLoginUI.OpenWizardForStartGame(OnAuthAndNicknameCompleted, rootCanvas != null ? rootCanvas.transform : null);
-        }
-        else
-        {
-            OnAuthAndNicknameCompleted();
-        }
+        // CHẾ ĐỘ THUẦN OFFLINE:
+        // Bỏ hoàn toàn màn hình/popup đăng nhập.
+        // Mở thẳng màn hình "CHẠM ĐỂ BẮT ĐẦU" (Tap To Start) để người chơi bấm cái là loading vào sảnh chính.
+        PlayFabClientService.IsOfflineMode = true;
+        AccountDatabase.EnsureOfflineSession();
+        SetTapToStartReadyState(true);
+        EnsureLoggedInStartScreenBanner();
     }
 
     private TextMeshProUGUI _loggedInPlayerBadgeText;
@@ -237,89 +230,20 @@ public class LoginManager : MonoBehaviour
         }
 
         Transform existingSwitch = tapToStartPanel.transform.Find("Btn_TopRightSwitchAccount");
-        if (existingSwitch == null)
+        if (existingSwitch != null)
         {
-            _loggedInSwitchBtnObj = new GameObject("Btn_TopRightSwitchAccount", typeof(RectTransform), typeof(Image), typeof(Button));
-            _loggedInSwitchBtnObj.transform.SetParent(tapToStartPanel.transform, false);
-            RectTransform sRt = _loggedInSwitchBtnObj.GetComponent<RectTransform>();
-            sRt.anchorMin = new Vector2(1f, 1f);
-            sRt.anchorMax = new Vector2(1f, 1f);
-            sRt.pivot = new Vector2(1f, 1f);
-            sRt.anchoredPosition = new Vector2(-32f, -28f);
-            sRt.sizeDelta = new Vector2(230f, 54f);
-            _loggedInSwitchBtnObj.GetComponent<Image>().color = new Color(0.16f, 0.22f, 0.36f, 0.95f);
-
-            GameObject stObj = new GameObject("SwitchTxt", typeof(RectTransform));
-            stObj.transform.SetParent(_loggedInSwitchBtnObj.transform, false);
-            RectTransform stRt = stObj.GetComponent<RectTransform>();
-            stRt.anchorMin = Vector2.zero;
-            stRt.anchorMax = Vector2.one;
-            stRt.offsetMin = Vector2.zero;
-            stRt.offsetMax = Vector2.zero;
-
-            var stTmp = stObj.AddComponent<TextMeshProUGUI>();
-            stTmp.text = LocalizationManager.T("ĐĂNG NHẬP / ĐỔI TK", "LOGIN / SWITCH");
-            stTmp.fontSize = 18f;
-            stTmp.fontStyle = FontStyles.Bold;
-            stTmp.color = new Color(1f, 0.90f, 0.45f);
-            stTmp.alignment = TextAlignmentOptions.Center;
-            stTmp.raycastTarget = false;
-            SoulslikeHUDStyler.SetSafeOutline(stTmp, 0.25f, Color.black);
-            GameFontManager.ApplyFontToText(stTmp, true);
-
-            _loggedInSwitchBtnObj.GetComponent<Button>().onClick.AddListener(() =>
-            {
-                if (SoundManager.Instance != null) SoundManager.Instance.PlayButtonClick();
-                PlayFabClientService.EnsureInstance().LogoutSession();
-                SetTapToStartReadyState(false);
-                Canvas rootCanvas = GetComponentInParent<Canvas>() ?? Object.FindAnyObjectByType<Canvas>();
-                PlayFabAuthLoginUI.OpenWizardForStartGame(OnAuthAndNicknameCompleted, rootCanvas != null ? rootCanvas.transform : null);
-            });
+            existingSwitch.gameObject.SetActive(false); // Ẩn nút đăng nhập/đổi tài khoản vì là game thuần Offline
         }
 
         Transform existingOfflineBtn = tapToStartPanel.transform.Find("Btn_TopLeftOffline");
-        if (existingOfflineBtn == null)
+        if (existingOfflineBtn != null)
         {
-            GameObject offBtnObj = new GameObject("Btn_TopLeftOffline", typeof(RectTransform), typeof(Image), typeof(Button));
-            offBtnObj.transform.SetParent(tapToStartPanel.transform, false);
-            RectTransform oRt = offBtnObj.GetComponent<RectTransform>();
-            oRt.anchorMin = new Vector2(0f, 1f);
-            oRt.anchorMax = new Vector2(0f, 1f);
-            oRt.pivot = new Vector2(0f, 1f);
-            oRt.anchoredPosition = new Vector2(32f, -28f);
-            oRt.sizeDelta = new Vector2(230f, 54f);
-            offBtnObj.GetComponent<Image>().color = new Color(0.18f, 0.58f, 0.42f, 0.95f);
-
-            GameObject otObj = new GameObject("OfflineTxt", typeof(RectTransform));
-            otObj.transform.SetParent(offBtnObj.transform, false);
-            RectTransform otRt = otObj.GetComponent<RectTransform>();
-            otRt.anchorMin = Vector2.zero;
-            otRt.anchorMax = Vector2.one;
-            otRt.offsetMin = Vector2.zero;
-            otRt.offsetMax = Vector2.zero;
-
-            var otTmp = otObj.AddComponent<TextMeshProUGUI>();
-            otTmp.text = LocalizationManager.T("CHƠI OFFLINE", "PLAY OFFLINE");
-            otTmp.fontSize = 18f;
-            otTmp.fontStyle = FontStyles.Bold;
-            otTmp.color = Color.white;
-            otTmp.alignment = TextAlignmentOptions.Center;
-            otTmp.raycastTarget = false;
-            SoulslikeHUDStyler.SetSafeOutline(otTmp, 0.25f, Color.black);
-            GameFontManager.ApplyFontToText(otTmp, true);
-
-            offBtnObj.GetComponent<Button>().onClick.AddListener(() =>
-            {
-                if (SoundManager.Instance != null) SoundManager.Instance.PlayButtonClick();
-                PlayFabAuthLoginUI.EnsureInstance()?.StartOfflineMode();
-            });
+            existingOfflineBtn.gameObject.SetActive(false); // Ẩn nút offline thừa
         }
 
         if (_loggedInPlayerBadgeText != null)
         {
             var acc = AccountDatabase.GetActiveAccount();
-            var pf = PlayFabClientService.EnsureInstance();
-            bool isOff = PlayFabClientService.IsOfflineMode;
             string dispName = acc != null && !string.IsNullOrEmpty(acc.displayName) ? acc.displayName : "Chiến Binh";
             if (dispName == "Player" || dispName == "Wanderer")
             {
@@ -327,14 +251,12 @@ public class LoginManager : MonoBehaviour
                 if (!string.IsNullOrEmpty(savedName) && savedName != "Player" && savedName != "Wanderer")
                     dispName = savedName;
                 else
-                    dispName = isOff ? "Hiệp Sĩ Offline" : "Chiến Binh";
+                    dispName = "Hiệp Sĩ Tàn Tích";
             }
-            string accUser = acc != null ? acc.username : (isOff ? "Offline" : pf.PlayFabId);
-            string prov = isOff ? "Chế độ Offline" : (pf.IsLoggedIn ? pf.LoggedInProvider : "PlayFab");
 
             _loggedInPlayerBadgeText.text = LocalizationManager.T(
-                $"CHIẾN BINH: <color=#FFE066>{dispName}</color>   |   TÀI KHOẢN: <color=#66DDFF>{accUser}</color> ({prov})",
-                $"FIGHTER: <color=#FFE066>{dispName}</color>   |   ACCOUNT: <color=#66DDFF>{accUser}</color> ({prov})");
+                $"CHIẾN BINH: <color=#FFE066>{dispName}</color>",
+                $"FIGHTER: <color=#FFE066>{dispName}</color>");
         }
     }
 
@@ -853,26 +775,13 @@ public class LoginManager : MonoBehaviour
     public void ShowLoginPanel()
     {
         if (SoundManager.Instance != null) SoundManager.Instance.PlayButtonClick();
-        Canvas rootCanvas = GetComponentInParent<Canvas>() ?? Object.FindAnyObjectByType<Canvas>();
-        PlayFabAuthLoginUI.OpenWizardForStartGame(ProceedToEnterMainMenuScene, rootCanvas != null ? rootCanvas.transform : null);
+        ProceedToEnterMainMenuScene();
     }
 
     public void OnTapToStartClicked()
     {
-        if (isStartingGame || PlayFabAuthLoginUI.IsModalOpen) return;
-
+        if (isStartingGame) return;
         if (SoundManager.Instance != null) SoundManager.Instance.PlayButtonClick();
-
-        // QUY TRÌNH 5 BƯỚC CHUẨN GAME ONLINE THƯƠNG MẠI:
-        // Bước 1 (Mở Game -> Bấm Bắt Đầu) -> Nếu chưa xác thực PlayFab Cloud trong phiên này, mở Bước 2 (Chọn Đăng Nhập / Đăng Ký / Guest / Google / FB / Zalo)
-        var pf = PlayFabClientService.EnsureInstance();
-        if (!pf.IsLoggedIn && !PlayFabClientService.IsOfflineMode)
-        {
-            Canvas rootCanvas = GetComponentInParent<Canvas>() ?? Object.FindAnyObjectByType<Canvas>();
-            PlayFabAuthLoginUI.OpenWizardForStartGame(ProceedToEnterMainMenuScene, rootCanvas != null ? rootCanvas.transform : null);
-            return;
-        }
-
         ProceedToEnterMainMenuScene();
     }
 

@@ -2,19 +2,33 @@ using UnityEngine;
 using System.Collections;
 
 /// <summary>
-/// Hiệu ứng THIÊU ĐỐT (Burn Debuff) dành cho Player khi trúng Thiên thạch hoặc đạp vào Vũng dung nham:
-/// - Gây sát thương theo % máu (mặc định 3.5% máu tối đa mỗi giây) trong thời gian debuff.
-/// - Nhấp nháy màu cam rực lửa trên Sprite và phát ra tàn lửa thiêu đốt.
-/// - Đi kèm với Vết Thương Sâu (Grievous Wounds) giảm 50% hồi máu.
+/// Hiệu ứng THIÊU ĐỐT (Player Burn Debuff) khi trúng Dung nham / Thiên thạch:
+/// - Ngọn lửa Pixel-Art bốc cháy trực tiếp trên cơ thể / dưới chân Player.
+/// - Hoạt ảnh 6 frame lửa sống động mượt mà, kèm tàn lửa pixel bốc lên.
+/// - Luôn bám chặt theo Player trong LateUpdate, triệt tiêu 100% lỗi lệch vị trí hay đốm cam tròn dưới đất.
+/// - Gây sát thương theo % máu mỗi nhịp (0.6s) cho đến khi hết thời hạn debuff.
 /// </summary>
 public class PlayerBurnDebuff : MonoBehaviour
 {
     private float remainingDuration = 0f;
     private float tickTimer = 0f;
     private float percentHpPerSec = 0.035f;
+
     private PlayerHealth playerHealth;
     private SpriteRenderer playerSr;
-    private GameObject fireAuraObj;
+    private Collider2D playerCol;
+
+    private GameObject flameRootObj;
+    private SpriteRenderer mainFlameSr;
+    private SpriteRenderer leftFlameSr;
+    private SpriteRenderer rightFlameSr;
+    private UnityEngine.Rendering.Universal.Light2D fireLight;
+
+    private static Sprite[] s_fireFrames;
+    private int currentFrame = 0;
+    private float animTimer = 0f;
+    private float emberTimer = 0f;
+    private const float FRAME_DURATION = 0.085f; // ~12 FPS pixel animation
 
     public static PlayerBurnDebuff Apply(GameObject playerObj, float duration = 3.5f, float percentPerSec = 0.035f)
     {
@@ -41,24 +55,86 @@ public class PlayerBurnDebuff : MonoBehaviour
         if (isNew)
         {
             playerHealth = GetComponent<PlayerHealth>();
-            playerSr = GetComponent<SpriteRenderer>();
-            SpawnFireAura();
-            DamagePopup.CreateText(transform.position + Vector3.up * 1.6f, LocalizationManager.T("THIÊU ĐỐT!", "BURNING!"), new Color(1.0f, 0.45f, 0.1f));
+            playerSr = GetComponent<SpriteRenderer>() ?? GetComponentInChildren<SpriteRenderer>();
+            playerCol = GetComponent<Collider2D>() ?? GetComponentInChildren<Collider2D>();
+
+            CreateOnBodyPixelFlames();
+            DamagePopup.CreateText(transform.position + Vector3.up * 1.2f, LocalizationManager.T("THIÊU ĐỐT!", "BURNING!"), new Color(1.0f, 0.45f, 0.1f));
+        }
+        else
+        {
+            if (flameRootObj == null)
+            {
+                CreateOnBodyPixelFlames();
+            }
         }
     }
 
-    private void SpawnFireAura()
+    private void CreateOnBodyPixelFlames()
     {
-        if (fireAuraObj != null) return;
-        fireAuraObj = new GameObject("PlayerBurnFX");
-        fireAuraObj.transform.SetParent(transform, false);
-        fireAuraObj.transform.localPosition = Vector3.zero;
+        if (flameRootObj != null) Destroy(flameRootObj);
 
-        var sr = fireAuraObj.AddComponent<SpriteRenderer>();
-        sr.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
-        sr.color = new Color(1.0f, 0.4f, 0.05f, 0.45f);
-        sr.sortingOrder = (playerSr != null) ? playerSr.sortingOrder - 1 : 4900;
-        fireAuraObj.transform.localScale = Vector3.one * 1.4f;
+        s_fireFrames = EnemyBurnEffect.GetPixelFireFrames();
+
+        flameRootObj = new GameObject("PlayerBurnFlame_VFX");
+        flameRootObj.transform.SetParent(null, false);
+
+        float desiredHeight = 0.38f;
+        float desiredWidth  = 0.34f;
+        flameRootObj.transform.localScale = new Vector3(desiredWidth, desiredHeight, 1f);
+
+        UpdateFlameWorldPosition();
+
+        int baseSort = (playerSr != null) ? playerSr.sortingOrder + 2 : 5100;
+        int sortLayerId = (playerSr != null) ? playerSr.sortingLayerID : 0;
+        float footSpreadX = 0.38f;
+
+        // 1. Ngọn lửa trung tâm
+        GameObject mainObj = new GameObject("PixelFlame_Main");
+        mainObj.transform.SetParent(flameRootObj.transform, false);
+        mainObj.transform.localPosition = Vector3.zero;
+        mainObj.transform.localScale = Vector3.one * 0.95f;
+        mainFlameSr = mainObj.AddComponent<SpriteRenderer>();
+        if (s_fireFrames != null && s_fireFrames.Length > 0) mainFlameSr.sprite = s_fireFrames[0];
+        mainFlameSr.sortingLayerID = sortLayerId;
+        mainFlameSr.sortingOrder = baseSort + 1;
+        mainFlameSr.color = new Color(1f, 1f, 1f, 0.90f);
+
+        // 2. Ngọn lửa nhỏ chân trái
+        GameObject leftObj = new GameObject("PixelFlame_Left");
+        leftObj.transform.SetParent(flameRootObj.transform, false);
+        leftObj.transform.localPosition = new Vector3(-footSpreadX, 0.02f, 0f);
+        leftObj.transform.localRotation = Quaternion.Euler(0f, 0f, 7f);
+        leftObj.transform.localScale = Vector3.one * 0.68f;
+        leftFlameSr = leftObj.AddComponent<SpriteRenderer>();
+        if (s_fireFrames != null && s_fireFrames.Length > 2) leftFlameSr.sprite = s_fireFrames[2];
+        leftFlameSr.sortingLayerID = sortLayerId;
+        leftFlameSr.sortingOrder = baseSort;
+        leftFlameSr.color = new Color(1f, 0.92f, 0.82f, 0.82f);
+
+        // 3. Ngọn lửa nhỏ chân phải
+        GameObject rightObj = new GameObject("PixelFlame_Right");
+        rightObj.transform.SetParent(flameRootObj.transform, false);
+        rightObj.transform.localPosition = new Vector3(footSpreadX, 0.02f, 0f);
+        rightObj.transform.localRotation = Quaternion.Euler(0f, 0f, -7f);
+        rightObj.transform.localScale = Vector3.one * 0.68f;
+        rightFlameSr = rightObj.AddComponent<SpriteRenderer>();
+        if (s_fireFrames != null && s_fireFrames.Length > 4) rightFlameSr.sprite = s_fireFrames[4];
+        rightFlameSr.flipX = true;
+        rightFlameSr.sortingLayerID = sortLayerId;
+        rightFlameSr.sortingOrder = baseSort;
+        rightFlameSr.color = new Color(1f, 0.92f, 0.82f, 0.82f);
+
+        // 4. Ánh sáng lửa ấm dịu
+        fireLight = flameRootObj.AddComponent<UnityEngine.Rendering.Universal.Light2D>();
+        if (fireLight != null)
+        {
+            fireLight.lightType = UnityEngine.Rendering.Universal.Light2D.LightType.Point;
+            fireLight.color = new Color(1.0f, 0.45f, 0.10f);
+            fireLight.intensity = 0.5f;
+            fireLight.pointLightInnerRadius = 0.15f;
+            fireLight.pointLightOuterRadius = 0.95f;
+        }
     }
 
     void Update()
@@ -69,15 +145,40 @@ public class PlayerBurnDebuff : MonoBehaviour
             return;
         }
 
-        remainingDuration -= Time.deltaTime;
-        tickTimer -= Time.deltaTime;
+        float dt = Time.deltaTime;
+        remainingDuration -= dt;
+        tickTimer -= dt;
+        animTimer += dt;
+        emberTimer += dt;
 
-        if (fireAuraObj != null)
+        // Chạy hoạt ảnh ngọn lửa pixel 6 frame
+        if (animTimer >= FRAME_DURATION && s_fireFrames != null && s_fireFrames.Length > 0)
         {
-            float pulse = 1.2f + Mathf.Sin(Time.time * 16f) * 0.25f;
-            fireAuraObj.transform.localScale = Vector3.one * pulse;
+            animTimer -= FRAME_DURATION;
+            currentFrame = (currentFrame + 1) % s_fireFrames.Length;
+
+            if (mainFlameSr != null) mainFlameSr.sprite = s_fireFrames[currentFrame];
+            if (leftFlameSr != null) leftFlameSr.sprite = s_fireFrames[(currentFrame + 2) % s_fireFrames.Length];
+            if (rightFlameSr != null) rightFlameSr.sprite = s_fireFrames[(currentFrame + 4) % s_fireFrames.Length];
         }
 
+        // Đồng bộ sortingOrder
+        if (playerSr != null && mainFlameSr != null)
+        {
+            int baseSort = playerSr.sortingOrder + 2;
+            mainFlameSr.sortingOrder = baseSort + 1;
+            if (leftFlameSr != null) leftFlameSr.sortingOrder = baseSort;
+            if (rightFlameSr != null) rightFlameSr.sortingOrder = baseSort;
+        }
+
+        // Tàn lửa bay lên
+        if (emberTimer >= 0.28f && remainingDuration > 0.2f)
+        {
+            emberTimer = 0f;
+            SpawnPixelEmber();
+        }
+
+        // Sát thương theo nhịp
         if (tickTimer <= 0f)
         {
             tickTimer = 0.6f;
@@ -92,9 +193,71 @@ public class PlayerBurnDebuff : MonoBehaviour
         }
     }
 
+    void LateUpdate()
+    {
+        UpdateFlameWorldPosition();
+    }
+
+    private void UpdateFlameWorldPosition()
+    {
+        if (flameRootObj == null) return;
+
+        if (playerCol == null) playerCol = GetComponent<Collider2D>() ?? GetComponentInChildren<Collider2D>();
+        if (playerSr == null) playerSr = GetComponent<SpriteRenderer>() ?? GetComponentInChildren<SpriteRenderer>();
+
+        Vector3 targetPos = transform.position;
+        if (playerCol != null && playerCol.enabled && playerCol.bounds.size.sqrMagnitude > 0.001f)
+        {
+            Bounds b = playerCol.bounds;
+            targetPos = new Vector3(b.center.x, b.min.y + b.size.y * 0.06f, transform.position.z - 0.04f);
+        }
+        else if (playerSr != null && playerSr.bounds.size.sqrMagnitude > 0.001f)
+        {
+            Bounds b = playerSr.bounds;
+            targetPos = new Vector3(b.center.x, b.min.y + b.size.y * 0.06f, transform.position.z - 0.04f);
+        }
+        else
+        {
+            targetPos = transform.position + Vector3.down * 0.25f;
+            targetPos.z = transform.position.z - 0.04f;
+        }
+
+        flameRootObj.transform.position = targetPos;
+    }
+
+    private void SpawnPixelEmber()
+    {
+        if (flameRootObj == null) return;
+        GameObject ember = new GameObject("PlayerPixelFireEmber");
+        ember.transform.position = flameRootObj.transform.position + new Vector3(Random.Range(-0.16f, 0.16f), Random.Range(0.02f, 0.14f), -0.06f);
+        ember.transform.localScale = Vector3.one * Random.Range(0.06f, 0.10f);
+
+        var sr = ember.AddComponent<SpriteRenderer>();
+        sr.sprite = EnemyBurnEffect.GetPixelSquareSprite();
+        sr.color = Random.value > 0.4f
+            ? new Color(1.0f, 0.85f, 0.22f, 0.90f)
+            : new Color(1.0f, 0.35f, 0.08f, 0.90f);
+        sr.sortingOrder = (mainFlameSr != null) ? mainFlameSr.sortingOrder + 2 : 5200;
+
+        ember.AddComponent<RisingPixelEmberMover>();
+    }
+
     private void Cleanup()
     {
-        if (fireAuraObj != null) Destroy(fireAuraObj);
+        if (flameRootObj != null)
+        {
+            Destroy(flameRootObj);
+            flameRootObj = null;
+        }
         Destroy(this);
+    }
+
+    void OnDestroy()
+    {
+        if (flameRootObj != null)
+        {
+            Destroy(flameRootObj);
+            flameRootObj = null;
+        }
     }
 }

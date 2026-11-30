@@ -820,55 +820,15 @@ public class MainMenuManager : MonoBehaviour
             _btnRankLeaderboard = null;
         }
 
-        // 3.5. Nút BẠN BÈ NGOÀI SẢNH (Friend System Lobby Button) - Thay thế vị trí cân đối cạnh các icon
-        _btnFriendsLobby = EnsureNavButton(topParent, _btnFriendsLobby, "Btn_FriendsLobby", LocalizationManager.T("BẠN BÈ", "FRIENDS"), Vector2.zero, new Vector2(150f, 66f), new Color(0.18f, 0.35f, 0.65f, 0.96f), out _txtFriendsLobby);
+        // 3.5. Nút BẠN BÈ NGOÀI SẢNH - Ẩn hoàn toàn vì game là thuần Offline
         if (_btnFriendsLobby != null)
         {
-            _btnFriendsLobby.transform.SetParent(topParent, false);
-            _btnFriendsLobby.transform.SetAsLastSibling();
-            RectTransform frRt = _btnFriendsLobby.GetComponent<RectTransform>();
-            frRt.anchorMin = new Vector2(1f, 1f);
-            frRt.anchorMax = new Vector2(1f, 1f);
-            frRt.pivot = new Vector2(1f, 1f);
-            frRt.anchoredPosition = new Vector2(-258f, -28f);
-            frRt.sizeDelta = new Vector2(150f, 66f);
-            _btnFriendsLobby.gameObject.SetActive(true);
-
-            if (_txtFriendsLobby != null)
-            {
-                _txtFriendsLobby.text = LocalizationManager.T("BẠN BÈ", "FRIENDS");
-                _txtFriendsLobby.fontSize = 17f;
-                _txtFriendsLobby.color = new Color(0.85f, 0.92f, 1f);
-            }
-
-            // Chấm đỏ thông báo lời mời kết bạn
-            if (_friendsRedDot == null)
-            {
-                _friendsRedDot = new GameObject("FriendsRedDot", typeof(RectTransform), typeof(Image));
-                _friendsRedDot.transform.SetParent(_btnFriendsLobby.transform, false);
-                RectTransform dotRt = _friendsRedDot.GetComponent<RectTransform>();
-                dotRt.anchorMin = new Vector2(1f, 1f);
-                dotRt.anchorMax = new Vector2(1f, 1f);
-                dotRt.pivot = new Vector2(0.5f, 0.5f);
-                dotRt.anchoredPosition = new Vector2(-8f, -8f);
-                dotRt.sizeDelta = new Vector2(18f, 18f);
-
-                Image dotImg = _friendsRedDot.GetComponent<Image>();
-                dotImg.color = new Color(1f, 0.2f, 0.2f, 1f);
-                dotImg.raycastTarget = false;
-            }
-
-            _btnFriendsLobby.onClick.RemoveAllListeners();
-            _btnFriendsLobby.onClick.AddListener(() =>
-            {
-                if (SoundManager.Instance != null) SoundManager.Instance.PlayButtonClick();
-                PvPLobbyUI.OpenFriendsModalFromMainMenu();
-            });
-            AttachPointerClick(_btnFriendsLobby.gameObject, () =>
-            {
-                if (SoundManager.Instance != null) SoundManager.Instance.PlayButtonClick();
-                PvPLobbyUI.OpenFriendsModalFromMainMenu();
-            });
+            _btnFriendsLobby.gameObject.SetActive(false);
+        }
+        else
+        {
+            Transform existingFr = topParent.Find("Btn_FriendsLobby");
+            if (existingFr != null) existingFr.gameObject.SetActive(false);
         }
 
         // 4. Bước 5 (5. Vào Game): Khung Hồ Sơ Người Chơi Góc Trên Trái (Avatar + Lv. X + Tên Tài Khoản)
@@ -6808,13 +6768,8 @@ public class MainMenuManager : MonoBehaviour
 
     public void UpdateFriendsBadge()
     {
-        if (_friendsRedDot != null)
-        {
-            int pendingFrReqs = FriendManager.EnsureInstance()?.GetPendingRequestCount() ?? 0;
-            int pendingInvites = FriendManager.EnsureInstance()?.GetPendingRoomInviteCount() ?? 0;
-            int total = pendingFrReqs + pendingInvites;
-            UpdateBadgeDisplay(_friendsRedDot, total);
-        }
+        if (_btnFriendsLobby != null) _btnFriendsLobby.gameObject.SetActive(false);
+        if (_friendsRedDot != null) _friendsRedDot.SetActive(false);
     }
 
     public void UpdateDailyLoginBadge()
