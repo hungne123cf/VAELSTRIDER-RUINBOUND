@@ -18,7 +18,7 @@ public class PlayerStatPanelUI : MonoBehaviour
     private RectTransform panelRt;
     private GameObject contentObj;
     private TextMeshProUGUI toggleLabel;
-    private bool collapsed;
+    private bool collapsed = true;
     private float refreshTimer;
 
     private TextMeshProUGUI hpTxt, atkTxt, aspdTxt, critTxt, moveTxt;
@@ -119,7 +119,7 @@ public class PlayerStatPanelUI : MonoBehaviour
         toggleLabel.color = Color.white;
         toggleLabel.raycastTarget = false;
 
-        collapsed = PlayerPrefs.GetInt(PREF_COLLAPSED, 0) == 1;
+        collapsed = true; // Luôn mặc định thu gọn khi vào trận, chỉ mở khi người chơi chủ động bấm nút
         ApplyCollapsed();
         Refresh();
         if (AugmentHUDBar.Instance != null)

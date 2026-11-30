@@ -417,7 +417,7 @@ public class AugmentHUDBar : MonoBehaviour
         Canvas canvas = GetComponentInParent<Canvas>();
         if (canvas != null) SetupTooltip(canvas.transform);
 
-        _collapsed = PlayerPrefs.GetInt(PREF_COLLAPSED, 0) == 1;
+        _collapsed = true; // Luôn mặc định thu gọn khi vào trận, chỉ mở khi người chơi chủ động bấm nút
         ApplyCollapsedState();
     }
 
@@ -599,11 +599,7 @@ public class AugmentHUDBar : MonoBehaviour
     public void OnAugmentAcquired(AugmentDatabase.AugmentData aug)
     {
         if (aug == null) return;
-        // Tự động mở rộng hiển thị các Icon Lõi đã chọn trên HUD
-        _collapsed = false;
-        PlayerPrefs.SetInt(PREF_COLLAPSED, 0);
-        PlayerPrefs.Save();
-        ApplyCollapsedState();
+        // Giữ nguyên trạng thái thu gọn/mở rộng của người chơi, KHÔNG tự động bung mở hộp Lõi
         RefreshBadges(true);
     }
 
