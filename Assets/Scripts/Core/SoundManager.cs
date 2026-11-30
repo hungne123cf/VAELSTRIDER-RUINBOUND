@@ -90,6 +90,7 @@ public class SoundManager : MonoBehaviour
 
     private AudioSource voiceSource;
     private AudioSource musicSource;
+    private AudioSource uiSource;
 
     private float lastShardTime = 0f;
     private int consecutiveShards = 0;
@@ -150,6 +151,19 @@ public class SoundManager : MonoBehaviour
                 {
                     musicSource.loop = true;
                     musicSource.playOnAwake = false;
+                }
+            }
+
+            if (uiSource == null)
+            {
+                if (srcIdx < existingCount)
+                    uiSource = existingSources[srcIdx++];
+                else
+                    try { uiSource = gameObject.AddComponent<AudioSource>(); } catch { }
+                if (uiSource != null)
+                {
+                    uiSource.playOnAwake = false;
+                    uiSource.ignoreListenerPause = true; // Cho phép phát tiếng click menu ngay cả khi game pause
                 }
             }
         }
@@ -596,27 +610,59 @@ public class SoundManager : MonoBehaviour
     public void PlayMenuHover()
     {
         AutoLoadClips();
-        if (uiStoneClickClip != null) PlaySFX(uiStoneClickClip, 0.45f, 0.05f);
-        else if (shardPickupClip != null) PlaySFX(shardPickupClip, 0.45f, 0.05f);
+        AudioClip clip = (uiStoneClickClip != null) ? uiStoneClickClip : shardPickupClip;
+        if (clip != null)
+        {
+            if (uiSource != null)
+            {
+                uiSource.pitch = 1f + Random.Range(-0.05f, 0.05f);
+                uiSource.PlayOneShot(clip, SFXVolume * 0.45f);
+            }
+            else PlaySFX(clip, 0.45f, 0.05f);
+        }
     }
 
     public void PlayButtonClick()
     {
         AutoLoadClips();
-        if (uiStoneClickClip != null) PlaySFX(uiStoneClickClip, 0.85f, 0.06f);
-        else if (shardPickupClip != null) PlaySFX(shardPickupClip, 0.65f, 0.05f);
+        AudioClip clip = (uiStoneClickClip != null) ? uiStoneClickClip : shardPickupClip;
+        if (clip != null)
+        {
+            if (uiSource != null)
+            {
+                uiSource.pitch = 1f + Random.Range(-0.06f, 0.06f);
+                uiSource.PlayOneShot(clip, SFXVolume * 0.85f);
+            }
+            else PlaySFX(clip, 0.85f, 0.06f);
+        }
     }
 
     public void PlayMenuOpen()
     {
         AutoLoadClips();
-        if (chestOpenClip != null) PlaySFX(chestOpenClip, 0.8f, 0.05f);
+        if (chestOpenClip != null)
+        {
+            if (uiSource != null)
+            {
+                uiSource.pitch = 1f + Random.Range(-0.05f, 0.05f);
+                uiSource.PlayOneShot(chestOpenClip, SFXVolume * 0.8f);
+            }
+            else PlaySFX(chestOpenClip, 0.8f, 0.05f);
+        }
     }
 
     public void PlayMenuClose()
     {
         AutoLoadClips();
-        if (chestOpenClip != null) PlaySFX(chestOpenClip, 0.6f, -0.1f);
+        if (chestOpenClip != null)
+        {
+            if (uiSource != null)
+            {
+                uiSource.pitch = 1f - 0.1f;
+                uiSource.PlayOneShot(chestOpenClip, SFXVolume * 0.6f);
+            }
+            else PlaySFX(chestOpenClip, 0.6f, -0.1f);
+        }
     }
 
     public void PlayItemPickup() => PlayShardPickup();

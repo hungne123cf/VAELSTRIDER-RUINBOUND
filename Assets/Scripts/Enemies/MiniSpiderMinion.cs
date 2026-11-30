@@ -180,7 +180,7 @@ public class MiniSpiderMinion : MonoBehaviour, IDamageable, IEnemyHealth
 
     void Update()
     {
-        if (isDead || EnemyBurrowEntrance.IsEnemyEmerging(gameObject))
+        if (Time.timeScale <= 0.001f || isDead || EnemyBurrowEntrance.IsEnemyEmerging(gameObject))
         {
             if (rb != null) rb.linearVelocity = Vector2.zero;
             return;

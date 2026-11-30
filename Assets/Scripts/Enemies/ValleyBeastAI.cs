@@ -85,7 +85,7 @@ public class ValleyBeastAI : MonoBehaviour, IDamageable, IEnemyHealth
 
     void Update()
     {
-        if (isDead) return;
+        if (Time.timeScale <= 0.001f || isDead) return;
 
         if (PlayerHealth.IsPlayerDead || EnemyBurrowEntrance.IsEnemyEmerging(gameObject))
         {
@@ -143,7 +143,7 @@ public class ValleyBeastAI : MonoBehaviour, IDamageable, IEnemyHealth
 
     void LateUpdate()
     {
-        if (isDead) return;
+        if (Time.timeScale <= 0.001f || isDead) return;
         Vector3 pos = transform.position;
         Vector3 clamped = DungeonRoomManager.ClampEnemyToHomeRoom(pos, ref homeRoomBounds, 0.7f);
         if (Mathf.Abs(pos.x - clamped.x) > 0.005f || Mathf.Abs(pos.y - clamped.y) > 0.005f)

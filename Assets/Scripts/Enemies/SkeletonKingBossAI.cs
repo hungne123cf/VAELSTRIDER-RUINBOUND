@@ -142,7 +142,7 @@ public class SkeletonKingBossAI : MonoBehaviour, IDamageable, IEnemyHealth
 
     void Update()
     {
-        if (isDead || isPhaseTransitioning || BossIntroCutsceneUI.IsCutsceneActive) return;
+        if (Time.timeScale <= 0.001f || isDead || isPhaseTransitioning || BossIntroCutsceneUI.IsCutsceneActive) return;
 
         if (PlayerHealth.IsPlayerDead)
         {
@@ -238,13 +238,13 @@ public class SkeletonKingBossAI : MonoBehaviour, IDamageable, IEnemyHealth
 
     void FixedUpdate()
     {
-        if (isDead || BossIntroCutsceneUI.IsCutsceneActive) return;
+        if (Time.timeScale <= 0.001f || isDead || BossIntroCutsceneUI.IsCutsceneActive) return;
         ClampInsideRoomBounds();
     }
 
     void LateUpdate()
     {
-        if (isDead || BossIntroCutsceneUI.IsCutsceneActive) return;
+        if (Time.timeScale <= 0.001f || isDead || BossIntroCutsceneUI.IsCutsceneActive) return;
         ClampInsideRoomBounds();
     }
 

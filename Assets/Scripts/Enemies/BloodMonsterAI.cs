@@ -221,7 +221,7 @@ public class BloodMonsterAI : MonoBehaviour, IDamageable, IEnemyHealth
 
     void Update()
     {
-        if (isDead) return;
+        if (Time.timeScale <= 0.001f || isDead) return;
 
         // ĐỒNG BỘ CO-OP (PUPPET TRÊN MÁY CLIENT):
         // Không chạy AI di chuyển và vật lý cục bộ, để NetworkEnemySync nội suy vị trí mượt mà
@@ -338,6 +338,7 @@ public class BloodMonsterAI : MonoBehaviour, IDamageable, IEnemyHealth
 
     void FixedUpdate()
     {
+        if (Time.timeScale <= 0.001f) return;
         var netSync = GetComponent<NetworkEnemySync>();
         if (netSync != null && netSync.IsPuppet) return;
         if (isDead || LevelUpChoiceUI.IsShowing || BossIntroCutsceneUI.IsCutsceneActive) return;
@@ -346,6 +347,7 @@ public class BloodMonsterAI : MonoBehaviour, IDamageable, IEnemyHealth
 
     void LateUpdate()
     {
+        if (Time.timeScale <= 0.001f) return;
         var netSync = GetComponent<NetworkEnemySync>();
         if (netSync != null && netSync.IsPuppet) return;
         if (LevelUpChoiceUI.IsShowing || BossIntroCutsceneUI.IsCutsceneActive) return;

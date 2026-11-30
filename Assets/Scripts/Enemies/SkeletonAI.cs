@@ -75,7 +75,7 @@ public class SkeletonAI : MonoBehaviour, IDamageable, IEnemyHealth
 
     void Update()
     {
-        if (isDead || EnemyBurrowEntrance.IsEnemyEmerging(gameObject)) return;
+        if (Time.timeScale <= 0.001f || isDead || EnemyBurrowEntrance.IsEnemyEmerging(gameObject)) return;
 
         if (PlayerHealth.IsPlayerDead)
         {
@@ -125,7 +125,7 @@ public class SkeletonAI : MonoBehaviour, IDamageable, IEnemyHealth
 
     void LateUpdate()
     {
-        if (isDead) return;
+        if (Time.timeScale <= 0.001f || isDead) return;
         Vector3 pos = transform.position;
         Vector3 clamped = DungeonRoomManager.ClampEnemyToHomeRoom(pos, ref homeRoomBounds, 0.65f);
         if (Mathf.Abs(pos.x - clamped.x) > 0.005f || Mathf.Abs(pos.y - clamped.y) > 0.005f)

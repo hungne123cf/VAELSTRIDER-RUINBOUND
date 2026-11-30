@@ -101,7 +101,7 @@ public class ValleySpitterAI : MonoBehaviour, IDamageable, IEnemyHealth
 
     void Update()
     {
-        if (isDead) return;
+        if (Time.timeScale <= 0.001f || isDead) return;
 
         // Đóng băng hoàn toàn AI khi đang hiển thị màn hình chọn Lõi Nâng Cấp
         if (LevelUpChoiceUI.IsShowing)
@@ -393,7 +393,7 @@ public class ValleyThornProjectile : MonoBehaviour
 
     void Update()
     {
-        if (hasHit) return;
+        if (Time.timeScale <= 0.001f || hasHit) return;
         transform.position += (Vector3)(velocity * Time.deltaTime);
 
         trailTimer += Time.deltaTime;

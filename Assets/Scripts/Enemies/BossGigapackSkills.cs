@@ -128,7 +128,7 @@ public class BossGigapackSkills : MonoBehaviour
 
     void Update()
     {
-        if (bossAI == null || !bossAI.IsBoss || bossAI.IsDead) return;
+        if (Time.timeScale <= 0.001f || bossAI == null || !bossAI.IsBoss || bossAI.IsDead) return;
         if (PlayerHealth.IsPlayerDead) return;
         if (bossAI.IsPurpleRingActive) return; // Đang tụ đòn ma trận đạn tím thì không tung chiêu khác!
 
@@ -458,7 +458,7 @@ public class BossWarningTelegraph : MonoBehaviour
 
     void Update()
     {
-        if (sr == null) return;
+        if (Time.timeScale <= 0.001f || sr == null) return;
         elapsed += Time.deltaTime;
         float progress = Mathf.Clamp01(elapsed / totalDuration);
 

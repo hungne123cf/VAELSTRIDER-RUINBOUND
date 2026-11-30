@@ -155,6 +155,7 @@ public class DifficultyEnemyAffix : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale <= 0.001f) return;
         // ─── KỸ NĂNG PHÁ GIÁP ẢO CỦA BOSS Ở PHASE 2 CHẾ ĐỘ SIÊU KHÓ (NIGHTMARE) ───
         UpdateBossShieldBreaker();
 
@@ -447,6 +448,7 @@ public class CorpseExplosionHazard : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale <= 0.001f) return;
         delayTimer -= Time.deltaTime;
         float progress = 1f - (delayTimer / 0.80f);
         transform.localScale = Vector3.Lerp(Vector3.one * 0.5f, Vector3.one * 2.2f, progress);

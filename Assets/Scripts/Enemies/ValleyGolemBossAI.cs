@@ -132,7 +132,7 @@ public class ValleyGolemBossAI : MonoBehaviour, IDamageable, IEnemyHealth
 
     void Update()
     {
-        if (isDead) return;
+        if (Time.timeScale <= 0.001f || isDead) return;
 
         // Đóng băng hoàn toàn Boss AI khi đang hiển thị màn hình chọn Lõi Nâng Cấp
         if (LevelUpChoiceUI.IsShowing || BossIntroCutsceneUI.IsCutsceneActive)
@@ -206,6 +206,7 @@ public class ValleyGolemBossAI : MonoBehaviour, IDamageable, IEnemyHealth
 
     void LateUpdate()
     {
+        if (Time.timeScale <= 0.001f || isDead) return;
         ClampInsideRoomBounds();
     }
 

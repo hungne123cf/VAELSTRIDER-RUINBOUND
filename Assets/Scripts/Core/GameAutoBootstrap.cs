@@ -44,6 +44,16 @@ public class GameAutoBootstrap : MonoBehaviour
     {
         Application.targetFrameRate = 60;
         Time.timeScale = 1.0f; // Dam bao thoi gian luon chay binh thuong khi vao map
+        AudioListener.pause = false;
+
+        // Đảm bảo không bị lưu cờ Co-op/PvP rác trong chế độ chơi đơn
+        if (PvPNetworkManager.Instance == null || !PvPNetworkManager.Instance.IsRunning)
+        {
+            PvPMatchManager.IsCoopModeActive = false;
+            PvPMatchManager.IsPvPModeActive = false;
+        }
+
+        GameLifecycleManager.EnsureLifecycleManager();
         AccountDatabase.EnsureActiveSessionLoaded();
         string currentScene = SceneManager.GetActiveScene().name;
         if (currentScene == "LoginScene")
@@ -1490,4 +1500,89 @@ public class GameAutoBootstrap : MonoBehaviour
     }
 
 }
+
+/// <summary>
+/// Quản lý vòng đời ứng dụng: Tự động Pause game và tắt âm thanh khi thoát ra ngoài (minimize / focus loss / lock screen)
+/// và hiển thị menu Cài Đặt / Tạm Dừng khi quay trở lại.
+/// </summary>
+public class GameLifecycleManager : MonoBehaviour
+{
+    public static GameLifecycleManager Instance { get; private set; }
+
+    public static void EnsureLifecycleManager()
+    {
+        if (Instance != null) return;
+        var existing = Object.FindAnyObjectByType<GameLifecycleManager>();
+        if (existing != null)
+        {
+            Instance = existing;
+            return;
+        }
+
+        GameObject obj = new GameObject("GameLifecycleManager");
+        DontDestroyOnLoad(obj);
+        Instance = obj.AddComponent<GameLifecycleManager>();
+    }
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
+
+    private void OnApplicationPause(bool pauseStatus)
+    {
+        HandleAppPause(pauseStatus);
+    }
+
+    private void OnApplicationFocus(bool hasFocus)
+    {
+        HandleAppPause(!hasFocus);
+    }
+
+    private void HandleAppPause(bool paused)
+    {
+        string curScene = SceneManager.GetActiveScene().name;
+        bool isGameplay = curScene.Contains("Map") || curScene == "SampleScene";
+        if (!isGameplay) return;
+
+        bool isMultiplayer = (PvPMatchManager.IsCoopModeActive || PvPMatchManager.IsPvPModeActive) 
+            && (PvPNetworkManager.Instance != null && PvPNetworkManager.Instance.IsRunning);
+
+        if (paused)
+        {
+            if (!isMultiplayer)
+            {
+                Time.timeScale = 0f;
+                AudioListener.pause = true;
+                MatchTimerUI.PauseRunTimer();
+
+                var settings = SettingsUI.EnsureUIExists();
+                if (settings != null && !settings.IsOpen())
+                {
+                    settings.OpenSettings();
+                }
+            }
+        }
+        else
+        {
+            var settings = SettingsUI.Instance;
+            if (settings == null || !settings.IsOpen())
+            {
+                if (!isMultiplayer)
+                {
+                    Time.timeScale = 1.0f;
+                    AudioListener.pause = false;
+                    MatchTimerUI.ContinueRunTimer();
+                }
+            }
+        }
+    }
+}
+
 

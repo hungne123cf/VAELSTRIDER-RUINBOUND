@@ -424,6 +424,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale <= 0.001f) return;
         var ph = GetComponent<PlayerHealth>();
         if (ph != null && ph.IsDead) return;
 
@@ -536,6 +537,11 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (Time.timeScale <= 0.001f)
+        {
+            if (rb != null) rb.linearVelocity = Vector2.zero;
+            return;
+        }
         if (IsMovementBlocked())
         {
             rb.linearVelocity = Vector2.zero;

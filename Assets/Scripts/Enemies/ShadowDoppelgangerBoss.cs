@@ -470,7 +470,7 @@ public class ShadowDoppelgangerBoss : MonoBehaviour, IDamageable, IEnemyHealth
 
     void Update()
     {
-        if (isDead || isInvulnerable || BossIntroCutsceneUI.IsCutsceneActive) return;
+        if (Time.timeScale <= 0.001f || isDead || isInvulnerable || BossIntroCutsceneUI.IsCutsceneActive) return;
 
         // Xoay 4 quả cầu lửa quanh Boss ở Phase 3
         if (abyssalFlamesHolder != null)
@@ -580,7 +580,7 @@ public class ShadowDoppelgangerBoss : MonoBehaviour, IDamageable, IEnemyHealth
 
     void LateUpdate()
     {
-        if (isDead) return;
+        if (Time.timeScale <= 0.001f || isDead) return;
         ClampInsideRoomBounds();
         if (isPlayingCustomAction) return;
 

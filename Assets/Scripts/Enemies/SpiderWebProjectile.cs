@@ -103,7 +103,7 @@ public class SpiderWebProjectile : MonoBehaviour
 
     void Update()
     {
-        if (hasHit) return;
+        if (Time.timeScale <= 0.001f || hasHit) return;
 
         // Di chuyen bay ve phia truoc
         transform.position += (Vector3)(direction * speed * Time.deltaTime);

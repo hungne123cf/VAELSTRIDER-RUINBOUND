@@ -172,7 +172,7 @@ public class BoneEggCocoon : MonoBehaviour, IDamageable, IEnemyHealth
 
     void Update()
     {
-        if (isDestroyed) return;
+        if (Time.timeScale <= 0.001f || isDestroyed) return;
 
         // Dấu chấm than NPC nhấp nhô nhẹ nhàng
         if (guidanceObj != null)

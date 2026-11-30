@@ -193,6 +193,19 @@ public class SettingsUI : MonoBehaviour
         {
             Transform existingBtn = rootCanvas.transform.Find("Btn_SettingsGear");
             if (existingBtn == null) existingBtn = rootCanvas.transform.Find("Btn_InGameSettings");
+            if (existingBtn == null) existingBtn = rootCanvas.transform.Find("Btn_Settings");
+            if (existingBtn == null)
+            {
+                var allButtons = rootCanvas.GetComponentsInChildren<Button>(true);
+                foreach (var b in allButtons)
+                {
+                    if (b != null && (b.name == "Btn_SettingsGear" || b.name == "Btn_InGameSettings" || b.name == "Btn_Settings"))
+                    {
+                        existingBtn = b.transform;
+                        break;
+                    }
+                }
+            }
 
             if (existingBtn != null)
             {
@@ -1283,10 +1296,13 @@ public class SettingsUI : MonoBehaviour
 
         if (resetConfirmModal != null) resetConfirmModal.SetActive(false);
 
-        bool isMultiplayer = PvPMatchManager.IsCoopModeActive || PvPMatchManager.IsPvPModeActive;
+        bool isMultiplayer = (PvPMatchManager.IsCoopModeActive || PvPMatchManager.IsPvPModeActive) 
+            && (PvPNetworkManager.Instance != null && PvPNetworkManager.Instance.IsRunning);
         if (!isMultiplayer)
         {
             Time.timeScale = 0f;
+            AudioListener.pause = true;
+            MatchTimerUI.PauseRunTimer();
         }
         else
         {
@@ -1298,9 +1314,24 @@ public class SettingsUI : MonoBehaviour
         UpdateLocalizedTexts();
     }
 
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (IsOpen())
+            {
+                CloseSettings();
+            }
+            else if (isGameplayScene)
+            {
+                OpenSettings();
+            }
+        }
+    }
+
     public bool IsOpen()
     {
-        return gameObject.activeSelf;
+        return gameObject != null && gameObject.activeInHierarchy;
     }
 
     public void CloseSettings()
@@ -1309,7 +1340,20 @@ public class SettingsUI : MonoBehaviour
         if (resetConfirmModal != null) resetConfirmModal.SetActive(false);
         ApplyControlSettingsLive();
         gameObject.SetActive(false);
-        Time.timeScale = 1.0f;
+
+        bool isMultiplayer = (PvPMatchManager.IsCoopModeActive || PvPMatchManager.IsPvPModeActive) 
+            && (PvPNetworkManager.Instance != null && PvPNetworkManager.Instance.IsRunning);
+        if (!isMultiplayer)
+        {
+            Time.timeScale = 1.0f;
+            AudioListener.pause = false;
+            MatchTimerUI.ContinueRunTimer();
+        }
+        else
+        {
+            Time.timeScale = 1.0f;
+            AudioListener.pause = false;
+        }
 
         if (isGameplayScene)
         {
