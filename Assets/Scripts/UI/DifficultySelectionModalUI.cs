@@ -75,7 +75,7 @@ public class DifficultySelectionModalUI : MonoBehaviour
         winRt.anchorMax = new Vector2(0.5f, 0.5f);
         winRt.pivot = new Vector2(0.5f, 0.5f);
         winRt.anchoredPosition = Vector2.zero;
-        winRt.sizeDelta = new Vector2(1780f, 960f);
+        winRt.sizeDelta = new Vector2(1780f, 980f);
 
         // 2. Tiêu Đề Chính (Header)
         GameObject titleObj = new GameObject("TitleText", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -84,12 +84,12 @@ public class DifficultySelectionModalUI : MonoBehaviour
         trt.anchorMin = new Vector2(0.5f, 1f);
         trt.anchorMax = new Vector2(0.5f, 1f);
         trt.pivot = new Vector2(0.5f, 1f);
-        trt.anchoredPosition = new Vector2(0f, -20f);
-        trt.sizeDelta = new Vector2(1200f, 50f);
+        trt.anchoredPosition = new Vector2(0f, -16f);
+        trt.sizeDelta = new Vector2(1300f, 55f);
 
         TextMeshProUGUI titleTxt = titleObj.GetComponent<TextMeshProUGUI>();
         titleTxt.text = LocalizationManager.T("CHỌN CẤP ĐỘ THỬ THÁCH", "SELECT EXPEDITION DIFFICULTY");
-        titleTxt.fontSize = 34f;
+        titleTxt.fontSize = 38f;
         titleTxt.fontStyle = FontStyles.Bold;
         titleTxt.alignment = TextAlignmentOptions.Center;
         titleTxt.color = new Color(1f, 0.88f, 0.45f, 1f);
@@ -103,11 +103,11 @@ public class DifficultySelectionModalUI : MonoBehaviour
         srt.anchorMax = new Vector2(0.5f, 1f);
         srt.pivot = new Vector2(0.5f, 1f);
         srt.anchoredPosition = new Vector2(0f, -70f);
-        srt.sizeDelta = new Vector2(1400f, 30f);
+        srt.sizeDelta = new Vector2(1500f, 35f);
 
         TextMeshProUGUI subTxt = subObj.GetComponent<TextMeshProUGUI>();
         subTxt.text = LocalizationManager.T("Càng nguy hiểm, Quái vật và Boss càng tàn bạo • Phần thưởng Linh Hồn nhân gấp bội!", "Higher danger brings ruthless fiends & bosses • Massive Soul Shards multiplier!");
-        subTxt.fontSize = 18f;
+        subTxt.fontSize = 21f;
         subTxt.alignment = TextAlignmentOptions.Center;
         subTxt.color = new Color(0.75f, 0.85f, 0.95f, 0.85f);
         SoulslikeHUDStyler.SetSafeOutline(subTxt, 0.2f, Color.black);
@@ -120,7 +120,7 @@ public class DifficultySelectionModalUI : MonoBehaviour
         crt.anchorMax = new Vector2(1f, 1f);
         crt.pivot = new Vector2(1f, 1f);
         crt.anchoredPosition = new Vector2(-20f, -20f);
-        crt.sizeDelta = new Vector2(50f, 50f);
+        crt.sizeDelta = new Vector2(56f, 56f);
 
         Image cImg = closeObj.GetComponent<Image>();
         cImg.color = new Color(0.6f, 0.15f, 0.15f, 0.95f);
@@ -137,18 +137,18 @@ public class DifficultySelectionModalUI : MonoBehaviour
         ctxRt.offsetMax = Vector2.zero;
         TextMeshProUGUI cTxt = cTxtObj.GetComponent<TextMeshProUGUI>();
         cTxt.text = "X";
-        cTxt.fontSize = 24f;
+        cTxt.fontSize = 28f;
         cTxt.fontStyle = FontStyles.Bold;
         cTxt.alignment = TextAlignmentOptions.Center;
         cTxt.color = Color.white;
 
         // 3. Ba Thẻ Cấp Độ (Cards Container)
-        float cardWidth = 530f;
-        float cardHeight = 650f;
-        float cardY = 30f;
+        float cardWidth = 540f;
+        float cardHeight = 670f;
+        float cardY = 32f;
 
         // Thẻ 1: BÌNH THƯỜNG
-        cardOutlineNormal = CreateDifficultyCard(win.transform, new Vector2(-565f, cardY), new Vector2(cardWidth, cardHeight),
+        cardOutlineNormal = CreateDifficultyCard(win.transform, new Vector2(-570f, cardY), new Vector2(cardWidth, cardHeight),
             GameDifficulty.Normal,
             LocalizationManager.T("BÌNH THƯỜNG", "RECKONING"),
             LocalizationManager.T("AN TOÀN", "STANDARD"),
@@ -198,7 +198,7 @@ public class DifficultySelectionModalUI : MonoBehaviour
         );
 
         // Thẻ 3: CỰC KHÓ (ÁC MỘNG)
-        cardOutlineNightmare = CreateDifficultyCard(win.transform, new Vector2(565f, cardY), new Vector2(cardWidth, cardHeight),
+        cardOutlineNightmare = CreateDifficultyCard(win.transform, new Vector2(570f, cardY), new Vector2(cardWidth, cardHeight),
             GameDifficulty.Nightmare,
             LocalizationManager.T("ÁC MỘNG (CỰC KHÓ)", "HELLBOUND (EXTREME)"),
             LocalizationManager.T("DIỆT VONG", "NIGHTMARE"),
@@ -231,8 +231,8 @@ public class DifficultySelectionModalUI : MonoBehaviour
         cfRt.anchorMin = new Vector2(0.5f, 0f);
         cfRt.anchorMax = new Vector2(0.5f, 0f);
         cfRt.pivot = new Vector2(0.5f, 0f);
-        cfRt.anchoredPosition = new Vector2(0f, 30f);
-        cfRt.sizeDelta = new Vector2(580f, 78f);
+        cfRt.anchoredPosition = new Vector2(0f, 26f);
+        cfRt.sizeDelta = new Vector2(640f, 82f);
 
         Image cfImg = confirmBtnObj.GetComponent<Image>();
         cfImg.sprite = SoulslikeHUDStyler.GetStoneButtonSprite();
@@ -255,13 +255,14 @@ public class DifficultySelectionModalUI : MonoBehaviour
         cfbRt.offsetMax = Vector2.zero;
 
         confirmBtnText = cfbTxtObj.GetComponent<TextMeshProUGUI>();
-        confirmBtnText.fontSize = 26f;
+        confirmBtnText.fontSize = 30f;
         confirmBtnText.fontStyle = FontStyles.Bold;
         confirmBtnText.alignment = TextAlignmentOptions.Center;
         confirmBtnText.color = new Color(1f, 0.92f, 0.65f, 1f);
-        SoulslikeHUDStyler.SetSafeOutline(confirmBtnText, 0.35f, Color.black);
+        SoulslikeHUDStyler.SetSafeOutline(confirmBtnText, 0.40f, Color.black);
 
         RefreshCardHighlights();
+        GameFontManager.ApplyFontsGlobally(gameObject);
     }
 
     private Outline CreateDifficultyCard(Transform parent, Vector2 pos, Vector2 size, GameDifficulty diff, string title, string badge, Color themeColor, string subtitle, string details, string reward)
@@ -300,7 +301,7 @@ public class DifficultySelectionModalUI : MonoBehaviour
         brt.anchorMax = new Vector2(0.5f, 1f);
         brt.pivot = new Vector2(0.5f, 1f);
         brt.anchoredPosition = new Vector2(0f, -14f);
-        brt.sizeDelta = new Vector2(220f, 32f);
+        brt.sizeDelta = new Vector2(250f, 36f);
 
         Image bImg = badgeObj.GetComponent<Image>();
         bImg.color = new Color(themeColor.r * 0.25f, themeColor.g * 0.25f, themeColor.b * 0.25f, 0.95f);
@@ -317,7 +318,7 @@ public class DifficultySelectionModalUI : MonoBehaviour
         btr.offsetMax = Vector2.zero;
         TextMeshProUGUI bTxt = bTxtObj.GetComponent<TextMeshProUGUI>();
         bTxt.text = $"• {badge.ToUpper()} •";
-        bTxt.fontSize = 15f;
+        bTxt.fontSize = 18f;
         bTxt.fontStyle = FontStyles.Bold;
         bTxt.alignment = TextAlignmentOptions.Center;
         bTxt.color = themeColor;
@@ -329,15 +330,15 @@ public class DifficultySelectionModalUI : MonoBehaviour
         ctrt.anchorMin = new Vector2(0.5f, 1f);
         ctrt.anchorMax = new Vector2(0.5f, 1f);
         ctrt.pivot = new Vector2(0.5f, 1f);
-        ctrt.anchoredPosition = new Vector2(0f, -56f);
-        ctrt.sizeDelta = new Vector2(size.x - 40f, 40f);
+        ctrt.anchoredPosition = new Vector2(0f, -58f);
+        ctrt.sizeDelta = new Vector2(size.x - 30f, 44f);
         TextMeshProUGUI ctTxt = ctObj.GetComponent<TextMeshProUGUI>();
         ctTxt.text = title.ToUpper();
-        ctTxt.fontSize = 25f;
+        ctTxt.fontSize = 32f;
         ctTxt.fontStyle = FontStyles.Bold;
         ctTxt.alignment = TextAlignmentOptions.Center;
         ctTxt.color = themeColor;
-        SoulslikeHUDStyler.SetSafeOutline(ctTxt, 0.25f, Color.black);
+        SoulslikeHUDStyler.SetSafeOutline(ctTxt, 0.35f, Color.black);
 
         // Subtitle
         GameObject subObj = new GameObject("Subtitle", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -346,13 +347,15 @@ public class DifficultySelectionModalUI : MonoBehaviour
         stRt.anchorMin = new Vector2(0.5f, 1f);
         stRt.anchorMax = new Vector2(0.5f, 1f);
         stRt.pivot = new Vector2(0.5f, 1f);
-        stRt.anchoredPosition = new Vector2(0f, -98f);
-        stRt.sizeDelta = new Vector2(size.x - 40f, 26f);
+        stRt.anchoredPosition = new Vector2(0f, -104f);
+        stRt.sizeDelta = new Vector2(size.x - 30f, 30f);
         TextMeshProUGUI stTxt = subObj.GetComponent<TextMeshProUGUI>();
         stTxt.text = subtitle;
-        stTxt.fontSize = 16f;
+        stTxt.fontSize = 20f;
+        stTxt.fontStyle = FontStyles.Bold;
         stTxt.alignment = TextAlignmentOptions.Center;
-        stTxt.color = new Color(0.85f, 0.90f, 0.95f, 0.75f);
+        stTxt.color = new Color(0.88f, 0.92f, 0.98f, 0.85f);
+        SoulslikeHUDStyler.SetSafeOutline(stTxt, 0.25f, Color.black);
 
         // Divider
         GameObject div = new GameObject("Div", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
@@ -361,9 +364,9 @@ public class DifficultySelectionModalUI : MonoBehaviour
         divRt.anchorMin = new Vector2(0.5f, 1f);
         divRt.anchorMax = new Vector2(0.5f, 1f);
         divRt.pivot = new Vector2(0.5f, 1f);
-        divRt.anchoredPosition = new Vector2(0f, -132f);
-        divRt.sizeDelta = new Vector2(size.x - 60f, 2f);
-        div.GetComponent<Image>().color = new Color(themeColor.r, themeColor.g, themeColor.b, 0.35f);
+        divRt.anchoredPosition = new Vector2(0f, -138f);
+        divRt.sizeDelta = new Vector2(size.x - 40f, 2f);
+        div.GetComponent<Image>().color = new Color(themeColor.r, themeColor.g, themeColor.b, 0.40f);
 
         // Details Body Text (Liệt kê rõ các bất lợi và thông số)
         GameObject detObj = new GameObject("Details", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -372,15 +375,16 @@ public class DifficultySelectionModalUI : MonoBehaviour
         dRt.anchorMin = new Vector2(0f, 1f);
         dRt.anchorMax = new Vector2(1f, 1f);
         dRt.pivot = new Vector2(0.5f, 1f);
-        dRt.anchoredPosition = new Vector2(0f, -145f);
-        dRt.sizeDelta = new Vector2(-48f, 380f);
+        dRt.anchoredPosition = new Vector2(0f, -148f);
+        dRt.sizeDelta = new Vector2(-36f, 440f);
         TextMeshProUGUI dTxt = detObj.GetComponent<TextMeshProUGUI>();
         dTxt.text = details;
-        dTxt.fontSize = 19f;
-        dTxt.lineSpacing = 16f;
+        dTxt.fontSize = 23.5f;
+        dTxt.lineSpacing = 10f;
+        dTxt.enableWordWrapping = true;
         dTxt.alignment = TextAlignmentOptions.TopLeft;
-        dTxt.color = new Color(0.92f, 0.94f, 0.98f, 0.95f);
-        SoulslikeHUDStyler.SetSafeOutline(dTxt, 0.2f, Color.black);
+        dTxt.color = new Color(0.95f, 0.97f, 1f, 0.98f);
+        SoulslikeHUDStyler.SetSafeOutline(dTxt, 0.35f, Color.black);
 
         // Reward Banner ở chân thẻ
         GameObject rewObj = new GameObject("RewardBanner", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
@@ -389,8 +393,8 @@ public class DifficultySelectionModalUI : MonoBehaviour
         rrt.anchorMin = new Vector2(0.5f, 0f);
         rrt.anchorMax = new Vector2(0.5f, 0f);
         rrt.pivot = new Vector2(0.5f, 0f);
-        rrt.anchoredPosition = new Vector2(0f, 20f);
-        rrt.sizeDelta = new Vector2(size.x - 40f, 54f);
+        rrt.anchoredPosition = new Vector2(0f, 18f);
+        rrt.sizeDelta = new Vector2(size.x - 36f, 60f);
 
         Image rewImg = rewObj.GetComponent<Image>();
         rewImg.color = new Color(0.06f, 0.10f, 0.15f, 0.95f);
@@ -407,11 +411,11 @@ public class DifficultySelectionModalUI : MonoBehaviour
         rtr.offsetMax = Vector2.zero;
         TextMeshProUGUI rTxt = rTxtObj.GetComponent<TextMeshProUGUI>();
         rTxt.text = reward;
-        rTxt.fontSize = 20f;
+        rTxt.fontSize = 24f;
         rTxt.fontStyle = FontStyles.Bold;
         rTxt.alignment = TextAlignmentOptions.Center;
         rTxt.color = themeColor;
-        SoulslikeHUDStyler.SetSafeOutline(rTxt, 0.25f, Color.black);
+        SoulslikeHUDStyler.SetSafeOutline(rTxt, 0.35f, Color.black);
 
         return outl;
     }
