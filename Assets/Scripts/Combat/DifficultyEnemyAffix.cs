@@ -312,16 +312,19 @@ public class DifficultyEnemyAffix : MonoBehaviour
     private bool IsBossInPhase2()
     {
         var sk = GetComponent<SkeletonKingBossAI>() ?? GetComponentInParent<SkeletonKingBossAI>();
-        if (sk != null) return sk.currentBossPhase >= 2;
+        if (sk != null) return sk.currentBossPhase == 2;
 
         var golem = GetComponent<ValleyGolemBossAI>() ?? GetComponentInParent<ValleyGolemBossAI>();
         if (golem != null) return golem.IsEnraged;
 
         var doppel = GetComponent<ShadowDoppelgangerBoss>() ?? GetComponentInParent<ShadowDoppelgangerBoss>();
-        if (doppel != null) return doppel.CurrentPhase >= 2;
+        if (doppel != null) return doppel.CurrentPhase == 2 || (doppel.CurrentHealth > 0 && doppel.CurrentHealth <= doppel.MaxHealth * 0.5f);
 
         var blood = GetComponent<BloodMonsterAI>() ?? GetComponentInParent<BloodMonsterAI>();
-        if (blood != null) return blood.IsEnraged;
+        if (blood != null) return blood.isBoss && blood.currentBossPhase == 2;
+
+        var bot = GetComponent<BotWheelAI>() ?? GetComponentInParent<BotWheelAI>();
+        if (bot != null) return bot.isBoss && !bot.isClone && bot.CurrentBossPhase == 2;
 
         return false;
     }
@@ -347,7 +350,7 @@ public class DifficultyEnemyAffix : MonoBehaviour
                 {
                     pHealth.WipeAllVirtualShields();
 
-                    try { SoundManager.EnsureInstance()?.PlayParryBreak(); } catch { }
+                    try { SoundManager.EnsureInstance()?.PlayBarrierBreak(); } catch { }
                     var cam = CameraFollow.Instance ?? FindAnyObjectByType<CameraFollow>();
                     if (cam != null) cam.Shake(0.28f, 0.40f);
 

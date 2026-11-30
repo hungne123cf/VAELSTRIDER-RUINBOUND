@@ -25,7 +25,7 @@ public class ShadowDoppelgangerBoss : MonoBehaviour, IDamageable, IEnemyHealth
 {
     private static ShadowDoppelgangerBoss activeBoss;
     public static ShadowDoppelgangerBoss ActiveBoss => activeBoss;
-    public static event Action<ShadowDoppelgangerBoss> OnBossDied;
+    public static event System.Action<ShadowDoppelgangerBoss> OnBossDied;
 
     [Header("Boss Identity")]
     private string copiedHeroId = "vaelstrider";

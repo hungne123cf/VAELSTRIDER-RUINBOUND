@@ -175,8 +175,8 @@ public class PlayerLevelSystem : MonoBehaviour
         _onGoblinDied          = _ => AddExp(GetNormalEnemyExp());
         _onSkeletonDied        = _ => AddExp(GetNormalEnemyExp());
         _onSlimeDied           = _ => AddExp(GetNormalEnemyExp());
-        _onBloodDied           = _ => AddExp(GetNormalEnemyExp());
-        _onBotDied             = _ => AddExp(GetNormalEnemyExp());
+        _onBloodDied           = e => AddExp(e != null && e.isBoss ? GetBossEnemyExp() : GetNormalEnemyExp());
+        _onBotDied             = e => AddExp(e != null && e.isBoss && !e.isClone ? GetBossEnemyExp() : GetNormalEnemyExp());
         _onBeastDied           = _ => AddExp(GetNormalEnemyExp());
         _onSpitterDied         = _ => AddExp(GetNormalEnemyExp());
         _onGolemDied           = _ => AddExp(GetBossEnemyExp());
