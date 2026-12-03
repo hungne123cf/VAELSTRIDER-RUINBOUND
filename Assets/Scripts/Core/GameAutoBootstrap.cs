@@ -487,14 +487,20 @@ public class GameAutoBootstrap : MonoBehaviour
     {
         if (parent == null) return;
         bool isPvP = PvPMatchManager.IsPvPModeActive;
+        bool isSurvival = SurvivalWorldSaveManager.IsSurvivalScene();
         for (int i = 0; i < targetNames.Length; i++)
         {
             if (parent.name == targetNames[i])
             {
                 bool targetActive = visible;
                 if (parent.name == "Btn_Potion" && (!PotionQuickSlotUI.EnablePotionQuickSlot || isPvP)) targetActive = false;
-                else if (parent.name == "Btn_InGameBag" && (!InGameInventoryUI.EnableInGameInventory || isPvP)) targetActive = false;
+                else if (parent.name == "Btn_InGameBag" && (!InGameInventoryUI.EnableInGameInventory || isPvP || isSurvival)) targetActive = false;
                 else if ((parent.name == "Minimap_Compass_HUD" || parent.name == "RadarDisc" || parent.name == "CompassNeedle" || parent.name == "RuinPortalDistanceText") && (!MinimapHUD.EnableMinimapHUD || isPvP)) targetActive = false;
+                else if (isSurvival && (parent.name == "ShardsCounter" || parent.name == "AugmentHUDBar" || parent.name == "MatchTimerPanel" ||
+                                        parent.name == "WaveBanner" || parent.name == "RuinRadarCompass" || parent.name == "RuinPortalDistanceText"))
+                {
+                    targetActive = false;
+                }
                 else if (isPvP && (parent.name == "PlayerAvatarHUD" || parent.name == "PlayerHealthBar" || parent.name == "HealthBar" ||
                                    parent.name == "PlayerHealthUI" || parent.name == "Player_Energy_Bars_HUD" || parent.name == "PlayerExpBarHUD" ||
                                    parent.name == "ExpBarHUD" || parent.name == "ShardsCounter" || parent.name == "PlayerStatPanel" ||

@@ -13,12 +13,14 @@ public class ShardsUI : MonoBehaviour
 
     void Awake()
     {
+        if (SurvivalWorldSaveManager.IsSurvivalScene()) { gameObject.SetActive(false); return; }
         originalScale = transform.localScale;
         FindTextComponents();
     }
 
     void OnEnable()
     {
+        if (SurvivalWorldSaveManager.IsSurvivalScene()) { gameObject.SetActive(false); return; }
         FindTextComponents();
         SoulslikeHUDStyler.StyleShardsCounter(GetComponentInParent<Canvas>());
         RefreshDisplay();
@@ -26,6 +28,7 @@ public class ShardsUI : MonoBehaviour
 
     void Start()
     {
+        if (SurvivalWorldSaveManager.IsSurvivalScene()) { gameObject.SetActive(false); return; }
         FindTextComponents();
         SoulslikeHUDStyler.StyleShardsCounter(GetComponentInParent<Canvas>());
         AccountDatabase.EnsureActiveSessionLoaded();
