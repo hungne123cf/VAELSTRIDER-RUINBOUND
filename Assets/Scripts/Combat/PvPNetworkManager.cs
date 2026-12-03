@@ -184,7 +184,6 @@ public class PvPNetworkManager : MonoBehaviour
 
         PvPMatchManager.IsPvPModeActive = false;
         PvPMatchManager.IsCoopModeActive = false;
-        CorruptedCycleManager.ResetToNormalCycle();
         PlayerHealth.ResetRunPreservedHealth();
         MatchTimerUI.ResetRunTimer();
         Time.timeScale = 1.0f;

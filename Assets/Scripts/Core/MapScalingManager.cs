@@ -5,7 +5,6 @@ using UnityEngine.SceneManagement;
 /// Hệ thống tự động cân bằng chỉ số Quái vật & Trùm theo Sức mạnh Player & Từng Bản đồ:
 /// - Player mạnh tới đâu thì Quái thường mạnh gấp ~2 lần (HP và Sát thương scale tương xứng, không bị 1-shot).
 /// - Boss mạnh gấp ~5 lần Player cả về Sát thương lẫn Máu (trận đánh trùm kịch tính, căng thẳng chuẩn Soulslike).
-/// - Tự động nhân thêm hệ số Calamity / Nightmare Realm khi bước vào Chu kỳ Tha Hóa.
 /// </summary>
 public static class MapScalingManager
 {
@@ -18,6 +17,12 @@ public static class MapScalingManager
     public static float GetMultiplierForScene(string sceneName)
     {
         if (string.IsNullOrEmpty(sceneName)) return 1.0f;
+
+        // Chế độ Sinh Tồn Khám Phá (Exploration Survival - khởi đầu cân bằng từ Cấp 1) -> x1.0
+        if (sceneName.Contains("Map4") || sceneName.Contains("Crimson") || sceneName.Contains("Survival"))
+        {
+            return 1.0f;
+        }
 
         // Map 3: Vùng Ký Ức Lãng Quên -> x1.75
         if (sceneName.Contains("Map3") || sceneName.Contains("Forgotten") || sceneName.Contains("Ancient"))
@@ -65,7 +70,7 @@ public static class MapScalingManager
     // ─── SCALE QUÁI THƯỜNG (GẤP ~2 LẦN SỨC MẠNH PLAYER) ──────────────────────
     public static int ScaleHealth(int baseHealth)
     {
-        float mapMult = GetCurrentMultiplier() * CorruptedCycleManager.HealthMultiplier * GameDifficultyManager.EnemyHealthMultiplier;
+        float mapMult = GetCurrentMultiplier() * GameDifficultyManager.EnemyHealthMultiplier;
         // Lõi Khế Ước Cuồng Nộ (CursedMight): Toàn bộ Quái vật tăng thêm 50% HP
         if (AugmentManager.Instance != null && AugmentManager.Instance.HasAugment(AugmentDatabase.AugmentType.CursedMight))
         {
@@ -85,7 +90,7 @@ public static class MapScalingManager
 
     public static int ScaleDamage(int baseDamage)
     {
-        float mapMult = GetCurrentMultiplier() * CorruptedCycleManager.DamageMultiplier * GameDifficultyManager.EnemyDamageMultiplier;
+        float mapMult = GetCurrentMultiplier() * GameDifficultyManager.EnemyDamageMultiplier;
         float growth = GetPlayerPowerGrowth();
 
         float scaled = baseDamage * mapMult * (1f + (growth - 1f) * 1.4f);
@@ -111,7 +116,7 @@ public static class MapScalingManager
     {
         phases = Mathf.Max(1, phases);
         int pMaxHp = GetPlayerMaxHealth();
-        float mapMult = GetCurrentMultiplier() * CorruptedCycleManager.HealthMultiplier * GameDifficultyManager.BossHealthMultiplier;
+        float mapMult = GetCurrentMultiplier() * GameDifficultyManager.BossHealthMultiplier;
         // Lõi Khế Ước Cuồng Nộ (CursedMight): Boss tăng thêm 50% HP
         if (AugmentManager.Instance != null && AugmentManager.Instance.HasAugment(AugmentDatabase.AugmentType.CursedMight))
         {
@@ -133,7 +138,7 @@ public static class MapScalingManager
     public static int ScaleBossDamage(int baseDamage, bool isSpecialSkill = false)
     {
         int pMaxHp = GetPlayerMaxHealth();
-        float mapMult = GetCurrentMultiplier() * CorruptedCycleManager.DamageMultiplier * GameDifficultyManager.EnemyDamageMultiplier;
+        float mapMult = GetCurrentMultiplier() * GameDifficultyManager.EnemyDamageMultiplier;
 
         // Sát thương chiêu đặc biệt (Slam, Địa chấn, Hư không): ~30% Player HP. Đòn thường: ~16% Player HP.
         float targetDmg = isSpecialSkill ? (pMaxHp * 0.30f * mapMult) : (pMaxHp * 0.16f * mapMult);

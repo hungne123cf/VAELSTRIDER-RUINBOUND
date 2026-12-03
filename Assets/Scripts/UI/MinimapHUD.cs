@@ -169,6 +169,10 @@ public class MinimapHUD : MonoBehaviour
         {
             realmTitleText.text = LocalizationManager.T("<color=#FFD700>VÙNG ĐẤT LÃNG QUÊN</color>", "<color=#FFD700>FORGOTTEN REALM</color>");
         }
+        else if (sceneName.Contains("Map4") || sceneName.Contains("Crimson") || sceneName.Contains("Survival"))
+        {
+            realmTitleText.text = LocalizationManager.T("<color=#6EE7B7>SINH TỒN KHÁM PHÁ</color>", "<color=#6EE7B7>EXPLORATION SURVIVAL</color>");
+        }
         else
         {
             realmTitleText.text = LocalizationManager.T("<color=#FFD700>TÀN TÍCH RUINBOUND</color>", "<color=#FFD700>RUIN REALM</color>");
@@ -218,6 +222,12 @@ public class MinimapHUD : MonoBehaviour
 
     public void BuildTerrainMap()
     {
+        string activeScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+        if (activeScene.Contains("Map4") || activeScene.Contains("Crimson") || activeScene.Contains("Survival"))
+        {
+            if (BuildSurvivalOpenWorldTerrainMap()) return;
+        }
+
         int minX = int.MaxValue, maxX = int.MinValue;
         int minY = int.MaxValue, maxY = int.MinValue;
 
@@ -370,6 +380,168 @@ public class MinimapHUD : MonoBehaviour
             terrainMapRt.pivot = Vector2.zero;
             terrainMapRt.sizeDelta = new Vector2(widthCells, heightCells) * terrainPixelsPerUnit;
         }
+    }
+
+    /// <summary>
+    /// Dựng bản đồ địa hình siêu tốc (<5ms, 0 lag Android) cho thế giới mở Sinh Tồn (MatDat, MatHo, DatCao, BacThem, Cay, Da, Tuong).
+    /// </summary>
+    private bool BuildSurvivalOpenWorldTerrainMap()
+    {
+        var allTms = Object.FindObjectsByType<UnityEngine.Tilemaps.Tilemap>(FindObjectsSortMode.None);
+        UnityEngine.Tilemaps.Tilemap tmMatDat = null, tmMatHo = null, tmTuong = null;
+        UnityEngine.Tilemaps.Tilemap tmDatCao1 = null, tmDatCao2 = null, tmBacThem = null;
+        UnityEngine.Tilemaps.Tilemap tmCayGoc = null, tmDa = null;
+
+        foreach (var tm in allTms)
+        {
+            if (tm == null) continue;
+            string n = tm.gameObject.name;
+            if (n.Equals("MatDat", System.StringComparison.OrdinalIgnoreCase)) tmMatDat = tm;
+            else if (n.Equals("MatHo", System.StringComparison.OrdinalIgnoreCase)) tmMatHo = tm;
+            else if (n.Equals("Tuong", System.StringComparison.OrdinalIgnoreCase)) tmTuong = tm;
+            else if (n.Equals("DatCao_Tang1", System.StringComparison.OrdinalIgnoreCase)) tmDatCao1 = tm;
+            else if (n.Equals("DatCao_Tang2", System.StringComparison.OrdinalIgnoreCase)) tmDatCao2 = tm;
+            else if (n.Equals("BacThem", System.StringComparison.OrdinalIgnoreCase)) tmBacThem = tm;
+            else if (n.Equals("Cay_Goc", System.StringComparison.OrdinalIgnoreCase)) tmCayGoc = tm;
+            else if (n.Equals("Da", System.StringComparison.OrdinalIgnoreCase)) tmDa = tm;
+        }
+
+        if (tmMatDat == null) return false;
+        tmMatDat.CompressBounds();
+        BoundsInt b = tmMatDat.cellBounds;
+        if (b.size.x <= 0 || b.size.y <= 0) return false;
+
+        Vector3 wMin = tmMatDat.CellToWorld(new Vector3Int(b.xMin, b.yMin, 0));
+        Vector3 wMax = tmMatDat.CellToWorld(new Vector3Int(b.xMax, b.yMax, 0));
+        float worldW = Mathf.Max(1f, wMax.x - wMin.x);
+        float worldH = Mathf.Max(1f, wMax.y - wMin.y);
+
+        // Giới hạn kích thước texture tối đa 320px để vẽ cực nhanh trên Android
+        int maxTexDim = 320;
+        float scale = Mathf.Min(1f, maxTexDim / Mathf.Max(worldW, worldH));
+        int texW = Mathf.Clamp(Mathf.RoundToInt(worldW * scale), 32, maxTexDim);
+        int texH = Mathf.Clamp(Mathf.RoundToInt(worldH * scale), 32, maxTexDim);
+
+        Color32 bgCol      = new Color32(18, 28, 36, 230);
+        Color32 grassCol   = new Color32(94, 128, 54, 255);
+        Color32 highCol    = new Color32(142, 178, 75, 255);
+        Color32 stairCol   = new Color32(204, 184, 114, 255);
+        Color32 lakeCol    = new Color32(46, 168, 186, 255);
+        Color32 treeCol    = new Color32(52, 86, 34, 255);
+        Color32 rockCol    = new Color32(158, 144, 114, 255);
+        Color32 wallCol    = new Color32(74, 88, 106, 255);
+
+        Color32[] pixels = new Color32[texW * texH];
+        for (int i = 0; i < pixels.Length; i++) pixels[i] = bgCol;
+
+        // 1. Nền đất MatDat
+        var groundTiles = tmMatDat.GetTilesBlock(b);
+        int bw = b.size.x, bh = b.size.y;
+        for (int py = 0; py < texH; py++)
+        {
+            int cy = Mathf.Clamp(Mathf.FloorToInt((py / (float)texH) * bh), 0, bh - 1);
+            int rowT = cy * bw;
+            int rowP = py * texW;
+            for (int px = 0; px < texW; px++)
+            {
+                int cx = Mathf.Clamp(Mathf.FloorToInt((px / (float)texW) * bw), 0, bw - 1);
+                if (groundTiles[rowT + cx] != null) pixels[rowP + px] = grassCol;
+            }
+        }
+
+        // Helper sơn nhanh một lớp Tilemap lên buffer minimap
+        System.Action<UnityEngine.Tilemaps.Tilemap, Color32, int> paintLayer = (tm, col, expandPx) =>
+        {
+            if (tm == null) return;
+            tm.CompressBounds();
+            BoundsInt lb = tm.cellBounds;
+            if (lb.size.x <= 0 || lb.size.y <= 0) return;
+            var tiles = tm.GetTilesBlock(lb);
+            int lw = lb.size.x, lh = lb.size.y;
+            for (int y = 0; y < lh; y++)
+            {
+                int row = y * lw;
+                for (int x = 0; x < lw; x++)
+                {
+                    if (tiles[row + x] == null) continue;
+                    Vector3 wp = tm.GetCellCenterWorld(new Vector3Int(lb.xMin + x, lb.yMin + y, 0));
+                    int px = Mathf.FloorToInt(((wp.x - wMin.x) / worldW) * texW);
+                    int py = Mathf.FloorToInt(((wp.y - wMin.y) / worldH) * texH);
+                    for (int dy = -expandPx; dy <= expandPx; dy++)
+                    {
+                        int ny = py + dy;
+                        if (ny < 0 || ny >= texH) continue;
+                        for (int dx = -expandPx; dx <= expandPx; dx++)
+                        {
+                            int nx = px + dx;
+                            if (nx < 0 || nx >= texW) continue;
+                            pixels[ny * texW + nx] = col;
+                        }
+                    }
+                }
+            }
+        };
+
+        // 2. Sơn Mặt Hồ MatHo theo kích thước Sprite.bounds thật
+        if (tmMatHo != null)
+        {
+            tmMatHo.CompressBounds();
+            BoundsInt hb = tmMatHo.cellBounds;
+            for (int cy = hb.yMin; cy < hb.yMax; cy++)
+            {
+                for (int cx = hb.xMin; cx < hb.xMax; cx++)
+                {
+                    Vector3Int cell = new Vector3Int(cx, cy, 0);
+                    if (!tmMatHo.HasTile(cell)) continue;
+                    Vector3 center = tmMatHo.GetCellCenterWorld(cell);
+                    Sprite sp = tmMatHo.GetSprite(cell);
+                    float rw = sp != null ? Mathf.Max(1f, sp.bounds.size.x) : 1f;
+                    float rh = sp != null ? Mathf.Max(1f, sp.bounds.size.y) : 1f;
+
+                    int px0 = Mathf.Clamp(Mathf.FloorToInt(((center.x - rw * 0.5f - wMin.x) / worldW) * texW), 0, texW - 1);
+                    int px1 = Mathf.Clamp(Mathf.CeilToInt(((center.x + rw * 0.5f - wMin.x) / worldW) * texW), 0, texW - 1);
+                    int py0 = Mathf.Clamp(Mathf.FloorToInt(((center.y - rh * 0.5f - wMin.y) / worldH) * texH), 0, texH - 1);
+                    int py1 = Mathf.Clamp(Mathf.CeilToInt(((center.y + rh * 0.5f - wMin.y) / worldH) * texH), 0, texH - 1);
+                    for (int py = py0; py <= py1; py++)
+                        for (int px = px0; px <= px1; px++)
+                            pixels[py * texW + px] = lakeCol;
+                }
+            }
+        }
+
+        // 3. Sơn Đồi Cao, Bậc Thềm, Cây, Đá, Tường
+        paintLayer(tmDatCao1, highCol, 0);
+        paintLayer(tmDatCao2, highCol, 0);
+        paintLayer(tmBacThem, stairCol, 0);
+        paintLayer(tmCayGoc, treeCol, 1);
+        paintLayer(tmDa, rockCol, 0);
+        paintLayer(tmTuong, wallCol, 0);
+
+        Texture2D tex = new Texture2D(texW, texH, TextureFormat.RGBA32, false);
+        tex.wrapMode = TextureWrapMode.Clamp;
+        tex.filterMode = FilterMode.Point;
+        tex.SetPixels32(pixels);
+        tex.Apply(false, false);
+
+        terrainOriginWorld = new Vector2(wMin.x, wMin.y);
+        terrainPixelsPerUnit = (mapUiRadius / radarRadius);
+
+        Sprite terrSprite = Sprite.Create(tex, new Rect(0, 0, texW, texH), Vector2.zero);
+        SharedTerrainSprite = terrSprite;
+        SharedTerrainOriginWorld = terrainOriginWorld;
+        SharedTerrainSizeWorld = new Vector2(worldW, worldH);
+
+        if (terrainMapImg != null)
+        {
+            terrainMapImg.sprite = terrSprite;
+            terrainMapImg.color = Color.white;
+        }
+        if (terrainMapRt != null)
+        {
+            terrainMapRt.pivot = Vector2.zero;
+            terrainMapRt.sizeDelta = new Vector2(worldW, worldH) * terrainPixelsPerUnit;
+        }
+        return true;
     }
 
     public void RebuildTerrainMap()

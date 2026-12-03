@@ -39,7 +39,7 @@ public class PlayerInventory : MonoBehaviour
         if (IsBattleScene())
         {
             string sName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
-            if (!CorruptedCycleManager.IsCorruptedActive && currentRunShards <= 0 && (sName == "Map1_Thestart" || sName == "SampleScene"))
+            if (currentRunShards <= 0 && (sName == "Map1_Thestart" || sName == "SampleScene"))
             {
                 currentRunShards = 0;
             }

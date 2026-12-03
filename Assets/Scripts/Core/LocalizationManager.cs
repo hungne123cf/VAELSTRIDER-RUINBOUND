@@ -98,6 +98,10 @@ public static class LocalizationManager
         { "MAP2_DESC", ("Hầm ngục rực lửa với những ngọn đuốc bí ẩn và Vua Xương Bất Diệt.", "Blazing dungeon lit by mystic torches and ruled by the Undying Skeleton King.") },
         { "MAP3_NAME", ("Ký Ức Lãng Quên", "Forgotten Memories") },
         { "MAP3_DESC", ("Cung điện thần thánh u ám, nơi chôn giấu sức mạnh tà ác của Huyết Quái.", "Desolate divine palace harboring the corrupt essence of the Blood Fiend.") },
+        { "MODE_SURVIVAL_NAME", ("Sinh Tồn Khám Phá", "Exploration Survival") },
+        { "MODE_SURVIVAL_DESC", ("Vùng đất hoang dã rộng lớn để tự do khám phá, thu thập tài nguyên và sinh tồn.", "A vast untamed wilderness to freely explore, gather resources, and survive.") },
+        { "MAP4_NAME", ("Sinh Tồn Khám Phá", "Exploration Survival") },
+        { "MAP4_DESC", ("Vùng đất hoang dã rộng lớn để tự do khám phá, thu thập tài nguyên và sinh tồn.", "A vast untamed wilderness to freely explore, gather resources, and survive.") },
 
         // Characters
         { "HERO_VAEL_NAME", ("Hiệp Sĩ Tiên Phong", "Holy Vanguard") },

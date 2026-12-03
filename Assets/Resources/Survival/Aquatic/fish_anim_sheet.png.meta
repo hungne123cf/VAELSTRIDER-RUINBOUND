@@ -1,0 +1,4602 @@
+fileFormatVersion: 2
+guid: 87f0464deeea65143979e6536673dba1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2283776929866764674
+    second: fish_anim_sheet_0
+  - first:
+      213: 6605073031682378127
+    second: fish_anim_sheet_1
+  - first:
+      213: 429498161255885488
+    second: fish_anim_sheet_2
+  - first:
+      213: -3866267395441603334
+    second: fish_anim_sheet_3
+  - first:
+      213: -8545179297887811929
+    second: fish_anim_sheet_4
+  - first:
+      213: 6352440914319754197
+    second: fish_anim_sheet_5
+  - first:
+      213: -1231935352787842111
+    second: fish_anim_sheet_6
+  - first:
+      213: 4326034462011753295
+    second: fish_anim_sheet_7
+  - first:
+      213: -3186596139340476750
+    second: fish_anim_sheet_8
+  - first:
+      213: -6822943350744049262
+    second: fish_anim_sheet_9
+  - first:
+      213: -1043161528416805378
+    second: fish_anim_sheet_10
+  - first:
+      213: 9121059501110671531
+    second: fish_anim_sheet_11
+  - first:
+      213: 9219386482626943852
+    second: fish_anim_sheet_12
+  - first:
+      213: 6638753851840071093
+    second: fish_anim_sheet_13
+  - first:
+      213: -6268559509653838998
+    second: fish_anim_sheet_14
+  - first:
+      213: 5473559715607252464
+    second: fish_anim_sheet_15
+  - first:
+      213: -6353611767092850036
+    second: fish_anim_sheet_16
+  - first:
+      213: 5255376001612386898
+    second: fish_anim_sheet_17
+  - first:
+      213: 1596897271058385487
+    second: fish_anim_sheet_18
+  - first:
+      213: 6912450025240277491
+    second: fish_anim_sheet_19
+  - first:
+      213: -3804262247757818750
+    second: fish_anim_sheet_20
+  - first:
+      213: -2493091586823015457
+    second: fish_anim_sheet_21
+  - first:
+      213: -710189936097208380
+    second: fish_anim_sheet_22
+  - first:
+      213: 423972307167245370
+    second: fish_anim_sheet_23
+  - first:
+      213: -6993020413455170244
+    second: fish_anim_sheet_24
+  - first:
+      213: 1383797186180499711
+    second: fish_anim_sheet_25
+  - first:
+      213: 5550698732193936178
+    second: fish_anim_sheet_26
+  - first:
+      213: -3739690800651139209
+    second: fish_anim_sheet_27
+  - first:
+      213: 7149506802959742201
+    second: fish_anim_sheet_28
+  - first:
+      213: 1452019015351428887
+    second: fish_anim_sheet_29
+  - first:
+      213: 5920254759165005436
+    second: fish_anim_sheet_30
+  - first:
+      213: 5099795168058862839
+    second: fish_anim_sheet_31
+  - first:
+      213: 3214281800293081163
+    second: fish_anim_sheet_32
+  - first:
+      213: -4271632985735686032
+    second: fish_anim_sheet_33
+  - first:
+      213: 1172070770737850486
+    second: fish_anim_sheet_34
+  - first:
+      213: 4998664769737038156
+    second: fish_anim_sheet_35
+  - first:
+      213: -6228630748358502948
+    second: fish_anim_sheet_36
+  - first:
+      213: -4401608321886546401
+    second: fish_anim_sheet_37
+  - first:
+      213: 2839731611670006493
+    second: fish_anim_sheet_38
+  - first:
+      213: 2245520049553900705
+    second: fish_anim_sheet_39
+  - first:
+      213: -6122037332193757885
+    second: fish_anim_sheet_40
+  - first:
+      213: -1600520601992411181
+    second: fish_anim_sheet_41
+  - first:
+      213: 4380894788290216704
+    second: fish_anim_sheet_42
+  - first:
+      213: 7514691919057175852
+    second: fish_anim_sheet_43
+  - first:
+      213: -3121222639412411012
+    second: fish_anim_sheet_44
+  - first:
+      213: 5739820978214119565
+    second: fish_anim_sheet_45
+  - first:
+      213: 3876835371769571431
+    second: fish_anim_sheet_46
+  - first:
+      213: 8820268780010826881
+    second: fish_anim_sheet_47
+  - first:
+      213: 6513326529923260236
+    second: fish_anim_sheet_48
+  - first:
+      213: -1393486926712143998
+    second: fish_anim_sheet_49
+  - first:
+      213: 591291596814735702
+    second: fish_anim_sheet_50
+  - first:
+      213: 1025291021914951951
+    second: fish_anim_sheet_51
+  - first:
+      213: 2781554031539300567
+    second: fish_anim_sheet_52
+  - first:
+      213: -8091285332018603667
+    second: fish_anim_sheet_53
+  - first:
+      213: -866902867485074798
+    second: fish_anim_sheet_54
+  - first:
+      213: 6455273324148827037
+    second: fish_anim_sheet_55
+  - first:
+      213: 1624163076581391529
+    second: fish_anim_sheet_56
+  - first:
+      213: 9104627432741191493
+    second: fish_anim_sheet_57
+  - first:
+      213: -2448844800965238832
+    second: fish_anim_sheet_58
+  - first:
+      213: -3462948345564086993
+    second: fish_anim_sheet_59
+  - first:
+      213: 6642344746161013769
+    second: fish_anim_sheet_60
+  - first:
+      213: 7441322019445037928
+    second: fish_anim_sheet_61
+  - first:
+      213: 7870906718384137261
+    second: fish_anim_sheet_62
+  - first:
+      213: -5853097787719804928
+    second: fish_anim_sheet_63
+  - first:
+      213: -7838333032882432099
+    second: fish_anim_sheet_64
+  - first:
+      213: 773513705437896810
+    second: fish_anim_sheet_65
+  - first:
+      213: -2848006931564895306
+    second: fish_anim_sheet_66
+  - first:
+      213: 7277446748900960389
+    second: fish_anim_sheet_67
+  - first:
+      213: 7207389958137444242
+    second: fish_anim_sheet_68
+  - first:
+      213: -265428815590813082
+    second: fish_anim_sheet_69
+  - first:
+      213: -7747807936859346322
+    second: fish_anim_sheet_70
+  - first:
+      213: -8974763204337252073
+    second: fish_anim_sheet_71
+  - first:
+      213: -5450148215356068752
+    second: fish_anim_sheet_72
+  - first:
+      213: 9122752648446526531
+    second: fish_anim_sheet_73
+  - first:
+      213: -5954614033862487236
+    second: fish_anim_sheet_74
+  - first:
+      213: 9212184024153531614
+    second: fish_anim_sheet_75
+  - first:
+      213: -22603518398313422
+    second: fish_anim_sheet_76
+  - first:
+      213: 4351114891311640488
+    second: fish_anim_sheet_77
+  - first:
+      213: 6223962992160326317
+    second: fish_anim_sheet_78
+  - first:
+      213: 1058928004805679474
+    second: fish_anim_sheet_79
+  - first:
+      213: -8614558505028746367
+    second: fish_anim_sheet_80
+  - first:
+      213: -1777135983396427521
+    second: fish_anim_sheet_81
+  - first:
+      213: 1350751959420019457
+    second: fish_anim_sheet_82
+  - first:
+      213: -794335921442945108
+    second: fish_anim_sheet_83
+  - first:
+      213: -4457158653178938609
+    second: fish_anim_sheet_84
+  - first:
+      213: -5316620483959461122
+    second: fish_anim_sheet_85
+  - first:
+      213: 4687959920837190479
+    second: fish_anim_sheet_86
+  - first:
+      213: 7495519551999984096
+    second: fish_anim_sheet_87
+  - first:
+      213: 587808623376222297
+    second: fish_anim_sheet_88
+  - first:
+      213: -2549974287006296167
+    second: fish_anim_sheet_89
+  - first:
+      213: -6670497713800121485
+    second: fish_anim_sheet_90
+  - first:
+      213: 2510457964152887
+    second: fish_anim_sheet_91
+  - first:
+      213: 8224306215483431367
+    second: fish_anim_sheet_92
+  - first:
+      213: 8071907406739658237
+    second: fish_anim_sheet_93
+  - first:
+      213: 6578787735117469141
+    second: fish_anim_sheet_94
+  - first:
+      213: -69204005688530893
+    second: fish_anim_sheet_95
+  - first:
+      213: -1318001948324317447
+    second: fish_anim_sheet_96
+  - first:
+      213: 8544765222102125022
+    second: fish_anim_sheet_97
+  - first:
+      213: 1602891572610002724
+    second: fish_anim_sheet_98
+  - first:
+      213: 4686081155501943424
+    second: fish_anim_sheet_99
+  - first:
+      213: 1334045811056545966
+    second: fish_anim_sheet_100
+  - first:
+      213: 5242929491908424452
+    second: fish_anim_sheet_101
+  - first:
+      213: 3885661792268473532
+    second: fish_anim_sheet_102
+  - first:
+      213: -3173282493070533324
+    second: fish_anim_sheet_103
+  - first:
+      213: 4484392657756113781
+    second: fish_anim_sheet_104
+  - first:
+      213: 2757247742819128938
+    second: fish_anim_sheet_105
+  - first:
+      213: -4084472146269892106
+    second: fish_anim_sheet_106
+  - first:
+      213: -8455045674671862485
+    second: fish_anim_sheet_107
+  - first:
+      213: -1927412029739998703
+    second: fish_anim_sheet_108
+  - first:
+      213: -7838489840716453994
+    second: fish_anim_sheet_109
+  - first:
+      213: -4671558734331062312
+    second: fish_anim_sheet_110
+  - first:
+      213: -2281487621527108773
+    second: fish_anim_sheet_111
+  - first:
+      213: -2662106012868615782
+    second: fish_anim_sheet_112
+  - first:
+      213: -5768671807392328816
+    second: fish_anim_sheet_113
+  - first:
+      213: 8947785898112299561
+    second: fish_anim_sheet_114
+  - first:
+      213: 520729517721536536
+    second: fish_anim_sheet_115
+  - first:
+      213: -998734934761291879
+    second: fish_anim_sheet_116
+  - first:
+      213: -6902808105753246881
+    second: fish_anim_sheet_117
+  - first:
+      213: -6593061340034259156
+    second: fish_anim_sheet_118
+  - first:
+      213: -6132038383046526497
+    second: fish_anim_sheet_119
+  - first:
+      213: 3752152499717559194
+    second: fish_anim_sheet_120
+  - first:
+      213: 8566915914942476186
+    second: fish_anim_sheet_121
+  - first:
+      213: 1919241456491381961
+    second: fish_anim_sheet_122
+  - first:
+      213: 788093541134522848
+    second: fish_anim_sheet_123
+  - first:
+      213: 5614576654207822009
+    second: fish_anim_sheet_124
+  - first:
+      213: -2919415767767527076
+    second: fish_anim_sheet_125
+  - first:
+      213: -9109926755920965065
+    second: fish_anim_sheet_126
+  - first:
+      213: -2501901967557909083
+    second: fish_anim_sheet_127
+  - first:
+      213: 6564671962007820084
+    second: fish_anim_sheet_128
+  - first:
+      213: -5790578211939852455
+    second: fish_anim_sheet_129
+  - first:
+      213: -4481419043556166396
+    second: fish_anim_sheet_130
+  - first:
+      213: -4391107081328867167
+    second: fish_anim_sheet_131
+  - first:
+      213: -7186803960117916553
+    second: fish_anim_sheet_132
+  - first:
+      213: 6476325640018921823
+    second: fish_anim_sheet_133
+  - first:
+      213: -5923431520373485285
+    second: fish_anim_sheet_134
+  - first:
+      213: -6595506932819447858
+    second: fish_anim_sheet_135
+  - first:
+      213: 2672180829938835807
+    second: fish_anim_sheet_136
+  - first:
+      213: -8483805386614366403
+    second: fish_anim_sheet_137
+  - first:
+      213: 3951322358693827009
+    second: fish_anim_sheet_138
+  - first:
+      213: 7065534607559969398
+    second: fish_anim_sheet_139
+  - first:
+      213: -3732616993031082672
+    second: fish_anim_sheet_140
+  - first:
+      213: 1144029039906767358
+    second: fish_anim_sheet_141
+  - first:
+      213: 1506026316251917956
+    second: fish_anim_sheet_142
+  - first:
+      213: -2722308021424548985
+    second: fish_anim_sheet_143
+  - first:
+      213: 8940617991282460346
+    second: fish_anim_sheet_144
+  - first:
+      213: -7260881909728987304
+    second: fish_anim_sheet_145
+  - first:
+      213: -3192621965242238980
+    second: fish_anim_sheet_146
+  - first:
+      213: -5149314680278302009
+    second: fish_anim_sheet_147
+  - first:
+      213: 5682398673108696893
+    second: fish_anim_sheet_148
+  - first:
+      213: 3916159692203720460
+    second: fish_anim_sheet_149
+  - first:
+      213: -6933006715194975864
+    second: fish_anim_sheet_150
+  - first:
+      213: -7126339870272015286
+    second: fish_anim_sheet_151
+  - first:
+      213: 5556328644285174598
+    second: fish_anim_sheet_152
+  - first:
+      213: 3177469314141468847
+    second: fish_anim_sheet_153
+  - first:
+      213: -7762559976865465783
+    second: fish_anim_sheet_154
+  - first:
+      213: 168590728801107397
+    second: fish_anim_sheet_155
+  - first:
+      213: 6655960065369105524
+    second: fish_anim_sheet_156
+  - first:
+      213: 4705537104001748357
+    second: fish_anim_sheet_157
+  - first:
+      213: -1027595436484916592
+    second: fish_anim_sheet_158
+  - first:
+      213: -5846018487312647292
+    second: fish_anim_sheet_159
+  - first:
+      213: -6539032374856701570
+    second: fish_anim_sheet_160
+  - first:
+      213: -3307562427790684040
+    second: fish_anim_sheet_161
+  - first:
+      213: -6777503255525718906
+    second: fish_anim_sheet_162
+  - first:
+      213: -927175796485805720
+    second: fish_anim_sheet_163
+  - first:
+      213: 8256286612476974940
+    second: fish_anim_sheet_164
+  - first:
+      213: 7948699486647621421
+    second: fish_anim_sheet_165
+  - first:
+      213: -383541859133092327
+    second: fish_anim_sheet_166
+  - first:
+      213: -8220106460283934094
+    second: fish_anim_sheet_167
+  - first:
+      213: 4474374559426767781
+    second: fish_anim_sheet_168
+  - first:
+      213: -1853139480645115300
+    second: fish_anim_sheet_169
+  - first:
+      213: -5671314539243031697
+    second: fish_anim_sheet_170
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fish_anim_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 47
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 281d0fa840b91bf10800000000000000
+      internalID: 2283776929866764674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 49
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f89c0f85deee9ab50800000000000000
+      internalID: 6605073031682378127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 47
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ba27555d42e5f500800000000000000
+      internalID: 429498161255885488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 31
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afc4708c942485ac0800000000000000
+      internalID: -3866267395441603334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 47
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a6006fe3bc696980800000000000000
+      internalID: -8545179297887811929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 49
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d3cfaada57682850800000000000000
+      internalID: 6352440914319754197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 47
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cbc5ded25947eee0800000000000000
+      internalID: -1231935352787842111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 31
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f430f424c69290c30800000000000000
+      internalID: 4326034462011753295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_8
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2becaffc1bfe6c3d0800000000000000
+      internalID: -3186596139340476750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_9
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 49
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29999480c290051a0800000000000000
+      internalID: -6822943350744049262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_10
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 48
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efddc57ed12f581f0800000000000000
+      internalID: -1043161528416805378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba837e27a43849e70800000000000000
+      internalID: 9121059501110671531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_12
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 49
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6b5408d827d1ff70800000000000000
+      internalID: 9219386482626943852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_13
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b50f226477912c50800000000000000
+      internalID: 6638753851840071093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_14
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 47
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a63afa5965a9109a0800000000000000
+      internalID: -6268559509653838998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_15
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 48
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fd88a9af8df5fb40800000000000000
+      internalID: 5473559715607252464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_16
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 49
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8250bdb2cf63d7a0800000000000000
+      internalID: -6353611767092850036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_17
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 252183911a8dee840800000000000000
+      internalID: 5255376001612386898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_18
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 47
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4ac9387b91592610800000000000000
+      internalID: 1596897271058385487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_19
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 47
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f1361a9ca4fdef50800000000000000
+      internalID: 6912450025240277491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_20
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 48
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28457f934ab843bc0800000000000000
+      internalID: -3804262247757818750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_21
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 47
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd336e62962c66dd0800000000000000
+      internalID: -2493091586823015457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_22
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 47
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c75edf0406e426f0800000000000000
+      internalID: -710189936097208380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_23
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 47
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a347e4b219042e500800000000000000
+      internalID: 423972307167245370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_24
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 49
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3503fc0cfcc3fe90800000000000000
+      internalID: -6993020413455170244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_25
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 47
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff8497b853c343310800000000000000
+      internalID: 1383797186180499711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_26
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 31
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23371ab861b080d40800000000000000
+      internalID: 5550698732193936178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_27
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 47
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7778461d703f91cc0800000000000000
+      internalID: -3739690800651139209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_28
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 50
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f477adbe86283360800000000000000
+      internalID: 7149506802959742201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_29
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 47
+        width: 33
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7176221f99b962410800000000000000
+      internalID: 1452019015351428887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_30
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 47
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7e88db2658f82250800000000000000
+      internalID: 5920254759165005436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_31
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 50
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fce66b7fac16c640800000000000000
+      internalID: 5099795168058862839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_32
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 48
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b40e872744c6b9c20800000000000000
+      internalID: 3214281800293081163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_33
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 48
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 078126a7e6c18b4c0800000000000000
+      internalID: -4271632985735686032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_34
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 47
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 678a275f728044010800000000000000
+      internalID: 1172070770737850486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_35
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 50
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c499f6fbf13de5540800000000000000
+      internalID: 4998664769737038156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_36
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd51407c5557f89a0800000000000000
+      internalID: -6228630748358502948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_37
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 48
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f169c8d4d885ae2c0800000000000000
+      internalID: -4401608321886546401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_38
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 46
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddac903fad0c86720800000000000000
+      internalID: 2839731611670006493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_39
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 49
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a48da97690b92f10800000000000000
+      internalID: 2245520049553900705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_40
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34539e87b772a0ba0800000000000000
+      internalID: -6122037332193757885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_41
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 48
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d74c8e0efec9c9e0800000000000000
+      internalID: -1600520601992411181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 003066659901ccc30800000000000000
+      internalID: 4380894788290216704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_43
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 31
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c25c6ef5c7c894860800000000000000
+      internalID: 7514691919057175852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_44
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 33
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c758ae0eb803fa4d0800000000000000
+      internalID: -3121222639412411012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_45
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d88a9c0d4c0f7af40800000000000000
+      internalID: 5739820978214119565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_46
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 31
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 768aef2fa394dc530800000000000000
+      internalID: 3876835371769571431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_47
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 33
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18c630049b3e76a70800000000000000
+      internalID: 8820268780010826881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_48
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 31
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4f143a48fbf36a50800000000000000
+      internalID: 6513326529923260236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_49
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 31
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28ffb2ee50759ace0800000000000000
+      internalID: -1393486926712143998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_50
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 32
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 659d0d21390b43800800000000000000
+      internalID: 591291596814735702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_51
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 32
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0153a090c09a3e00800000000000000
+      internalID: 1025291021914951951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_52
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 31
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d8a47587a01a9620800000000000000
+      internalID: 2781554031539300567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_53
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 32
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d69d3b82cdaf5bf80800000000000000
+      internalID: -8091285332018603667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_54
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 32
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29ad8c06f6428f3f0800000000000000
+      internalID: -866902867485074798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_55
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 32
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9322f503ecb59950800000000000000
+      internalID: 6455273324148827037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_56
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 33
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ac70f486bf2a8610800000000000000
+      internalID: 1624163076581391529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_57
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 33
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54fb0d469622a5e70800000000000000
+      internalID: 9104627432741191493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_58
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 33
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0df9768c0a4f30ed0800000000000000
+      internalID: -2448844800965238832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_59
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 32
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2d3023c3d221ffc0800000000000000
+      internalID: -3462948345564086993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_60
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 34
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9040c9e9a595e2c50800000000000000
+      internalID: 6642344746161013769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_61
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 32
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86b505c63f2e44760800000000000000
+      internalID: 7441322019445037928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_62
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 33
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d24a58165f31b3d60800000000000000
+      internalID: 7870906718384137261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_63
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 31
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0081657b29e95cea0800000000000000
+      internalID: -5853097787719804928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_64
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9715d7c2a5a83390800000000000000
+      internalID: -7838333032882432099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_65
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 31
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a60a589ed921cba00800000000000000
+      internalID: 773513705437896810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_66
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 33
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b3693ef8c8d978d0800000000000000
+      internalID: -2848006931564895306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_67
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 32
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5882014b24faef460800000000000000
+      internalID: 7277446748900960389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_68
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 31
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 297ff740bfac50460800000000000000
+      internalID: 7207389958137444242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_69
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 33
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6629e8506e1015cf0800000000000000
+      internalID: -265428815590813082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_70
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 31
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6aeb872bb14a7490800000000000000
+      internalID: -7747807936859346322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_71
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 33
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7194b3e7a6c337380800000000000000
+      internalID: -8974763204337252073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_72
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 31
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07ce872031f2d54b0800000000000000
+      internalID: -5450148215356068752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_73
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 33
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 344c86803378a9e70800000000000000
+      internalID: 9122752648446526531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_74
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 32
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c331219c516fc5da0800000000000000
+      internalID: -5954614033862487236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_75
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 34
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed4233dcf8048df70800000000000000
+      internalID: 9212184024153531614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_76
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 32
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23cc1334832bfaff0800000000000000
+      internalID: -22603518398313422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_77
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 33
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8afea81c0f3426c30800000000000000
+      internalID: 4351114891311640488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_78
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 32
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da2c4ea8d55ff5650800000000000000
+      internalID: 6223962992160326317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_79
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 34
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 279d721f86112be00800000000000000
+      internalID: 1058928004805679474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_80
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 32
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18301fa7ea0f27880800000000000000
+      internalID: -8614558505028746367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_81
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 33
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff867102d385657e0800000000000000
+      internalID: -1777135983396427521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_82
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 32
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 103a4e020c5deb210800000000000000
+      internalID: 1350751959420019457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_83
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 15
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca78f0220b3f9f4f0800000000000000
+      internalID: -794335921442945108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_84
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 15
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0bf5b9e1ddf422c0800000000000000
+      internalID: -4457158653178938609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_85
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 15
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efae708a6d19736b0800000000000000
+      internalID: -5316620483959461122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_86
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 15
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f43e4cac5bafe0140800000000000000
+      internalID: 4687959920837190479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_87
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 15
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e144ffc15f650860800000000000000
+      internalID: 7495519551999984096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_88
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 15
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 958404024d0582800800000000000000
+      internalID: 587808623376222297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_89
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 15
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9971c9475ebac9cd0800000000000000
+      internalID: -2549974287006296167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_90
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 15
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37373edcba1ad63a0800000000000000
+      internalID: -6670497713800121485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_91
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 16
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7384d2b8f3be80000800000000000000
+      internalID: 2510457964152887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_92
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 16
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c95de1cdea922270800000000000000
+      internalID: 8224306215483431367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_93
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 15
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df5df86050d250070800000000000000
+      internalID: 8071907406739658237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_94
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 16
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d59f54d69c8c4b50800000000000000
+      internalID: 6578787735117469141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_95
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 16
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 338a6efc2532a0ff0800000000000000
+      internalID: -69204005688530893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_96
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 17
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f63bd8063485bde0800000000000000
+      internalID: -1318001948324317447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_97
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 15
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed9428882ba159670800000000000000
+      internalID: 8544765222102125022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_98
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 16
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42fe2ee846d9e3610800000000000000
+      internalID: 1602891572610002724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_99
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 16
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08a6856abfd480140800000000000000
+      internalID: 4686081155501943424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_100
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 16
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea09f1ad89b738210800000000000000
+      internalID: 1334045811056545966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_101
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 16
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 403fe9b3890a2c840800000000000000
+      internalID: 5242929491908424452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_102
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 16
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb4587d10d4ace530800000000000000
+      internalID: 3885661792268473532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_103
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 16
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43d9094a26c36f3d0800000000000000
+      internalID: -3173282493070533324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_104
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 16
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57b4ce6ec53cb3e30800000000000000
+      internalID: 4484392657756113781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_105
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 16
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a665b7ca636b34620800000000000000
+      internalID: 2757247742819128938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_106
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 16
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f11b92393a0157c0800000000000000
+      internalID: -4084472146269892106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_107
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 15
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2d0b7171c4a9aa80800000000000000
+      internalID: -8455045674671862485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_108
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 15
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 112688788f47045e0800000000000000
+      internalID: -1927412029739998703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_109
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 15
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 697669c1507183390800000000000000
+      internalID: -7838489840716453994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_110
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 15
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d7d2d4051a4b2fb0800000000000000
+      internalID: -4671558734331062312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_111
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 16
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b530d6798178650e0800000000000000
+      internalID: -2281487621527108773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_112
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 15
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a91e88c8fac4e0bd0800000000000000
+      internalID: -2662106012868615782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_113
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 15
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 093d19e0e8f81ffa0800000000000000
+      internalID: -5768671807392328816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_114
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 16
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 922bb3feddbec2c70800000000000000
+      internalID: 8947785898112299561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_115
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 16
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8184ad7ccb00a3700800000000000000
+      internalID: 520729517721536536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_116
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 16
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99fb7cc4ed7c322f0800000000000000
+      internalID: -998734934761291879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_117
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 16
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5304e7b99c4430a0800000000000000
+      internalID: -6902808105753246881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_118
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 16
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c27a5ec84adb084a0800000000000000
+      internalID: -6593061340034259156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_119
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 17
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd9737d549f96eaa0800000000000000
+      internalID: -6132038383046526497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_120
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 16
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9352c891d2521430800000000000000
+      internalID: 3752152499717559194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_121
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 16
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9f69ca92acc3e670800000000000000
+      internalID: 8566915914942476186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_122
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 16
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c44f54afe382aa10800000000000000
+      internalID: 1919241456491381961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_123
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 17
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e95a1176eedfea00800000000000000
+      internalID: 788093541134522848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_124
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 15
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b8224e38bbfaed40800000000000000
+      internalID: 5614576654207822009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_125
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 16
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c51da82b3d62c77d0800000000000000
+      internalID: -2919415767767527076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_126
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 16
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7321187c1e9039180800000000000000
+      internalID: -9109926755920965065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_127
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a52cd88a65774dd0800000000000000
+      internalID: -2501901967557909083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_128
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 1
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 437517a4e566a1b50800000000000000
+      internalID: 6564671962007820084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_129
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 1
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95f5539cbcbb3afa0800000000000000
+      internalID: -5790578211939852455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_130
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 5
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 405f92b9f1dcec1c0800000000000000
+      internalID: -4481419043556166396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_131
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 2
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a8c0b6ef57af03c0800000000000000
+      internalID: -4391107081328867167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_132
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 1
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77c0dc620e7534c90800000000000000
+      internalID: -7186803960117916553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_133
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 1
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5905174bd780e950800000000000000
+      internalID: 6476325640018921823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_134
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 5
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1159c87a6ebbcda0800000000000000
+      internalID: -5923431520373485285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_135
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 3
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecfabab936d0874a0800000000000000
+      internalID: -6595506932819447858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_136
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 1
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f51ec189e4e751520800000000000000
+      internalID: 2672180829938835807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_137
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 0
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3f1e4333f7734a80800000000000000
+      internalID: -8483805386614366403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_138
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 4
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c1110f00cae5d630800000000000000
+      internalID: 3951322358693827009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_139
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 3
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67a47df6a42dd0260800000000000000
+      internalID: 7065534607559969398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_140
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 1
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05dabcffe94133cc0800000000000000
+      internalID: -3732616993031082672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_141
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 0
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef1cf58b95860ef00800000000000000
+      internalID: 1144029039906767358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_142
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 3
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48ee59294fa76e410800000000000000
+      internalID: 1506026316251917956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_143
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 3
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7831bc5274b683ad0800000000000000
+      internalID: -2722308021424548985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_144
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 1
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab68bd291b4731c70800000000000000
+      internalID: 8940617991282460346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_145
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 0
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8573b867f5a2c3b90800000000000000
+      internalID: -7260881909728987304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_146
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 2
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf770a3ec3781b3d0800000000000000
+      internalID: -3192621965242238980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_147
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 3
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c2ce4d9495f988b0800000000000000
+      internalID: -5149314680278302009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_148
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 1
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3f7bce8c7febde40800000000000000
+      internalID: 5682398673108696893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_149
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 1
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0f7189cd7ef85630800000000000000
+      internalID: 3916159692203720460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_150
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 5
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 889d76b002309cf90800000000000000
+      internalID: -6933006715194975864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_151
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 2
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a44bbbb15a72a1d90800000000000000
+      internalID: -7126339870272015286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_152
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 1
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64312f9967b0c1d40800000000000000
+      internalID: 5556328644285174598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_153
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 1
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa83b1a9183a81c20800000000000000
+      internalID: 3177469314141468847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_154
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 5
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94af44f24d8d54490800000000000000
+      internalID: -7762559976865465783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_155
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 1
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cd3d96ef54f65200800000000000000
+      internalID: 168590728801107397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_156
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 1
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 474e2872a68be5c50800000000000000
+      internalID: 6655960065369105524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_157
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 1
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58dc179a01d6d4140800000000000000
+      internalID: 4705537104001748357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_158
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 5
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09a018b156f3db1f0800000000000000
+      internalID: -1027595436484916592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_159
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 2
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48bfc59c825cedea0800000000000000
+      internalID: -5846018487312647292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_160
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 1
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7923e943b0b045a0800000000000000
+      internalID: -6539032374856701570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_161
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 0
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8709b130f7d2912d0800000000000000
+      internalID: -3307562427790684040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_162
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 4
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6840656a2b871f1a0800000000000000
+      internalID: -6777503255525718906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_163
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 2
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 869af1686820223f0800000000000000
+      internalID: -927175796485805720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_164
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 1
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c57d08c2ee8349270800000000000000
+      internalID: 8256286612476974940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_165
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 1
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2716ffa1147f4e60800000000000000
+      internalID: 7948699486647621421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_166
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 3
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91e01e116b26daaf0800000000000000
+      internalID: -383541859133092327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_167
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 2
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27ae1e2f9b05ced80800000000000000
+      internalID: -8220106460283934094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_168
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 1
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ab6dae94fb281e30800000000000000
+      internalID: 4474374559426767781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_169
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 1
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5265e0f5735846e0800000000000000
+      internalID: -1853139480645115300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fish_anim_sheet_170
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 3
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6339e679717b41b0800000000000000
+      internalID: -5671314539243031697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fish_anim_sheet_0: 2283776929866764674
+      fish_anim_sheet_1: 6605073031682378127
+      fish_anim_sheet_10: -1043161528416805378
+      fish_anim_sheet_100: 1334045811056545966
+      fish_anim_sheet_101: 5242929491908424452
+      fish_anim_sheet_102: 3885661792268473532
+      fish_anim_sheet_103: -3173282493070533324
+      fish_anim_sheet_104: 4484392657756113781
+      fish_anim_sheet_105: 2757247742819128938
+      fish_anim_sheet_106: -4084472146269892106
+      fish_anim_sheet_107: -8455045674671862485
+      fish_anim_sheet_108: -1927412029739998703
+      fish_anim_sheet_109: -7838489840716453994
+      fish_anim_sheet_11: 9121059501110671531
+      fish_anim_sheet_110: -4671558734331062312
+      fish_anim_sheet_111: -2281487621527108773
+      fish_anim_sheet_112: -2662106012868615782
+      fish_anim_sheet_113: -5768671807392328816
+      fish_anim_sheet_114: 8947785898112299561
+      fish_anim_sheet_115: 520729517721536536
+      fish_anim_sheet_116: -998734934761291879
+      fish_anim_sheet_117: -6902808105753246881
+      fish_anim_sheet_118: -6593061340034259156
+      fish_anim_sheet_119: -6132038383046526497
+      fish_anim_sheet_12: 9219386482626943852
+      fish_anim_sheet_120: 3752152499717559194
+      fish_anim_sheet_121: 8566915914942476186
+      fish_anim_sheet_122: 1919241456491381961
+      fish_anim_sheet_123: 788093541134522848
+      fish_anim_sheet_124: 5614576654207822009
+      fish_anim_sheet_125: -2919415767767527076
+      fish_anim_sheet_126: -9109926755920965065
+      fish_anim_sheet_127: -2501901967557909083
+      fish_anim_sheet_128: 6564671962007820084
+      fish_anim_sheet_129: -5790578211939852455
+      fish_anim_sheet_13: 6638753851840071093
+      fish_anim_sheet_130: -4481419043556166396
+      fish_anim_sheet_131: -4391107081328867167
+      fish_anim_sheet_132: -7186803960117916553
+      fish_anim_sheet_133: 6476325640018921823
+      fish_anim_sheet_134: -5923431520373485285
+      fish_anim_sheet_135: -6595506932819447858
+      fish_anim_sheet_136: 2672180829938835807
+      fish_anim_sheet_137: -8483805386614366403
+      fish_anim_sheet_138: 3951322358693827009
+      fish_anim_sheet_139: 7065534607559969398
+      fish_anim_sheet_14: -6268559509653838998
+      fish_anim_sheet_140: -3732616993031082672
+      fish_anim_sheet_141: 1144029039906767358
+      fish_anim_sheet_142: 1506026316251917956
+      fish_anim_sheet_143: -2722308021424548985
+      fish_anim_sheet_144: 8940617991282460346
+      fish_anim_sheet_145: -7260881909728987304
+      fish_anim_sheet_146: -3192621965242238980
+      fish_anim_sheet_147: -5149314680278302009
+      fish_anim_sheet_148: 5682398673108696893
+      fish_anim_sheet_149: 3916159692203720460
+      fish_anim_sheet_15: 5473559715607252464
+      fish_anim_sheet_150: -6933006715194975864
+      fish_anim_sheet_151: -7126339870272015286
+      fish_anim_sheet_152: 5556328644285174598
+      fish_anim_sheet_153: 3177469314141468847
+      fish_anim_sheet_154: -7762559976865465783
+      fish_anim_sheet_155: 168590728801107397
+      fish_anim_sheet_156: 6655960065369105524
+      fish_anim_sheet_157: 4705537104001748357
+      fish_anim_sheet_158: -1027595436484916592
+      fish_anim_sheet_159: -5846018487312647292
+      fish_anim_sheet_16: -6353611767092850036
+      fish_anim_sheet_160: -6539032374856701570
+      fish_anim_sheet_161: -3307562427790684040
+      fish_anim_sheet_162: -6777503255525718906
+      fish_anim_sheet_163: -927175796485805720
+      fish_anim_sheet_164: 8256286612476974940
+      fish_anim_sheet_165: 7948699486647621421
+      fish_anim_sheet_166: -383541859133092327
+      fish_anim_sheet_167: -8220106460283934094
+      fish_anim_sheet_168: 4474374559426767781
+      fish_anim_sheet_169: -1853139480645115300
+      fish_anim_sheet_17: 5255376001612386898
+      fish_anim_sheet_170: -5671314539243031697
+      fish_anim_sheet_18: 1596897271058385487
+      fish_anim_sheet_19: 6912450025240277491
+      fish_anim_sheet_2: 429498161255885488
+      fish_anim_sheet_20: -3804262247757818750
+      fish_anim_sheet_21: -2493091586823015457
+      fish_anim_sheet_22: -710189936097208380
+      fish_anim_sheet_23: 423972307167245370
+      fish_anim_sheet_24: -6993020413455170244
+      fish_anim_sheet_25: 1383797186180499711
+      fish_anim_sheet_26: 5550698732193936178
+      fish_anim_sheet_27: -3739690800651139209
+      fish_anim_sheet_28: 7149506802959742201
+      fish_anim_sheet_29: 1452019015351428887
+      fish_anim_sheet_3: -3866267395441603334
+      fish_anim_sheet_30: 5920254759165005436
+      fish_anim_sheet_31: 5099795168058862839
+      fish_anim_sheet_32: 3214281800293081163
+      fish_anim_sheet_33: -4271632985735686032
+      fish_anim_sheet_34: 1172070770737850486
+      fish_anim_sheet_35: 4998664769737038156
+      fish_anim_sheet_36: -6228630748358502948
+      fish_anim_sheet_37: -4401608321886546401
+      fish_anim_sheet_38: 2839731611670006493
+      fish_anim_sheet_39: 2245520049553900705
+      fish_anim_sheet_4: -8545179297887811929
+      fish_anim_sheet_40: -6122037332193757885
+      fish_anim_sheet_41: -1600520601992411181
+      fish_anim_sheet_42: 4380894788290216704
+      fish_anim_sheet_43: 7514691919057175852
+      fish_anim_sheet_44: -3121222639412411012
+      fish_anim_sheet_45: 5739820978214119565
+      fish_anim_sheet_46: 3876835371769571431
+      fish_anim_sheet_47: 8820268780010826881
+      fish_anim_sheet_48: 6513326529923260236
+      fish_anim_sheet_49: -1393486926712143998
+      fish_anim_sheet_5: 6352440914319754197
+      fish_anim_sheet_50: 591291596814735702
+      fish_anim_sheet_51: 1025291021914951951
+      fish_anim_sheet_52: 2781554031539300567
+      fish_anim_sheet_53: -8091285332018603667
+      fish_anim_sheet_54: -866902867485074798
+      fish_anim_sheet_55: 6455273324148827037
+      fish_anim_sheet_56: 1624163076581391529
+      fish_anim_sheet_57: 9104627432741191493
+      fish_anim_sheet_58: -2448844800965238832
+      fish_anim_sheet_59: -3462948345564086993
+      fish_anim_sheet_6: -1231935352787842111
+      fish_anim_sheet_60: 6642344746161013769
+      fish_anim_sheet_61: 7441322019445037928
+      fish_anim_sheet_62: 7870906718384137261
+      fish_anim_sheet_63: -5853097787719804928
+      fish_anim_sheet_64: -7838333032882432099
+      fish_anim_sheet_65: 773513705437896810
+      fish_anim_sheet_66: -2848006931564895306
+      fish_anim_sheet_67: 7277446748900960389
+      fish_anim_sheet_68: 7207389958137444242
+      fish_anim_sheet_69: -265428815590813082
+      fish_anim_sheet_7: 4326034462011753295
+      fish_anim_sheet_70: -7747807936859346322
+      fish_anim_sheet_71: -8974763204337252073
+      fish_anim_sheet_72: -5450148215356068752
+      fish_anim_sheet_73: 9122752648446526531
+      fish_anim_sheet_74: -5954614033862487236
+      fish_anim_sheet_75: 9212184024153531614
+      fish_anim_sheet_76: -22603518398313422
+      fish_anim_sheet_77: 4351114891311640488
+      fish_anim_sheet_78: 6223962992160326317
+      fish_anim_sheet_79: 1058928004805679474
+      fish_anim_sheet_8: -3186596139340476750
+      fish_anim_sheet_80: -8614558505028746367
+      fish_anim_sheet_81: -1777135983396427521
+      fish_anim_sheet_82: 1350751959420019457
+      fish_anim_sheet_83: -794335921442945108
+      fish_anim_sheet_84: -4457158653178938609
+      fish_anim_sheet_85: -5316620483959461122
+      fish_anim_sheet_86: 4687959920837190479
+      fish_anim_sheet_87: 7495519551999984096
+      fish_anim_sheet_88: 587808623376222297
+      fish_anim_sheet_89: -2549974287006296167
+      fish_anim_sheet_9: -6822943350744049262
+      fish_anim_sheet_90: -6670497713800121485
+      fish_anim_sheet_91: 2510457964152887
+      fish_anim_sheet_92: 8224306215483431367
+      fish_anim_sheet_93: 8071907406739658237
+      fish_anim_sheet_94: 6578787735117469141
+      fish_anim_sheet_95: -69204005688530893
+      fish_anim_sheet_96: -1318001948324317447
+      fish_anim_sheet_97: 8544765222102125022
+      fish_anim_sheet_98: 1602891572610002724
+      fish_anim_sheet_99: 4686081155501943424
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

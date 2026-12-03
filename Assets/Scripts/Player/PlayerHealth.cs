@@ -847,10 +847,10 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         DamagePopup.Create(transform.position + Vector3.up * 0.6f, damage, isCritical: false, isPlayer: true);
         Debug.Log($"<color=orange>[PLAYER HURT]</color> Bạn bị quái đánh trúng! Mất {damage} HP. Còn lại: {currentHealth}/{maxHealth}");
 
-        // Hiệu ứng nguyên tố của Cõi Thảm Họa (Calamity Realms) khi bị quái / boss đánh trúng
-        if (CorruptedCycleManager.IsCorruptedActive && currentHealth > 0)
+        // Hiệu ứng phản kích từ các Lõi Nguyên Tố khi bị quái / boss đánh trúng
+        if (currentHealth > 0)
         {
-            ApplyCalamityElementalHitEffects(damage);
+            ApplyElementalAugmentHitEffects(damage);
         }
 
         var cam = FindAnyObjectByType<CameraFollow>();
@@ -913,95 +913,46 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     public bool IsFullHealth() => currentHealth >= maxHealth;
 
-    private void ApplyCalamityElementalHitEffects(int incomingDamage)
+    private void ApplyElementalAugmentHitEffects(int incomingDamage)
     {
-        switch (CorruptedCycleManager.CurrentRealm)
+        if (AugmentManager.Instance == null) return;
+
+        if (AugmentManager.Instance.HasAugment(AugmentDatabase.AugmentType.FlameAdaptation))
         {
-            case CalamityRealm.MagmaCalamity:
-                if (AugmentManager.Instance != null && AugmentManager.Instance.HasAugment(AugmentDatabase.AugmentType.FlameAdaptation))
+            // Lõi Thích Nghi Hỏa Ngục: Phản pháo Quả Cầu Dung Nham
+            Collider2D[] foes = Physics2D.OverlapCircleAll(transform.position, 6.5f);
+            foreach (var f in foes)
+            {
+                if (f.CompareTag("Enemy") || f.CompareTag("Boss"))
                 {
-                    // Lõi Thích Nghi Hỏa Ngục: Miễn nhiễm thiêu đốt, phản pháo Quả Cầu Dung Nham
-                    Collider2D[] foes = Physics2D.OverlapCircleAll(transform.position, 6.5f);
-                    foreach (var f in foes)
-                    {
-                        if (f.CompareTag("Enemy") || f.CompareTag("Boss"))
-                        {
-                            var dmg = f.GetComponent<IDamageable>();
-                            dmg?.TakeDamage(140);
-                            DamagePopup.Create(f.transform.position + Vector3.up * 0.5f, 140, DamageType.TrueDamage, isCritical: true);
-                            break;
-                        }
-                    }
-                    SoundManager.EnsureInstance()?.PlaySwordSlash();
+                    var dmg = f.GetComponent<IDamageable>();
+                    dmg?.TakeDamage(140);
+                    DamagePopup.Create(f.transform.position + Vector3.up * 0.5f, 140, DamageType.TrueDamage, isCritical: true);
                     break;
                 }
-                if (UnityEngine.Random.value < 0.35f)
-                {
-                    PlayerBurnDebuff.Apply(gameObject, 3.0f, 0.035f);
-                    GrievousWoundsDebuff.Apply(gameObject, 4.0f, 0.50f, 0.20f, allowPlayer: true);
-                }
-                break;
+            }
+            SoundManager.EnsureInstance()?.PlaySwordSlash();
+        }
 
-            case CalamityRealm.FrostfallBlizzard:
-                if (AugmentManager.Instance != null && AugmentManager.Instance.HasAugment(AugmentDatabase.AugmentType.GlacialSoul))
+        if (AugmentManager.Instance.HasAugment(AugmentDatabase.AugmentType.AcidMembrane))
+        {
+            // Lõi Màng Lọc Kịch Độc: Hồi phục sinh lực và kích nổ bào tử gây sát thương kẻ địch xung quanh
+            Heal(Mathf.RoundToInt(maxHealth * 0.06f));
+            Collider2D[] foes = Physics2D.OverlapCircleAll(transform.position, 4.8f);
+            foreach (var f in foes)
+            {
+                if (f.CompareTag("Enemy") || f.CompareTag("Boss"))
                 {
-                    // Lõi Linh Hồn Băng Giá: Miễn nhiễm khống chế làm chậm từ bão tuyết
-                    break;
+                    f.GetComponent<IDamageable>()?.TakeDamage(80);
+                    DamagePopup.Create(f.transform.position + Vector3.up * 0.4f, 80, DamageType.Magic, isCritical: false);
                 }
-                if (UnityEngine.Random.value < 0.35f)
-                {
-                    var pc = GetComponent<PlayerController>();
-                    if (pc != null)
-                    {
-                        if (UnityEngine.Random.value < 0.35f)
-                        {
-                            pc.ApplyStun(0.5f);
-                        }
-                        else
-                        {
-                            pc.ApplySlow(0.55f, 1.5f);
-                        }
-                    }
-                }
-                break;
+            }
+        }
 
-            case CalamityRealm.AcidDownpour:
-                if (AugmentManager.Instance != null && AugmentManager.Instance.HasAugment(AugmentDatabase.AugmentType.AcidMembrane))
-                {
-                    // Lõi Màng Lọc Kịch Độc: Hồi phục sinh lực và kích nổ bào tử làm choáng quái
-                    Heal(Mathf.RoundToInt(maxHealth * 0.06f));
-                    Collider2D[] foes = Physics2D.OverlapCircleAll(transform.position, 4.8f);
-                    foreach (var f in foes)
-                    {
-                        if (f.CompareTag("Enemy") || f.CompareTag("Boss"))
-                        {
-                            f.GetComponent<IDamageable>()?.TakeDamage(80);
-                            DamagePopup.Create(f.transform.position + Vector3.up * 0.4f, 80, DamageType.Magic, isCritical: false);
-                        }
-                    }
-                    break;
-                }
-                if (UnityEngine.Random.value < 0.30f)
-                {
-                    int extraAcid = Mathf.Max(2, Mathf.RoundToInt(incomingDamage * 0.25f));
-                    currentHealth = Mathf.Max(0, currentHealth - extraAcid);
-                    DamagePopup.CreateText(transform.position + Vector3.up * 1.2f, $"-{extraAcid}", new Color(0.35f, 1f, 0.35f));
-                }
-                break;
-
-            case CalamityRealm.VoidNightmare:
-                if (AugmentManager.Instance != null && AugmentManager.Instance.HasAugment(AugmentDatabase.AugmentType.VoidTranscendence))
-                {
-                    // Lõi Siêu Việt Hư Không: Chuyển 25% sát thương nhận vào thành Hút Máu hồi phục
-                    Heal(Mathf.Max(12, Mathf.RoundToInt(incomingDamage * 0.25f)));
-                    break;
-                }
-                if (UnityEngine.Random.value < 0.25f)
-                {
-                    var energySys = GetComponent<PlayerEnergySystem>() ?? PlayerEnergySystem.Instance;
-                    if (energySys != null) energySys.ConsumeEnergy(12);
-                }
-                break;
+        if (AugmentManager.Instance.HasAugment(AugmentDatabase.AugmentType.VoidTranscendence))
+        {
+            // Lõi Siêu Việt Hư Không: Chuyển 25% sát thương nhận vào thành Hút Máu hồi phục
+            Heal(Mathf.Max(12, Mathf.RoundToInt(incomingDamage * 0.25f)));
         }
     }
 
@@ -1343,12 +1294,28 @@ public class PlayerHealth : MonoBehaviour, IDamageable
             yield break;
         }
 
+        // Chế độ Sinh Tồn Khám Phá: Rớt Túi Đồ tại chỗ chết, reset Cấp về 1 và hồi sinh trong chính thế giới của bạn!
+        if (SurvivalWorldSaveManager.IsSurvivalScene())
+        {
+            SurvivalWorldSaveManager.EnsureInstance().HandleSurvivalPlayerDeath(this);
+            yield break;
+        }
+
         Debug.Log("<color=red>[GAMEOVER]</color> Hoat anh chet hoan tat. Goi GameOverUI.Show()...");
         GameOverUI.Show();
     }
 
     public int GetCurrentHealth() => currentHealth;
     public int GetMaxHealth() => maxHealth;
+
+    /// <summary>
+    /// Hồi sinh ngay trong thế giới Sinh Tồn tại điểm xuất phát (chỉ dùng cho Chế Độ Sinh Tồn).
+    /// </summary>
+    public void RespawnInSurvivalWorld(Vector3 spawnPos)
+    {
+        transform.position = spawnPos;
+        Revive(1.0f);
+    }
 
     public void Revive(float healthPercent = 1.0f)
     {

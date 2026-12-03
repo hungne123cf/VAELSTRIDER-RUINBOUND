@@ -318,25 +318,6 @@ public class Map3WaveSpawner : MonoBehaviour
         isWaveActive = false;
         livingEnemies = 0;
 
-        if (CorruptedCycleManager.IsCorruptedActive && CorruptedCycleManager.CurrentRealm == CalamityRealm.VoidNightmare)
-        {
-            StartCoroutine(WaitForDoppelgangerRoutine());
-        }
-        else
-        {
-            OnAllWavesCleared?.Invoke();
-            WaveSpawner.TriggerAllWavesCleared();
-        }
-    }
-
-    private IEnumerator WaitForDoppelgangerRoutine()
-    {
-        yield return new WaitForSeconds(1.0f);
-        while (ShadowDoppelgangerBoss.ActiveBoss != null && !ShadowDoppelgangerBoss.ActiveBoss.IsDead)
-        {
-            yield return new WaitForSeconds(0.5f);
-        }
-        yield return new WaitForSeconds(1.0f);
         OnAllWavesCleared?.Invoke();
         WaveSpawner.TriggerAllWavesCleared();
     }
@@ -353,7 +334,7 @@ public class Map3WaveSpawner : MonoBehaviour
 #if UNITY_EDITOR
         if (spr == null) spr = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/ART/Bosses/Skeleton King/SkeletonKing_Obstacle_0.png");
 #endif
-        if (spr == null) spr = MagmaCalamityHazardManager.GetSoftCircleSprite();
+        if (spr == null) spr = ProceduralSpriteUtility.GetSoftCircleSprite();
         sr.sprite = spr;
         sr.sortingOrder = 1500;
 

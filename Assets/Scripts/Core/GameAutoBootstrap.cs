@@ -111,10 +111,6 @@ public class GameAutoBootstrap : MonoBehaviour
             PlayerSkyEntranceFX.TriggerEntrance();
             EnsureBreakables();
             MapSpiritSparksManager.EnsureInstance();
-            CorruptedAtmosphereManager.EnsureAtmosphere();
-            MagmaCalamityHazardManager.EnsureManager();
-            AcidDownpourHazardManager.EnsureManager();
-            FrostfallBlizzardHazardManager.EnsureManager();
             MultiPathMapExpansionBuilder.EnsureExpandedMap();
             SurroundingWaterOceanSystem.EnsureWaterSystem();
 
@@ -167,10 +163,6 @@ public class GameAutoBootstrap : MonoBehaviour
             ApplySelectedCharacterToPlayer();
             PlayerSkyEntranceFX.TriggerEntrance();
             EnsureBreakables();
-            CorruptedAtmosphereManager.EnsureAtmosphere();
-            MagmaCalamityHazardManager.EnsureManager();
-            AcidDownpourHazardManager.EnsureManager();
-            FrostfallBlizzardHazardManager.EnsureManager();
             MultiPathMapExpansionBuilder.EnsureExpandedMap();
             SurroundingWaterOceanSystem.EnsureWaterSystem();
 
@@ -183,6 +175,94 @@ public class GameAutoBootstrap : MonoBehaviour
 
             // Map 3 hoan toan do Map3WaveSpawner quan ly (Goblin, Skeleton, Slime, Skeleton King Boss)
             Debug.Log("<color=green>[BOOTSTRAP]</color> Đang ở Map 3 (Forgotten Memories)! Tải toàn diện hệ thống Map 3.");
+            return;
+        }
+
+        if (currentScene.Contains("Map4") || currentScene.Contains("Crimson") || currentScene.Contains("Survival"))
+        {
+            LevelUpChoiceUI.ResetUI();
+
+            // Chế độ Sinh Tồn Khám Phá (Exploration Survival): Không dùng MatchTimerUI, không dùng Augment/Lõi, không dùng Linh Hồn Story!
+            if (MatchTimerUI.Instance != null) MatchTimerUI.Instance.gameObject.SetActive(false);
+            MinimapHUD.EnsureUIExists();
+            FullscreenMapUI.EnsureUIExists();
+            PotionQuickSlotUI.EnsureUIExists();
+            LowHealthVignetteFX.EnsureUIExists();
+            AdaptiveCameraAspect.EnsureCameraAdaptive();
+            EnsureSpecialSkillButton();
+            SettingsUI.EnsureSettingsButtonExists();
+            CharacterStatsUI.EnsureUIExists();
+            PlayerAvatarUI.EnsureUIExists();
+            PlayerEnergyUI.EnsureUIExists();
+            PlayerUpgradeManager.EnsureInstance();
+            CombatJuiceManager.EnsureInstance();
+            PortalConfirmationPopupUI.EnsureUIExists();
+            RemoveAncientShrine();
+            PlayerLevelSystem.EnsureInstance();
+            PlayerExpBarUI.EnsureUIExists();
+            GuardianShieldHUDTracker.EnsureTrackerExists();
+            ApplySelectedCharacterToPlayer();
+            MapSpiritSparksManager.EnsureInstance();
+            TilemapCanopyOcclusionFader.EnsureAttachedToCanopyLayer();
+            TilemapStairStepFX.EnsureAttachedToStairLayer();
+            InteractivePixelWater2D.EnsureInitializedForLake();
+            SurvivalInventorySystem.EnsureInstance();
+            SurvivalDayNightCycle.EnsureInstance();
+            SurvivalResourceHarvester.EnsureInstance();
+            SurvivalFishingSystem.EnsureInstance();
+            SurvivalCraftingSystem.EnsureInstance();
+            SurvivalStructurePlacer.EnsureInstance();
+            SurvivalBossGolem.EnsureSpawned();
+            SurvivalWorldSaveManager.EnsureInstance();
+
+            // Ẩn khung Linh Hồn (AethelShards) chỉ riêng trong Chế Độ Sinh Tồn
+            var allTextsM4 = Object.FindObjectsByType<TMPro.TextMeshProUGUI>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            foreach (var t in allTextsM4)
+            {
+                if (t == null) continue;
+                string n = t.gameObject.name.ToLower();
+                if (n.Contains("shard") || n.Contains("aethel"))
+                {
+                    if (t.transform.parent != null && t.transform.parent.name.ToLower().Contains("shard"))
+                        t.transform.parent.gameObject.SetActive(false);
+                    else
+                        t.gameObject.SetActive(false);
+                }
+            }
+
+            // Tối ưu 60 FPS Android cho bản đồ Sinh Tồn rộng 650x456:
+            // Chuyển toàn bộ Tilemap nền/đá/tường/gốc cây sang 1 Material Sprite-Unlit-Default dùng chung (bỏ pass URP Lit 2D nặng!)
+            Shader unlitTmShader = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
+            if (unlitTmShader != null)
+            {
+                Material sharedSurvivalTileMat = new Material(unlitTmShader);
+                var allTmRenderers = Object.FindObjectsByType<UnityEngine.Tilemaps.TilemapRenderer>(FindObjectsSortMode.None);
+                for (int i = 0; i < allTmRenderers.Length; i++)
+                {
+                    var tr = allTmRenderers[i];
+                    if (tr == null) continue;
+                    // Giữ nguyên Shader vòng tròn xuyên thấu cho lớp Cay
+                    if (tr.gameObject.name.Equals("Cay", System.StringComparison.OrdinalIgnoreCase)) continue;
+                    tr.sharedMaterial = sharedSurvivalTileMat;
+                }
+            }
+
+            // Chống đường kẽ đen sub-pixel giữa các ô Tilemap khi Camera di chuyển trên PC & Android
+            Camera survivalCam = Camera.main ?? Object.FindAnyObjectByType<Camera>();
+            if (survivalCam != null)
+            {
+                survivalCam.allowMSAA = false;
+                survivalCam.backgroundColor = new Color(0.47f, 0.58f, 0.27f, 1f);
+            }
+
+            GameFontManager.EnsureInitialized();
+            var allCanvasesM4 = Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            foreach (var c in allCanvasesM4) if (c != null) GameFontManager.ApplyFontsGlobally(c.gameObject);
+            SoulslikeHUDStyler.ApplySoulslikeThemeToAll();
+            RuinboundVisualLanguage.ApplyToAllCanvases();
+
+            WarmupGameplayAssets();
+            Debug.Log("<color=#34D399>[BOOTSTRAP]</color> Đang ở chế độ SINH TỒN KHÁM PHÁ (Exploration Survival)! Đã khởi tạo đầy đủ HUD, tán cây mờ & mặt hồ tương tác.");
             return;
         }
 
@@ -209,7 +289,7 @@ public class GameAutoBootstrap : MonoBehaviour
                 return;
             }
 
-            if (!CorruptedCycleManager.IsCorruptedActive && PlayerInventory.GetCurrentRunShards() <= 0)
+            if (PlayerInventory.GetCurrentRunShards() <= 0)
             {
                 // Đầu mỗi trận mới thường: xóa sạch số linh hồn tạm tích từ trận cũ
                 PlayerInventory.ResetRunShards();
@@ -280,10 +360,6 @@ public class GameAutoBootstrap : MonoBehaviour
             if (matchMgr != null) matchMgr.InitializeCoopMatch();
             Debug.Log("<color=cyan>[VAELSTRIDER CO-OP]</color> Đã khởi tạo PvPMatchManager và đồng đội Co-op thành công!");
         }
-        CorruptedAtmosphereManager.EnsureAtmosphere();
-        MagmaCalamityHazardManager.EnsureManager();
-        AcidDownpourHazardManager.EnsureManager();
-        FrostfallBlizzardHazardManager.EnsureManager();
         SurroundingWaterOceanSystem.EnsureWaterSystem();
 
         // 11. Áp dụng chuẩn Typography Dreams Unwound cho toàn bộ UI
@@ -1547,6 +1623,10 @@ public class GameLifecycleManager : MonoBehaviour
 
     private void HandleAppPause(bool paused)
     {
+#if UNITY_EDITOR
+        // Trong Unity Editor: không tự bật màn hình Settings khi bấm Pause hoặc chuyển cửa sổ chụp màn hình/debug
+        return;
+#else
         string curScene = SceneManager.GetActiveScene().name;
         bool isGameplay = curScene.Contains("Map") || curScene == "SampleScene";
         if (!isGameplay) return;
@@ -1595,6 +1675,7 @@ public class GameLifecycleManager : MonoBehaviour
                 }
             }
         }
+#endif
     }
 }
 

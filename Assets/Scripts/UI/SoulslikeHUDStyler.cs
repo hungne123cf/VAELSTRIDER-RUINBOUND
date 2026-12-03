@@ -25,6 +25,7 @@ public static class SoulslikeHUDStyler
     private static Sprite _darkFantasyPanelBg;
     private static Sprite _stoneButton;
     private static Sprite _actionButtonRing;
+    private static Sprite _survivalSmoothRing;
     private static Sprite _actionButtonCore;
     private static Sprite _bossBarFrame;
     private static Sprite _gothicDivider;
@@ -40,7 +41,25 @@ public static class SoulslikeHUDStyler
     public static Sprite GetRunicPlaqueSprite() => LoadSprite(ref _runicPlaque, "Runic_Plaque_Bg.png");
     public static Sprite GetDarkFantasyPanelBg() => LoadSprite(ref _darkFantasyPanelBg, "Dark_Fantasy_Panel_Bg.png");
     public static Sprite GetStoneButtonSprite() => LoadSprite(ref _stoneButton, "Soulslike_Button_Stone.png");
-    public static Sprite GetActionButtonRingSprite() => LoadSprite(ref _actionButtonRing, "Action_Button_Runic_Ring.png");
+    public static Sprite GetActionButtonRingSprite()
+    {
+        // Chế Độ Sinh Tồn dùng viền đồng-vàng trơn liền mạch (không có 4 nét đứt) cho toàn bộ nút tròn trên map!
+        if (SurvivalWorldSaveManager.IsSurvivalScene())
+        {
+            if (_survivalSmoothRing == null)
+            {
+                Texture2D tex = Resources.Load<Texture2D>("Survival/btn_ring_smooth");
+                if (tex != null)
+                {
+                    tex.filterMode = FilterMode.Point;
+                    tex.wrapMode = TextureWrapMode.Clamp;
+                    _survivalSmoothRing = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
+                }
+            }
+            if (_survivalSmoothRing != null) return _survivalSmoothRing;
+        }
+        return LoadSprite(ref _actionButtonRing, "Action_Button_Runic_Ring.png");
+    }
     public static Sprite GetActionButtonCoreSprite() => LoadSprite(ref _actionButtonCore, "Action_Button_Obsidian_Core.png");
     public static Sprite GetBossBarFrameSprite() => LoadSprite(ref _bossBarFrame, "Boss_Bar_Frame.png");
     public static Sprite GetGothicDividerSprite() => LoadSprite(ref _gothicDivider, "Gothic_Filigree_Divider.png");

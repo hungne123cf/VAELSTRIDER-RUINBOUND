@@ -411,7 +411,6 @@ public class GameOverUI : MonoBehaviour
         }
         AccountDatabase.SaveActiveSessionToDatabase();
 
-        CorruptedCycleManager.ResetToNormalCycle();
         PlayerInventory.ResetRunShards();
         PlayerLevelSystem.Instance?.ResetForNewBattle();
         AugmentManager.Instance?.ResetForNewBattle();
@@ -446,7 +445,6 @@ public class GameOverUI : MonoBehaviour
         }
         AccountDatabase.SaveActiveSessionToDatabase();
 
-        CorruptedCycleManager.ResetToNormalCycle();
         PlayerInventory.ResetRunShards();
         PlayerLevelSystem.Instance?.ResetForNewBattle();
         AugmentManager.Instance?.ResetForNewBattle();

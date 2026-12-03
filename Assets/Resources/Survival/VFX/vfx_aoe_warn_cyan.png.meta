@@ -1,0 +1,3458 @@
+fileFormatVersion: 2
+guid: 78b0e7a230d291144aad781a27589cdf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 219365641380734885
+    second: vfx_aoe_warn_cyan_0
+  - first:
+      213: 5353006231513614998
+    second: vfx_aoe_warn_cyan_1
+  - first:
+      213: 2363030115763323429
+    second: vfx_aoe_warn_cyan_2
+  - first:
+      213: 6695342521690060492
+    second: vfx_aoe_warn_cyan_3
+  - first:
+      213: 7404497948413926983
+    second: vfx_aoe_warn_cyan_4
+  - first:
+      213: -4250361237197487643
+    second: vfx_aoe_warn_cyan_5
+  - first:
+      213: -8426721212646909688
+    second: vfx_aoe_warn_cyan_6
+  - first:
+      213: 1122132293623381949
+    second: vfx_aoe_warn_cyan_7
+  - first:
+      213: 9194660530976940256
+    second: vfx_aoe_warn_cyan_8
+  - first:
+      213: -7940779587073720891
+    second: vfx_aoe_warn_cyan_9
+  - first:
+      213: 64264074402069974
+    second: vfx_aoe_warn_cyan_10
+  - first:
+      213: 6009230130888250329
+    second: vfx_aoe_warn_cyan_11
+  - first:
+      213: 7956880341476247911
+    second: vfx_aoe_warn_cyan_12
+  - first:
+      213: 7612622203889092552
+    second: vfx_aoe_warn_cyan_13
+  - first:
+      213: 2012407229954987018
+    second: vfx_aoe_warn_cyan_14
+  - first:
+      213: -6274058696657487060
+    second: vfx_aoe_warn_cyan_15
+  - first:
+      213: -5035901492601892873
+    second: vfx_aoe_warn_cyan_16
+  - first:
+      213: -2048524483552329261
+    second: vfx_aoe_warn_cyan_17
+  - first:
+      213: -5939984065481179365
+    second: vfx_aoe_warn_cyan_18
+  - first:
+      213: -5815790032939242479
+    second: vfx_aoe_warn_cyan_19
+  - first:
+      213: 5096381665707158069
+    second: vfx_aoe_warn_cyan_20
+  - first:
+      213: -772131434526500807
+    second: vfx_aoe_warn_cyan_21
+  - first:
+      213: 4657664263185500746
+    second: vfx_aoe_warn_cyan_22
+  - first:
+      213: -4539205966938781426
+    second: vfx_aoe_warn_cyan_23
+  - first:
+      213: 5089227868782627618
+    second: vfx_aoe_warn_cyan_24
+  - first:
+      213: 6783458216418647807
+    second: vfx_aoe_warn_cyan_25
+  - first:
+      213: -1015332208714470281
+    second: vfx_aoe_warn_cyan_26
+  - first:
+      213: -4278318262534381577
+    second: vfx_aoe_warn_cyan_27
+  - first:
+      213: 1180322896178173655
+    second: vfx_aoe_warn_cyan_28
+  - first:
+      213: 5727443056985532583
+    second: vfx_aoe_warn_cyan_29
+  - first:
+      213: 7603553495066863424
+    second: vfx_aoe_warn_cyan_30
+  - first:
+      213: -3506658328350222460
+    second: vfx_aoe_warn_cyan_31
+  - first:
+      213: -7491509106728320488
+    second: vfx_aoe_warn_cyan_32
+  - first:
+      213: 4425584354952583573
+    second: vfx_aoe_warn_cyan_33
+  - first:
+      213: 937584767770665059
+    second: vfx_aoe_warn_cyan_34
+  - first:
+      213: 8845482544030861217
+    second: vfx_aoe_warn_cyan_35
+  - first:
+      213: -1382976089071115429
+    second: vfx_aoe_warn_cyan_36
+  - first:
+      213: -7653108915991053745
+    second: vfx_aoe_warn_cyan_37
+  - first:
+      213: 4571805663303255877
+    second: vfx_aoe_warn_cyan_38
+  - first:
+      213: 4483143817501842634
+    second: vfx_aoe_warn_cyan_39
+  - first:
+      213: 5494714667451227175
+    second: vfx_aoe_warn_cyan_40
+  - first:
+      213: -7783493175202347835
+    second: vfx_aoe_warn_cyan_41
+  - first:
+      213: 6196566625656726442
+    second: vfx_aoe_warn_cyan_42
+  - first:
+      213: 1548642420751152320
+    second: vfx_aoe_warn_cyan_43
+  - first:
+      213: 1978781448256411991
+    second: vfx_aoe_warn_cyan_44
+  - first:
+      213: -4810564955756328804
+    second: vfx_aoe_warn_cyan_45
+  - first:
+      213: -2995713668442974805
+    second: vfx_aoe_warn_cyan_46
+  - first:
+      213: -597787090774933505
+    second: vfx_aoe_warn_cyan_47
+  - first:
+      213: -1423913552885504854
+    second: vfx_aoe_warn_cyan_48
+  - first:
+      213: 912980069363360846
+    second: vfx_aoe_warn_cyan_49
+  - first:
+      213: 4443353282120905595
+    second: vfx_aoe_warn_cyan_50
+  - first:
+      213: -8485544382201568174
+    second: vfx_aoe_warn_cyan_51
+  - first:
+      213: -3814770763412962454
+    second: vfx_aoe_warn_cyan_52
+  - first:
+      213: 5118636927878074781
+    second: vfx_aoe_warn_cyan_53
+  - first:
+      213: -7317926031087102575
+    second: vfx_aoe_warn_cyan_54
+  - first:
+      213: -8508025786460014200
+    second: vfx_aoe_warn_cyan_55
+  - first:
+      213: -2327151258970613521
+    second: vfx_aoe_warn_cyan_56
+  - first:
+      213: -9087125154981634597
+    second: vfx_aoe_warn_cyan_57
+  - first:
+      213: -450933960086386089
+    second: vfx_aoe_warn_cyan_58
+  - first:
+      213: 5297441779714334439
+    second: vfx_aoe_warn_cyan_59
+  - first:
+      213: 9161638830644922618
+    second: vfx_aoe_warn_cyan_60
+  - first:
+      213: -522647970647808849
+    second: vfx_aoe_warn_cyan_61
+  - first:
+      213: 2308056383552193924
+    second: vfx_aoe_warn_cyan_62
+  - first:
+      213: 7775437425254915270
+    second: vfx_aoe_warn_cyan_63
+  - first:
+      213: -1384275599270669641
+    second: vfx_aoe_warn_cyan_64
+  - first:
+      213: -5860916662090535166
+    second: vfx_aoe_warn_cyan_65
+  - first:
+      213: -1301315305679282196
+    second: vfx_aoe_warn_cyan_66
+  - first:
+      213: -855685861093539336
+    second: vfx_aoe_warn_cyan_67
+  - first:
+      213: 8197243077823414181
+    second: vfx_aoe_warn_cyan_68
+  - first:
+      213: 7798208158736660086
+    second: vfx_aoe_warn_cyan_69
+  - first:
+      213: -2812743152864950580
+    second: vfx_aoe_warn_cyan_70
+  - first:
+      213: -3726189678310537567
+    second: vfx_aoe_warn_cyan_71
+  - first:
+      213: 4176270970376853845
+    second: vfx_aoe_warn_cyan_72
+  - first:
+      213: -3171610914557997757
+    second: vfx_aoe_warn_cyan_73
+  - first:
+      213: 1578711753472321296
+    second: vfx_aoe_warn_cyan_74
+  - first:
+      213: 3702048744354997341
+    second: vfx_aoe_warn_cyan_75
+  - first:
+      213: -7721827618610745572
+    second: vfx_aoe_warn_cyan_76
+  - first:
+      213: 7866166195950693818
+    second: vfx_aoe_warn_cyan_77
+  - first:
+      213: -8786459354220325100
+    second: vfx_aoe_warn_cyan_78
+  - first:
+      213: -1369357752039495822
+    second: vfx_aoe_warn_cyan_79
+  - first:
+      213: -8172950453183592347
+    second: vfx_aoe_warn_cyan_80
+  - first:
+      213: 388744512720614774
+    second: vfx_aoe_warn_cyan_81
+  - first:
+      213: -7197091822627223803
+    second: vfx_aoe_warn_cyan_82
+  - first:
+      213: -2067352795476754128
+    second: vfx_aoe_warn_cyan_83
+  - first:
+      213: -1558943211430181983
+    second: vfx_aoe_warn_cyan_84
+  - first:
+      213: 3856972700980195358
+    second: vfx_aoe_warn_cyan_85
+  - first:
+      213: -2343693170268291723
+    second: vfx_aoe_warn_cyan_86
+  - first:
+      213: -8012550966148836547
+    second: vfx_aoe_warn_cyan_87
+  - first:
+      213: 334785449393608485
+    second: vfx_aoe_warn_cyan_88
+  - first:
+      213: 5368093338263944209
+    second: vfx_aoe_warn_cyan_89
+  - first:
+      213: 7898129045061138101
+    second: vfx_aoe_warn_cyan_90
+  - first:
+      213: 609976044551518784
+    second: vfx_aoe_warn_cyan_91
+  - first:
+      213: 4903908890155264759
+    second: vfx_aoe_warn_cyan_92
+  - first:
+      213: -6100141837935735926
+    second: vfx_aoe_warn_cyan_93
+  - first:
+      213: -2160961326049041669
+    second: vfx_aoe_warn_cyan_94
+  - first:
+      213: 3573874397097909090
+    second: vfx_aoe_warn_cyan_95
+  - first:
+      213: 8446360843036350944
+    second: vfx_aoe_warn_cyan_96
+  - first:
+      213: 6094919438431109069
+    second: vfx_aoe_warn_cyan_97
+  - first:
+      213: -4367749816996164913
+    second: vfx_aoe_warn_cyan_98
+  - first:
+      213: 3561421423640249476
+    second: vfx_aoe_warn_cyan_99
+  - first:
+      213: -1950986564071835054
+    second: vfx_aoe_warn_cyan_100
+  - first:
+      213: 7308843354483838358
+    second: vfx_aoe_warn_cyan_101
+  - first:
+      213: 2195471495216121397
+    second: vfx_aoe_warn_cyan_102
+  - first:
+      213: 195242544200490696
+    second: vfx_aoe_warn_cyan_103
+  - first:
+      213: 8373003401465097294
+    second: vfx_aoe_warn_cyan_104
+  - first:
+      213: 5784888501796037932
+    second: vfx_aoe_warn_cyan_105
+  - first:
+      213: 4998142974897885979
+    second: vfx_aoe_warn_cyan_106
+  - first:
+      213: 8041040092755138226
+    second: vfx_aoe_warn_cyan_107
+  - first:
+      213: -2379019446631939466
+    second: vfx_aoe_warn_cyan_108
+  - first:
+      213: -3466091999584082845
+    second: vfx_aoe_warn_cyan_109
+  - first:
+      213: 5295516615435935409
+    second: vfx_aoe_warn_cyan_110
+  - first:
+      213: -4826496953265466903
+    second: vfx_aoe_warn_cyan_111
+  - first:
+      213: 8279548914267836858
+    second: vfx_aoe_warn_cyan_112
+  - first:
+      213: 2568772744973435100
+    second: vfx_aoe_warn_cyan_113
+  - first:
+      213: -5775328159977557200
+    second: vfx_aoe_warn_cyan_114
+  - first:
+      213: 3868616313583126520
+    second: vfx_aoe_warn_cyan_115
+  - first:
+      213: 5124882328942331512
+    second: vfx_aoe_warn_cyan_116
+  - first:
+      213: -6801934571611174936
+    second: vfx_aoe_warn_cyan_117
+  - first:
+      213: 7615450104793965670
+    second: vfx_aoe_warn_cyan_118
+  - first:
+      213: -2639584175040840297
+    second: vfx_aoe_warn_cyan_119
+  - first:
+      213: 2419934205581164790
+    second: vfx_aoe_warn_cyan_120
+  - first:
+      213: -288517706492250777
+    second: vfx_aoe_warn_cyan_121
+  - first:
+      213: 2946711665878706327
+    second: vfx_aoe_warn_cyan_122
+  - first:
+      213: -5685158548020400524
+    second: vfx_aoe_warn_cyan_123
+  - first:
+      213: -6328368637999116469
+    second: vfx_aoe_warn_cyan_124
+  - first:
+      213: -8503422197921933432
+    second: vfx_aoe_warn_cyan_125
+  - first:
+      213: 7970519023229741287
+    second: vfx_aoe_warn_cyan_126
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_0
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 41
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a7ac6a73e75b0300800000000000000
+      internalID: 219365641380734885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_1
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 49
+        width: 33
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69a42dd5ec2b94a40800000000000000
+      internalID: 5353006231513614998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_2
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 45
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5228f93de5b2bc020800000000000000
+      internalID: 2363030115763323429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_3
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 42
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc677eecc82aaec50800000000000000
+      internalID: 6695342521690060492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_4
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 48
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74e125347af02c660800000000000000
+      internalID: 7404497948413926983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_5
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 49
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e101c169fea305c0800000000000000
+      internalID: -4250361237197487643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_6
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 42
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8099eea24b54e0b80800000000000000
+      internalID: -8426721212646909688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_7
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 42
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbf7a60306d929f00800000000000000
+      internalID: 1122132293623381949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_8
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 48
+        width: 34
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e06f2b990ff99f70800000000000000
+      internalID: 9194660530976940256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_9
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 42
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cd3cc0a90facc190800000000000000
+      internalID: -7940779587073720891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_10
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 43
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ddfd8ec5df44e000800000000000000
+      internalID: 64264074402069974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_11
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 48
+        width: 34
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d31b2d37f2156350800000000000000
+      internalID: 6009230130888250329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_12
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 41
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7690bf163848c6e60800000000000000
+      internalID: 7956880341476247911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_13
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 43
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c78f00af8775a960800000000000000
+      internalID: 7612622203889092552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_14
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 47
+        width: 33
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0415e4a6b18deb10800000000000000
+      internalID: 2012407229954987018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_15
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 40
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2bb7c55bd01ee8a0800000000000000
+      internalID: -6274058696657487060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_16
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 44
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ffca991642ec1ab0800000000000000
+      internalID: -5035901492601892873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_17
+      rect:
+        serializedVersion: 2
+        x: 501
+        y: 6
+        width: 54
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d14c24f5dd2293e0800000000000000
+      internalID: -2048524483552329261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_18
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 47
+        width: 34
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1f738db6ffe09da0800000000000000
+      internalID: -5939984065481179365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_19
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 39
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11c266647c92a4fa0800000000000000
+      internalID: -5815790032939242479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_20
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 6
+        width: 60
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53ae9488f1cf9b640800000000000000
+      internalID: 5096381665707158069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_21
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 6
+        width: 84
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 938922d1d86d845f0800000000000000
+      internalID: -772131434526500807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_22
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 6
+        width: 84
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4a043258f853a040800000000000000
+      internalID: 4657664263185500746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_23
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 6
+        width: 84
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e09c74a09308101c0800000000000000
+      internalID: -4539205966938781426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_24
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 6
+        width: 84
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22b8ec368c190a640800000000000000
+      internalID: 5089227868782627618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_25
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 5
+        width: 84
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffe965abe4fa32e50800000000000000
+      internalID: 6783458216418647807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_26
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 6
+        width: 84
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77caf825cb0d8e1f0800000000000000
+      internalID: -1015332208714470281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_27
+      rect:
+        serializedVersion: 2
+        x: 1263
+        y: 40
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ff529d253c50a4c0800000000000000
+      internalID: -4278318262534381577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_28
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 48
+        width: 15
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d6d5f2ab69516010800000000000000
+      internalID: 1180322896178173655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_29
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 15
+        width: 32
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a866e27d17fb7f40800000000000000
+      internalID: 5727443056985532583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_30
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 49
+        width: 19
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 047e3205e9f358960800000000000000
+      internalID: 7603553495066863424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_31
+      rect:
+        serializedVersion: 2
+        x: 1313
+        y: 43
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 487150654d8d55fc0800000000000000
+      internalID: -3506658328350222460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_32
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 42
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 812caddb820d80890800000000000000
+      internalID: -7491509106728320488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_33
+      rect:
+        serializedVersion: 2
+        x: 1374
+        y: 49
+        width: 33
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5999978e585da6d30800000000000000
+      internalID: 4425584354952583573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_34
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 14
+        width: 32
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 360a9c5f068f20d00800000000000000
+      internalID: 937584767770665059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_35
+      rect:
+        serializedVersion: 2
+        x: 1410
+        y: 38
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a7c0e7228771ca70800000000000000
+      internalID: 8845482544030861217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_36
+      rect:
+        serializedVersion: 2
+        x: 1458
+        y: 2
+        width: 47
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b53ae06039eaecce0800000000000000
+      internalID: -1382976089071115429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_37
+      rect:
+        serializedVersion: 2
+        x: 1509
+        y: 40
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4a7af22df1bac590800000000000000
+      internalID: -7653108915991053745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_38
+      rect:
+        serializedVersion: 2
+        x: 1519
+        y: 9
+        width: 203
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5474f4f3701527f30800000000000000
+      internalID: 4571805663303255877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_39
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 35
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acc9f2f9c83573e30800000000000000
+      internalID: 4483143817501842634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_40
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 32
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72c1f87b0e5214c40800000000000000
+      internalID: 5494714667451227175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_41
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 33
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c40364223a7bf390800000000000000
+      internalID: -7783493175202347835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_42
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 33
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa36f45e380aef550800000000000000
+      internalID: 6196566625656726442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_43
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 16
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c439fc9312ed7510800000000000000
+      internalID: 1548642420751152320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_44
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 28
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 759d47f3e3b067b10800000000000000
+      internalID: 1978781448256411991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_45
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 33
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c98833309a07d3db0800000000000000
+      internalID: -4810564955756328804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_46
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 16
+        width: 40
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba59caf5a461d66d0800000000000000
+      internalID: -2995713668442974805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_47
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 28
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fffbb03eecb34b7f0800000000000000
+      internalID: -597787090774933505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_48
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 34
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa42569fa2e3d3ce0800000000000000
+      internalID: -1423913552885504854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_49
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 16
+        width: 48
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e442a61398e8bac00800000000000000
+      internalID: 912980069363360846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_50
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 35
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b73f168a446f9ad30800000000000000
+      internalID: 4443353282120905595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_51
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 36
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 254601db75a4d3a80800000000000000
+      internalID: -8485544382201568174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_52
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 38
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a638933c3363f0bc0800000000000000
+      internalID: -3814770763412962454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_53
+      rect:
+        serializedVersion: 2
+        x: 1258
+        y: 31
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d919e5c8a2d090740800000000000000
+      internalID: 5118636927878074781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_54
+      rect:
+        serializedVersion: 2
+        x: 1315
+        y: 36
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1951878fb01817a90800000000000000
+      internalID: -7317926031087102575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_55
+      rect:
+        serializedVersion: 2
+        x: 1325
+        y: 33
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 889ff2aef9b6de980800000000000000
+      internalID: -8508025786460014200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_56
+      rect:
+        serializedVersion: 2
+        x: 1353
+        y: 31
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe8147e724c44bfd0800000000000000
+      internalID: -2327151258970613521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_57
+      rect:
+        serializedVersion: 2
+        x: 1367
+        y: 41
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdd9dc331db04e180800000000000000
+      internalID: -9087125154981634597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_58
+      rect:
+        serializedVersion: 2
+        x: 1422
+        y: 34
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75a04e3d3f5fdb9f0800000000000000
+      internalID: -450933960086386089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_59
+      rect:
+        serializedVersion: 2
+        x: 1449
+        y: 29
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ee9f2a4b3b448940800000000000000
+      internalID: 5297441779714334439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_60
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 28
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af8040dd9fda42f70800000000000000
+      internalID: 9161638830644922618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_61
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 31
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa465f6907e2fb8f0800000000000000
+      internalID: -522647970647808849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_62
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 28
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 485833f5d0dd70020800000000000000
+      internalID: 2308056383552193924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_63
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 24
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ccd8996427e7eb60800000000000000
+      internalID: 7775437425254915270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_64
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 28
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b21b3a3da01acce0800000000000000
+      internalID: -1384275599270669641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_65
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 28
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20fece92957d9aea0800000000000000
+      internalID: -5860916662090535166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_66
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 21
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cef1538cf9cc0fde0800000000000000
+      internalID: -1301315305679282196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_67
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 27
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f102323e3eff14f0800000000000000
+      internalID: -855685861093539336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_68
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 22
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5afb13ff52572c170800000000000000
+      internalID: 8197243077823414181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_69
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 28
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6763d02f00dc83c60800000000000000
+      internalID: 7798208158736660086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_70
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 22
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc68219410127f8d0800000000000000
+      internalID: -2812743152864950580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_71
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 21
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a6c292da3ae94cc0800000000000000
+      internalID: -3726189678310537567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_72
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 23
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 559961b125815f930800000000000000
+      internalID: 4176270970376853845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_73
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 20
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34dc4085dac2cf3d0800000000000000
+      internalID: -3171610914557997757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_74
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 24
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 017a374b9f5b8e510800000000000000
+      internalID: 1578711753472321296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_75
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 28
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d54e57cf7b1506330800000000000000
+      internalID: 3702048744354997341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_76
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 24
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1fe7ef51be86d490800000000000000
+      internalID: -7721827618610745572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_77
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 28
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abda3dd7a7c3a2d60800000000000000
+      internalID: 7866166195950693818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_78
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 25
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4171a4e15c9301680800000000000000
+      internalID: -8786459354220325100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_79
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 28
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 277224331601ffce0800000000000000
+      internalID: -1369357752039495822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_80
+      rect:
+        serializedVersion: 2
+        x: 1252
+        y: 28
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 568cf1f6dd8d39e80800000000000000
+      internalID: -8172950453183592347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_81
+      rect:
+        serializedVersion: 2
+        x: 1258
+        y: 21
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 675381d1319156500800000000000000
+      internalID: 388744512720614774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_82
+      rect:
+        serializedVersion: 2
+        x: 1319
+        y: 22
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5078f608e1bce1c90800000000000000
+      internalID: -7197091822627223803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_83
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 28
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0318238f5994f43e0800000000000000
+      internalID: -2067352795476754128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_84
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 28
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a382b9a8658d5ae0800000000000000
+      internalID: -1558943211430181983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_85
+      rect:
+        serializedVersion: 2
+        x: 1353
+        y: 21
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e10bd468c38b68530800000000000000
+      internalID: 3856972700980195358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_86
+      rect:
+        serializedVersion: 2
+        x: 1419
+        y: 23
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57d36a3aa77897fd0800000000000000
+      internalID: -2343693170268291723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_87
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 28
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d335cfd3953bdc090800000000000000
+      internalID: -8012550966148836547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_88
+      rect:
+        serializedVersion: 2
+        x: 1439
+        y: 28
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 527531ba79565a400800000000000000
+      internalID: 334785449393608485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_89
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 20
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11cfc54237c4f7a40800000000000000
+      internalID: 5368093338263944209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_90
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 14
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b67019358acb9d60800000000000000
+      internalID: 7898129045061138101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_91
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 13
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04abdf01bf1177800800000000000000
+      internalID: 609976044551518784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_92
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 13
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7faa590572f2e0440800000000000000
+      internalID: 4903908890155264759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_93
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 14
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8b875e7151f75ba0800000000000000
+      internalID: -6100141837935735926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_94
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 13
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf26d7b8f19b202e0800000000000000
+      internalID: -2160961326049041669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_95
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 14
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26b52e634d3f89130800000000000000
+      internalID: 3573874397097909090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_96
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 12
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e953fd9f60873570800000000000000
+      internalID: 8446360843036350944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_97
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 15
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcf3f4edfe0859450800000000000000
+      internalID: 6094919438431109069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_98
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 20
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fca8a2acea2a263c0800000000000000
+      internalID: -4367749816996164913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_99
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 15
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4840b836ae5bc6130800000000000000
+      internalID: 3561421423640249476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_100
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 19
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25a30f68e04bce4e0800000000000000
+      internalID: -1950986564071835054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_101
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 16
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69dcbf69e4a3e6560800000000000000
+      internalID: 7308843354483838358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_102
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 18
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5364ada51b1e77e10800000000000000
+      internalID: 2195471495216121397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_103
+      rect:
+        serializedVersion: 2
+        x: 1265
+        y: 12
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ce1d1c3f04a5b200800000000000000
+      internalID: 195242544200490696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_104
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 22
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4ce6774b32e23470800000000000000
+      internalID: 8373003401465097294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_105
+      rect:
+        serializedVersion: 2
+        x: 1311
+        y: 13
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c256bc6517d084050800000000000000
+      internalID: 5784888501796037932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_106
+      rect:
+        serializedVersion: 2
+        x: 1411
+        y: 13
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b13176bed88fc5540800000000000000
+      internalID: 4998142974897885979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_107
+      rect:
+        serializedVersion: 2
+        x: 1449
+        y: 22
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b618517c53879f60800000000000000
+      internalID: 8041040092755138226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_108
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 13
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 672c1c9fa660cfed0800000000000000
+      internalID: -2379019446631939466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_109
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 11
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 364a7f5c0b7f5efc0800000000000000
+      internalID: -3466091999584082845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_110
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 3
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bedc3d0e447d7940800000000000000
+      internalID: 5295516615435935409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_111
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 9
+        width: 14
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e15b17c796d40db0800000000000000
+      internalID: -4826496953265466903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_112
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 6
+        width: 35
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab1d76fdeddd6e270800000000000000
+      internalID: 8279548914267836858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_113
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 10
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd0c8dc933d16a320800000000000000
+      internalID: 2568772744973435100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_114
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 6
+        width: 19
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0333a3333a9e9dfa0800000000000000
+      internalID: -5775328159977557200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_115
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 10
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f747675a0610b530800000000000000
+      internalID: 3868616313583126520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_116
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 6
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 876c84c435d3f1740800000000000000
+      internalID: 5124882328942331512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_117
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 10
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e7caa99b8caa91a0800000000000000
+      internalID: -6801934571611174936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_118
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 6
+        width: 32
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 664a4fc95838fa960800000000000000
+      internalID: 7615450104793965670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_119
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 10
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79db2fb8d205e5bd0800000000000000
+      internalID: -2639584175040840297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_120
+      rect:
+        serializedVersion: 2
+        x: 541
+        y: 12
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f08b7fa655559120800000000000000
+      internalID: 2419934205581164790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_121
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 5
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7657e11bcaafefbf0800000000000000
+      internalID: -288517706492250777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_122
+      rect:
+        serializedVersion: 2
+        x: 1298
+        y: 9
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7982334d5a2d4e820800000000000000
+      internalID: 2946711665878706327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_123
+      rect:
+        serializedVersion: 2
+        x: 1362
+        y: 13
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47ee77dfb624a11b0800000000000000
+      internalID: -5685158548020400524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_124
+      rect:
+        serializedVersion: 2
+        x: 1377
+        y: 3
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4f075cb04e1d28a0800000000000000
+      internalID: -6328368637999116469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_125
+      rect:
+        serializedVersion: 2
+        x: 1395
+        y: 9
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88711b56096cdf980800000000000000
+      internalID: -8503422197921933432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_aoe_warn_cyan_126
+      rect:
+        serializedVersion: 2
+        x: 1459
+        y: 13
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e82a1f62d8fc9e60800000000000000
+      internalID: 7970519023229741287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      vfx_aoe_warn_cyan_0: 219365641380734885
+      vfx_aoe_warn_cyan_1: 5353006231513614998
+      vfx_aoe_warn_cyan_10: 64264074402069974
+      vfx_aoe_warn_cyan_100: -1950986564071835054
+      vfx_aoe_warn_cyan_101: 7308843354483838358
+      vfx_aoe_warn_cyan_102: 2195471495216121397
+      vfx_aoe_warn_cyan_103: 195242544200490696
+      vfx_aoe_warn_cyan_104: 8373003401465097294
+      vfx_aoe_warn_cyan_105: 5784888501796037932
+      vfx_aoe_warn_cyan_106: 4998142974897885979
+      vfx_aoe_warn_cyan_107: 8041040092755138226
+      vfx_aoe_warn_cyan_108: -2379019446631939466
+      vfx_aoe_warn_cyan_109: -3466091999584082845
+      vfx_aoe_warn_cyan_11: 6009230130888250329
+      vfx_aoe_warn_cyan_110: 5295516615435935409
+      vfx_aoe_warn_cyan_111: -4826496953265466903
+      vfx_aoe_warn_cyan_112: 8279548914267836858
+      vfx_aoe_warn_cyan_113: 2568772744973435100
+      vfx_aoe_warn_cyan_114: -5775328159977557200
+      vfx_aoe_warn_cyan_115: 3868616313583126520
+      vfx_aoe_warn_cyan_116: 5124882328942331512
+      vfx_aoe_warn_cyan_117: -6801934571611174936
+      vfx_aoe_warn_cyan_118: 7615450104793965670
+      vfx_aoe_warn_cyan_119: -2639584175040840297
+      vfx_aoe_warn_cyan_12: 7956880341476247911
+      vfx_aoe_warn_cyan_120: 2419934205581164790
+      vfx_aoe_warn_cyan_121: -288517706492250777
+      vfx_aoe_warn_cyan_122: 2946711665878706327
+      vfx_aoe_warn_cyan_123: -5685158548020400524
+      vfx_aoe_warn_cyan_124: -6328368637999116469
+      vfx_aoe_warn_cyan_125: -8503422197921933432
+      vfx_aoe_warn_cyan_126: 7970519023229741287
+      vfx_aoe_warn_cyan_13: 7612622203889092552
+      vfx_aoe_warn_cyan_14: 2012407229954987018
+      vfx_aoe_warn_cyan_15: -6274058696657487060
+      vfx_aoe_warn_cyan_16: -5035901492601892873
+      vfx_aoe_warn_cyan_17: -2048524483552329261
+      vfx_aoe_warn_cyan_18: -5939984065481179365
+      vfx_aoe_warn_cyan_19: -5815790032939242479
+      vfx_aoe_warn_cyan_2: 2363030115763323429
+      vfx_aoe_warn_cyan_20: 5096381665707158069
+      vfx_aoe_warn_cyan_21: -772131434526500807
+      vfx_aoe_warn_cyan_22: 4657664263185500746
+      vfx_aoe_warn_cyan_23: -4539205966938781426
+      vfx_aoe_warn_cyan_24: 5089227868782627618
+      vfx_aoe_warn_cyan_25: 6783458216418647807
+      vfx_aoe_warn_cyan_26: -1015332208714470281
+      vfx_aoe_warn_cyan_27: -4278318262534381577
+      vfx_aoe_warn_cyan_28: 1180322896178173655
+      vfx_aoe_warn_cyan_29: 5727443056985532583
+      vfx_aoe_warn_cyan_3: 6695342521690060492
+      vfx_aoe_warn_cyan_30: 7603553495066863424
+      vfx_aoe_warn_cyan_31: -3506658328350222460
+      vfx_aoe_warn_cyan_32: -7491509106728320488
+      vfx_aoe_warn_cyan_33: 4425584354952583573
+      vfx_aoe_warn_cyan_34: 937584767770665059
+      vfx_aoe_warn_cyan_35: 8845482544030861217
+      vfx_aoe_warn_cyan_36: -1382976089071115429
+      vfx_aoe_warn_cyan_37: -7653108915991053745
+      vfx_aoe_warn_cyan_38: 4571805663303255877
+      vfx_aoe_warn_cyan_39: 4483143817501842634
+      vfx_aoe_warn_cyan_4: 7404497948413926983
+      vfx_aoe_warn_cyan_40: 5494714667451227175
+      vfx_aoe_warn_cyan_41: -7783493175202347835
+      vfx_aoe_warn_cyan_42: 6196566625656726442
+      vfx_aoe_warn_cyan_43: 1548642420751152320
+      vfx_aoe_warn_cyan_44: 1978781448256411991
+      vfx_aoe_warn_cyan_45: -4810564955756328804
+      vfx_aoe_warn_cyan_46: -2995713668442974805
+      vfx_aoe_warn_cyan_47: -597787090774933505
+      vfx_aoe_warn_cyan_48: -1423913552885504854
+      vfx_aoe_warn_cyan_49: 912980069363360846
+      vfx_aoe_warn_cyan_5: -4250361237197487643
+      vfx_aoe_warn_cyan_50: 4443353282120905595
+      vfx_aoe_warn_cyan_51: -8485544382201568174
+      vfx_aoe_warn_cyan_52: -3814770763412962454
+      vfx_aoe_warn_cyan_53: 5118636927878074781
+      vfx_aoe_warn_cyan_54: -7317926031087102575
+      vfx_aoe_warn_cyan_55: -8508025786460014200
+      vfx_aoe_warn_cyan_56: -2327151258970613521
+      vfx_aoe_warn_cyan_57: -9087125154981634597
+      vfx_aoe_warn_cyan_58: -450933960086386089
+      vfx_aoe_warn_cyan_59: 5297441779714334439
+      vfx_aoe_warn_cyan_6: -8426721212646909688
+      vfx_aoe_warn_cyan_60: 9161638830644922618
+      vfx_aoe_warn_cyan_61: -522647970647808849
+      vfx_aoe_warn_cyan_62: 2308056383552193924
+      vfx_aoe_warn_cyan_63: 7775437425254915270
+      vfx_aoe_warn_cyan_64: -1384275599270669641
+      vfx_aoe_warn_cyan_65: -5860916662090535166
+      vfx_aoe_warn_cyan_66: -1301315305679282196
+      vfx_aoe_warn_cyan_67: -855685861093539336
+      vfx_aoe_warn_cyan_68: 8197243077823414181
+      vfx_aoe_warn_cyan_69: 7798208158736660086
+      vfx_aoe_warn_cyan_7: 1122132293623381949
+      vfx_aoe_warn_cyan_70: -2812743152864950580
+      vfx_aoe_warn_cyan_71: -3726189678310537567
+      vfx_aoe_warn_cyan_72: 4176270970376853845
+      vfx_aoe_warn_cyan_73: -3171610914557997757
+      vfx_aoe_warn_cyan_74: 1578711753472321296
+      vfx_aoe_warn_cyan_75: 3702048744354997341
+      vfx_aoe_warn_cyan_76: -7721827618610745572
+      vfx_aoe_warn_cyan_77: 7866166195950693818
+      vfx_aoe_warn_cyan_78: -8786459354220325100
+      vfx_aoe_warn_cyan_79: -1369357752039495822
+      vfx_aoe_warn_cyan_8: 9194660530976940256
+      vfx_aoe_warn_cyan_80: -8172950453183592347
+      vfx_aoe_warn_cyan_81: 388744512720614774
+      vfx_aoe_warn_cyan_82: -7197091822627223803
+      vfx_aoe_warn_cyan_83: -2067352795476754128
+      vfx_aoe_warn_cyan_84: -1558943211430181983
+      vfx_aoe_warn_cyan_85: 3856972700980195358
+      vfx_aoe_warn_cyan_86: -2343693170268291723
+      vfx_aoe_warn_cyan_87: -8012550966148836547
+      vfx_aoe_warn_cyan_88: 334785449393608485
+      vfx_aoe_warn_cyan_89: 5368093338263944209
+      vfx_aoe_warn_cyan_9: -7940779587073720891
+      vfx_aoe_warn_cyan_90: 7898129045061138101
+      vfx_aoe_warn_cyan_91: 609976044551518784
+      vfx_aoe_warn_cyan_92: 4903908890155264759
+      vfx_aoe_warn_cyan_93: -6100141837935735926
+      vfx_aoe_warn_cyan_94: -2160961326049041669
+      vfx_aoe_warn_cyan_95: 3573874397097909090
+      vfx_aoe_warn_cyan_96: 8446360843036350944
+      vfx_aoe_warn_cyan_97: 6094919438431109069
+      vfx_aoe_warn_cyan_98: -4367749816996164913
+      vfx_aoe_warn_cyan_99: 3561421423640249476
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

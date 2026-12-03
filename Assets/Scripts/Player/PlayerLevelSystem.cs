@@ -45,17 +45,21 @@ public class PlayerLevelSystem : MonoBehaviour
     [SerializeField] private int expBossEnemy   = 100;
 
     /// <summary>
-    /// Hệ số nhân kinh nghiệm theo Map, Thời Tiết (Calamity Realms) & Cấp độ Ác Mộng (Nightmare):
+    /// Hệ số nhân kinh nghiệm theo Map & Cấp độ Ác Mộng (Nightmare):
     /// - Map 1 (Đầu): Lính 1 EXP, Boss 100 EXP
     /// - Map 2: Lính 2 EXP, Boss 200 EXP
-    /// - Map Ác Mộng (Void Nightmare): Lính 2 EXP, Boss 200 EXP
-    /// - Các map thời tiết tiếp theo (Magma: x3, Acid: x4, Frostfall: x5): tăng theo cấp số nhân!
+    /// - Map 3: Lính 3 EXP, Boss 300 EXP
     /// </summary>
     public static int GetCurrentExpMultiplier()
     {
         int multiplier = 1;
         string sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
-        if (sceneName.Contains("Map3") || sceneName.Contains("Forgotten") || sceneName.Contains("Ancient"))
+        if (sceneName.Contains("Map4") || sceneName.Contains("Crimson") || sceneName.Contains("Survival"))
+        {
+            // Chế độ Sinh Tồn Khám Phá: tăng tiến EXP chuẩn từ đầu
+            multiplier = 1;
+        }
+        else if (sceneName.Contains("Map3") || sceneName.Contains("Forgotten") || sceneName.Contains("Ancient"))
         {
             multiplier = 3;
         }
@@ -64,15 +68,7 @@ public class PlayerLevelSystem : MonoBehaviour
             multiplier = 2;
         }
 
-        if (CorruptedCycleManager.IsCorruptedActive)
-        {
-            int realmIndex = (int)CorruptedCycleManager.CurrentRealm;
-            if (realmIndex >= 2)
-            {
-                multiplier = Mathf.Max(multiplier, realmIndex);
-            }
-        }
-        else if (GameDifficultyManager.CurrentDifficulty == GameDifficulty.Nightmare)
+        if (GameDifficultyManager.CurrentDifficulty == GameDifficulty.Nightmare)
         {
             multiplier = Mathf.Max(multiplier, 2);
         }
@@ -244,9 +240,67 @@ public class PlayerLevelSystem : MonoBehaviour
         OnLevelUp?.Invoke(currentLevel);
         OnExpChanged?.Invoke(currentExp, expRequired);
 
-        PlayerLevelUpFX.EnsureExists()?.TriggerLevelUpFX(currentLevel);
+        // Chế độ Sinh Tồn Khám Phá: KHÔNG mở bảng chọn 3 Lõi & KHÔNG chạy hiệu ứng cột sáng lên cấp — tự cộng chỉ số cơ bản & lưu ngay!
+        if (SurvivalWorldSaveManager.IsSurvivalScene())
+        {
+            ApplySurvivalLevelStatBonuses(healDelta: true);
+            SurvivalInventorySystem.Instance?.ShowToast($"LÊN CẤP {currentLevel}! +18 HP  +4 ATK  +3% TỐC CHẠY");
+            SurvivalWorldSaveManager.Instance?.SaveWorldState();
+            return;
+        }
 
+        PlayerLevelUpFX.EnsureExists()?.TriggerLevelUpFX(currentLevel);
         StartCoroutine(ShowAugmentUIDelayed(0.55f));
+    }
+
+    /// <summary>
+    /// Áp dụng chỉ số cộng thẳng theo cấp độ riêng của Chế Độ Sinh Tồn (không ảnh hưởng chế độ Story).
+    /// </summary>
+    public void ApplySurvivalLevelStatBonuses(bool healDelta = false)
+    {
+        if (!SurvivalWorldSaveManager.IsSurvivalScene()) return;
+        int levelsGained = Mathf.Max(0, currentLevel - 1);
+
+        var ph = PlayerHealth.Instance ?? FindAnyObjectByType<PlayerHealth>();
+        if (ph != null)
+        {
+            ph.ApplyAugmentBonus(levelsGained * 18);
+            if (healDelta && levelsGained > 0) ph.Heal(18);
+        }
+
+        var pc = FindAnyObjectByType<PlayerController>();
+        if (pc != null)
+        {
+            pc.ApplyAugmentBonus(levelsGained * 0.03f);
+        }
+
+        var combat = FindAnyObjectByType<PlayerCombat>();
+        if (combat != null)
+        {
+            int forgeLvl = SurvivalInventorySystem.Instance != null ? SurvivalInventorySystem.Instance.WeaponForgeLevel : 0;
+            int totalBonusAtk = levelsGained * 4 + forgeLvl * 6;
+            combat.ApplyAugmentBonus(totalBonusAtk, 0f, 0f, 0f, 0f, 0f, 0, 0f, 0, 0f, levelsGained * 0.04f, levelsGained * 4);
+        }
+    }
+
+    public void RestoreSurvivalLevel(int savedLevel, int savedExp)
+    {
+        currentLevel = Mathf.Max(1, savedLevel);
+        expRequired = Mathf.RoundToInt(baseExpRequired * Mathf.Pow(expGrowthFactor, currentLevel - 1));
+        currentExp = Mathf.Clamp(savedExp, 0, Mathf.Max(0, expRequired - 1));
+        OnLevelUp?.Invoke(currentLevel);
+        OnExpChanged?.Invoke(currentExp, expRequired);
+        ApplySurvivalLevelStatBonuses(healDelta: false);
+    }
+
+    public void ResetSurvivalLevelToOne()
+    {
+        currentLevel = 1;
+        currentExp = 0;
+        expRequired = baseExpRequired;
+        OnLevelUp?.Invoke(currentLevel);
+        OnExpChanged?.Invoke(currentExp, expRequired);
+        ApplySurvivalLevelStatBonuses(healDelta: false);
     }
 
     private System.Collections.IEnumerator ShowAugmentUIDelayed(float delay)

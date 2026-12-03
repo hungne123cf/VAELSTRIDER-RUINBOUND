@@ -188,7 +188,7 @@ public class EnemyChronoSlowEffect : MonoBehaviour
             chronoVfx.transform.SetParent(transform, false);
             chronoVfx.transform.localPosition = new Vector3(0f, 0.25f, 0f);
             var sr = chronoVfx.AddComponent<SpriteRenderer>();
-            sr.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+            sr.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
             sr.color = new Color(0.35f, 0.95f, 0.85f, 0.35f); // Hào quang ngưng đọng thời gian ngọc bích
             sr.sortingOrder = 5050;
             chronoVfx.transform.localScale = Vector3.one * 1.35f;

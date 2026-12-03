@@ -409,6 +409,11 @@ public class RuinPortal : MonoBehaviour
                 EndingCreditsUI.ShowEnding();
                 yield break;
             }
+            else if (currentScene.Contains("Map4") || currentScene.Contains("Crimson") || currentScene.Contains("Survival"))
+            {
+                RealmTransitionManager.LoadSceneWithTransition("MainMenuScene", RealmTransitionManager.TransitionTheme.ReturnSanctuary);
+                yield break;
+            }
 
             // Fallback nếu có VictoryUI
             if (VictoryUI.Instance != null)

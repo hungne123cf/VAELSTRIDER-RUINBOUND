@@ -38,7 +38,7 @@ public class RealmTransitionManager : MonoBehaviour
         DeployBattle,       // Xuất trận vào chiến trường
         PortalWarpMap2,     // Bước vào Cổng tới Thung Lũng Tàn Tích (Map 2)
         PortalWarpMap3,     // Bước vào Cổng tới Ký Ức Lãng Quên (Map 3)
-        CalamityRealm,      // Bước vào Vết Nứt Ác Mộng & Cõi Thảm Họa Thời Tiết (Mưa Axit, Bão Tuyết, Dung Nham)
+        SurvivalExplore,    // Chế độ Sinh Tồn Khám Phá (Exploration Survival)
         AscensionGate,      // Cổng Thăng Hoa kết thúc hành trình
         ReturnSanctuary     // Trở về Thành / Thánh địa an bình
     }
@@ -352,10 +352,10 @@ public class RealmTransitionManager : MonoBehaviour
             // Xác định Theme nếu để Auto
             if (theme == TransitionTheme.Auto)
             {
-                if (CorruptedCycleManager.IsCorruptedActive) theme = TransitionTheme.CalamityRealm;
-                else if (targetSceneName.Contains("Map1")) theme = TransitionTheme.DeployBattle;
+                if (targetSceneName.Contains("Map1")) theme = TransitionTheme.DeployBattle;
                 else if (targetSceneName.Contains("Map2") || targetSceneName.Contains("Valley")) theme = TransitionTheme.PortalWarpMap2;
                 else if (targetSceneName.Contains("Map3") || targetSceneName.Contains("Forgotten")) theme = TransitionTheme.PortalWarpMap3;
+                else if (targetSceneName.Contains("Map4") || targetSceneName.Contains("Crimson") || targetSceneName.Contains("Survival")) theme = TransitionTheme.SurvivalExplore;
                 else if (targetSceneName.Contains("Login")) theme = TransitionTheme.LoginIntro;
                 else if (targetSceneName.Contains("Menu")) theme = TransitionTheme.ReturnSanctuary;
                 else theme = TransitionTheme.DeployBattle;
@@ -532,40 +532,13 @@ public class RealmTransitionManager : MonoBehaviour
                 }
                 break;
 
-            case TransitionTheme.CalamityRealm:
-                chosenBg = LoadSprite("Backgrounds/transition_calamity_weather") ?? LoadSprite("Backgrounds/mainmenu_bg_epic");
-                var currentRealm = CorruptedCycleManager.CurrentRealm;
-                string realmName = CorruptedCycleManager.GetRealmName(currentRealm);
+            case TransitionTheme.SurvivalExplore:
+                chosenBg = LoadSprite("Backgrounds/transition_map4_crimson") ?? LoadSprite("Backgrounds/mainmenu_bg_epic");
                 if (_loreTipText != null)
                 {
-                    switch (currentRealm)
-                    {
-                        case CalamityRealm.VoidNightmare:
-                            _loreTipText.text = isVi 
-                                ? "\" Cõi Ác Mộng Hư Không \"" 
-                                : "\" Void Nightmare Realm \"";
-                            break;
-                        case CalamityRealm.AcidDownpour:
-                            _loreTipText.text = isVi 
-                                ? "\" Cõi Mưa Axit Ăn Mòn \"" 
-                                : "\" Acid Downpour Realm \"";
-                            break;
-                        case CalamityRealm.MagmaCalamity:
-                            _loreTipText.text = isVi 
-                                ? "\" Cõi Dung Nham Rực Lửa \"" 
-                                : "\" Magma Calamity Realm \"";
-                            break;
-                        case CalamityRealm.FrostfallBlizzard:
-                            _loreTipText.text = isVi 
-                                ? "\" Cõi Bão Tuyết Băng Giá \"" 
-                                : "\" Frostfall Blizzard Realm \"";
-                            break;
-                        default:
-                            _loreTipText.text = isVi 
-                                ? $"\" TIẾN VÀO {realmName.ToUpper()}: Tai ương ập tới, thử thách tối thượng bắt đầu! \"" 
-                                : $"\" ENTERING {realmName.ToUpper()}: Calamity strikes, the ultimate trial begins! \"";
-                            break;
-                    }
+                    _loreTipText.text = isVi
+                        ? "\" Vùng Đất Hoang Dã — Tự do khám phá, thu thập tài nguyên và sinh tồn \""
+                        : "\" Untamed Wilds — Explore freely, gather resources, and survive \"";
                 }
                 break;
 

@@ -113,10 +113,19 @@ public class MiniSpiderMinion : MonoBehaviour, IDamageable, IEnemyHealth
         sr.sprite = walkSprites[0];
         sr.color = Color.white;
 
-        // Zero-Bug Android: Dùng CircleCollider2D nhẹ tênh thay vì PolygonCollider2D để không bao giờ bị nghẽn vật lý Box2D
+        // Zero-Bug Android: Dùng CircleCollider2D nhẹ tênh ôm đúng phần thân nhện (sprite 320x320, PPU=32, pivot bottom-center -> tâm thân ở Y = 4.95f)
         var circleCol = GetComponent<CircleCollider2D>();
         if (circleCol == null) circleCol = gameObject.AddComponent<CircleCollider2D>();
-        circleCol.radius = 0.35f;
+        if (sr.sprite == proceduralSpiderCache)
+        {
+            circleCol.radius = 0.35f;
+            circleCol.offset = Vector2.zero;
+        }
+        else
+        {
+            circleCol.radius = 1.6f;
+            circleCol.offset = new Vector2(0f, 4.95f);
+        }
         circleCol.isTrigger = false;
         col = circleCol;
         EnemyNavigationHelper.EnsureFrictionless(col);

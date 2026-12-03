@@ -1,0 +1,1066 @@
+fileFormatVersion: 2
+guid: ea61497efc8b06e4f818fd029f33b57e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4258074333850419703
+    second: vfx_ice_wall_0
+  - first:
+      213: 5651944517668345740
+    second: vfx_ice_wall_1
+  - first:
+      213: -4397552640638993305
+    second: vfx_ice_wall_2
+  - first:
+      213: 9211829660393266628
+    second: vfx_ice_wall_3
+  - first:
+      213: -3392659814860439334
+    second: vfx_ice_wall_4
+  - first:
+      213: 5821114666991114614
+    second: vfx_ice_wall_5
+  - first:
+      213: 7145333238719048287
+    second: vfx_ice_wall_6
+  - first:
+      213: -2204630105670575226
+    second: vfx_ice_wall_7
+  - first:
+      213: 300401374288769075
+    second: vfx_ice_wall_8
+  - first:
+      213: -7336159948163408991
+    second: vfx_ice_wall_9
+  - first:
+      213: -8250081481224024526
+    second: vfx_ice_wall_10
+  - first:
+      213: -1853328782815600723
+    second: vfx_ice_wall_11
+  - first:
+      213: 1247721228227661806
+    second: vfx_ice_wall_12
+  - first:
+      213: -2770366158471996162
+    second: vfx_ice_wall_13
+  - first:
+      213: 3053454276190642814
+    second: vfx_ice_wall_14
+  - first:
+      213: -5988353412901780355
+    second: vfx_ice_wall_15
+  - first:
+      213: -4624702669191537314
+    second: vfx_ice_wall_16
+  - first:
+      213: 6217900532152224609
+    second: vfx_ice_wall_17
+  - first:
+      213: -7621718537027969712
+    second: vfx_ice_wall_18
+  - first:
+      213: -1548211162796501754
+    second: vfx_ice_wall_19
+  - first:
+      213: -888982738379751135
+    second: vfx_ice_wall_20
+  - first:
+      213: 7241417537979562538
+    second: vfx_ice_wall_21
+  - first:
+      213: -4970390748898129273
+    second: vfx_ice_wall_22
+  - first:
+      213: -7464644236864602272
+    second: vfx_ice_wall_23
+  - first:
+      213: -6914468393229576886
+    second: vfx_ice_wall_24
+  - first:
+      213: 8139406215993046758
+    second: vfx_ice_wall_25
+  - first:
+      213: 6407114862111917129
+    second: vfx_ice_wall_26
+  - first:
+      213: 8833091576925837579
+    second: vfx_ice_wall_27
+  - first:
+      213: 6644769248138734718
+    second: vfx_ice_wall_28
+  - first:
+      213: -3456915059204592114
+    second: vfx_ice_wall_29
+  - first:
+      213: 5660893866081980669
+    second: vfx_ice_wall_30
+  - first:
+      213: -2272686179193856466
+    second: vfx_ice_wall_31
+  - first:
+      213: -5993140065164666933
+    second: vfx_ice_wall_32
+  - first:
+      213: 8381947857742888874
+    second: vfx_ice_wall_33
+  - first:
+      213: 9012545130147815253
+    second: vfx_ice_wall_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: vfx_ice_wall_0
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 2
+        width: 76
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90e33af14f748e4c0800000000000000
+      internalID: -4258074333850419703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_1
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 2
+        width: 78
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8796d1f79dbf6e40800000000000000
+      internalID: 5651944517668345740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_2
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 2
+        width: 76
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76cb1ad2c21c8f2c0800000000000000
+      internalID: -4397552640638993305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_3
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 2
+        width: 76
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cdd52f054ef6df70800000000000000
+      internalID: 9211829660393266628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_4
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 2
+        width: 76
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad0408b9fd9dae0d0800000000000000
+      internalID: -3392659814860439334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_5
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 2
+        width: 76
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67952d2b2f0c8c050800000000000000
+      internalID: 5821114666991114614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_6
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 2
+        width: 76
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5ae3a719b2592360800000000000000
+      internalID: 7145333238719048287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_7
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 2
+        width: 78
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68b9f5a79949761e0800000000000000
+      internalID: -2204630105670575226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_8
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 2
+        width: 76
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3307584557d3b2400800000000000000
+      internalID: 300401374288769075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_9
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 2
+        width: 77
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ab95425569b03a90800000000000000
+      internalID: -7336159948163408991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_10
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 34
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23e0d978a92d18d80800000000000000
+      internalID: -8250081481224024526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_11
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 2
+        width: 68
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dafd4489a47a746e0800000000000000
+      internalID: -1853328782815600723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_12
+      rect:
+        serializedVersion: 2
+        x: 1043
+        y: 25
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eef493ba8dbc05110800000000000000
+      internalID: 1247721228227661806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_13
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 30
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efc538a28aead89d0800000000000000
+      internalID: -2770366158471996162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_14
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 31
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e72ad3e7c7c006a20800000000000000
+      internalID: 3053454276190642814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_15
+      rect:
+        serializedVersion: 2
+        x: 1122
+        y: 2
+        width: 75
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d74cd727c4815eca0800000000000000
+      internalID: -5988353412901780355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_16
+      rect:
+        serializedVersion: 2
+        x: 1235
+        y: 16
+        width: 10
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5d9903dc61c1dfb0800000000000000
+      internalID: -4624702669191537314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_17
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 2
+        width: 56
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16b45a3179b6a4650800000000000000
+      internalID: 6217900532152224609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_18
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 18
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05d10764f573a3690800000000000000
+      internalID: -7621718537027969712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_19
+      rect:
+        serializedVersion: 2
+        x: 1031
+        y: 12
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60558347626a38ae0800000000000000
+      internalID: -1548211162796501754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_20
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 2
+        width: 75
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 121cb63d8e2b9a3f0800000000000000
+      internalID: -888982738379751135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_21
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 10
+        width: 12
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2a3e8552eeae7460800000000000000
+      internalID: 7241417537979562538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_22
+      rect:
+        serializedVersion: 2
+        x: 1197
+        y: 1
+        width: 82
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78a0a09b2ff950bb0800000000000000
+      internalID: -4970390748898129273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_23
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 1
+        width: 50
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06fb40fad91486890800000000000000
+      internalID: -7464644236864602272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_24
+      rect:
+        serializedVersion: 2
+        x: 1362
+        y: 4
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4592ea71afda00a0800000000000000
+      internalID: -6914468393229576886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_25
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 36
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e63fda34daf4f070800000000000000
+      internalID: 8139406215993046758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_26
+      rect:
+        serializedVersion: 2
+        x: 1282
+        y: 1
+        width: 21
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9448e4f4505aae850800000000000000
+      internalID: 6407114862111917129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_27
+      rect:
+        serializedVersion: 2
+        x: 1283
+        y: 7
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b09d82f4df1759a70800000000000000
+      internalID: 8833091576925837579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_28
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 7
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7cafb9fc66f63c50800000000000000
+      internalID: 6644769248138734718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_29
+      rect:
+        serializedVersion: 2
+        x: 1385
+        y: 2
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0e6965b1129600d0800000000000000
+      internalID: -3456915059204592114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_30
+      rect:
+        serializedVersion: 2
+        x: 1401
+        y: 1
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df0110f7af88f8e40800000000000000
+      internalID: 5660893866081980669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_31
+      rect:
+        serializedVersion: 2
+        x: 1414
+        y: 3
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2ed53316fbc570e0800000000000000
+      internalID: -2272686179193856466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_32
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 3
+        width: 26
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc7d2be1dd614dca0800000000000000
+      internalID: -5993140065164666933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_33
+      rect:
+        serializedVersion: 2
+        x: 1484
+        y: 3
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaf7c9aca29a25470800000000000000
+      internalID: 8381947857742888874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_ice_wall_34
+      rect:
+        serializedVersion: 2
+        x: 1494
+        y: 3
+        width: 90
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55f13ac9b0ef21d70800000000000000
+      internalID: 9012545130147815253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      vfx_ice_wall_0: -4258074333850419703
+      vfx_ice_wall_1: 5651944517668345740
+      vfx_ice_wall_10: -8250081481224024526
+      vfx_ice_wall_11: -1853328782815600723
+      vfx_ice_wall_12: 1247721228227661806
+      vfx_ice_wall_13: -2770366158471996162
+      vfx_ice_wall_14: 3053454276190642814
+      vfx_ice_wall_15: -5988353412901780355
+      vfx_ice_wall_16: -4624702669191537314
+      vfx_ice_wall_17: 6217900532152224609
+      vfx_ice_wall_18: -7621718537027969712
+      vfx_ice_wall_19: -1548211162796501754
+      vfx_ice_wall_2: -4397552640638993305
+      vfx_ice_wall_20: -888982738379751135
+      vfx_ice_wall_21: 7241417537979562538
+      vfx_ice_wall_22: -4970390748898129273
+      vfx_ice_wall_23: -7464644236864602272
+      vfx_ice_wall_24: -6914468393229576886
+      vfx_ice_wall_25: 8139406215993046758
+      vfx_ice_wall_26: 6407114862111917129
+      vfx_ice_wall_27: 8833091576925837579
+      vfx_ice_wall_28: 6644769248138734718
+      vfx_ice_wall_29: -3456915059204592114
+      vfx_ice_wall_3: 9211829660393266628
+      vfx_ice_wall_30: 5660893866081980669
+      vfx_ice_wall_31: -2272686179193856466
+      vfx_ice_wall_32: -5993140065164666933
+      vfx_ice_wall_33: 8381947857742888874
+      vfx_ice_wall_34: 9012545130147815253
+      vfx_ice_wall_4: -3392659814860439334
+      vfx_ice_wall_5: 5821114666991114614
+      vfx_ice_wall_6: 7145333238719048287
+      vfx_ice_wall_7: -2204630105670575226
+      vfx_ice_wall_8: 300401374288769075
+      vfx_ice_wall_9: -7336159948163408991
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -17,6 +17,11 @@ public class AdaptiveCameraAspect : MonoBehaviour
     private float lastScreenWidth = -1f;
     private float lastScreenHeight = -1f;
 
+    /// <summary>
+    /// Kích thước orthographicSize chuẩn sau khi đã bù tỷ lệ màn hình (chưa tính hiệu ứng zoom độ cao).
+    /// </summary>
+    public float CurrentAdaptiveBaseSize { get; private set; } = 6.5f;
+
     void Awake()
     {
         cam = GetComponent<Camera>();
@@ -57,12 +62,14 @@ public class AdaptiveCameraAspect : MonoBehaviour
         if (currentAspect < targetAspect)
         {
             float scaleFactor = targetAspect / currentAspect;
-            cam.orthographicSize = baseOrthographicSize * scaleFactor;
+            CurrentAdaptiveBaseSize = baseOrthographicSize * scaleFactor;
+            cam.orthographicSize = CurrentAdaptiveBaseSize;
         }
         else
         {
             // Màn hình dài hơn hoặc bằng 16:9 (18:9, 19.5:9, 20:9): giữ kích thước chuẩn
-            cam.orthographicSize = baseOrthographicSize;
+            CurrentAdaptiveBaseSize = baseOrthographicSize;
+            cam.orthographicSize = CurrentAdaptiveBaseSize;
         }
     }
 

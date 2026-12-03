@@ -26,7 +26,7 @@ public class SoundManager : MonoBehaviour
             cachedMusicVolume = Mathf.Clamp01(value);
             PlayerPrefs.SetFloat(PREF_BGM_VOL, cachedMusicVolume);
             PlayerPrefs.Save();
-            if (musicSource != null) musicSource.volume = cachedMusicVolume * 0.45f;
+            if (musicSource != null) musicSource.volume = Mathf.Clamp01(cachedMusicVolume * currentMusicScale);
         }
     }
 
@@ -75,6 +75,11 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private AudioClip dungeonAmbienceClip;
     [SerializeField] private AudioClip coastalAmbienceClip;
     [SerializeField] private AudioClip ominousAscensionClip;
+    [SerializeField] private AudioClip survivalAmbientClip;
+    [SerializeField] private AudioClip survivalActionClip;
+    [SerializeField] private AudioClip survivalVictoryClip;
+    [SerializeField] private AudioClip survivalDeathClip;
+    [SerializeField] private AudioClip survivalBagClip;
     [SerializeField] private AudioClip runePillarHumClip;
     [SerializeField] private AudioClip uiStoneClickClip;
 
@@ -91,6 +96,7 @@ public class SoundManager : MonoBehaviour
     private AudioSource voiceSource;
     private AudioSource musicSource;
     private AudioSource uiSource;
+    private float currentMusicScale = 0.45f;
 
     private float lastShardTime = 0f;
     private int consecutiveShards = 0;
@@ -219,7 +225,7 @@ public class SoundManager : MonoBehaviour
 
     public void ApplyVolumes()
     {
-        if (musicSource != null) musicSource.volume = MusicVolume * 0.45f;
+        if (musicSource != null) musicSource.volume = Mathf.Clamp01(MusicVolume * currentMusicScale);
         if (voiceSource != null) voiceSource.volume = SFXVolume * 1.35f;
         if (sfxPool != null)
         {
@@ -228,6 +234,148 @@ public class SoundManager : MonoBehaviour
                 if (sfxPool[i] != null) sfxPool[i].volume = SFXVolume;
             }
         }
+    }
+
+    private Coroutine survivalMusicFadeCoroutine;
+    private bool isSurvivalCombatBgmActive = false;
+    private bool isSurvivalBagBgmActive = false;
+    private float survivalStingerHoldUntil = 0f;
+
+    /// <summary>
+    /// Chuyển mượt giữa nhạc khám phá (Light Ambient 1) và nhạc chiến đấu (Action 1) chỉ riêng cho Chế Độ Sinh Tồn.
+    /// </summary>
+    public void SetSurvivalCombatMusic(bool inCombat)
+    {
+        if (!SurvivalWorldSaveManager.IsSurvivalScene()) return;
+        isSurvivalCombatBgmActive = inCombat;
+        if (isSurvivalBagBgmActive || Time.unscaledTime < survivalStingerHoldUntil) return;
+
+        AutoLoadClips();
+        if (musicSource == null) return;
+
+        AudioClip target = inCombat ? survivalActionClip : survivalAmbientClip;
+        if (target == null) return;
+        if (musicSource.clip == target && musicSource.isPlaying) return;
+
+        currentMusicScale = inCombat ? 0.80f : 1.0f;
+        StartSurvivalCrossfade(target, true, Mathf.Clamp01(MusicVolume * currentMusicScale));
+    }
+
+    /// <summary>
+    /// Khi mở Túi Đồ Sinh Tồn: chuyển mượt sang nhạc Strange.mp3; khi đóng túi trả lại nhạc chiến đấu/khám phá.
+    /// </summary>
+    public void SetSurvivalBagMusic(bool bagOpen)
+    {
+        if (!SurvivalWorldSaveManager.IsSurvivalScene()) return;
+        AutoLoadClips();
+        if (musicSource == null) return;
+
+        isSurvivalBagBgmActive = bagOpen;
+        if (bagOpen && survivalBagClip != null)
+        {
+            currentMusicScale = 0.85f;
+            StartSurvivalCrossfade(survivalBagClip, true, Mathf.Clamp01(MusicVolume * currentMusicScale));
+        }
+        else
+        {
+            AudioClip resumeClip = isSurvivalCombatBgmActive ? survivalActionClip : survivalAmbientClip;
+            currentMusicScale = isSurvivalCombatBgmActive ? 0.80f : 1.0f;
+            if (resumeClip != null) StartSurvivalCrossfade(resumeClip, true, Mathf.Clamp01(MusicVolume * currentMusicScale));
+        }
+    }
+
+    /// <summary>
+    /// Phát nhạc Victory.mp3 khi vừa hạ gục xong quái trong Chế Độ Sinh Tồn, sau đó dịu lại về Light Ambient 1.
+    /// </summary>
+    public void PlaySurvivalVictoryMusic()
+    {
+        if (!SurvivalWorldSaveManager.IsSurvivalScene()) return;
+        AutoLoadClips();
+        if (musicSource == null || survivalVictoryClip == null) return;
+
+        isSurvivalCombatBgmActive = false;
+        float holdSec = Mathf.Min(survivalVictoryClip.length, 6.0f);
+        survivalStingerHoldUntil = Time.unscaledTime + holdSec;
+        currentMusicScale = 0.85f;
+        StartSurvivalStinger(survivalVictoryClip, Mathf.Clamp01(MusicVolume * currentMusicScale), holdSec);
+    }
+
+    /// <summary>
+    /// Phát nhạc Death.mp3 khi Player tử trận trong Chế Độ Sinh Tồn, sau đó dịu lại về Light Ambient 1.
+    /// </summary>
+    public void PlaySurvivalDeathMusic()
+    {
+        if (!SurvivalWorldSaveManager.IsSurvivalScene()) return;
+        AutoLoadClips();
+        if (musicSource == null || survivalDeathClip == null) return;
+
+        isSurvivalCombatBgmActive = false;
+        isSurvivalBagBgmActive = false;
+        float holdSec = Mathf.Min(survivalDeathClip.length, 6.5f);
+        survivalStingerHoldUntil = Time.unscaledTime + holdSec;
+        currentMusicScale = 0.85f;
+        StartSurvivalStinger(survivalDeathClip, Mathf.Clamp01(MusicVolume * currentMusicScale), holdSec);
+    }
+
+    private void StartSurvivalCrossfade(AudioClip nextClip, bool loop, float targetVol)
+    {
+        if (survivalMusicFadeCoroutine != null) StopCoroutine(survivalMusicFadeCoroutine);
+        survivalMusicFadeCoroutine = StartCoroutine(CrossfadeSurvivalMusicRoutine(nextClip, loop, targetVol));
+    }
+
+    private void StartSurvivalStinger(AudioClip stingerClip, float targetVol, float holdSeconds)
+    {
+        if (survivalMusicFadeCoroutine != null) StopCoroutine(survivalMusicFadeCoroutine);
+        survivalMusicFadeCoroutine = StartCoroutine(PlaySurvivalStingerRoutine(stingerClip, targetVol, holdSeconds));
+    }
+
+    private System.Collections.IEnumerator PlaySurvivalStingerRoutine(AudioClip stingerClip, float targetVol, float holdSeconds)
+    {
+        yield return CrossfadeSurvivalMusicRoutine(stingerClip, false, targetVol);
+        yield return new WaitForSecondsRealtime(Mathf.Max(1.0f, holdSeconds - 0.8f));
+
+        if (!SurvivalWorldSaveManager.IsSurvivalScene()) yield break;
+        if (isSurvivalBagBgmActive && survivalBagClip != null)
+        {
+            currentMusicScale = 0.85f;
+            yield return CrossfadeSurvivalMusicRoutine(survivalBagClip, true, Mathf.Clamp01(MusicVolume * currentMusicScale));
+        }
+        else
+        {
+            AudioClip next = isSurvivalCombatBgmActive ? survivalActionClip : survivalAmbientClip;
+            currentMusicScale = isSurvivalCombatBgmActive ? 0.80f : 1.0f;
+            if (next != null) yield return CrossfadeSurvivalMusicRoutine(next, true, Mathf.Clamp01(MusicVolume * currentMusicScale));
+        }
+        survivalMusicFadeCoroutine = null;
+    }
+
+    private System.Collections.IEnumerator CrossfadeSurvivalMusicRoutine(AudioClip nextClip, bool loop, float targetVol)
+    {
+        if (musicSource == null) yield break;
+
+        float startVol = musicSource.volume;
+        float fadeOut = 0.28f;
+        for (float t = 0f; t < fadeOut; t += Time.unscaledDeltaTime)
+        {
+            if (musicSource == null) yield break;
+            musicSource.volume = Mathf.Lerp(startVol, 0f, t / fadeOut);
+            yield return null;
+        }
+
+        musicSource.clip = nextClip;
+        musicSource.loop = loop;
+        musicSource.pitch = 1.0f;
+        musicSource.Play();
+
+        float fadeIn = 0.35f;
+        for (float t = 0f; t < fadeIn; t += Time.unscaledDeltaTime)
+        {
+            if (musicSource == null) yield break;
+            musicSource.volume = Mathf.Lerp(0f, targetVol, t / fadeIn);
+            yield return null;
+        }
+
+        if (musicSource != null) musicSource.volume = targetVol;
     }
 
     public void PlaySceneAmbience(string sceneName)
@@ -239,27 +387,34 @@ public class SoundManager : MonoBehaviour
         float vol = MusicVolume * 0.45f;
         float pitch = 1.0f;
 
+        // Chế độ Sinh Tồn Khám Phá (Exploration Survival): Ưu tiên bản nhạc Light Ambient 1 (Loop) dịu nhẹ
+        bool isSurvivalMap = !string.IsNullOrEmpty(sceneName) &&
+            (sceneName.Contains("Map4") || sceneName.Contains("Crimson") || sceneName.Contains("Survival"));
+
+        if (isSurvivalMap && survivalAmbientClip != null)
+        {
+            targetClip = survivalAmbientClip;
+            currentMusicScale = 1.0f; // Nhạc ambient nhẹ nhàng -> nâng lên 100% để nghe rõ ấm
+            vol = Mathf.Clamp01(MusicVolume * currentMusicScale);
+        }
         // Uu tien phat ban nhac Boss Dark Fantasy hoanh trang moi cho moi map gameplay va scene test
-        if (ominousAscensionClip != null)
+        else if (ominousAscensionClip != null)
         {
             targetClip = ominousAscensionClip;
-            vol = (sceneName == "MainMenuScene" || sceneName == "LoginScene") ? MusicVolume * 0.45f : MusicVolume * 0.55f;
-        }
-        else if (CorruptedCycleManager.IsCorruptedActive)
-        {
-            targetClip = (runePillarHumClip != null) ? runePillarHumClip : dungeonAmbienceClip;
-            vol = MusicVolume * 0.50f;
-            pitch = 0.75f;
+            currentMusicScale = (sceneName == "MainMenuScene" || sceneName == "LoginScene") ? 0.45f : 0.55f;
+            vol = MusicVolume * currentMusicScale;
         }
         else if (sceneName == "Map2_ValleyRuin")
         {
             targetClip = coastalAmbienceClip != null ? coastalAmbienceClip : dungeonAmbienceClip;
-            vol = MusicVolume * 0.55f;
+            currentMusicScale = 0.55f;
+            vol = MusicVolume * currentMusicScale;
         }
         else
         {
             targetClip = dungeonAmbienceClip;
-            vol = MusicVolume * 0.42f;
+            currentMusicScale = 0.42f;
+            vol = MusicVolume * currentMusicScale;
         }
 
         if (targetClip != null)
@@ -271,7 +426,11 @@ public class SoundManager : MonoBehaviour
                 musicSource.pitch = pitch;
                 musicSource.loop = true;
                 musicSource.Play();
-                Debug.Log($"<color=cyan>[AUDIO]</color> Đang phát nhạc nền môi trường: {targetClip.name} (Pitch: {pitch}) cho scene {sceneName}!");
+                Debug.Log($"<color=cyan>[AUDIO]</color> Đang phát nhạc nền môi trường: {targetClip.name} (Vol: {vol:F2}, Pitch: {pitch}) cho scene {sceneName}!");
+            }
+            else
+            {
+                musicSource.volume = vol;
             }
         }
     }
@@ -309,6 +468,11 @@ public class SoundManager : MonoBehaviour
         if (dungeonAmbienceClip == null) dungeonAmbienceClip = Resources.Load<AudioClip>("Audio/Music/dungeon_ambience");
         if (coastalAmbienceClip == null) coastalAmbienceClip = Resources.Load<AudioClip>("Audio/Music/coastal_forest_ambience");
         if (ominousAscensionClip == null) ominousAscensionClip = Resources.Load<AudioClip>("Audio/Music/bgm_boss_ominous_ascension");
+        if (survivalAmbientClip == null) survivalAmbientClip = Resources.Load<AudioClip>("Audio/Music/bgm_survival_ambient");
+        if (survivalActionClip == null) survivalActionClip = Resources.Load<AudioClip>("Audio/Music/bgm_survival_action");
+        if (survivalVictoryClip == null) survivalVictoryClip = Resources.Load<AudioClip>("Audio/Music/bgm_survival_victory");
+        if (survivalDeathClip == null) survivalDeathClip = Resources.Load<AudioClip>("Audio/Music/bgm_survival_death");
+        if (survivalBagClip == null) survivalBagClip = Resources.Load<AudioClip>("Audio/Music/bgm_survival_bag");
 
         if (ultiVoiceClip == null) ultiVoiceClip = Resources.Load<AudioClip>("Voice/ulti_voice");
 
@@ -447,6 +611,7 @@ public class SoundManager : MonoBehaviour
         {
             PlaySynthFallback(380f, 0.07f);
         }
+        SurvivalResourceHarvester.NotifyPlayerAttack();
     }
 
     public void PlaySwordSlash() => PlaySwordSlash(0);

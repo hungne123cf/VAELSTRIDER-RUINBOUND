@@ -1,0 +1,3874 @@
+fileFormatVersion: 2
+guid: ba718e8d7387e8b49aecb49019db5ad1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1817351430028078319
+    second: vfx_frost_explosion_0
+  - first:
+      213: 196571830680131056
+    second: vfx_frost_explosion_1
+  - first:
+      213: 8570736916638275211
+    second: vfx_frost_explosion_2
+  - first:
+      213: -1531112897844624635
+    second: vfx_frost_explosion_3
+  - first:
+      213: -5906078014564927094
+    second: vfx_frost_explosion_4
+  - first:
+      213: 6386500328196833179
+    second: vfx_frost_explosion_5
+  - first:
+      213: -8662637635391879315
+    second: vfx_frost_explosion_6
+  - first:
+      213: 6448304948361110746
+    second: vfx_frost_explosion_7
+  - first:
+      213: -8158419838653377760
+    second: vfx_frost_explosion_8
+  - first:
+      213: -1610275705810864061
+    second: vfx_frost_explosion_9
+  - first:
+      213: 4605191198734194836
+    second: vfx_frost_explosion_10
+  - first:
+      213: 8783027680065281179
+    second: vfx_frost_explosion_11
+  - first:
+      213: -5951111495450324518
+    second: vfx_frost_explosion_12
+  - first:
+      213: 3983658601887083116
+    second: vfx_frost_explosion_13
+  - first:
+      213: 5275733240410591577
+    second: vfx_frost_explosion_14
+  - first:
+      213: 6675326296166095071
+    second: vfx_frost_explosion_15
+  - first:
+      213: -3099107614187514368
+    second: vfx_frost_explosion_16
+  - first:
+      213: -5466181338655386196
+    second: vfx_frost_explosion_17
+  - first:
+      213: 5699410924902971724
+    second: vfx_frost_explosion_18
+  - first:
+      213: -8365641229903802936
+    second: vfx_frost_explosion_19
+  - first:
+      213: -4980823190462847098
+    second: vfx_frost_explosion_20
+  - first:
+      213: -7041703430077478518
+    second: vfx_frost_explosion_21
+  - first:
+      213: 5002884723238113993
+    second: vfx_frost_explosion_22
+  - first:
+      213: 784197753832792684
+    second: vfx_frost_explosion_23
+  - first:
+      213: 6969894859819849321
+    second: vfx_frost_explosion_24
+  - first:
+      213: -2960017100425782919
+    second: vfx_frost_explosion_25
+  - first:
+      213: -3273034860186091022
+    second: vfx_frost_explosion_26
+  - first:
+      213: -4450166931845287063
+    second: vfx_frost_explosion_27
+  - first:
+      213: 5208471430263895733
+    second: vfx_frost_explosion_28
+  - first:
+      213: -2619395859785903146
+    second: vfx_frost_explosion_29
+  - first:
+      213: 274482597379345436
+    second: vfx_frost_explosion_30
+  - first:
+      213: -3420150216974038202
+    second: vfx_frost_explosion_31
+  - first:
+      213: 3150814049703672646
+    second: vfx_frost_explosion_32
+  - first:
+      213: 1031372011989225126
+    second: vfx_frost_explosion_33
+  - first:
+      213: 1431067590555648644
+    second: vfx_frost_explosion_34
+  - first:
+      213: 3599099134909230834
+    second: vfx_frost_explosion_35
+  - first:
+      213: 6069686705441538036
+    second: vfx_frost_explosion_36
+  - first:
+      213: -5609821307720453980
+    second: vfx_frost_explosion_37
+  - first:
+      213: 2399428915419978847
+    second: vfx_frost_explosion_38
+  - first:
+      213: 6680997896179195765
+    second: vfx_frost_explosion_39
+  - first:
+      213: -62359351132256203
+    second: vfx_frost_explosion_40
+  - first:
+      213: -2119280878981019829
+    second: vfx_frost_explosion_41
+  - first:
+      213: -5467935185135223022
+    second: vfx_frost_explosion_42
+  - first:
+      213: -7470629489822006221
+    second: vfx_frost_explosion_43
+  - first:
+      213: 1735543646175054377
+    second: vfx_frost_explosion_44
+  - first:
+      213: -1011413871455601252
+    second: vfx_frost_explosion_45
+  - first:
+      213: 6580940219102685564
+    second: vfx_frost_explosion_46
+  - first:
+      213: 4703919774710620805
+    second: vfx_frost_explosion_47
+  - first:
+      213: 4271107087792483668
+    second: vfx_frost_explosion_48
+  - first:
+      213: 8097568210502546577
+    second: vfx_frost_explosion_49
+  - first:
+      213: 4705390772177590534
+    second: vfx_frost_explosion_50
+  - first:
+      213: -3926275669749978232
+    second: vfx_frost_explosion_51
+  - first:
+      213: 965470951881834193
+    second: vfx_frost_explosion_52
+  - first:
+      213: 6976171668048401065
+    second: vfx_frost_explosion_53
+  - first:
+      213: 781660939847502756
+    second: vfx_frost_explosion_54
+  - first:
+      213: 5509764045467161319
+    second: vfx_frost_explosion_55
+  - first:
+      213: 2312656649104378204
+    second: vfx_frost_explosion_56
+  - first:
+      213: 7912896499256612219
+    second: vfx_frost_explosion_57
+  - first:
+      213: 434150444660739473
+    second: vfx_frost_explosion_58
+  - first:
+      213: 6289352086934099398
+    second: vfx_frost_explosion_59
+  - first:
+      213: 5824641611450848706
+    second: vfx_frost_explosion_60
+  - first:
+      213: -6180008285183514973
+    second: vfx_frost_explosion_61
+  - first:
+      213: -4757722928117283532
+    second: vfx_frost_explosion_62
+  - first:
+      213: 214572079050443082
+    second: vfx_frost_explosion_63
+  - first:
+      213: 3148893781215274571
+    second: vfx_frost_explosion_64
+  - first:
+      213: 7602071618206380939
+    second: vfx_frost_explosion_65
+  - first:
+      213: -6765380375278694149
+    second: vfx_frost_explosion_66
+  - first:
+      213: 7128931097261653759
+    second: vfx_frost_explosion_67
+  - first:
+      213: 5883916590571998012
+    second: vfx_frost_explosion_68
+  - first:
+      213: 7583575946329530434
+    second: vfx_frost_explosion_69
+  - first:
+      213: -7178381278523109145
+    second: vfx_frost_explosion_70
+  - first:
+      213: -7006884833018425751
+    second: vfx_frost_explosion_71
+  - first:
+      213: 1601958829119326915
+    second: vfx_frost_explosion_72
+  - first:
+      213: -7366545750288273762
+    second: vfx_frost_explosion_73
+  - first:
+      213: 5614508926935373305
+    second: vfx_frost_explosion_74
+  - first:
+      213: -7828504205466880158
+    second: vfx_frost_explosion_75
+  - first:
+      213: -5788920615458309864
+    second: vfx_frost_explosion_76
+  - first:
+      213: -1033882547323790313
+    second: vfx_frost_explosion_77
+  - first:
+      213: 1887518352240422039
+    second: vfx_frost_explosion_78
+  - first:
+      213: -5517031879602105902
+    second: vfx_frost_explosion_79
+  - first:
+      213: 8523440847199590925
+    second: vfx_frost_explosion_80
+  - first:
+      213: -8000681389244164801
+    second: vfx_frost_explosion_81
+  - first:
+      213: 473159013984861967
+    second: vfx_frost_explosion_82
+  - first:
+      213: 9003723292966678326
+    second: vfx_frost_explosion_83
+  - first:
+      213: 6664891249974221758
+    second: vfx_frost_explosion_84
+  - first:
+      213: 664357788513552791
+    second: vfx_frost_explosion_85
+  - first:
+      213: 892831900360488014
+    second: vfx_frost_explosion_86
+  - first:
+      213: 4787765184041063332
+    second: vfx_frost_explosion_87
+  - first:
+      213: 2090013294830143207
+    second: vfx_frost_explosion_88
+  - first:
+      213: 2101042242510968891
+    second: vfx_frost_explosion_89
+  - first:
+      213: -4322181630655501540
+    second: vfx_frost_explosion_90
+  - first:
+      213: -8263849766131403077
+    second: vfx_frost_explosion_91
+  - first:
+      213: 784185964585847609
+    second: vfx_frost_explosion_92
+  - first:
+      213: 2982324140379539952
+    second: vfx_frost_explosion_93
+  - first:
+      213: 8127948422739260506
+    second: vfx_frost_explosion_94
+  - first:
+      213: 6111257908446354739
+    second: vfx_frost_explosion_95
+  - first:
+      213: 3624582311825532493
+    second: vfx_frost_explosion_96
+  - first:
+      213: -8614648240714178119
+    second: vfx_frost_explosion_97
+  - first:
+      213: -7323320753154354951
+    second: vfx_frost_explosion_98
+  - first:
+      213: -290885438526590337
+    second: vfx_frost_explosion_99
+  - first:
+      213: -1385401461616644997
+    second: vfx_frost_explosion_100
+  - first:
+      213: -7478597624683011050
+    second: vfx_frost_explosion_101
+  - first:
+      213: -4581329321370744969
+    second: vfx_frost_explosion_102
+  - first:
+      213: -4960321748220054833
+    second: vfx_frost_explosion_103
+  - first:
+      213: -4289400007411871517
+    second: vfx_frost_explosion_104
+  - first:
+      213: 2515004024213297259
+    second: vfx_frost_explosion_105
+  - first:
+      213: -7697294668107188933
+    second: vfx_frost_explosion_106
+  - first:
+      213: 6717980496344836250
+    second: vfx_frost_explosion_107
+  - first:
+      213: 2915683818094524750
+    second: vfx_frost_explosion_108
+  - first:
+      213: 1165001521363558768
+    second: vfx_frost_explosion_109
+  - first:
+      213: 606893987017619480
+    second: vfx_frost_explosion_110
+  - first:
+      213: 4486701885629708715
+    second: vfx_frost_explosion_111
+  - first:
+      213: -4787150218620646909
+    second: vfx_frost_explosion_112
+  - first:
+      213: 2814412492488825025
+    second: vfx_frost_explosion_113
+  - first:
+      213: -7760775205151298715
+    second: vfx_frost_explosion_114
+  - first:
+      213: 3679949584587677836
+    second: vfx_frost_explosion_115
+  - first:
+      213: -4693932235857509488
+    second: vfx_frost_explosion_116
+  - first:
+      213: -2608932492170759745
+    second: vfx_frost_explosion_117
+  - first:
+      213: -5973648910182872062
+    second: vfx_frost_explosion_118
+  - first:
+      213: -4613421626394940116
+    second: vfx_frost_explosion_119
+  - first:
+      213: -749733676033976752
+    second: vfx_frost_explosion_120
+  - first:
+      213: -583290510331111585
+    second: vfx_frost_explosion_121
+  - first:
+      213: 2167037561560365925
+    second: vfx_frost_explosion_122
+  - first:
+      213: 5851117332082871898
+    second: vfx_frost_explosion_123
+  - first:
+      213: -7970186581841631342
+    second: vfx_frost_explosion_124
+  - first:
+      213: 5565613160015162387
+    second: vfx_frost_explosion_125
+  - first:
+      213: 6162233360049813055
+    second: vfx_frost_explosion_126
+  - first:
+      213: -4461750352690222264
+    second: vfx_frost_explosion_127
+  - first:
+      213: 7866295605498085937
+    second: vfx_frost_explosion_128
+  - first:
+      213: 3371990561387955500
+    second: vfx_frost_explosion_129
+  - first:
+      213: 3491269322642708791
+    second: vfx_frost_explosion_130
+  - first:
+      213: 840060252324430918
+    second: vfx_frost_explosion_131
+  - first:
+      213: 8678598617276982588
+    second: vfx_frost_explosion_132
+  - first:
+      213: -9204511139397397077
+    second: vfx_frost_explosion_133
+  - first:
+      213: 6809701230374959009
+    second: vfx_frost_explosion_134
+  - first:
+      213: -2661953546903830986
+    second: vfx_frost_explosion_135
+  - first:
+      213: -2786414460894727892
+    second: vfx_frost_explosion_136
+  - first:
+      213: -854001912356640603
+    second: vfx_frost_explosion_137
+  - first:
+      213: -1748550273014905500
+    second: vfx_frost_explosion_138
+  - first:
+      213: 4183958276204856092
+    second: vfx_frost_explosion_139
+  - first:
+      213: -8953755931123869540
+    second: vfx_frost_explosion_140
+  - first:
+      213: -1142970823453873315
+    second: vfx_frost_explosion_141
+  - first:
+      213: -2241728831715439420
+    second: vfx_frost_explosion_142
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: vfx_frost_explosion_0
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 7
+        width: 68
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 113d02dc08877c6e0800000000000000
+      internalID: -1817351430028078319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_1
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 66
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f5998cd90d5ab200800000000000000
+      internalID: 196571830680131056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_2
+      rect:
+        serializedVersion: 2
+        x: 1049
+        y: 61
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b861d83e0df51f670800000000000000
+      internalID: 8570736916638275211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_3
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 60
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 503c3fc7ee460cae0800000000000000
+      internalID: -1531112897844624635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_4
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 55
+        width: 15
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a89fc166655690ea0800000000000000
+      internalID: -5906078014564927094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_5
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 59
+        width: 19
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9f761c163861a850800000000000000
+      internalID: 6386500328196833179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_6
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 55
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d67898c97f028c780800000000000000
+      internalID: -8662637635391879315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_7
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 70
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad4257a9f2bfc7950800000000000000
+      internalID: 6448304948361110746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_8
+      rect:
+        serializedVersion: 2
+        x: 1412
+        y: 79
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 023d094c16877ce80800000000000000
+      internalID: -8158419838653377760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_9
+      rect:
+        serializedVersion: 2
+        x: 1453
+        y: 72
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 348b3b4f6c627a9e0800000000000000
+      internalID: -1610275705810864061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_10
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 48
+        width: 17
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4989e43fefce8ef30800000000000000
+      internalID: 4605191198734194836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_11
+      rect:
+        serializedVersion: 2
+        x: 1545
+        y: 52
+        width: 18
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9cd6baf32593e970800000000000000
+      internalID: 8783027680065281179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_12
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 0
+        width: 90
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad190fe00a7696da0800000000000000
+      internalID: -5951111495450324518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_13
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 6
+        width: 62
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6aa8ef546cc84730800000000000000
+      internalID: 3983658601887083116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_14
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 7
+        width: 62
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 951d46c1e6b273940800000000000000
+      internalID: 5275733240410591577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_15
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 43
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd8ddc226e583ac50800000000000000
+      internalID: 6675326296166095071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_16
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 8
+        width: 63
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00615af6b02cdf4d0800000000000000
+      internalID: -3099107614187514368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_17
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 45
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca5939798093424b0800000000000000
+      internalID: -5466181338655386196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_18
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 10
+        width: 75
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4972d71a00681f40800000000000000
+      internalID: 5699410924902971724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_19
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 69
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cdc83ddf9547eb80800000000000000
+      internalID: -8365641229903802936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_20
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 51
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6872f63a2bf80eab0800000000000000
+      internalID: -4980823190462847098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_21
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 52
+        width: 6
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a890594f908d64e90800000000000000
+      internalID: -7041703430077478518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_22
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 45
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c216dc3621dd6540800000000000000
+      internalID: 5002884723238113993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_23
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 52
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c62ecd6c3b702ea00800000000000000
+      internalID: 784197753832792684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_24
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 11
+        width: 81
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9661269627a0ab060800000000000000
+      internalID: 6969894859819849321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_25
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 61
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9791a084128ebe6d0800000000000000
+      internalID: -2960017100425782919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_26
+      rect:
+        serializedVersion: 2
+        x: 985
+        y: 59
+        width: 34
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f1432dc228d392d0800000000000000
+      internalID: -3273034860186091022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_27
+      rect:
+        serializedVersion: 2
+        x: 1071
+        y: 52
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 963fb24e0c4dd32c0800000000000000
+      internalID: -4450166931845287063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_28
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 20
+        width: 84
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b676af8b25384840800000000000000
+      internalID: 5208471430263895733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_29
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 59
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d3155bf75906abd0800000000000000
+      internalID: -2619395859785903146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_30
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 44
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1c82d1d7782fc300800000000000000
+      internalID: 274482597379345436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_31
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 57
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64b89c69f7f2980d0800000000000000
+      internalID: -3420150216974038202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_32
+      rect:
+        serializedVersion: 2
+        x: 1208
+        y: 52
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64bb5e93fa0f9bb20800000000000000
+      internalID: 3150814049703672646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_33
+      rect:
+        serializedVersion: 2
+        x: 1299
+        y: 46
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aec5e5616b205e00800000000000000
+      internalID: 1031372011989225126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_34
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 32
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 482c4a8346c2cd310800000000000000
+      internalID: 1431067590555648644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_35
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 52
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fe2ea7289192f130800000000000000
+      internalID: 3599099134909230834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_36
+      rect:
+        serializedVersion: 2
+        x: 1395
+        y: 49
+        width: 31
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fff0c766ebdb3450800000000000000
+      internalID: 6069686705441538036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_37
+      rect:
+        serializedVersion: 2
+        x: 1443
+        y: 53
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a0b7e32e39e522b0800000000000000
+      internalID: -5609821307720453980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_38
+      rect:
+        serializedVersion: 2
+        x: 1457
+        y: 56
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5c9867c2eb7c4120800000000000000
+      internalID: 2399428915419978847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_39
+      rect:
+        serializedVersion: 2
+        x: 1465
+        y: 66
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57f94ea603ca7bc50800000000000000
+      internalID: 6680997896179195765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_40
+      rect:
+        serializedVersion: 2
+        x: 1478
+        y: 30
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53886532084722ff0800000000000000
+      internalID: -62359351132256203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_41
+      rect:
+        serializedVersion: 2
+        x: 1579
+        y: 49
+        width: 27
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b470f0dd44dc692e0800000000000000
+      internalID: -2119280878981019829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_42
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 51
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21fb7236bedfd14b0800000000000000
+      internalID: -5467935185135223022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_43
+      rect:
+        serializedVersion: 2
+        x: 1656
+        y: 45
+        width: 41
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3340a926f0ef25890800000000000000
+      internalID: -7470629489822006221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_44
+      rect:
+        serializedVersion: 2
+        x: 1713
+        y: 46
+        width: 30
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92a437a30c3e51810800000000000000
+      internalID: 1735543646175054377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_45
+      rect:
+        serializedVersion: 2
+        x: 1789
+        y: 44
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9d7cfe417cb6f1f0800000000000000
+      internalID: -1011413871455601252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_46
+      rect:
+        serializedVersion: 2
+        x: 1790
+        y: 60
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7962bf0342345b50800000000000000
+      internalID: 6580940219102685564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_47
+      rect:
+        serializedVersion: 2
+        x: 1802
+        y: 39
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 582ef87dc1ea74140800000000000000
+      internalID: 4703919774710620805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_48
+      rect:
+        serializedVersion: 2
+        x: 1818
+        y: 50
+        width: 14
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45d268d5445064b30800000000000000
+      internalID: 4271107087792483668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_49
+      rect:
+        serializedVersion: 2
+        x: 1850
+        y: 41
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 194ff7b7267506070800000000000000
+      internalID: 8097568210502546577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_50
+      rect:
+        serializedVersion: 2
+        x: 1860
+        y: 62
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 609db012af7ec4140800000000000000
+      internalID: 4705390772177590534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_51
+      rect:
+        serializedVersion: 2
+        x: 1863
+        y: 46
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b2b46a4111389c0800000000000000
+      internalID: -3926275669749978232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_52
+      rect:
+        serializedVersion: 2
+        x: 1926
+        y: 43
+        width: 43
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1deffd727ba066d00800000000000000
+      internalID: 965470951881834193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_53
+      rect:
+        serializedVersion: 2
+        x: 1985
+        y: 41
+        width: 27
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a25b26bb2750d060800000000000000
+      internalID: 6976171668048401065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_54
+      rect:
+        serializedVersion: 2
+        x: 2055
+        y: 10
+        width: 34
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ab886ebb7409da00800000000000000
+      internalID: 781660939847502756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_55
+      rect:
+        serializedVersion: 2
+        x: 2097
+        y: 36
+        width: 55
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e21a46153d967c40800000000000000
+      internalID: 5509764045467161319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_56
+      rect:
+        serializedVersion: 2
+        x: 2189
+        y: 10
+        width: 34
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c59cf4928f4381020800000000000000
+      internalID: 2312656649104378204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_57
+      rect:
+        serializedVersion: 2
+        x: 2232
+        y: 30
+        width: 55
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b755f96117140dd60800000000000000
+      internalID: 7912896499256612219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_58
+      rect:
+        serializedVersion: 2
+        x: 2323
+        y: 11
+        width: 47
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19dc4197789660600800000000000000
+      internalID: 434150444660739473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_59
+      rect:
+        serializedVersion: 2
+        x: 2393
+        y: 20
+        width: 46
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c591119664484750800000000000000
+      internalID: 6289352086934099398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_60
+      rect:
+        serializedVersion: 2
+        x: 2472
+        y: 20
+        width: 34
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c59c727fa845d050800000000000000
+      internalID: 5824641611450848706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_61
+      rect:
+        serializedVersion: 2
+        x: 2530
+        y: 20
+        width: 47
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a66aac25333c3aa0800000000000000
+      internalID: -6180008285183514973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_62
+      rect:
+        serializedVersion: 2
+        x: 2609
+        y: 20
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43586d1543c29fdb0800000000000000
+      internalID: -4757722928117283532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_63
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 37
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a49c4864b205af200800000000000000
+      internalID: 214572079050443082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_64
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 42
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b46e5c0e53e13bb20800000000000000
+      internalID: 3148893781215274571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_65
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 42
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b833548fbdbff7960800000000000000
+      internalID: 7602071618206380939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_66
+      rect:
+        serializedVersion: 2
+        x: 1169
+        y: 39
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf05d19a46a8c12a0800000000000000
+      internalID: -6765380375278694149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_67
+      rect:
+        serializedVersion: 2
+        x: 1208
+        y: 38
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffe3480ff0d0fe260800000000000000
+      internalID: 7128931097261653759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_68
+      rect:
+        serializedVersion: 2
+        x: 1243
+        y: 19
+        width: 83
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3b421df6fed7a150800000000000000
+      internalID: 5883916590571998012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_69
+      rect:
+        serializedVersion: 2
+        x: 1307
+        y: 39
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2402b28c4264e3960800000000000000
+      internalID: 7583575946329530434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_70
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 7
+        width: 74
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e0d0578244416c90800000000000000
+      internalID: -7178381278523109145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_71
+      rect:
+        serializedVersion: 2
+        x: 1441
+        y: 39
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96e4dd15e5b82ce90800000000000000
+      internalID: -7006884833018425751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_72
+      rect:
+        serializedVersion: 2
+        x: 1547
+        y: 27
+        width: 38
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ca457a411d4b3610800000000000000
+      internalID: 1601958829119326915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_73
+      rect:
+        serializedVersion: 2
+        x: 1558
+        y: 7
+        width: 52
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9e67647ba5c4c990800000000000000
+      internalID: -7366545750288273762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_74
+      rect:
+        serializedVersion: 2
+        x: 1615
+        y: 30
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f51e324f1ebaed40800000000000000
+      internalID: 5614508926935373305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_75
+      rect:
+        serializedVersion: 2
+        x: 1687
+        y: 9
+        width: 74
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 267be7ef6e09b5390800000000000000
+      internalID: -7828504205466880158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_76
+      rect:
+        serializedVersion: 2
+        x: 1707
+        y: 36
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 819fbaa0f5f99afa0800000000000000
+      internalID: -5788920615458309864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_77
+      rect:
+        serializedVersion: 2
+        x: 1714
+        y: 39
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71c1a4b0d49e6a1f0800000000000000
+      internalID: -1033882547323790313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_78
+      rect:
+        serializedVersion: 2
+        x: 1826
+        y: 9
+        width: 67
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79c225cd0ffc13a10800000000000000
+      internalID: 1887518352240422039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_79
+      rect:
+        serializedVersion: 2
+        x: 2011
+        y: 42
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d19fc96cb09f63b0800000000000000
+      internalID: -5517031879602105902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_80
+      rect:
+        serializedVersion: 2
+        x: 2674
+        y: 20
+        width: 35
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0ad2699a48594670800000000000000
+      internalID: 8523440847199590925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_81
+      rect:
+        serializedVersion: 2
+        x: 2730
+        y: 20
+        width: 62
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f35d5097aaed7f090800000000000000
+      internalID: -8000681389244164801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_82
+      rect:
+        serializedVersion: 2
+        x: 2809
+        y: 20
+        width: 74
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0f77d6cd9ff09600800000000000000
+      internalID: 473159013984861967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_83
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 18
+        width: 30
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63f603591a6a3fc70800000000000000
+      internalID: 9003723292966678326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_84
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 26
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebb925d97437e7c50800000000000000
+      internalID: 6664891249974221758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_85
+      rect:
+        serializedVersion: 2
+        x: 709
+        y: 24
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7994d1483e5483900800000000000000
+      internalID: 664357788513552791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_86
+      rect:
+        serializedVersion: 2
+        x: 1515
+        y: 19
+        width: 43
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e44bf1902e9f36c00800000000000000
+      internalID: 892831900360488014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_87
+      rect:
+        serializedVersion: 2
+        x: 1651
+        y: 19
+        width: 27
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a310c6711f817240800000000000000
+      internalID: 4787765184041063332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_88
+      rect:
+        serializedVersion: 2
+        x: 1719
+        y: 32
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e6c13ea408310d10800000000000000
+      internalID: 2090013294830143207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_89
+      rect:
+        serializedVersion: 2
+        x: 1789
+        y: 20
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b38d4faa9c6682d10800000000000000
+      internalID: 2101042242510968891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_90
+      rect:
+        serializedVersion: 2
+        x: 1922
+        y: 11
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1b6f02f4b68404c0800000000000000
+      internalID: -4322181630655501540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_91
+      rect:
+        serializedVersion: 2
+        x: 1937
+        y: 29
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb6fa84eb68e05d80800000000000000
+      internalID: -8263849766131403077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_92
+      rect:
+        serializedVersion: 2
+        x: 1962
+        y: 9
+        width: 30
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93b8cf0eafcf1ea00800000000000000
+      internalID: 784185964585847609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_93
+      rect:
+        serializedVersion: 2
+        x: 1996
+        y: 28
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f905603108536920800000000000000
+      internalID: 2982324140379539952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_94
+      rect:
+        serializedVersion: 2
+        x: 2073
+        y: 29
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a54f11ad6064cc070800000000000000
+      internalID: 8127948422739260506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_95
+      rect:
+        serializedVersion: 2
+        x: 2081
+        y: 20
+        width: 25
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33dddbb50bc8fc450800000000000000
+      internalID: 6111257908446354739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_96
+      rect:
+        serializedVersion: 2
+        x: 2104
+        y: 20
+        width: 32
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d466683a86a1d4230800000000000000
+      internalID: 3624582311825532493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_97
+      rect:
+        serializedVersion: 2
+        x: 2133
+        y: 27
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b1a943411f927880800000000000000
+      internalID: -8614648240714178119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_98
+      rect:
+        serializedVersion: 2
+        x: 2213
+        y: 21
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f01dfb53965e5a90800000000000000
+      internalID: -7323320753154354951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_99
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 21
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f72f94e1c3196fbf0800000000000000
+      internalID: -290885438526590337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_100
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 18
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7c6809f5b016cce0800000000000000
+      internalID: -1385401461616644997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_101
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 21
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61460ba651fa63890800000000000000
+      internalID: -7478597624683011050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_102
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 15
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7778d905149db60c0800000000000000
+      internalID: -4581329321370744969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_103
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 19
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc2f2b1a6a5692bb0800000000000000
+      internalID: -4960321748220054833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_104
+      rect:
+        serializedVersion: 2
+        x: 985
+        y: 15
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e058a26b6df874c0800000000000000
+      internalID: -4289400007411871517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_105
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 15
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6859efb5d617e220800000000000000
+      internalID: 2515004024213297259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_106
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 19
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3576f70847bd2590800000000000000
+      internalID: -7697294668107188933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_107
+      rect:
+        serializedVersion: 2
+        x: 1193
+        y: 15
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a98e2a40baf0b3d50800000000000000
+      internalID: 6717980496344836250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_108
+      rect:
+        serializedVersion: 2
+        x: 1331
+        y: 14
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e49f0ee0cf6967820800000000000000
+      internalID: 2915683818094524750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_109
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 19
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0712aa316baea2010800000000000000
+      internalID: 1165001521363558768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_110
+      rect:
+        serializedVersion: 2
+        x: 1467
+        y: 15
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8187180adde1c6800800000000000000
+      internalID: 606893987017619480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_111
+      rect:
+        serializedVersion: 2
+        x: 1670
+        y: 19
+        width: 23
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba9b80ae797f34e30800000000000000
+      internalID: 4486701885629708715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_112
+      rect:
+        serializedVersion: 2
+        x: 1809
+        y: 20
+        width: 20
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30acea45d30a09db0800000000000000
+      internalID: -4787150218620646909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_113
+      rect:
+        serializedVersion: 2
+        x: 1945
+        y: 10
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c8d732204dce0720800000000000000
+      internalID: 2814412492488825025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_114
+      rect:
+        serializedVersion: 2
+        x: 1991
+        y: 21
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56b2c4bb1103c4490800000000000000
+      internalID: -7760775205151298715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_115
+      rect:
+        serializedVersion: 2
+        x: 2002
+        y: 16
+        width: 27
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c80e1b466aec11330800000000000000
+      internalID: 3679949584587677836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_116
+      rect:
+        serializedVersion: 2
+        x: 2140
+        y: 20
+        width: 24
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09345f1408dcbdeb0800000000000000
+      internalID: -4693932235857509488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_117
+      rect:
+        serializedVersion: 2
+        x: 2227
+        y: 20
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb1ff2998b53bcbd0800000000000000
+      internalID: -2608932492170759745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_118
+      rect:
+        serializedVersion: 2
+        x: 2240
+        y: 20
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20c86a747f5591da0800000000000000
+      internalID: -5973648910182872062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_119
+      rect:
+        serializedVersion: 2
+        x: 2261
+        y: 21
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2def974975d9ffb0800000000000000
+      internalID: -4613421626394940116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_120
+      rect:
+        serializedVersion: 2
+        x: 2279
+        y: 20
+        width: 23
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 056d8d3a1396895f0800000000000000
+      internalID: -749733676033976752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_121
+      rect:
+        serializedVersion: 2
+        x: 2354
+        y: 21
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f579bda0f5cb7e7f0800000000000000
+      internalID: -583290510331111585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_122
+      rect:
+        serializedVersion: 2
+        x: 2364
+        y: 20
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56bfbb74e2dd21e10800000000000000
+      internalID: 2167037561560365925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_123
+      rect:
+        serializedVersion: 2
+        x: 2377
+        y: 20
+        width: 19
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5e4ee58638533150800000000000000
+      internalID: 5851117332082871898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_124
+      rect:
+        serializedVersion: 2
+        x: 2457
+        y: 20
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 297aebb1885346190800000000000000
+      internalID: -7970186581841631342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_125
+      rect:
+        serializedVersion: 2
+        x: 2465
+        y: 21
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31c61ff5ea70d3d40800000000000000
+      internalID: 5565613160015162387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_126
+      rect:
+        serializedVersion: 2
+        x: 2513
+        y: 20
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f36b4d09796a48550800000000000000
+      internalID: 6162233360049813055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_127
+      rect:
+        serializedVersion: 2
+        x: 2522
+        y: 20
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84bec6f81bda412c0800000000000000
+      internalID: -4461750352690222264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_128
+      rect:
+        serializedVersion: 2
+        x: 2594
+        y: 20
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1320eeffc22ba2d60800000000000000
+      internalID: 7866295605498085937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_129
+      rect:
+        serializedVersion: 2
+        x: 2650
+        y: 20
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c25cf7dcc87bbce20800000000000000
+      internalID: 3371990561387955500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_130
+      rect:
+        serializedVersion: 2
+        x: 2659
+        y: 20
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 739565f83fa737030800000000000000
+      internalID: 3491269322642708791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_131
+      rect:
+        serializedVersion: 2
+        x: 2795
+        y: 20
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64409b1495e78ab00800000000000000
+      internalID: 840060252324430918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_132
+      rect:
+        serializedVersion: 2
+        x: 2944
+        y: 20
+        width: 38
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c35adf21673907870800000000000000
+      internalID: 8678598617276982588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_133
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 9
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba59715e2e1034080800000000000000
+      internalID: -9204511139397397077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_134
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 9
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a73a0f803be08e50800000000000000
+      internalID: 6809701230374959009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_135
+      rect:
+        serializedVersion: 2
+        x: 1171
+        y: 10
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63eb43c4a57de0bd0800000000000000
+      internalID: -2661953546903830986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_136
+      rect:
+        serializedVersion: 2
+        x: 1257
+        y: 10
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c21bb559fcaa459d0800000000000000
+      internalID: -2786414460894727892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_137
+      rect:
+        serializedVersion: 2
+        x: 1267
+        y: 9
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a86a7019c9f524f0800000000000000
+      internalID: -854001912356640603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_138
+      rect:
+        serializedVersion: 2
+        x: 1306
+        y: 8
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 465c8097ac6ebb7e0800000000000000
+      internalID: -1748550273014905500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_139
+      rect:
+        serializedVersion: 2
+        x: 1393
+        y: 9
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c130f3872e7601a30800000000000000
+      internalID: 4183958276204856092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_140
+      rect:
+        serializedVersion: 2
+        x: 1529
+        y: 8
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9890df6b6eddb380800000000000000
+      internalID: -8953755931123869540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_141
+      rect:
+        serializedVersion: 2
+        x: 1665
+        y: 8
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5b656f771a5320f0800000000000000
+      internalID: -1142970823453873315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_frost_explosion_142
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 9
+        width: 18
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cc89d63187c3e0e0800000000000000
+      internalID: -2241728831715439420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      vfx_frost_explosion_0: -1817351430028078319
+      vfx_frost_explosion_1: 196571830680131056
+      vfx_frost_explosion_10: 4605191198734194836
+      vfx_frost_explosion_100: -1385401461616644997
+      vfx_frost_explosion_101: -7478597624683011050
+      vfx_frost_explosion_102: -4581329321370744969
+      vfx_frost_explosion_103: -4960321748220054833
+      vfx_frost_explosion_104: -4289400007411871517
+      vfx_frost_explosion_105: 2515004024213297259
+      vfx_frost_explosion_106: -7697294668107188933
+      vfx_frost_explosion_107: 6717980496344836250
+      vfx_frost_explosion_108: 2915683818094524750
+      vfx_frost_explosion_109: 1165001521363558768
+      vfx_frost_explosion_11: 8783027680065281179
+      vfx_frost_explosion_110: 606893987017619480
+      vfx_frost_explosion_111: 4486701885629708715
+      vfx_frost_explosion_112: -4787150218620646909
+      vfx_frost_explosion_113: 2814412492488825025
+      vfx_frost_explosion_114: -7760775205151298715
+      vfx_frost_explosion_115: 3679949584587677836
+      vfx_frost_explosion_116: -4693932235857509488
+      vfx_frost_explosion_117: -2608932492170759745
+      vfx_frost_explosion_118: -5973648910182872062
+      vfx_frost_explosion_119: -4613421626394940116
+      vfx_frost_explosion_12: -5951111495450324518
+      vfx_frost_explosion_120: -749733676033976752
+      vfx_frost_explosion_121: -583290510331111585
+      vfx_frost_explosion_122: 2167037561560365925
+      vfx_frost_explosion_123: 5851117332082871898
+      vfx_frost_explosion_124: -7970186581841631342
+      vfx_frost_explosion_125: 5565613160015162387
+      vfx_frost_explosion_126: 6162233360049813055
+      vfx_frost_explosion_127: -4461750352690222264
+      vfx_frost_explosion_128: 7866295605498085937
+      vfx_frost_explosion_129: 3371990561387955500
+      vfx_frost_explosion_13: 3983658601887083116
+      vfx_frost_explosion_130: 3491269322642708791
+      vfx_frost_explosion_131: 840060252324430918
+      vfx_frost_explosion_132: 8678598617276982588
+      vfx_frost_explosion_133: -9204511139397397077
+      vfx_frost_explosion_134: 6809701230374959009
+      vfx_frost_explosion_135: -2661953546903830986
+      vfx_frost_explosion_136: -2786414460894727892
+      vfx_frost_explosion_137: -854001912356640603
+      vfx_frost_explosion_138: -1748550273014905500
+      vfx_frost_explosion_139: 4183958276204856092
+      vfx_frost_explosion_14: 5275733240410591577
+      vfx_frost_explosion_140: -8953755931123869540
+      vfx_frost_explosion_141: -1142970823453873315
+      vfx_frost_explosion_142: -2241728831715439420
+      vfx_frost_explosion_15: 6675326296166095071
+      vfx_frost_explosion_16: -3099107614187514368
+      vfx_frost_explosion_17: -5466181338655386196
+      vfx_frost_explosion_18: 5699410924902971724
+      vfx_frost_explosion_19: -8365641229903802936
+      vfx_frost_explosion_2: 8570736916638275211
+      vfx_frost_explosion_20: -4980823190462847098
+      vfx_frost_explosion_21: -7041703430077478518
+      vfx_frost_explosion_22: 5002884723238113993
+      vfx_frost_explosion_23: 784197753832792684
+      vfx_frost_explosion_24: 6969894859819849321
+      vfx_frost_explosion_25: -2960017100425782919
+      vfx_frost_explosion_26: -3273034860186091022
+      vfx_frost_explosion_27: -4450166931845287063
+      vfx_frost_explosion_28: 5208471430263895733
+      vfx_frost_explosion_29: -2619395859785903146
+      vfx_frost_explosion_3: -1531112897844624635
+      vfx_frost_explosion_30: 274482597379345436
+      vfx_frost_explosion_31: -3420150216974038202
+      vfx_frost_explosion_32: 3150814049703672646
+      vfx_frost_explosion_33: 1031372011989225126
+      vfx_frost_explosion_34: 1431067590555648644
+      vfx_frost_explosion_35: 3599099134909230834
+      vfx_frost_explosion_36: 6069686705441538036
+      vfx_frost_explosion_37: -5609821307720453980
+      vfx_frost_explosion_38: 2399428915419978847
+      vfx_frost_explosion_39: 6680997896179195765
+      vfx_frost_explosion_4: -5906078014564927094
+      vfx_frost_explosion_40: -62359351132256203
+      vfx_frost_explosion_41: -2119280878981019829
+      vfx_frost_explosion_42: -5467935185135223022
+      vfx_frost_explosion_43: -7470629489822006221
+      vfx_frost_explosion_44: 1735543646175054377
+      vfx_frost_explosion_45: -1011413871455601252
+      vfx_frost_explosion_46: 6580940219102685564
+      vfx_frost_explosion_47: 4703919774710620805
+      vfx_frost_explosion_48: 4271107087792483668
+      vfx_frost_explosion_49: 8097568210502546577
+      vfx_frost_explosion_5: 6386500328196833179
+      vfx_frost_explosion_50: 4705390772177590534
+      vfx_frost_explosion_51: -3926275669749978232
+      vfx_frost_explosion_52: 965470951881834193
+      vfx_frost_explosion_53: 6976171668048401065
+      vfx_frost_explosion_54: 781660939847502756
+      vfx_frost_explosion_55: 5509764045467161319
+      vfx_frost_explosion_56: 2312656649104378204
+      vfx_frost_explosion_57: 7912896499256612219
+      vfx_frost_explosion_58: 434150444660739473
+      vfx_frost_explosion_59: 6289352086934099398
+      vfx_frost_explosion_6: -8662637635391879315
+      vfx_frost_explosion_60: 5824641611450848706
+      vfx_frost_explosion_61: -6180008285183514973
+      vfx_frost_explosion_62: -4757722928117283532
+      vfx_frost_explosion_63: 214572079050443082
+      vfx_frost_explosion_64: 3148893781215274571
+      vfx_frost_explosion_65: 7602071618206380939
+      vfx_frost_explosion_66: -6765380375278694149
+      vfx_frost_explosion_67: 7128931097261653759
+      vfx_frost_explosion_68: 5883916590571998012
+      vfx_frost_explosion_69: 7583575946329530434
+      vfx_frost_explosion_7: 6448304948361110746
+      vfx_frost_explosion_70: -7178381278523109145
+      vfx_frost_explosion_71: -7006884833018425751
+      vfx_frost_explosion_72: 1601958829119326915
+      vfx_frost_explosion_73: -7366545750288273762
+      vfx_frost_explosion_74: 5614508926935373305
+      vfx_frost_explosion_75: -7828504205466880158
+      vfx_frost_explosion_76: -5788920615458309864
+      vfx_frost_explosion_77: -1033882547323790313
+      vfx_frost_explosion_78: 1887518352240422039
+      vfx_frost_explosion_79: -5517031879602105902
+      vfx_frost_explosion_8: -8158419838653377760
+      vfx_frost_explosion_80: 8523440847199590925
+      vfx_frost_explosion_81: -8000681389244164801
+      vfx_frost_explosion_82: 473159013984861967
+      vfx_frost_explosion_83: 9003723292966678326
+      vfx_frost_explosion_84: 6664891249974221758
+      vfx_frost_explosion_85: 664357788513552791
+      vfx_frost_explosion_86: 892831900360488014
+      vfx_frost_explosion_87: 4787765184041063332
+      vfx_frost_explosion_88: 2090013294830143207
+      vfx_frost_explosion_89: 2101042242510968891
+      vfx_frost_explosion_9: -1610275705810864061
+      vfx_frost_explosion_90: -4322181630655501540
+      vfx_frost_explosion_91: -8263849766131403077
+      vfx_frost_explosion_92: 784185964585847609
+      vfx_frost_explosion_93: 2982324140379539952
+      vfx_frost_explosion_94: 8127948422739260506
+      vfx_frost_explosion_95: 6111257908446354739
+      vfx_frost_explosion_96: 3624582311825532493
+      vfx_frost_explosion_97: -8614648240714178119
+      vfx_frost_explosion_98: -7323320753154354951
+      vfx_frost_explosion_99: -290885438526590337
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

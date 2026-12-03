@@ -118,7 +118,6 @@ public static class AugmentDatabase
         public float value;           // Giá trị chỉ số
         public float duration;        // -1 = vĩnh viễn
         public string[] heroFilter;   // null = tất cả nhân vật
-        public CalamityRealm[] realmFilter; // null = mọi cõi, hoặc chỉ cõi nguyên tố chỉ định
         public Color cardColor;       // Màu viền fallback
         public Rarity rarity;         // Common = Bạc, Rare = Vàng, Epic = Kim Cương
 
@@ -622,7 +621,7 @@ public static class AugmentDatabase
         },
 
         // =========================================================================
-        // ─── LÕI NGUYÊN TỐ ĐẶC TRƯNG THEO MAP (ELEMENTAL REALM AUGMENTS) ─────────
+        // ─── LÕI NGUYÊN TỐ MỞ RỘNG (ELEMENTAL AUGMENTS) ─────────────────────────
         // =========================================================================
         new AugmentData {
             type = AugmentType.FlameAdaptation,
@@ -632,7 +631,6 @@ public static class AugmentDatabase
             flavorVN = "\"Cơ thể hòa quyện với nham thạch, biến ngọn lửa hủy diệt thành vũ khí phản đòn.\"",
             flavorEN = "\"Flesh merging with molten slag, weaponizing destructive flames.\"",
             emoji = "", value = 60f, duration = -1f,
-            realmFilter = new[] { CalamityRealm.MagmaCalamity },
             cardColor = new Color(1f, 0.35f, 0.1f), rarity = AugmentData.Rarity.Epic
         },
         new AugmentData {
@@ -643,19 +641,17 @@ public static class AugmentDatabase
             flavorVN = "\"Ngọn lửa bất diệt bám chặt lấy con mồi, thiêu rụi đến tàn tro cuối cùng.\"",
             flavorEN = "\"Undying flames cling to their prey, burning until nothing but ash remains.\"",
             emoji = "🔥", value = 35f, duration = -1f,
-            realmFilter = null,
             cardColor = new Color(0.95f, 0.45f, 0.15f), rarity = AugmentData.Rarity.Rare
         },
 
         new AugmentData {
             type = AugmentType.AcidMembrane,
             nameVN = "Màng Lọc Kịch Độc",     nameEN = "Acid Membrane",
-            descVN = "Giảm <color=#10B981><b>70%</b></color> sát thương Mưa Axit & Vũng Độc. Mỗi 3 lần nhiễm độc kích nổ <color=#22C55E><b>Bào Tử Axit</b></color> làm choáng quái 1.5s và hồi 15% Máu đã mất!",
-            descEN = "Reduce Acid & Poison damage by <color=#10B981><b>70%</b></color>. Every 3 hits detonates <color=#22C55E><b>Toxic Spores</b></color> stunning enemies 1.5s and healing 15% missing HP!",
+            descVN = "Giảm <color=#10B981><b>70%</b></color> sát thương Độc. Khi bị đánh trúng lập tức kích nổ <color=#22C55E><b>Bào Tử Axit</b></color> gây sát thương kẻ địch xung quanh và hồi 6% Máu tối đa!",
+            descEN = "Reduce Poison damage by <color=#10B981><b>70%</b></color>. Taking damage detonates <color=#22C55E><b>Toxic Spores</b></color> damaging nearby foes and healing 6% Max HP!",
             flavorVN = "\"Lớp màng sinh học cổ xưa hấp thụ độc tố biến thành sinh lực thuần khiết.\"",
             flavorEN = "\"Ancient bio-membrane distilling lethal venom into regenerative surge.\"",
             emoji = "🧪", value = 70f, duration = -1f,
-            realmFilter = new[] { CalamityRealm.AcidDownpour },
             cardColor = new Color(0.15f, 0.85f, 0.35f), rarity = AugmentData.Rarity.Epic
         },
         new AugmentData {
@@ -666,19 +662,17 @@ public static class AugmentDatabase
             flavorVN = "\"Bông hoa tàn độc nở rộ trên xác của những kẻ ngã xuống.\"",
             flavorEN = "\"Venomous blossoms erupting from corpses of fallen beasts.\"",
             emoji = "☣️", value = 150f, duration = -1f,
-            realmFilter = new[] { CalamityRealm.AcidDownpour },
             cardColor = new Color(0.20f, 0.80f, 0.40f), rarity = AugmentData.Rarity.Rare
         },
 
         new AugmentData {
             type = AugmentType.GlacialSoul,
             nameVN = "Linh Hồn Băng Giá",     nameEN = "Glacial Soul",
-            descVN = "Miễn nhiễm làm chậm trong bão tuyết. Nhận <color=#38BDF8><b>+220 Giáp Băng Ảo</b></color>; khi khiên vỡ lập tức <color=#60A5FA><b>Đóng Băng Tuyệt Đối</b></color> toàn bộ kẻ địch trong 2.5s!",
-            descEN = "Immune to blizzard slows. Gain <color=#38BDF8><b>+220 Ice Shield</b></color>; on shield break immediately <color=#60A5FA><b>Freeze all enemies</b></color> for 2.5s!",
+            descVN = "Nhận <color=#38BDF8><b>+220 Giáp Băng Ảo</b></color>; khi khiên vỡ lập tức <color=#60A5FA><b>Đóng Băng Tuyệt Đối</b></color> toàn bộ kẻ địch xung quanh trong 2.5s!",
+            descEN = "Gain <color=#38BDF8><b>+220 Ice Shield</b></color>; on shield break immediately <color=#60A5FA><b>Freeze all nearby enemies</b></color> for 2.5s!",
             flavorVN = "\"Trái tim băng giá ngưng đọng thời gian và nuốt chửng cái lạnh vĩnh cửu.\"",
             flavorEN = "\"A frozen heart halting time itself, devouring everlasting frost.\"",
             emoji = "❄️", value = 220f, duration = -1f,
-            realmFilter = new[] { CalamityRealm.FrostfallBlizzard },
             cardColor = new Color(0.25f, 0.75f, 1f), rarity = AugmentData.Rarity.Epic
         },
         new AugmentData {
@@ -689,19 +683,17 @@ public static class AugmentDatabase
             flavorVN = "\"Điểm không tuyệt đối làm đóng băng cả huyết quản đối thủ.\"",
             flavorEN = "\"Subzero frost crystallizing blood in victims veins.\"",
             emoji = "🧊", value = 95f, duration = -1f,
-            realmFilter = null,
             cardColor = new Color(0.30f, 0.80f, 1f), rarity = AugmentData.Rarity.Rare
         },
 
         new AugmentData {
             type = AugmentType.VoidTranscendence,
             nameVN = "Siêu Việt Hư Không",    nameEN = "Void Transcendence",
-            descVN = "Miễn nhiễm sát thương vùng hư không tha hóa. Chuyển <color=#C084FC><b>25% Sát Thương Nhận Vào</b></color> thành Hút Máu Toàn Năng và tăng <color=#A855F7><b>+40 Sát Thương Chuẩn</b></color>!",
-            descEN = "Immune to corrupted void zones. Converts <color=#C084FC><b>25% of Damage Taken</b></color> into Omnivamp and gains <color=#A855F7><b>+40 True Damage</b></color>!",
+            descVN = "Chuyển <color=#C084FC><b>25% Sát Thương Nhận Vào</b></color> thành Hồi Máu và tăng <color=#A855F7><b>+40 Sát Thương Chuẩn</b></color>!",
+            descEN = "Converts <color=#C084FC><b>25% of Damage Taken</b></color> into Healing and gains <color=#A855F7><b>+40 True Damage</b></color>!",
             flavorVN = "\"Vượt qua ranh giới trần tục, hư không trở thành nguồn sống vô tận.\"",
             flavorEN = "\"Transcending mortality, the void itself becomes boundless nourishment.\"",
             emoji = "🌌", value = 40f, duration = -1f,
-            realmFilter = new[] { CalamityRealm.VoidNightmare },
             cardColor = new Color(0.70f, 0.30f, 1f), rarity = AugmentData.Rarity.Epic
         },
         new AugmentData {
@@ -712,7 +704,6 @@ public static class AugmentDatabase
             flavorVN = "\"Bóng ma phản chiếu từ vết rách không gian giáng nhát chém vô ảnh.\"",
             flavorEN = "\"Phantom mirrored from void rifts striking down unseen victims.\"",
             emoji = "👤", value = 120f, duration = -1f,
-            realmFilter = new[] { CalamityRealm.VoidNightmare },
             cardColor = new Color(0.60f, 0.25f, 0.95f), rarity = AugmentData.Rarity.Rare
         },
 
@@ -975,16 +966,11 @@ public static class AugmentDatabase
     public static List<AugmentData> GetRandomChoices(string heroId, int count = 3, int playerLevel = 1, IEnumerable<AugmentType> excludeTypes = null)
     {
         var excludeSet = excludeTypes != null ? new HashSet<AugmentType>(excludeTypes) : null;
-        var currentRealm = CorruptedCycleManager.CurrentRealm;
 
         var pool = new List<AugmentData>();
         foreach (var a in _all)
         {
             if (a.heroFilter != null && !System.Array.Exists(a.heroFilter, h => h == heroId))
-                continue;
-
-            // Lọc theo cõi nguyên tố nếu lõi có yêu cầu realmFilter
-            if (a.realmFilter != null && !System.Array.Exists(a.realmFilter, r => r == currentRealm))
                 continue;
 
             // Loại trừ Lõi Độc Nhất (Unique) nếu người chơi đã sở hữu
@@ -1004,8 +990,6 @@ public static class AugmentDatabase
             foreach (var a in _all)
             {
                 if (a.heroFilter != null && !System.Array.Exists(a.heroFilter, h => h == heroId))
-                    continue;
-                if (a.realmFilter != null && !System.Array.Exists(a.realmFilter, r => r == currentRealm))
                     continue;
                 if (IsUniqueAugment(a.type) && AugmentManager.Instance != null && AugmentManager.Instance.HasAugment(a.type))
                     continue;

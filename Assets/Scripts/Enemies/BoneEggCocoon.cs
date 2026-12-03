@@ -70,7 +70,7 @@ public class BoneEggCocoon : MonoBehaviour, IDamageable, IEnemyHealth
             if (idleSpr == null) idleSpr = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/ART/Bosses/Skeleton King/SkeletonKing_Obstacle_{i}.png");
             if (deathSpr == null) deathSpr = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/ART/Bosses/Skeleton King/SkeletonKing_Ostacle_Death_{i}.png");
 #endif
-            if (idleSpr == null) idleSpr = MagmaCalamityHazardManager.GetSoftCircleSprite();
+            if (idleSpr == null) idleSpr = ProceduralSpriteUtility.GetSoftCircleSprite();
             if (deathSpr == null) deathSpr = idleSpr;
 
             idleSprites[i] = idleSpr;

@@ -1,0 +1,2756 @@
+fileFormatVersion: 2
+guid: 850611d65f3c1e34aa0e3cbbd6f3e2f4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2216471084743669461
+    second: FlowerAndGrass.png_0
+  - first:
+      213: 1031521779156328864
+    second: FlowerAndGrass.png_1
+  - first:
+      213: 1760569980315506329
+    second: FlowerAndGrass.png_2
+  - first:
+      213: -483833392380393796
+    second: FlowerAndGrass.png_3
+  - first:
+      213: -5017874311063756813
+    second: FlowerAndGrass.png_4
+  - first:
+      213: -350070778389869300
+    second: FlowerAndGrass.png_5
+  - first:
+      213: -7657527448186395876
+    second: FlowerAndGrass.png_6
+  - first:
+      213: 7458343482175008515
+    second: FlowerAndGrass.png_7
+  - first:
+      213: 5146553789874315659
+    second: FlowerAndGrass.png_8
+  - first:
+      213: -4887561480031878773
+    second: FlowerAndGrass.png_9
+  - first:
+      213: -7556190208847803867
+    second: FlowerAndGrass.png_10
+  - first:
+      213: -5967718435767316753
+    second: FlowerAndGrass.png_11
+  - first:
+      213: 6710810554240007090
+    second: FlowerAndGrass.png_12
+  - first:
+      213: -7167407554729462740
+    second: FlowerAndGrass.png_13
+  - first:
+      213: -414878021367039181
+    second: FlowerAndGrass.png_14
+  - first:
+      213: -332199765823735229
+    second: FlowerAndGrass.png_15
+  - first:
+      213: 7032694353772362890
+    second: FlowerAndGrass.png_16
+  - first:
+      213: 7791474754789105098
+    second: FlowerAndGrass.png_17
+  - first:
+      213: -136117973651666551
+    second: FlowerAndGrass.png_18
+  - first:
+      213: 3682587529659020804
+    second: FlowerAndGrass.png_19
+  - first:
+      213: -6888445427277920343
+    second: FlowerAndGrass.png_20
+  - first:
+      213: 4301944939205505185
+    second: FlowerAndGrass.png_21
+  - first:
+      213: 6376973707204973166
+    second: FlowerAndGrass.png_22
+  - first:
+      213: -7994142981631040611
+    second: FlowerAndGrass.png_23
+  - first:
+      213: 4796096939958552726
+    second: FlowerAndGrass.png_24
+  - first:
+      213: -1555119096199631499
+    second: FlowerAndGrass.png_25
+  - first:
+      213: 7015748882860749950
+    second: FlowerAndGrass.png_26
+  - first:
+      213: 4875560714515731059
+    second: FlowerAndGrass.png_27
+  - first:
+      213: -1142902224294978911
+    second: FlowerAndGrass.png_28
+  - first:
+      213: -4547888927213492200
+    second: FlowerAndGrass.png_29
+  - first:
+      213: 152349092868864545
+    second: FlowerAndGrass.png_30
+  - first:
+      213: -7076584602105078355
+    second: FlowerAndGrass.png_31
+  - first:
+      213: -1470528936033314227
+    second: FlowerAndGrass.png_32
+  - first:
+      213: -5953636945892227915
+    second: FlowerAndGrass.png_33
+  - first:
+      213: -3944176469913434800
+    second: FlowerAndGrass.png_34
+  - first:
+      213: -1420912543569078175
+    second: FlowerAndGrass.png_35
+  - first:
+      213: -5476912606806580861
+    second: FlowerAndGrass.png_36
+  - first:
+      213: 3107080852369416654
+    second: FlowerAndGrass.png_37
+  - first:
+      213: 7699517593050789042
+    second: FlowerAndGrass.png_38
+  - first:
+      213: 1656578491661509518
+    second: FlowerAndGrass.png_39
+  - first:
+      213: -1397382973246688543
+    second: FlowerAndGrass.png_40
+  - first:
+      213: -5896844221892095187
+    second: FlowerAndGrass.png_41
+  - first:
+      213: 8267693001695342559
+    second: FlowerAndGrass.png_42
+  - first:
+      213: 8166411096809539869
+    second: FlowerAndGrass.png_43
+  - first:
+      213: -1567996002033805748
+    second: FlowerAndGrass.png_44
+  - first:
+      213: -7231495349766627118
+    second: FlowerAndGrass.png_45
+  - first:
+      213: 1148518329115715327
+    second: FlowerAndGrass.png_46
+  - first:
+      213: 6388423074780109696
+    second: FlowerAndGrass.png_47
+  - first:
+      213: -3662820080600066412
+    second: FlowerAndGrass.png_48
+  - first:
+      213: 744466782549925744
+    second: FlowerAndGrass.png_49
+  - first:
+      213: 8181673496226575586
+    second: FlowerAndGrass.png_50
+  - first:
+      213: -148018488235875941
+    second: FlowerAndGrass.png_51
+  - first:
+      213: 6314309746042376829
+    second: FlowerAndGrass.png_52
+  - first:
+      213: -3455659382435669341
+    second: FlowerAndGrass.png_53
+  - first:
+      213: 4475501899835890418
+    second: FlowerAndGrass.png_54
+  - first:
+      213: -7363449379027606192
+    second: FlowerAndGrass.png_55
+  - first:
+      213: -209329777229777482
+    second: FlowerAndGrass.png_56
+  - first:
+      213: -8416214424120411099
+    second: FlowerAndGrass.png_57
+  - first:
+      213: -8899938019450150715
+    second: FlowerAndGrass.png_58
+  - first:
+      213: -1536798821820105872
+    second: FlowerAndGrass.png_59
+  - first:
+      213: 4415990970608879786
+    second: FlowerAndGrass.png_60
+  - first:
+      213: -3948054830180174859
+    second: FlowerAndGrass.png_61
+  - first:
+      213: 3291672735603883784
+    second: FlowerAndGrass.png_62
+  - first:
+      213: 2265615428345446907
+    second: FlowerAndGrass.png_63
+  - first:
+      213: -3503554054592435658
+    second: FlowerAndGrass.png_64
+  - first:
+      213: -3407670343316576236
+    second: FlowerAndGrass.png_65
+  - first:
+      213: -6020085674756486627
+    second: FlowerAndGrass.png_66
+  - first:
+      213: -5929827806780016844
+    second: FlowerAndGrass.png_67
+  - first:
+      213: -4052323679411928246
+    second: FlowerAndGrass.png_68
+  - first:
+      213: -2416526658611573847
+    second: FlowerAndGrass.png_69
+  - first:
+      213: 1558710013654820566
+    second: FlowerAndGrass.png_70
+  - first:
+      213: -1672031018043695858
+    second: FlowerAndGrass.png_71
+  - first:
+      213: 3665897173815446463
+    second: FlowerAndGrass.png_72
+  - first:
+      213: 7390444931812727190
+    second: FlowerAndGrass.png_73
+  - first:
+      213: -8634547925996342332
+    second: FlowerAndGrass.png_74
+  - first:
+      213: 5139603984788945525
+    second: FlowerAndGrass.png_75
+  - first:
+      213: -6309087968349556815
+    second: FlowerAndGrass.png_76
+  - first:
+      213: 7284615851990595775
+    second: FlowerAndGrass.png_77
+  - first:
+      213: -6902634314031935026
+    second: FlowerAndGrass.png_78
+  - first:
+      213: 4979093567866480991
+    second: FlowerAndGrass.png_79
+  - first:
+      213: -1868227448877798817
+    second: FlowerAndGrass.png_80
+  - first:
+      213: 6047042121626267745
+    second: FlowerAndGrass.png_81
+  - first:
+      213: -6551818081669755011
+    second: FlowerAndGrass.png_82
+  - first:
+      213: 8983845349816302245
+    second: FlowerAndGrass.png_83
+  - first:
+      213: -5313998103586660015
+    second: FlowerAndGrass.png_84
+  - first:
+      213: -3571304987516025812
+    second: FlowerAndGrass.png_85
+  - first:
+      213: -8104886198787389222
+    second: FlowerAndGrass.png_86
+  - first:
+      213: -6060695731072716143
+    second: FlowerAndGrass.png_87
+  - first:
+      213: 3168380502367358807
+    second: FlowerAndGrass.png_88
+  - first:
+      213: 8703383460574095893
+    second: FlowerAndGrass.png_89
+  - first:
+      213: -3941097232904136429
+    second: FlowerAndGrass.png_90
+  - first:
+      213: -216135606102174229
+    second: FlowerAndGrass.png_91
+  - first:
+      213: 6661124317916553704
+    second: FlowerAndGrass.png_92
+  - first:
+      213: -7471228860035708552
+    second: FlowerAndGrass.png_93
+  - first:
+      213: -3331315340684077247
+    second: FlowerAndGrass.png_94
+  - first:
+      213: 1359132984649122573
+    second: FlowerAndGrass.png_95
+  - first:
+      213: -7515999117495156332
+    second: FlowerAndGrass.png_96
+  - first:
+      213: -8337438647206399446
+    second: FlowerAndGrass.png_97
+  - first:
+      213: -665447409952116101
+    second: FlowerAndGrass.png_98
+  - first:
+      213: 6948903127569242222
+    second: FlowerAndGrass.png_99
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 66
+        width: 16
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d6321d45bc72ce10800000000000000
+      internalID: 2216471084743669461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_1
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 65
+        width: 17
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a121b8c793b05e00800000000000000
+      internalID: 1031521779156328864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_2
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 67
+        width: 17
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9961ce6b11dce6810800000000000000
+      internalID: 1760569980315506329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 64
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb6c1b4d7141949f0800000000000000
+      internalID: -483833392380393796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_4
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 64
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ff9c7166edec5ab0800000000000000
+      internalID: -5017874311063756813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_5
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 66
+        width: 17
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0dc3d75b7c442bf0800000000000000
+      internalID: -350070778389869300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_6
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 65
+        width: 17
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c13eb017b5ffab590800000000000000
+      internalID: -7657527448186395876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_7
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 67
+        width: 17
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30f24eb81eb518760800000000000000
+      internalID: 7458343482175008515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_8
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8126ee776b3c6740800000000000000
+      internalID: 5146553789874315659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_9
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 64
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8141d4bab4eb2cb0800000000000000
+      internalID: -4887561480031878773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_10
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 65
+        width: 33
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52a875a1a05032790800000000000000
+      internalID: -7556190208847803867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_11
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 67
+        width: 18
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fee0a8473b76e2da0800000000000000
+      internalID: -5967718435767316753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_12
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 64
+        width: 34
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bbfa68c4a6912d50800000000000000
+      internalID: 6710810554240007090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_13
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 65
+        width: 33
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2436e3bdc0488c90800000000000000
+      internalID: -7167407554729462740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_14
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 67
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33bfc4f33ae0e3af0800000000000000
+      internalID: -414878021367039181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_15
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 64
+        width: 35
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34abb93b21ac36bf0800000000000000
+      internalID: -332199765823735229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_16
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 65
+        width: 52
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8c3f720146299160800000000000000
+      internalID: 7032694353772362890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_17
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 64
+        width: 36
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acdd0ab2201e02c60800000000000000
+      internalID: 7791474754789105098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_18
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 65
+        width: 51
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98942f49c696c1ef0800000000000000
+      internalID: -136117973651666551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_19
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 64
+        width: 35
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 406fb97d8dd2b1330800000000000000
+      internalID: 3682587529659020804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 32
+        width: 17
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a78f6461635760a0800000000000000
+      internalID: -6888445427277920343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_21
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 31
+        width: 18
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a032a8212493bb30800000000000000
+      internalID: 4301944939205505185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_22
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 31
+        width: 17
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6255ffcccf8f7850800000000000000
+      internalID: 6376973707204973166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_23
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 32
+        width: 34
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d93233020591f0190800000000000000
+      internalID: -7994142981631040611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_24
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 32
+        width: 11
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 698419e81c82f8240800000000000000
+      internalID: 4796096939958552726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_25
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 31
+        width: 13
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57d289fdb6b1b6ae0800000000000000
+      internalID: -1555119096199631499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_26
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 45
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e74324c1072fc5160800000000000000
+      internalID: 7015748882860749950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_27
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 49
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3725f8553a879a340800000000000000
+      internalID: 4875560714515731059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_28
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 32
+        width: 17
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aad4eb7b789320f0800000000000000
+      internalID: -1142902224294978911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_29
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 31
+        width: 18
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 818e18fcd17a2e0c0800000000000000
+      internalID: -4547888927213492200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_30
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 31
+        width: 17
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12a3d4a51b04d1200800000000000000
+      internalID: 152349092868864545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_31
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 32
+        width: 34
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dad17883ccbeacd90800000000000000
+      internalID: -7076584602105078355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_32
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 32
+        width: 11
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4a1dcf49b1a79be0800000000000000
+      internalID: -1470528936033314227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_33
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 31
+        width: 13
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b4c37ecdbe606da0800000000000000
+      internalID: -5953636945892227915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_34
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 45
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0550b53d5687349c0800000000000000
+      internalID: -3944176469913434800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_35
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 49
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1681ba7e197e74ce0800000000000000
+      internalID: -1420912543569078175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_36
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 31
+        width: 33
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3816f6580091ef3b0800000000000000
+      internalID: -5476912606806580861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_37
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 31
+        width: 17
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec1a5edb2919e1b20800000000000000
+      internalID: 3107080852369416654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_38
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 32
+        width: 34
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b4b9a3057e2ada60800000000000000
+      internalID: 7699517593050789042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_39
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 32
+        width: 11
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e83690a7c595df610800000000000000
+      internalID: 1656578491661509518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_40
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 31
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e2b378e69f7b9ce0800000000000000
+      internalID: -1397382973246688543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_41
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 47
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d239e4a4c633a2ea0800000000000000
+      internalID: -5896844221892095187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_42
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 48
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdfa80e1bfebcb270800000000000000
+      internalID: 8267693001695342559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_43
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 31
+        width: 32
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d19042300abe45170800000000000000
+      internalID: 8166411096809539869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_44
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 31
+        width: 49
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c46da8991fb5d3ae0800000000000000
+      internalID: -1567996002033805748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_45
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 32
+        width: 13
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d065422b4194ab90800000000000000
+      internalID: -7231495349766627118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_46
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 31
+        width: 14
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff6a7f0d55b50ff00800000000000000
+      internalID: 1148518329115715327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_47
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 49
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08b5d2f60fc38a850800000000000000
+      internalID: 6388423074780109696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_48
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 45
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4965aab0b8c0b2dc0800000000000000
+      internalID: -3662820080600066412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_49
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 31
+        width: 32
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07f57f82890e45a00800000000000000
+      internalID: 744466782549925744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_50
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 31
+        width: 50
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e430da42b42b8170800000000000000
+      internalID: 8181673496226575586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_51
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 32
+        width: 14
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b91a28c18f122fdf0800000000000000
+      internalID: -148018488235875941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_52
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 31
+        width: 14
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7294a6624fe0a750800000000000000
+      internalID: 6314309746042376829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_53
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 49
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aa1d2db9180b00d0800000000000000
+      internalID: -3455659382435669341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_54
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 32
+        width: 32
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fadd43044d2c1e30800000000000000
+      internalID: 4475501899835890418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_55
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 32
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0552d719dc5cfc990800000000000000
+      internalID: -7363449379027606192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_56
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 32
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b5be4b3daf481df0800000000000000
+      internalID: -209329777229777482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_57
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 32
+        width: 12
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52cb8c08299933b80800000000000000
+      internalID: -8416214424120411099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_58
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 31
+        width: 13
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c02ea376811d7480800000000000000
+      internalID: -8899938019450150715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_59
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 45
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07b7c262d913caae0800000000000000
+      internalID: -1536798821820105872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_60
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 18
+        width: 14
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa8897e0460c84d30800000000000000
+      internalID: 4415990970608879786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_61
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 18
+        width: 14
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f37855bc01b539c0800000000000000
+      internalID: -3948054830180174859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_62
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 19
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80ff18ab9ee5ead20800000000000000
+      internalID: 3291672735603883784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_63
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 19
+        width: 31
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf1cc247a35117f10800000000000000
+      internalID: 2265615428345446907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_64
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 19
+        width: 32
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63a63a46620e06fc0800000000000000
+      internalID: -3503554054592435658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_65
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 40
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4186bfa90e585b0d0800000000000000
+      internalID: -3407670343316576236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_66
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 19
+        width: 31
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1ac8be79fb547ca0800000000000000
+      internalID: -6020085674756486627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_67
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 17
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 437b4adf60505bda0800000000000000
+      internalID: -5929827806780016844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_68
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 0
+        width: 18
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a438fbd651143c7c0800000000000000
+      internalID: -4052323679411928246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_69
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 0
+        width: 34
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ab023baec5c67ed0800000000000000
+      internalID: -2416526658611573847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_70
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 0
+        width: 34
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d66dbfbf76a1a510800000000000000
+      internalID: 1558710013654820566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_71
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 0
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0d121cd5a0cbc8e0800000000000000
+      internalID: -1672031018043695858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_72
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 19
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbbc06c8e02efd230800000000000000
+      internalID: 3665897173815446463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_73
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 0
+        width: 18
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69998cc5282209660800000000000000
+      internalID: 7390444931812727190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_74
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 0
+        width: 18
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c3f6eab86ceb2880800000000000000
+      internalID: -8634547925996342332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_75
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 0
+        width: 34
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57af687e79a835740800000000000000
+      internalID: 5139603984788945525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_76
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 0
+        width: 34
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bf65d57bed9178a0800000000000000
+      internalID: -6309087968349556815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_77
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 0
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb834179587281560800000000000000
+      internalID: 7284615851990595775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_78
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 19
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec154b1c9aae430a0800000000000000
+      internalID: -6902634314031935026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_79
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 65
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f592d18383b491540800000000000000
+      internalID: 4979093567866480991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_80
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 0
+        width: 18
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5a21069809b216e0800000000000000
+      internalID: -1868227448877798817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_81
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 0
+        width: 34
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 160bb5165c86be350800000000000000
+      internalID: 6047042121626267745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_82
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 19
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7fc711fa244315a0800000000000000
+      internalID: -6551818081669755011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_83
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 65
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aa78d84fb70dac70800000000000000
+      internalID: 8983845349816302245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_84
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 0
+        width: 18
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1512e9a21e2e046b0800000000000000
+      internalID: -5313998103586660015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_85
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 0
+        width: 33
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c24c682190d207ec0800000000000000
+      internalID: -3571304987516025812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_86
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 48
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad8cf4891f8a58f80800000000000000
+      internalID: -8104886198787389222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_87
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 0
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1923fa1f75514eba0800000000000000
+      internalID: -6060695731072716143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_88
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 0
+        width: 18
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75f41e4b74958fb20800000000000000
+      internalID: 3168380502367358807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_89
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 0
+        width: 32
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51a67871521a8c870800000000000000
+      internalID: 8703383460574095893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_90
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 48
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 319597f82f86e49c0800000000000000
+      internalID: -3941097232904136429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_91
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 0
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be557f6bfc1200df0800000000000000
+      internalID: -216135606102174229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_92
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 0
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e1e1266641117c50800000000000000
+      internalID: 6661124317916553704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_93
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 879cce1afecd05890800000000000000
+      internalID: -7471228860035708552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_94
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14757b3095ac4c1d0800000000000000
+      internalID: -3331315340684077247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_95
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d030780af3c9cd210800000000000000
+      internalID: 1359132984649122573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_96
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4914d85cf9ec1b790800000000000000
+      internalID: -7515999117495156332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_97
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 0
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2236a859b77b4c80800000000000000
+      internalID: -8337438647206399446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_98
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 0
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b72b9193b1bd3c6f0800000000000000
+      internalID: -665447409952116101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlowerAndGrass.png_99
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 0
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e689d51e3967f6060800000000000000
+      internalID: 6948903127569242222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FlowerAndGrass.png_0: 2216471084743669461
+      FlowerAndGrass.png_1: 1031521779156328864
+      FlowerAndGrass.png_10: -7556190208847803867
+      FlowerAndGrass.png_11: -5967718435767316753
+      FlowerAndGrass.png_12: 6710810554240007090
+      FlowerAndGrass.png_13: -7167407554729462740
+      FlowerAndGrass.png_14: -414878021367039181
+      FlowerAndGrass.png_15: -332199765823735229
+      FlowerAndGrass.png_16: 7032694353772362890
+      FlowerAndGrass.png_17: 7791474754789105098
+      FlowerAndGrass.png_18: -136117973651666551
+      FlowerAndGrass.png_19: 3682587529659020804
+      FlowerAndGrass.png_2: 1760569980315506329
+      FlowerAndGrass.png_20: -6888445427277920343
+      FlowerAndGrass.png_21: 4301944939205505185
+      FlowerAndGrass.png_22: 6376973707204973166
+      FlowerAndGrass.png_23: -7994142981631040611
+      FlowerAndGrass.png_24: 4796096939958552726
+      FlowerAndGrass.png_25: -1555119096199631499
+      FlowerAndGrass.png_26: 7015748882860749950
+      FlowerAndGrass.png_27: 4875560714515731059
+      FlowerAndGrass.png_28: -1142902224294978911
+      FlowerAndGrass.png_29: -4547888927213492200
+      FlowerAndGrass.png_3: -483833392380393796
+      FlowerAndGrass.png_30: 152349092868864545
+      FlowerAndGrass.png_31: -7076584602105078355
+      FlowerAndGrass.png_32: -1470528936033314227
+      FlowerAndGrass.png_33: -5953636945892227915
+      FlowerAndGrass.png_34: -3944176469913434800
+      FlowerAndGrass.png_35: -1420912543569078175
+      FlowerAndGrass.png_36: -5476912606806580861
+      FlowerAndGrass.png_37: 3107080852369416654
+      FlowerAndGrass.png_38: 7699517593050789042
+      FlowerAndGrass.png_39: 1656578491661509518
+      FlowerAndGrass.png_4: -5017874311063756813
+      FlowerAndGrass.png_40: -1397382973246688543
+      FlowerAndGrass.png_41: -5896844221892095187
+      FlowerAndGrass.png_42: 8267693001695342559
+      FlowerAndGrass.png_43: 8166411096809539869
+      FlowerAndGrass.png_44: -1567996002033805748
+      FlowerAndGrass.png_45: -7231495349766627118
+      FlowerAndGrass.png_46: 1148518329115715327
+      FlowerAndGrass.png_47: 6388423074780109696
+      FlowerAndGrass.png_48: -3662820080600066412
+      FlowerAndGrass.png_49: 744466782549925744
+      FlowerAndGrass.png_5: -350070778389869300
+      FlowerAndGrass.png_50: 8181673496226575586
+      FlowerAndGrass.png_51: -148018488235875941
+      FlowerAndGrass.png_52: 6314309746042376829
+      FlowerAndGrass.png_53: -3455659382435669341
+      FlowerAndGrass.png_54: 4475501899835890418
+      FlowerAndGrass.png_55: -7363449379027606192
+      FlowerAndGrass.png_56: -209329777229777482
+      FlowerAndGrass.png_57: -8416214424120411099
+      FlowerAndGrass.png_58: -8899938019450150715
+      FlowerAndGrass.png_59: -1536798821820105872
+      FlowerAndGrass.png_6: -7657527448186395876
+      FlowerAndGrass.png_60: 4415990970608879786
+      FlowerAndGrass.png_61: -3948054830180174859
+      FlowerAndGrass.png_62: 3291672735603883784
+      FlowerAndGrass.png_63: 2265615428345446907
+      FlowerAndGrass.png_64: -3503554054592435658
+      FlowerAndGrass.png_65: -3407670343316576236
+      FlowerAndGrass.png_66: -6020085674756486627
+      FlowerAndGrass.png_67: -5929827806780016844
+      FlowerAndGrass.png_68: -4052323679411928246
+      FlowerAndGrass.png_69: -2416526658611573847
+      FlowerAndGrass.png_7: 7458343482175008515
+      FlowerAndGrass.png_70: 1558710013654820566
+      FlowerAndGrass.png_71: -1672031018043695858
+      FlowerAndGrass.png_72: 3665897173815446463
+      FlowerAndGrass.png_73: 7390444931812727190
+      FlowerAndGrass.png_74: -8634547925996342332
+      FlowerAndGrass.png_75: 5139603984788945525
+      FlowerAndGrass.png_76: -6309087968349556815
+      FlowerAndGrass.png_77: 7284615851990595775
+      FlowerAndGrass.png_78: -6902634314031935026
+      FlowerAndGrass.png_79: 4979093567866480991
+      FlowerAndGrass.png_8: 5146553789874315659
+      FlowerAndGrass.png_80: -1868227448877798817
+      FlowerAndGrass.png_81: 6047042121626267745
+      FlowerAndGrass.png_82: -6551818081669755011
+      FlowerAndGrass.png_83: 8983845349816302245
+      FlowerAndGrass.png_84: -5313998103586660015
+      FlowerAndGrass.png_85: -3571304987516025812
+      FlowerAndGrass.png_86: -8104886198787389222
+      FlowerAndGrass.png_87: -6060695731072716143
+      FlowerAndGrass.png_88: 3168380502367358807
+      FlowerAndGrass.png_89: 8703383460574095893
+      FlowerAndGrass.png_9: -4887561480031878773
+      FlowerAndGrass.png_90: -3941097232904136429
+      FlowerAndGrass.png_91: -216135606102174229
+      FlowerAndGrass.png_92: 6661124317916553704
+      FlowerAndGrass.png_93: -7471228860035708552
+      FlowerAndGrass.png_94: -3331315340684077247
+      FlowerAndGrass.png_95: 1359132984649122573
+      FlowerAndGrass.png_96: -7515999117495156332
+      FlowerAndGrass.png_97: -8337438647206399446
+      FlowerAndGrass.png_98: -665447409952116101
+      FlowerAndGrass.png_99: 6948903127569242222
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

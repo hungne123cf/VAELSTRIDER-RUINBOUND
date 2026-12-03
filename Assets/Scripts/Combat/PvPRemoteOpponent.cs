@@ -148,7 +148,7 @@ public class PvPRemoteOpponent : MonoBehaviour, IDamageable, IEnemyHealth
         s = Resources.Load<Sprite>($"UI/Avatars/avatar_{alias}");
         if (s != null) return s;
 
-        return MagmaCalamityHazardManager.GetSoftCircleSprite();
+        return ProceduralSpriteUtility.GetSoftCircleSprite();
     }
 
     public static PvPRemoteOpponent SpawnOpponent(Vector3 spawnPos, string opponentName, string heroId, int maxHp)
@@ -952,7 +952,7 @@ public class PvPRemoteOpponent : MonoBehaviour, IDamageable, IEnemyHealth
         if (tsunamiSprites != null && tsunamiSprites.Length > 0)
             sr.sprite = tsunamiSprites[0];
         else
-            sr.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+            sr.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
 
         float elapsed = 0f;
         float duration = 1.1f;
@@ -1025,7 +1025,7 @@ public class PvPRemoteOpponent : MonoBehaviour, IDamageable, IEnemyHealth
 
         bool hasFrames = startFrames != null && startFrames.Length > 0;
         if (hasFrames) sr.sprite = startFrames[0];
-        else sr.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+        else sr.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
 
         float maxRange = 9.5f;
         float traveled = 0f;
@@ -1131,7 +1131,7 @@ public class PvPRemoteOpponent : MonoBehaviour, IDamageable, IEnemyHealth
         if (frames == null || frames.Length == 0) frames = Resources.LoadAll<Sprite>("Player3/Sprites/Twin_sword");
         bool hasFrames = frames != null && frames.Length > 0;
         if (hasFrames) sr.sprite = frames[0];
-        else sr.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+        else sr.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
 
         float maxRange = 9.5f;
         float traveled = 0f;
@@ -1222,7 +1222,7 @@ public class PvPRemoteOpponent : MonoBehaviour, IDamageable, IEnemyHealth
         if (hasFrames) sr.sprite = frames[0];
         else
         {
-            sr.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+            sr.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
             sr.color = new Color(0.85f, 0.45f, 1f, 0.95f);
         }
 
@@ -1315,7 +1315,7 @@ public class PvPRemoteOpponent : MonoBehaviour, IDamageable, IEnemyHealth
         GameObject ring = new GameObject("Remote_PvP_Pulse");
         ring.transform.position = center;
         var sr = ring.AddComponent<SpriteRenderer>();
-        sr.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+        sr.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
         sr.color = col;
         sr.sortingOrder = 4900;
 

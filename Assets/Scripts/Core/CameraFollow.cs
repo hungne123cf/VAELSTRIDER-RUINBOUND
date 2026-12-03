@@ -152,17 +152,58 @@ public class CameraFollow : MonoBehaviour
     [ContextMenu("Auto Detect Map Bounds")]
     public void AutoDetectMapBounds()
     {
-        // 1. Nếu có component MapBounds trong scene
-        var mb = FindAnyObjectByType<MapBounds>();
-        if (mb != null && mb.HasValidBounds)
+        string sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+        bool isSurvivalTilemap = sceneName.Contains("Map4") || sceneName.Contains("Crimson") || sceneName.Contains("Survival");
+
+        // 1. Nếu có component MapBounds trong scene (bỏ qua nếu đang ở bản đồ Sinh Tồn tự vẽ bằng Tilemap để tránh dính khung cũ)
+        if (!isSurvivalTilemap)
         {
-            SetMapBounds(mb.MinBounds, mb.MaxBounds);
-            return;
+            var mb = FindAnyObjectByType<MapBounds>();
+            if (mb != null && mb.HasValidBounds)
+            {
+                SetMapBounds(mb.MinBounds, mb.MaxBounds);
+                return;
+            }
         }
 
         // 2. Kiểm tra theo tên Scene
-        string sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
-        if (sceneName.Contains("Map3") || sceneName.Contains("ForgottenMemories"))
+        if (isSurvivalTilemap)
+        {
+            // Bản đồ Sinh Tồn Khám Phá tự xây bằng Tilemap: tự động đo biên thực tế của toàn bộ các lớp Tilemap đã vẽ
+            var m4Tilemaps = FindObjectsByType<UnityEngine.Tilemaps.Tilemap>(FindObjectsSortMode.None);
+            Bounds m4Bounds = new Bounds();
+            bool hasTiles = false;
+            foreach (var tm in m4Tilemaps)
+            {
+                if (tm == null) continue;
+                tm.CompressBounds();
+                if (tm.GetUsedTilesCount() <= 0) continue;
+
+                Vector3 wMin = tm.transform.TransformPoint(tm.localBounds.min);
+                Vector3 wMax = tm.transform.TransformPoint(tm.localBounds.max);
+                Bounds wb = new Bounds((wMin + wMax) * 0.5f, wMax - wMin);
+                if (!hasTiles)
+                {
+                    m4Bounds = wb;
+                    hasTiles = true;
+                }
+                else
+                {
+                    m4Bounds.Encapsulate(wb);
+                }
+            }
+
+            if (hasTiles && m4Bounds.size.x > 1f && m4Bounds.size.y > 1f)
+            {
+                SetMapBounds(m4Bounds.min, m4Bounds.max);
+            }
+            else
+            {
+                enableBoundsClamp = false;
+            }
+            return;
+        }
+        else if (sceneName.Contains("Map3") || sceneName.Contains("ForgottenMemories"))
         {
             // Map 3: Sàn đấu 32m x 22m (từ -16 đến +16, -11 đến +11)
             SetMapBounds(new Vector2(-16f, -11f), new Vector2(16f, 11f));

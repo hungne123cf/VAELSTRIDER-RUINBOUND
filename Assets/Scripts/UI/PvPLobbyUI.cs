@@ -2940,7 +2940,7 @@ public class PvPLobbyUI : MonoBehaviour
         outRt.anchoredPosition = new Vector2(0f, 35f);
         outRt.sizeDelta = new Vector2(210f, 210f);
         Image outImg = outerRing.GetComponent<Image>();
-        outImg.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+        outImg.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
         outImg.color = new Color(0.20f, 0.65f, 1f, 0.22f);
 
         GameObject pulseRing = new GameObject("RadarRotatingBar", typeof(RectTransform), typeof(Image));

@@ -238,7 +238,7 @@ public class EnemyCCCleanseSystem : MonoBehaviour
         GameObject fx = new GameObject("CleanseShockwaveFX");
         fx.transform.position = transform.position;
         var fSr = fx.AddComponent<SpriteRenderer>();
-        fSr.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+        fSr.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
         fSr.color = new Color(1f, 0.95f, 0.45f, 0.85f);
         fSr.sortingOrder = 5300;
 

@@ -40,10 +40,6 @@ public class SanctuaryTalentUI : MonoBehaviour, IBeginDragHandler, IDragHandler,
         CharacterManager.CHAR_ABYSSAL_MECH
     };
 
-    private readonly List<Image> heroTabBgs = new List<Image>();
-    private readonly List<Outline> heroTabOutlines = new List<Outline>();
-    private readonly List<TextMeshProUGUI> heroTabTextList = new List<TextMeshProUGUI>();
-
     // Viewport & Pan/Zoom
     private RectTransform viewportRt;
     private RectTransform constellationRoot;
@@ -333,9 +329,6 @@ public class SanctuaryTalentUI : MonoBehaviour, IBeginDragHandler, IDragHandler,
         respecTxt.color = new Color(1f, 0.92f, 0.75f, 1f);
         SoulslikeHUDStyler.SetSafeOutline(respecTxt, 0.25f, Color.black);
 
-        // 7b. Thanh chuyển đổi 7 vị tướng (Cho phép xem trọn vẹn Cây Kỹ Năng / Bảng Ngọc của mọi tướng)
-        BuildHeroTabs(win.transform);
-
         // 8. Thanh Công Cụ Điều Hướng Thiên Hà (Galaxy Navigation Toolbar)
         BuildGalaxyNavToolbar(win.transform);
 
@@ -351,79 +344,6 @@ public class SanctuaryTalentUI : MonoBehaviour, IBeginDragHandler, IDragHandler,
         {
             SelectNode(nodes[0].id);
         }
-    }
-
-    private void BuildHeroTabs(Transform parent)
-    {
-        heroTabBgs.Clear();
-        heroTabOutlines.Clear();
-        heroTabTextList.Clear();
-
-        GameObject barObj = new GameObject("HeroTabBar", typeof(RectTransform));
-        barObj.transform.SetParent(parent, false);
-        RectTransform brt = barObj.GetComponent<RectTransform>();
-        brt.anchorMin = new Vector2(0f, 1f);
-        brt.anchorMax = new Vector2(0f, 1f);
-        brt.pivot = new Vector2(0f, 1f);
-        brt.anchoredPosition = new Vector2(35f, -108f);
-        brt.sizeDelta = new Vector2(900f, 44f);
-
-        string[] shortLabels = new string[] { "Vael", "Ronin", "Azure", "Titan", "Dune", "Mage", "Mech" };
-
-        for (int i = 0; i < ALL_HERO_KEYS.Length; i++)
-        {
-            string hKey = ALL_HERO_KEYS[i];
-            GameObject tabBtnObj = new GameObject($"Tab_{hKey}", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
-            tabBtnObj.transform.SetParent(barObj.transform, false);
-            RectTransform trt = tabBtnObj.GetComponent<RectTransform>();
-            trt.anchorMin = new Vector2(0f, 0.5f);
-            trt.anchorMax = new Vector2(0f, 0.5f);
-            trt.pivot = new Vector2(0f, 0.5f);
-            trt.anchoredPosition = new Vector2(i * 122f, 0f);
-            trt.sizeDelta = new Vector2(116f, 38f);
-
-            Image tabImg = tabBtnObj.GetComponent<Image>();
-            tabImg.sprite = SoulslikeHUDStyler.GetStoneButtonSprite();
-            tabImg.type = Image.Type.Sliced;
-            tabImg.color = new Color(0.12f, 0.16f, 0.22f, 0.95f);
-            heroTabBgs.Add(tabImg);
-
-            var outline = tabBtnObj.AddComponent<Outline>();
-            outline.effectColor = new Color(0.35f, 0.40f, 0.50f, 0.7f);
-            outline.effectDistance = new Vector2(1.5f, -1.5f);
-            heroTabOutlines.Add(outline);
-
-            Button btn = tabBtnObj.GetComponent<Button>();
-            btn.onClick.AddListener(() => SwitchToHero(hKey));
-
-            // Short Name Label
-            GameObject txtObj = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
-            txtObj.transform.SetParent(tabBtnObj.transform, false);
-            RectTransform txtRt = txtObj.GetComponent<RectTransform>();
-            txtRt.anchorMin = Vector2.zero;
-            txtRt.anchorMax = Vector2.one;
-            txtRt.sizeDelta = Vector2.zero;
-
-            var txt = txtObj.GetComponent<TextMeshProUGUI>();
-            txt.text = shortLabels[i];
-            txt.fontSize = 17f;
-            txt.fontStyle = FontStyles.Bold;
-            txt.alignment = TextAlignmentOptions.Center;
-            txt.color = Color.white;
-            txt.raycastTarget = false;
-            heroTabTextList.Add(txt);
-
-            // Lock badge if hero is not unlocked
-            var charMgr = CharacterManager.EnsureInstance();
-            bool isOwned = charMgr == null || charMgr.IsCharacterUnlocked(hKey);
-            if (!isOwned)
-            {
-                txt.text = $"🔒 {shortLabels[i]}";
-                txt.color = new Color(0.75f, 0.75f, 0.75f, 0.85f);
-            }
-        }
-
-        UpdateHeroTabHighlights();
     }
 
     public void SwitchToHero(string heroId)
@@ -452,7 +372,6 @@ public class SanctuaryTalentUI : MonoBehaviour, IBeginDragHandler, IDragHandler,
         ApplyPanAndZoom();
 
         DrawConstellation();
-        UpdateHeroTabHighlights();
 
         var nodes = SanctuaryTalentManager.GetNodesForHero(currentHeroId);
         if (nodes != null && nodes.Length > 0)
@@ -460,28 +379,6 @@ public class SanctuaryTalentUI : MonoBehaviour, IBeginDragHandler, IDragHandler,
             SelectNode(nodes[0].id);
         }
         SoundManager.EnsureInstance()?.PlayButtonClick();
-    }
-
-    private void UpdateHeroTabHighlights()
-    {
-        for (int i = 0; i < ALL_HERO_KEYS.Length; i++)
-        {
-            if (i >= heroTabBgs.Count) break;
-            bool isSelected = ALL_HERO_KEYS[i] == currentHeroId;
-            if (heroTabOutlines[i] != null)
-            {
-                heroTabOutlines[i].effectColor = isSelected ? new Color(1f, 0.85f, 0.3f, 1f) : new Color(0.25f, 0.30f, 0.40f, 0.7f);
-                heroTabOutlines[i].effectDistance = isSelected ? new Vector2(2.5f, -2.5f) : new Vector2(1.5f, -1.5f);
-            }
-            if (heroTabBgs[i] != null)
-            {
-                heroTabBgs[i].color = isSelected ? new Color(0.18f, 0.35f, 0.55f, 1f) : new Color(0.10f, 0.14f, 0.20f, 0.9f);
-            }
-            if (heroTabTextList[i] != null)
-            {
-                heroTabTextList[i].color = isSelected ? new Color(1f, 0.95f, 0.4f, 1f) : Color.white;
-            }
-        }
     }
 
     private void BuildGalaxyNavToolbar(Transform parent)

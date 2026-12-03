@@ -42,7 +42,6 @@ public class WanderingShopUI : MonoBehaviour
         public string iconName; // "Attack", "Dash", "Ulti", "Star", "Hero"
         public bool isInfinite = false;
         public string heroRequirement = null;
-        public CalamityRealm? realmRequirement = null;
         public AugmentDatabase.AugmentType? augmentType = null;
     }
 
@@ -1104,23 +1103,22 @@ public class WanderingShopUI : MonoBehaviour
         });
 
         // =========================================================================
-        // ─── PHẦN 2: CỔ VẬT NGUYÊN TỐ THEO MAP (ELEMENTAL REALM RELICS) ──────────
+        // ─── PHẦN 2: CỔ VẬT NGUYÊN TỐ (ELEMENTAL RELICS) ────────────────────────
         // =========================================================================
 
-        // Magma Realm
+        // Magma Relics
         shopCatalog.Add(new ShopRelicItem
         {
             id = "relic_flame_adaptation",
-            categoryVN = "HỎA DIỆM NGUYÊN TỐ", categoryEN = "FLAME REALM",
+            categoryVN = "HỎA DIỆM NGUYÊN TỐ", categoryEN = "FLAME RELIC",
             badgeColor = new Color(1f, 0.45f, 0.15f),
             rarity = AugmentDatabase.AugmentData.Rarity.Epic,
-            realmRequirement = CalamityRealm.MagmaCalamity,
             augmentType = AugmentDatabase.AugmentType.FlameAdaptation,
             maxPurchases = 1,
             cost = 340,
             titleVN = "Thích Ứng Hỏa Ma", titleEN = "Flame Adaptation",
-            descVN = "Kháng hoàn toàn trạng thái Thiêu Đốt. Khi trúng lửa, lập tức phóng Cầu Lửa Dung Nham phản kích gây 140 Sát Thương!",
-            descEN = "Immune to Burn. When struck by fire, counter-fires a 140 DMG Magma Fireball!",
+            descVN = "Kháng hoàn toàn trạng thái Thiêu Đốt. Khi trúng đòn, lập tức phóng Cầu Lửa Dung Nham phản kích gây 140 Sát Thương!",
+            descEN = "Immune to Burn. When struck, counter-fires a 140 DMG Magma Fireball!",
             flavorVN = "\"Cơ thể hòa quyện cùng dung nham, biến lửa dữ thành sức mạnh.\"",
             flavorEN = "\"Merging with the magma, transmuting scorching flames into fury.\"",
             onPurchase = () =>
@@ -1136,7 +1134,6 @@ public class WanderingShopUI : MonoBehaviour
             categoryVN = "HỎA DIỆM THIÊU ĐỐT", categoryEN = "BLAZING INFERNO",
             badgeColor = new Color(1f, 0.35f, 0.10f),
             rarity = AugmentDatabase.AugmentData.Rarity.Epic,
-            realmRequirement = CalamityRealm.MagmaCalamity,
             augmentType = AugmentDatabase.AugmentType.MagmaEruption,
             maxPurchases = 1,
             cost = 320,
@@ -1152,20 +1149,19 @@ public class WanderingShopUI : MonoBehaviour
             }
         });
 
-        // Acid Realm
+        // Acid Relics
         shopCatalog.Add(new ShopRelicItem
         {
             id = "relic_acid_membrane",
             categoryVN = "AXIT KHÁNG ĐỘC", categoryEN = "ACID MEMBRANE",
             badgeColor = new Color(0.35f, 0.95f, 0.25f),
             rarity = AugmentDatabase.AugmentData.Rarity.Epic,
-            realmRequirement = CalamityRealm.AcidDownpour,
             augmentType = AugmentDatabase.AugmentType.AcidMembrane,
             maxPurchases = 1,
             cost = 340,
             titleVN = "Màng Sinh Học Axit", titleEN = "Acid Membrane",
-            descVN = "Giảm 60% sát thương Axit/Độc. Khi dính axit, hồi 6% Máu tối đa và phát nổ Bào Tử Độc gây choáng kẻ địch xung quanh!",
-            descEN = "Reduces Acid/Poison DMG by 60%. When struck, heals 6% Max HP and detonates Toxic Spores!",
+            descVN = "Giảm 60% sát thương Độc. Khi trúng đòn, hồi 6% Máu tối đa và phát nổ Bào Tử Độc gây sát thương kẻ địch xung quanh!",
+            descEN = "Reduces Poison DMG by 60%. When struck, heals 6% Max HP and detonates Toxic Spores!",
             flavorVN = "\"Lớp vỏ chitin bài tiết độc tố, biến độc dược thành thần dược hồi sinh.\"",
             flavorEN = "\"Chitinous membrane siphoning toxicity into pure regenerative vitality.\"",
             onPurchase = () =>
@@ -1181,7 +1177,6 @@ public class WanderingShopUI : MonoBehaviour
             categoryVN = "BÀO TỬ ĐỘC TỐ", categoryEN = "VIRULENT BLOOM",
             badgeColor = new Color(0.40f, 0.98f, 0.35f),
             rarity = AugmentDatabase.AugmentData.Rarity.Epic,
-            realmRequirement = CalamityRealm.AcidDownpour,
             augmentType = AugmentDatabase.AugmentType.VirulentBloom,
             maxPurchases = 1,
             cost = 320,
@@ -1197,22 +1192,21 @@ public class WanderingShopUI : MonoBehaviour
             }
         });
 
-        // Frostfall Realm
+        // Frost Relics
         shopCatalog.Add(new ShopRelicItem
         {
             id = "relic_glacial_soul",
-            categoryVN = "BĂNG GIÁ HỘ MỆNH", categoryEN = "FROST REALM",
+            categoryVN = "BĂNG GIÁ HỘ MỆNH", categoryEN = "FROST RELIC",
             badgeColor = new Color(0.45f, 0.85f, 1f),
             rarity = AugmentDatabase.AugmentData.Rarity.Epic,
-            realmRequirement = CalamityRealm.FrostfallBlizzard,
             augmentType = AugmentDatabase.AugmentType.GlacialSoul,
             maxPurchases = 1,
             cost = 340,
             titleVN = "Linh Hồn Băng Tuyết", titleEN = "Glacial Soul",
-            descVN = "Miễn nhiễm làm chậm và đóng băng từ bão tuyết. Nhận Khiên Băng +220 Shield; khi vỡ làm đóng băng kẻ địch xung quanh!",
-            descEN = "Immune to Blizzard slow/freeze. Grants +220 Frost Shield that freezes nearby foes upon shattering!",
+            descVN = "Nhận Khiên Băng +220 Shield; khi vỡ làm đóng băng kẻ địch xung quanh!",
+            descEN = "Grants +220 Frost Shield that freezes nearby foes upon shattering!",
             flavorVN = "\"Trái tim băng giá không bao giờ khuất phục trước cái lạnh vĩnh cửu.\"",
-            flavorEN = "\"A frozen soul that never yields to the eternal blizzard.\"",
+            flavorEN = "\"A frozen soul that never yields to everlasting frost.\"",
             onPurchase = () =>
             {
                 var aug = AugmentDatabase.GetData(AugmentDatabase.AugmentType.GlacialSoul);
@@ -1226,7 +1220,6 @@ public class WanderingShopUI : MonoBehaviour
             categoryVN = "BĂNG PHONG TUYỆT ĐỐI", categoryEN = "ABSOLUTE ZERO",
             badgeColor = new Color(0.60f, 0.90f, 1f),
             rarity = AugmentDatabase.AugmentData.Rarity.Epic,
-            realmRequirement = CalamityRealm.FrostfallBlizzard,
             augmentType = AugmentDatabase.AugmentType.AbsoluteZeroNova,
             maxPurchases = 1,
             cost = 330,
@@ -1242,20 +1235,19 @@ public class WanderingShopUI : MonoBehaviour
             }
         });
 
-        // Void / Nightmare Realm
+        // Void Relics
         shopCatalog.Add(new ShopRelicItem
         {
             id = "relic_void_transcendence",
             categoryVN = "HƯ KHÔNG SIÊU VIỆT", categoryEN = "VOID TRANSCENDENCE",
             badgeColor = new Color(0.85f, 0.35f, 1f),
             rarity = AugmentDatabase.AugmentData.Rarity.Epic,
-            realmRequirement = CalamityRealm.VoidNightmare,
             augmentType = AugmentDatabase.AugmentType.VoidTranscendence,
             maxPurchases = 1,
             cost = 360,
             titleVN = "Hư Không Siêu Việt", titleEN = "Void Transcendence",
-            descVN = "Tăng +40 Sát Thương, +25% Hút Máu. Chuyển hóa 25% sát thương nhận vào từ Hư Không thành lượng Hồi Máu!",
-            descEN = "Grants +40 ATK, +25% Lifesteal. Transmutes 25% Void DMG taken into healing!",
+            descVN = "Tăng +40 Sát Thương, +25% Hút Máu. Chuyển hóa 25% sát thương nhận vào thành lượng Hồi Máu!",
+            descEN = "Grants +40 ATK, +25% Lifesteal. Transmutes 25% DMG taken into healing!",
             flavorVN = "\"Nuốt chửng bóng đêm tăm tối nhất để trở thành chúa tể hư vô.\"",
             flavorEN = "\"Devouring the deepest darkness to reign as master of the void.\"",
             onPurchase = () =>
@@ -1271,7 +1263,6 @@ public class WanderingShopUI : MonoBehaviour
             categoryVN = "PHÂN THÂN ẢNH KIẾM", categoryEN = "SHADOW MIRROR",
             badgeColor = new Color(0.70f, 0.20f, 0.95f),
             rarity = AugmentDatabase.AugmentData.Rarity.Epic,
-            realmRequirement = CalamityRealm.VoidNightmare,
             augmentType = AugmentDatabase.AugmentType.ShadowMirroring,
             maxPurchases = 1,
             cost = 350,
@@ -1545,7 +1536,6 @@ public class WanderingShopUI : MonoBehaviour
     private static ShopRelicItem GetNextAvailableRelic(List<ShopRelicItem> excludeList = null)
     {
         string heroKey = PlayerUpgradeManager.Instance != null ? PlayerUpgradeManager.Instance.GetCurrentHeroKey() : "Vaelstrider";
-        CalamityRealm curRealm = CorruptedCycleManager.CurrentRealm;
 
         // 1. Ưu tiên các Cổ vật hữu hạn chưa mua đủ (purchaseCount < maxPurchases && !isInfinite)
         var finitePool = shopCatalog.FindAll(x =>
@@ -1553,7 +1543,6 @@ public class WanderingShopUI : MonoBehaviour
             !x.isInfinite &&
             x.purchaseCount < x.maxPurchases &&
             (x.heroRequirement == null || x.heroRequirement.Equals(heroKey, System.StringComparison.OrdinalIgnoreCase)) &&
-            (x.realmRequirement == null || x.realmRequirement == curRealm) &&
             (excludeList == null || !excludeList.Contains(x))
         );
 
@@ -1587,15 +1576,13 @@ public class WanderingShopUI : MonoBehaviour
         if (shopCatalog == null || shopCatalog.Count == 0) return;
 
         string heroKey = PlayerUpgradeManager.Instance != null ? PlayerUpgradeManager.Instance.GetCurrentHeroKey() : "Vaelstrider";
-        CalamityRealm curRealm = CorruptedCycleManager.CurrentRealm;
 
-        // Lọc các item phù hợp với tướng hiện tại & map nguyên tố hiện tại
+        // Lọc các item phù hợp với tướng hiện tại
         List<ShopRelicItem> finiteCandidates = shopCatalog.FindAll(item =>
             item != null &&
             !item.isInfinite &&
             item.purchaseCount < item.maxPurchases &&
-            (item.heroRequirement == null || item.heroRequirement.Equals(heroKey, System.StringComparison.OrdinalIgnoreCase)) &&
-            (item.realmRequirement == null || item.realmRequirement == curRealm)
+            (item.heroRequirement == null || item.heroRequirement.Equals(heroKey, System.StringComparison.OrdinalIgnoreCase))
         );
 
         activeChoices.Clear();

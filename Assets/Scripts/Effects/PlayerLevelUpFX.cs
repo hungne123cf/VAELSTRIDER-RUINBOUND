@@ -49,6 +49,9 @@ public class PlayerLevelUpFX : MonoBehaviour
 
     public void TriggerLevelUpFX(int newLevel)
     {
+        // Chế độ Sinh Tồn Khám Phá: KHÔNG chạy vòng vàng, cột sáng hay âm thanh lên cấp
+        if (SurvivalWorldSaveManager.IsSurvivalScene()) return;
+
         // Chỉ kích hoạt hiệu ứng khi lên cấp thật (cấp >= 2, không kích hoạt lúc reset map về level 1)
         if (newLevel <= 1) return;
 

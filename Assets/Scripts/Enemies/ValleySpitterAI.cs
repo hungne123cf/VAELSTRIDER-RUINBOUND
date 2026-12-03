@@ -343,40 +343,10 @@ public class ValleyThornProjectile : MonoBehaviour
     private void ApplyDressCode()
     {
         var sr = GetComponent<SpriteRenderer>();
-        var realm = CorruptedCycleManager.CurrentRealm;
 
-        Color mainCol;
-        Color trailStart;
-        Color trailEnd;
-
-        switch (realm)
-        {
-            case CalamityRealm.VoidNightmare:
-                mainCol = new Color(0.12f, 0.05f, 0.22f, 1f);
-                trailStart = new Color(0.45f, 0.12f, 0.70f, 0.85f);
-                trailEnd = new Color(0.02f, 0.01f, 0.05f, 0.0f);
-                break;
-            case CalamityRealm.MagmaCalamity:
-                mainCol = new Color(1.0f, 0.35f, 0.05f, 1f);
-                trailStart = new Color(1.0f, 0.80f, 0.15f, 0.95f);
-                trailEnd = new Color(0.9f, 0.15f, 0.0f, 0.0f);
-                break;
-            case CalamityRealm.AcidDownpour:
-                mainCol = new Color(0.25f, 1.0f, 0.35f, 1f);
-                trailStart = new Color(0.35f, 1.0f, 0.45f, 0.90f);
-                trailEnd = new Color(0.1f, 0.6f, 0.2f, 0.0f);
-                break;
-            case CalamityRealm.FrostfallBlizzard:
-                mainCol = new Color(0.85f, 0.95f, 1.0f, 1f);
-                trailStart = new Color(0.6f, 0.9f, 1.0f, 0.85f);
-                trailEnd = new Color(0.3f, 0.7f, 1.0f, 0.0f);
-                break;
-            default:
-                mainCol = new Color(0.2f, 0.95f, 0.35f, 1f);
-                trailStart = new Color(0.3f, 1.0f, 0.4f, 0.75f);
-                trailEnd = new Color(0.1f, 0.5f, 0.1f, 0.0f);
-                break;
-        }
+        Color mainCol = new Color(0.2f, 0.95f, 0.35f, 1f);
+        Color trailStart = new Color(0.3f, 1.0f, 0.4f, 0.75f);
+        Color trailEnd = new Color(0.1f, 0.5f, 0.1f, 0.0f);
 
         if (sr != null) sr.color = mainCol;
 
@@ -408,38 +378,15 @@ public class ValleyThornProjectile : MonoBehaviour
 
     private void SpawnTrailParticle()
     {
-        var realm = CorruptedCycleManager.CurrentRealm;
         GameObject p = new GameObject("Thorn_Trail_FX");
         p.transform.position = transform.position;
         var pSr = p.AddComponent<SpriteRenderer>();
         Shader partShader = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
         if (partShader != null) pSr.material = new Material(partShader);
-        pSr.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+        pSr.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
         pSr.sortingOrder = 5520;
-
-        switch (realm)
-        {
-            case CalamityRealm.VoidNightmare:
-                pSr.color = new Color(0.15f, 0.04f, 0.22f, 0.7f);
-                p.transform.localScale = Vector3.one * Random.Range(0.2f, 0.35f);
-                break;
-            case CalamityRealm.MagmaCalamity:
-                pSr.color = new Color(1.0f, 0.7f, 0.1f, 0.85f);
-                p.transform.localScale = Vector3.one * Random.Range(0.14f, 0.25f);
-                break;
-            case CalamityRealm.AcidDownpour:
-                pSr.color = new Color(0.3f, 1.0f, 0.4f, 0.75f);
-                p.transform.localScale = Vector3.one * Random.Range(0.16f, 0.28f);
-                break;
-            case CalamityRealm.FrostfallBlizzard:
-                pSr.color = new Color(0.85f, 0.95f, 1.0f, 0.8f);
-                p.transform.localScale = Vector3.one * Random.Range(0.18f, 0.3f);
-                break;
-            default:
-                pSr.color = new Color(0.3f, 0.9f, 0.4f, 0.65f);
-                p.transform.localScale = Vector3.one * Random.Range(0.15f, 0.25f);
-                break;
-        }
+        pSr.color = new Color(0.3f, 0.9f, 0.4f, 0.65f);
+        p.transform.localScale = Vector3.one * Random.Range(0.15f, 0.25f);
 
         Destroy(p, 0.18f);
     }

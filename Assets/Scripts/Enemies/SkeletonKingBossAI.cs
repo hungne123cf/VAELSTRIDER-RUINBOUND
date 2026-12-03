@@ -76,15 +76,18 @@ public class SkeletonKingBossAI : MonoBehaviour, IDamageable, IEnemyHealth
         var oldPoly = GetComponent<PolygonCollider2D>();
         if (oldPoly != null) DestroyImmediate(oldPoly);
 
-        // Dùng CapsuleCollider2D tĩnh ôm trọn thân nhện mượt mà
-        col = GetComponent<CapsuleCollider2D>();
-        if (col == null)
+        // Dùng CapsuleCollider2D tĩnh ôm gọn phần thân & đầu lâu nhện
+        // Sprite SkeletonKing_Walk_0..3: 320x320, PPU = 32, pivot Bottom-Center (0.5, 0)
+        // -> Tâm thân & đầu lâu nằm chính xác tại local Y = 4.95f (chân thấp nhất ở Y = 1.50f, đỉnh đầu ở Y = 7.60f)
+        var cap = GetComponent<CapsuleCollider2D>();
+        if (cap == null)
         {
-            var cap = gameObject.AddComponent<CapsuleCollider2D>();
-            cap.size = new Vector2(2.4f, 1.8f);
-            cap.offset = new Vector2(0f, 0.4f);
-            col = cap;
+            cap = gameObject.AddComponent<CapsuleCollider2D>();
         }
+        cap.direction = CapsuleDirection2D.Vertical;
+        cap.size = new Vector2(2.8f, 3.6f);
+        cap.offset = new Vector2(0f, 4.95f);
+        col = cap;
         col.isTrigger = false;
         transform.localScale = new Vector3(1.2f, 1.2f, 1f);
         EnemyNavigationHelper.EnsureFrictionless(col);
@@ -157,11 +160,9 @@ public class SkeletonKingBossAI : MonoBehaviour, IDamageable, IEnemyHealth
             if (player == null) return;
         }
 
-        float cdSpeed = CorruptedCycleManager.IsCorruptedActive ? 1.30f : 1.0f;
-        if (meleeTimer > 0f) meleeTimer -= Time.deltaTime * cdSpeed;
-        if (skillTimer > 0f) skillTimer -= Time.deltaTime * cdSpeed;
-        if (webSpitTimer > 0f) webSpitTimer -= Time.deltaTime * cdSpeed;
-        if (corruptedBlinkTimer > 0f) corruptedBlinkTimer -= Time.deltaTime * cdSpeed;
+        if (meleeTimer > 0f) meleeTimer -= Time.deltaTime;
+        if (skillTimer > 0f) skillTimer -= Time.deltaTime;
+        if (webSpitTimer > 0f) webSpitTimer -= Time.deltaTime;
 
         if (isBusy) return;
 
@@ -176,13 +177,6 @@ public class SkeletonKingBossAI : MonoBehaviour, IDamageable, IEnemyHealth
             transform.localScale = new Vector3(1.2f, 1.2f, 1f);
         }
 
-        // Tuyệt Kỹ Ác Mộng 1 (Chu Kỳ Tha Hóa): Shadow Blink Decapitate (Dịch Chuyển Bóng Đêm Sau Lưng Trảm Kích)
-        if (CorruptedCycleManager.IsCorruptedActive && corruptedBlinkTimer <= 0f && dist >= 3.2f)
-        {
-            StartCoroutine(ShadowBlinkDecapitateRoutine());
-            return;
-        }
-
         // Chieu 1: Phun Ken To Nhen lam choang 2s (cooldown 5s)
         if (webSpitTimer <= 0f && dist >= 3.0f && dist <= 14f)
         {
@@ -190,14 +184,10 @@ public class SkeletonKingBossAI : MonoBehaviour, IDamageable, IEnemyHealth
             return;
         }
 
-        // Chieu 2: Ky nang dac biet theo Phase (Dam dat & Tha cot trung nhen / Bao dia chan / Bao Kiem Oan Hon)
+        // Chieu 2: Ky nang dac biet theo Phase (Dam dat & Tha cot trung nhen / Bao dia chan)
         if (skillTimer <= 0f)
         {
-            if (CorruptedCycleManager.IsCorruptedActive && Random.value > 0.4f)
-            {
-                StartCoroutine(SpectralSwordBarrageRoutine());
-            }
-            else if (currentBossPhase == 3)
+            if (currentBossPhase == 3)
             {
                 StartCoroutine(TripleEarthquakeSkillRoutine());
             }
@@ -744,7 +734,8 @@ public class SkeletonKingBossAI : MonoBehaviour, IDamageable, IEnemyHealth
         var cam = Object.FindAnyObjectByType<CameraFollow>();
         if (cam != null) cam.Shake(0.5f, 0.7f);
 
-        DamagePopup.CreateText(transform.position + Vector3.up * 2f, LocalizationManager.T("CUỒNG NỘ!", "ENRAGED!"), Color.red);
+        Vector3 popupOrigin = (Vector3)DynamicSpriteColliderSync.GetBodyCenter(transform, col) + Vector3.up * 1.6f;
+        DamagePopup.CreateText(popupOrigin, LocalizationManager.T("CUỒNG NỘ!", "ENRAGED!"), Color.red);
         SoundManager.EnsureInstance()?.PlayBossWarning();
         SoundManager.EnsureInstance()?.PlayEyeFlareGlint();
 
@@ -752,7 +743,7 @@ public class SkeletonKingBossAI : MonoBehaviour, IDamageable, IEnemyHealth
         {
             enrageAuraObj = new GameObject("SkeletonKing_EnrageAura");
             enrageAuraObj.transform.SetParent(transform, false);
-            enrageAuraObj.transform.localPosition = new Vector3(0f, 0.6f, 0f);
+            enrageAuraObj.transform.localPosition = new Vector3(0f, 4.95f, 0f);
             var light = enrageAuraObj.AddComponent<UnityEngine.Rendering.Universal.Light2D>();
             if (light != null)
             {
@@ -872,48 +863,11 @@ public class SkeletonKingBossAI : MonoBehaviour, IDamageable, IEnemyHealth
         WorldItemPickup.RollDrop(safeCenter + Vector3.up * 0.5f, true);
         TreasureChest.SpawnChest(safeCenter + Vector3.down * 1.5f);
 
-        Vector3 bossDeathPos = safeCenter;
-        // 3. Trieu hoi Bong Ma Ban Nga (CHỈ DUY NHẤT ở Màn Ác Mộng VoidNightmare) hoac Cong Thien Gioi
-        if (CorruptedCycleManager.IsCorruptedActive && CorruptedCycleManager.CurrentRealm == CalamityRealm.VoidNightmare)
-        {
-            ShadowDoppelgangerBoss.Spawn(bossDeathPos, () => {
-                var roomMgr = DungeonRoomManager.Instance ?? Object.FindAnyObjectByType<DungeonRoomManager>();
-                if (roomMgr != null)
-                {
-                    roomMgr.StartCoroutine(SpawnHeavenlyPortalRoutineStatic(bossDeathPos));
-                }
-                else
-                {
-                    SpawnPortalsDirect(bossDeathPos);
-                }
-            });
-        }
-        else
-        {
-            StartCoroutine(SpawnHeavenlyPortalRoutine());
-        }
+        // 3. Mo Cong Thien Gioi & Thuong Nhan sau khi Boss nga xuong
+        StartCoroutine(SpawnHeavenlyPortalRoutine());
 
         OnBossDied?.Invoke(this);
         Destroy(gameObject, 2.5f);
-    }
-
-    private static IEnumerator SpawnHeavenlyPortalRoutineStatic(Vector3 center)
-    {
-        yield return new WaitForSeconds(1.5f);
-        Vector3 safeCenter = ClampToValidArena(center, 4.2f);
-        SpawnSovereignAltarStatic(safeCenter);
-        RuinPortal.SpawnPortal(safeCenter + new Vector3(-2.8f, 0, 0));
-        CorruptedVoidPortal.Spawn(safeCenter + new Vector3(2.8f, 0, 0));
-        WanderingMerchant.SpawnMerchant(safeCenter + new Vector3(0f, -2.5f, 0f));
-    }
-
-    private static void SpawnPortalsDirect(Vector3 center)
-    {
-        Vector3 safeCenter = ClampToValidArena(center, 4.2f);
-        SpawnSovereignAltarStatic(safeCenter);
-        RuinPortal.SpawnPortal(safeCenter + new Vector3(-2.8f, 0, 0));
-        CorruptedVoidPortal.Spawn(safeCenter + new Vector3(2.8f, 0, 0));
-        WanderingMerchant.SpawnMerchant(safeCenter + new Vector3(0f, -2.5f, 0f));
     }
 
     private void ClearAllRemainingEnemies()
@@ -954,8 +908,7 @@ public class SkeletonKingBossAI : MonoBehaviour, IDamageable, IEnemyHealth
         yield return new WaitForSeconds(1.8f);
         Vector3 safeCenter = ClampToValidArena(transform.position, 4.2f);
         SpawnSovereignAltarStatic(safeCenter);
-        RuinPortal.SpawnPortal(safeCenter + new Vector3(-2.8f, 0, 0));
-        CorruptedVoidPortal.Spawn(safeCenter + new Vector3(2.8f, 0, 0));
+        RuinPortal.SpawnPortal(safeCenter + new Vector3(0f, 2.0f, 0f));
         WanderingMerchant.SpawnMerchant(safeCenter + new Vector3(0f, -2.5f, 0f));
     }
 
@@ -964,7 +917,7 @@ public class SkeletonKingBossAI : MonoBehaviour, IDamageable, IEnemyHealth
         GameObject altar = new GameObject("SovereignAltar");
         altar.transform.position = centerPos;
         var sr = altar.AddComponent<SpriteRenderer>();
-        sr.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+        sr.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
         sr.color = new Color(1.0f, 0.85f, 0.25f, 0.85f);
         sr.sortingOrder = 50;
         altar.transform.localScale = Vector3.one * 1.8f;

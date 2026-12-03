@@ -11,12 +11,15 @@ public class MobileControlsLayoutEditor : MonoBehaviour
     private Canvas parentCanvas;
     private RectTransform canvasRect;
 
-    // Draggable Item Rects (Joystick, Attack, Dash, Skill, Cancel Zone)
+    // Draggable Item Rects (Joystick, Attack, Dash, Skill, Cancel Zone + Survival Fish & Bag)
     private RectTransform joyItem;
     private RectTransform atkItem;
     private RectTransform dashItem;
     private RectTransform skillItem;
     private RectTransform cancelItem;
+    private RectTransform survivalFishItem;
+    private RectTransform survivalBagItem;
+    private RectTransform survivalCraftItem;
 
     // CanvasGroups for live Opacity preview
     private CanvasGroup joyCg;
@@ -24,6 +27,9 @@ public class MobileControlsLayoutEditor : MonoBehaviour
     private CanvasGroup dashCg;
     private CanvasGroup skillCg;
     private CanvasGroup cancelCg;
+    private CanvasGroup survivalFishCg;
+    private CanvasGroup survivalBagCg;
+    private CanvasGroup survivalCraftCg;
 
     private float currentScale = 1.25f;
     private float currentOpacity = 1.0f;
@@ -44,6 +50,12 @@ public class MobileControlsLayoutEditor : MonoBehaviour
     private const float DEFAULT_SKILL_Y = 295f;
     private const float DEFAULT_CANCEL_X = -230f;
     private const float DEFAULT_CANCEL_Y = 420f;
+    public const float DEFAULT_SURVIVAL_FISH_X = -485f;
+    public const float DEFAULT_SURVIVAL_FISH_Y = 215f;
+    public const float DEFAULT_SURVIVAL_BAG_X = -115f;
+    public const float DEFAULT_SURVIVAL_BAG_Y = 510f;
+    public const float DEFAULT_SURVIVAL_CRAFT_X = -485f;
+    public const float DEFAULT_SURVIVAL_CRAFT_Y = 335f;
 
     public static void OpenEditor(System.Action onClose = null)
     {
@@ -314,7 +326,47 @@ public class MobileControlsLayoutEditor : MonoBehaviour
         cancelItem = CreateDraggableCancelItem("Drag_Cancel", isVi ? "HỦY CHIÊU" : "CANCEL",
             new Vector2(curCancelX, curCancelY), new Vector2(105f, 105f), new Vector2(1f, 0f), out cancelCg);
 
+        // 3.6 Chỉ riêng Chế Độ Sinh Tồn: Thêm nút CÂU CÁ & TÚI ĐỒ vào trình điều chỉnh nút!
+        if (SurvivalWorldSaveManager.IsSurvivalScene())
+        {
+            float curFishX = PlayerPrefs.GetFloat("Game_Controls_SurvivalFish_PosX", DEFAULT_SURVIVAL_FISH_X);
+            float curFishY = PlayerPrefs.GetFloat("Game_Controls_SurvivalFish_PosY", DEFAULT_SURVIVAL_FISH_Y);
+            Sprite fishSpr = LoadResourceIcon("Survival/Fishing/btn_fish_idle");
+            survivalFishItem = CreateDraggableControlItem("Drag_SurvivalFish", isVi ? "CÂU CÁ" : "FISH",
+                new Vector2(curFishX, curFishY), new Vector2(88f, 88f), new Vector2(1f, 0f),
+                fishSpr, false, out survivalFishCg);
+
+            float curBagX = PlayerPrefs.GetFloat("Game_Controls_SurvivalBag_PosX", DEFAULT_SURVIVAL_BAG_X);
+            float curBagY = PlayerPrefs.GetFloat("Game_Controls_SurvivalBag_PosY", DEFAULT_SURVIVAL_BAG_Y);
+            Sprite bagSpr = LoadResourceIcon("Survival/icon_bag");
+            survivalBagItem = CreateDraggableControlItem("Drag_SurvivalBag", isVi ? "TÚI ĐỒ" : "BAG",
+                new Vector2(curBagX, curBagY), new Vector2(88f, 88f), new Vector2(1f, 0f),
+                bagSpr, false, out survivalBagCg);
+
+            float curCraftX = PlayerPrefs.GetFloat("Game_Controls_SurvivalCraft_PosX", DEFAULT_SURVIVAL_CRAFT_X);
+            float curCraftY = PlayerPrefs.GetFloat("Game_Controls_SurvivalCraft_PosY", DEFAULT_SURVIVAL_CRAFT_Y);
+            Sprite craftSpr = LoadResourceIcon("Survival/Crafting/crafttable");
+            survivalCraftItem = CreateDraggableControlItem("Drag_SurvivalCraft", isVi ? "CHẾ TẠO" : "CRAFT",
+                new Vector2(curCraftX, curCraftY), new Vector2(88f, 88f), new Vector2(1f, 0f),
+                craftSpr, false, out survivalCraftCg);
+        }
+
         ApplyScaleAndOpacityToPreview();
+    }
+
+    private static Sprite LoadResourceIcon(string resPath)
+    {
+        Sprite sp = Resources.Load<Sprite>(resPath);
+        if (sp == null)
+        {
+            Texture2D tex = Resources.Load<Texture2D>(resPath);
+            if (tex != null)
+            {
+                tex.filterMode = FilterMode.Point;
+                sp = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 32f);
+            }
+        }
+        return sp;
     }
 
     private float CreateSmallDivider(Transform parent, float curX)
@@ -460,12 +512,18 @@ public class MobileControlsLayoutEditor : MonoBehaviour
         if (dashItem != null) dashItem.localScale = sc;
         if (skillItem != null) skillItem.localScale = sc;
         if (cancelItem != null) cancelItem.localScale = sc;
+        if (survivalFishItem != null) survivalFishItem.localScale = sc;
+        if (survivalBagItem != null) survivalBagItem.localScale = sc;
+        if (survivalCraftItem != null) survivalCraftItem.localScale = sc;
 
         if (joyCg != null) joyCg.alpha = currentOpacity;
         if (atkCg != null) atkCg.alpha = currentOpacity;
         if (dashCg != null) dashCg.alpha = currentOpacity;
         if (skillCg != null) skillCg.alpha = currentOpacity;
         if (cancelCg != null) cancelCg.alpha = currentOpacity;
+        if (survivalFishCg != null) survivalFishCg.alpha = currentOpacity;
+        if (survivalBagCg != null) survivalBagCg.alpha = currentOpacity;
+        if (survivalCraftCg != null) survivalCraftCg.alpha = currentOpacity;
 
         PlayerPrefs.SetFloat("Game_Controls_ButtonScale", currentScale);
         PlayerPrefs.SetFloat("Game_Controls_Opacity", currentOpacity);
@@ -732,6 +790,21 @@ public class MobileControlsLayoutEditor : MonoBehaviour
             PlayerPrefs.SetFloat("Game_Controls_Cancel_PosX", cancelItem.anchoredPosition.x);
             PlayerPrefs.SetFloat("Game_Controls_Cancel_PosY", cancelItem.anchoredPosition.y);
         }
+        if (survivalFishItem != null)
+        {
+            PlayerPrefs.SetFloat("Game_Controls_SurvivalFish_PosX", survivalFishItem.anchoredPosition.x);
+            PlayerPrefs.SetFloat("Game_Controls_SurvivalFish_PosY", survivalFishItem.anchoredPosition.y);
+        }
+        if (survivalBagItem != null)
+        {
+            PlayerPrefs.SetFloat("Game_Controls_SurvivalBag_PosX", survivalBagItem.anchoredPosition.x);
+            PlayerPrefs.SetFloat("Game_Controls_SurvivalBag_PosY", survivalBagItem.anchoredPosition.y);
+        }
+        if (survivalCraftItem != null)
+        {
+            PlayerPrefs.SetFloat("Game_Controls_SurvivalCraft_PosX", survivalCraftItem.anchoredPosition.x);
+            PlayerPrefs.SetFloat("Game_Controls_SurvivalCraft_PosY", survivalCraftItem.anchoredPosition.y);
+        }
 
         PlayerPrefs.SetFloat("Game_Controls_ButtonScale", currentScale);
         PlayerPrefs.SetFloat("Game_Controls_Opacity", currentOpacity);
@@ -761,6 +834,9 @@ public class MobileControlsLayoutEditor : MonoBehaviour
         if (dashItem != null) dashItem.anchoredPosition = new Vector2(DEFAULT_DASH_X, DEFAULT_DASH_Y);
         if (skillItem != null) skillItem.anchoredPosition = new Vector2(DEFAULT_SKILL_X, DEFAULT_SKILL_Y);
         if (cancelItem != null) cancelItem.anchoredPosition = new Vector2(DEFAULT_CANCEL_X, DEFAULT_CANCEL_Y);
+        if (survivalFishItem != null) survivalFishItem.anchoredPosition = new Vector2(DEFAULT_SURVIVAL_FISH_X, DEFAULT_SURVIVAL_FISH_Y);
+        if (survivalBagItem != null) survivalBagItem.anchoredPosition = new Vector2(DEFAULT_SURVIVAL_BAG_X, DEFAULT_SURVIVAL_BAG_Y);
+        if (survivalCraftItem != null) survivalCraftItem.anchoredPosition = new Vector2(DEFAULT_SURVIVAL_CRAFT_X, DEFAULT_SURVIVAL_CRAFT_Y);
 
         currentScale = 1.25f;
         currentOpacity = 1.0f;

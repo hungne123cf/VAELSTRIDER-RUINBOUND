@@ -479,6 +479,7 @@ public class PlayerCombat : MonoBehaviour
 
     public void PerformAttackInDirection(Vector2 direction)
     {
+        if (SurvivalBossGolem.IsPlayerStunned) return;
         if (direction.sqrMagnitude > 0.01f && playerController != null)
         {
             playerController.SetFacingDirection(direction.normalized);
@@ -912,6 +913,7 @@ public class PlayerCombat : MonoBehaviour
 
     public void PerformAttack()
     {
+        if (SurvivalBossGolem.IsPlayerStunned) return;
         if (playerHealth != null && playerHealth.IsDead) return;
         if (isUltiActive) return;
         if (playerController != null && (playerController.IsDashing() || playerController.IsStunned)) return;
@@ -1244,6 +1246,7 @@ public class PlayerCombat : MonoBehaviour
         }
 
         Debug.Log($"<color=cyan>[ATTACK]</color> Vung kiếm (Combo {comboStep})! Đánh trúng: {damagedSet.Count} mục tiêu ({enemyCount} quái vật).");
+        SurvivalResourceHarvester.NotifyPlayerAttack();
         BroadcastPvPSkillAction("ATK");
     }
 
@@ -1530,7 +1533,8 @@ public class PlayerCombat : MonoBehaviour
             }
 
             var enemyRb = enemy.GetComponent<Rigidbody2D>();
-            if (enemyRb != null)
+            bool isSurvivalBoss = enemy.GetComponent<SurvivalBossGolem>() != null || enemy.GetComponentInParent<SurvivalBossGolem>() != null;
+            if (enemyRb != null && !isSurvivalBoss)
             {
                 Vector2 dir = ((Vector2)enemy.transform.position - (Vector2)center).normalized;
                 if (dir == Vector2.zero) dir = Vector2.up;
@@ -2063,7 +2067,8 @@ public class PlayerCombat : MonoBehaviour
                 }
 
                 var rb = col.GetComponent<Rigidbody2D>() ?? col.GetComponentInParent<Rigidbody2D>();
-                if (rb != null)
+                bool isSurvivalBoss = col.GetComponent<SurvivalBossGolem>() != null || col.GetComponentInParent<SurvivalBossGolem>() != null;
+                if (rb != null && !isSurvivalBoss)
                 {
                     Vector2 push = ((Vector2)col.transform.position - (Vector2)transform.position).normalized;
                     rb.AddForce(push * (isParryCrit ? 14f : 8f), ForceMode2D.Impulse);
@@ -2279,7 +2284,8 @@ public class PlayerCombat : MonoBehaviour
                     DamagePopup.Create(col.transform.position, actualWaveDmg, DamageType.Physical, isCritical: isCrit || chargeRatio >= 0.8f);
 
                     var rb = col.GetComponent<Rigidbody2D>() ?? col.GetComponentInParent<Rigidbody2D>();
-                    if (rb != null)
+                    bool isSurvivalBoss = col.GetComponent<SurvivalBossGolem>() != null || col.GetComponentInParent<SurvivalBossGolem>() != null;
+                    if (rb != null && !isSurvivalBoss)
                     {
                         rb.AddForce(dir * (isCrit ? 15f : 10f), ForceMode2D.Impulse);
                     }
@@ -2533,6 +2539,8 @@ public class PlayerCombat : MonoBehaviour
     private void CreateRadiantRiposteAura()
     {
         DestroyRadiantRiposteAura();
+        // Trong Chế Độ Sinh Tồn: bỏ vòng tròn vàng quanh người khi lướt để giữ vệt lướt sạch đẹp!
+        if (SurvivalWorldSaveManager.IsSurvivalScene()) return;
 
         radiantRiposteAuraObj = new GameObject("Vael_RadiantRiposteAura");
         radiantRiposteAuraObj.transform.SetParent(transform, false);

@@ -1863,6 +1863,7 @@ public class MobileActionButton : MonoBehaviour, IPointerDownHandler, IPointerUp
 
     public void OnPointerDown(PointerEventData eventData)
     {
+        if (SurvivalBossGolem.IsPlayerStunned) return;
         EnsureTargets();
         if (playerHealth != null && playerHealth.IsDead) return;
 

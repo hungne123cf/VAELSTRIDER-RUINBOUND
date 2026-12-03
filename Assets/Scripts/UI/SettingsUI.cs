@@ -1117,6 +1117,13 @@ public class SettingsUI : MonoBehaviour
             if (cg == null) cg = potionSlot.AddComponent<CanvasGroup>();
             cg.alpha = opacity;
         }
+
+        if (SurvivalWorldSaveManager.IsSurvivalScene())
+        {
+            SurvivalFishingSystem.Instance?.ApplyCustomControlLayout();
+            SurvivalInventorySystem.Instance?.ApplyCustomControlLayout();
+            SurvivalCraftingSystem.Instance?.ApplyCustomControlLayout();
+        }
     }
 
     public void UpdateLocalizedTexts()

@@ -1,0 +1,1404 @@
+fileFormatVersion: 2
+guid: bee7ccad1ec4ef5488fd50294f345fad
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5888991745186588635
+    second: vfx_boss_roar_0
+  - first:
+      213: 7630719695839695598
+    second: vfx_boss_roar_1
+  - first:
+      213: 8717569779762944481
+    second: vfx_boss_roar_2
+  - first:
+      213: 7874839799670339192
+    second: vfx_boss_roar_3
+  - first:
+      213: 6124528121970671835
+    second: vfx_boss_roar_4
+  - first:
+      213: 6093567695129029741
+    second: vfx_boss_roar_5
+  - first:
+      213: -7541602726334897113
+    second: vfx_boss_roar_6
+  - first:
+      213: -8938929448567739952
+    second: vfx_boss_roar_7
+  - first:
+      213: 2453903671831087500
+    second: vfx_boss_roar_8
+  - first:
+      213: -5686634927369563307
+    second: vfx_boss_roar_9
+  - first:
+      213: -2467664378250870158
+    second: vfx_boss_roar_10
+  - first:
+      213: -7341122935023356516
+    second: vfx_boss_roar_11
+  - first:
+      213: 2627597862183891590
+    second: vfx_boss_roar_12
+  - first:
+      213: 9015469481465548586
+    second: vfx_boss_roar_13
+  - first:
+      213: 8074189293260691915
+    second: vfx_boss_roar_14
+  - first:
+      213: 771486748039727086
+    second: vfx_boss_roar_15
+  - first:
+      213: -1613345660338436031
+    second: vfx_boss_roar_16
+  - first:
+      213: -2188628170653009441
+    second: vfx_boss_roar_17
+  - first:
+      213: 1115658788211906622
+    second: vfx_boss_roar_18
+  - first:
+      213: 5749384454267385122
+    second: vfx_boss_roar_19
+  - first:
+      213: -1068933933033517243
+    second: vfx_boss_roar_20
+  - first:
+      213: 3236730786256418930
+    second: vfx_boss_roar_21
+  - first:
+      213: -6122293208900014423
+    second: vfx_boss_roar_22
+  - first:
+      213: 6589507350670453256
+    second: vfx_boss_roar_23
+  - first:
+      213: 2521273415533181500
+    second: vfx_boss_roar_24
+  - first:
+      213: -2081811123455674669
+    second: vfx_boss_roar_25
+  - first:
+      213: 8719690787680184170
+    second: vfx_boss_roar_26
+  - first:
+      213: 5146958599442566612
+    second: vfx_boss_roar_27
+  - first:
+      213: 6323426094623180893
+    second: vfx_boss_roar_28
+  - first:
+      213: -6338607567988539895
+    second: vfx_boss_roar_29
+  - first:
+      213: -2623845939999495570
+    second: vfx_boss_roar_30
+  - first:
+      213: 7783008326536285783
+    second: vfx_boss_roar_31
+  - first:
+      213: 3420239596769680042
+    second: vfx_boss_roar_32
+  - first:
+      213: -1570652783301274543
+    second: vfx_boss_roar_33
+  - first:
+      213: 6456959786324189043
+    second: vfx_boss_roar_34
+  - first:
+      213: 2924495076421927255
+    second: vfx_boss_roar_35
+  - first:
+      213: -6322908494004853097
+    second: vfx_boss_roar_36
+  - first:
+      213: -7564650337275760236
+    second: vfx_boss_roar_37
+  - first:
+      213: -7161226585955703896
+    second: vfx_boss_roar_38
+  - first:
+      213: 80339353922688720
+    second: vfx_boss_roar_39
+  - first:
+      213: -6191272880299073466
+    second: vfx_boss_roar_40
+  - first:
+      213: -2189283100576315774
+    second: vfx_boss_roar_41
+  - first:
+      213: -2579442083899517773
+    second: vfx_boss_roar_42
+  - first:
+      213: -7739474756545404241
+    second: vfx_boss_roar_43
+  - first:
+      213: -7391408339556611811
+    second: vfx_boss_roar_44
+  - first:
+      213: -1603001961830308680
+    second: vfx_boss_roar_45
+  - first:
+      213: 4084859480789152563
+    second: vfx_boss_roar_46
+  - first:
+      213: -2285890296751869861
+    second: vfx_boss_roar_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: vfx_boss_roar_0
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 25
+        width: 58
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd7ed018ac6e9b150800000000000000
+      internalID: 5888991745186588635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_1
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 31
+        width: 52
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee21a135223c5e960800000000000000
+      internalID: 7630719695839695598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_2
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 15
+        width: 67
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e9537be6870bf870800000000000000
+      internalID: 8717569779762944481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_3
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 15
+        width: 79
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 876757a331d094d60800000000000000
+      internalID: 7874839799670339192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_4
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 15
+        width: 87
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd0c3f6b0e1bef450800000000000000
+      internalID: 6124528121970671835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_5
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 38
+        width: 18
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6c26fa9883b09450800000000000000
+      internalID: 6093567695129029741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_6
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 16
+        width: 96
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 724e0bb0748d65790800000000000000
+      internalID: -7541602726334897113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_7
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 40
+        width: 28
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d967d9e60b82f380800000000000000
+      internalID: -8938929448567739952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_8
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 16
+        width: 73
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c89c48063640e0220800000000000000
+      internalID: 2453903671831087500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_9
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 76
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 553dec2a9a30511b0800000000000000
+      internalID: -5686634927369563307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_10
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 39
+        width: 18
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 272c87d725811cdd0800000000000000
+      internalID: -2467664378250870158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_11
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 78
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c95b575e5971f1a90800000000000000
+      internalID: -7341122935023356516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_12
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 14
+        width: 74
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 682fb04855a177420800000000000000
+      internalID: 2627597862183891590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_13
+      rect:
+        serializedVersion: 2
+        x: 1129
+        y: 63
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2f01263ab16d1d70800000000000000
+      internalID: 9015469481465548586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_14
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 79
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc9d01222684d0070800000000000000
+      internalID: 8074189293260691915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_15
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 71
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee744dd1c1fd4ba00800000000000000
+      internalID: 771486748039727086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_16
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 73
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1480c977bae3c99e0800000000000000
+      internalID: -1613345660338436031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_17
+      rect:
+        serializedVersion: 2
+        x: 1203
+        y: 74
+        width: 30
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd970de464e60a1e0800000000000000
+      internalID: -2188628170653009441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_18
+      rect:
+        serializedVersion: 2
+        x: 1235
+        y: 66
+        width: 11
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e38d9e1c1cd9b7f00800000000000000
+      internalID: 1115658788211906622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_19
+      rect:
+        serializedVersion: 2
+        x: 1244
+        y: 45
+        width: 25
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 225b2c913bae9cf40800000000000000
+      internalID: 5749384454267385122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_20
+      rect:
+        serializedVersion: 2
+        x: 1305
+        y: 73
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54f0d2950426a21f0800000000000000
+      internalID: -1068933933033517243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_21
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 77
+        width: 37
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 278726c408d2bec20800000000000000
+      internalID: 3236730786256418930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_22
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 27
+        width: 33
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ae6ab883ce390ba0800000000000000
+      internalID: -6122293208900014423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_23
+      rect:
+        serializedVersion: 2
+        x: 1427
+        y: 59
+        width: 64
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80aa981d502a27b50800000000000000
+      internalID: 6589507350670453256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_24
+      rect:
+        serializedVersion: 2
+        x: 1548
+        y: 28
+        width: 226
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3abd7a20dc5df220800000000000000
+      internalID: 2521273415533181500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_25
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 21
+        width: 42
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d6b7f820dbeb13e0800000000000000
+      internalID: -2081811123455674669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_26
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 44
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a676cee8290920970800000000000000
+      internalID: 8719690787680184170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_27
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 44
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dd8a61939bad6740800000000000000
+      internalID: 5146958599442566612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_28
+      rect:
+        serializedVersion: 2
+        x: 1038
+        y: 43
+        width: 15
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d584375b78251c750800000000000000
+      internalID: 6323426094623180893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_29
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 45
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90eb073100eb808a0800000000000000
+      internalID: -6338607567988539895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_30
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 22
+        width: 33
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6aaaf0f40a369bd0800000000000000
+      internalID: -2623845939999495570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_31
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 57
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75e4a1b36dcc20c60800000000000000
+      internalID: 7783008326536285783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_32
+      rect:
+        serializedVersion: 2
+        x: 1177
+        y: 54
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaa9e24cac1277f20800000000000000
+      internalID: 3420239596769680042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_33
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 44
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15459d18d9be33ae0800000000000000
+      internalID: -1570652783301274543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_34
+      rect:
+        serializedVersion: 2
+        x: 1498
+        y: 19
+        width: 31
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37fd5d817babb9950800000000000000
+      internalID: 6456959786324189043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_35
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 16
+        width: 30
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 751028107c4e59820800000000000000
+      internalID: 2924495076421927255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_36
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 20
+        width: 28
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7966a8399348048a0800000000000000
+      internalID: -6322908494004853097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_37
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 20
+        width: 35
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 491b3a4f896f40790800000000000000
+      internalID: -7564650337275760236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_38
+      rect:
+        serializedVersion: 2
+        x: 1034
+        y: 21
+        width: 28
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a3e604ac563e9c90800000000000000
+      internalID: -7161226585955703896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_39
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 25
+        width: 27
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d6db0c773c6d1100800000000000000
+      internalID: 80339353922688720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_40
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 21
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 640a34e3e1e241aa0800000000000000
+      internalID: -6191272880299073466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_41
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 28
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 286026d8e9a1e91e0800000000000000
+      internalID: -2189283100576315774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_42
+      rect:
+        serializedVersion: 2
+        x: 1211
+        y: 13
+        width: 35
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b4d976571bf33cd0800000000000000
+      internalID: -2579442083899517773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_43
+      rect:
+        serializedVersion: 2
+        x: 1245
+        y: 23
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa22204e6bcd79490800000000000000
+      internalID: -7739474756545404241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_44
+      rect:
+        serializedVersion: 2
+        x: 1258
+        y: 27
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d194edac6417c6990800000000000000
+      internalID: -7391408339556611811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_45
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 21
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b4a9d2753ef0c9e0800000000000000
+      internalID: -1603001961830308680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_46
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 13
+        width: 31
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 333f2d52e0650b830800000000000000
+      internalID: 4084859480789152563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_boss_roar_47
+      rect:
+        serializedVersion: 2
+        x: 1419
+        y: 19
+        width: 61
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b50b792e2e2e640e0800000000000000
+      internalID: -2285890296751869861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      vfx_boss_roar_0: 5888991745186588635
+      vfx_boss_roar_1: 7630719695839695598
+      vfx_boss_roar_10: -2467664378250870158
+      vfx_boss_roar_11: -7341122935023356516
+      vfx_boss_roar_12: 2627597862183891590
+      vfx_boss_roar_13: 9015469481465548586
+      vfx_boss_roar_14: 8074189293260691915
+      vfx_boss_roar_15: 771486748039727086
+      vfx_boss_roar_16: -1613345660338436031
+      vfx_boss_roar_17: -2188628170653009441
+      vfx_boss_roar_18: 1115658788211906622
+      vfx_boss_roar_19: 5749384454267385122
+      vfx_boss_roar_2: 8717569779762944481
+      vfx_boss_roar_20: -1068933933033517243
+      vfx_boss_roar_21: 3236730786256418930
+      vfx_boss_roar_22: -6122293208900014423
+      vfx_boss_roar_23: 6589507350670453256
+      vfx_boss_roar_24: 2521273415533181500
+      vfx_boss_roar_25: -2081811123455674669
+      vfx_boss_roar_26: 8719690787680184170
+      vfx_boss_roar_27: 5146958599442566612
+      vfx_boss_roar_28: 6323426094623180893
+      vfx_boss_roar_29: -6338607567988539895
+      vfx_boss_roar_3: 7874839799670339192
+      vfx_boss_roar_30: -2623845939999495570
+      vfx_boss_roar_31: 7783008326536285783
+      vfx_boss_roar_32: 3420239596769680042
+      vfx_boss_roar_33: -1570652783301274543
+      vfx_boss_roar_34: 6456959786324189043
+      vfx_boss_roar_35: 2924495076421927255
+      vfx_boss_roar_36: -6322908494004853097
+      vfx_boss_roar_37: -7564650337275760236
+      vfx_boss_roar_38: -7161226585955703896
+      vfx_boss_roar_39: 80339353922688720
+      vfx_boss_roar_4: 6124528121970671835
+      vfx_boss_roar_40: -6191272880299073466
+      vfx_boss_roar_41: -2189283100576315774
+      vfx_boss_roar_42: -2579442083899517773
+      vfx_boss_roar_43: -7739474756545404241
+      vfx_boss_roar_44: -7391408339556611811
+      vfx_boss_roar_45: -1603001961830308680
+      vfx_boss_roar_46: 4084859480789152563
+      vfx_boss_roar_47: -2285890296751869861
+      vfx_boss_roar_5: 6093567695129029741
+      vfx_boss_roar_6: -7541602726334897113
+      vfx_boss_roar_7: -8938929448567739952
+      vfx_boss_roar_8: 2453903671831087500
+      vfx_boss_roar_9: -5686634927369563307
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

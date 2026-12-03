@@ -20,7 +20,6 @@ public class PortalConfirmationPopupUI : MonoBehaviour
     [Header("UI State")]
     private CanvasGroup canvasGroup;
     private RuinPortal currentPortal;
-    private CorruptedVoidPortal currentCorruptedPortal;
     private Transform playerTransform;
 
     [Header("Portal Visual Preview")]
@@ -432,7 +431,6 @@ public class PortalConfirmationPopupUI : MonoBehaviour
     public void Open(RuinPortal portal, Transform player)
     {
         currentPortal = portal;
-        currentCorruptedPortal = null;
         playerTransform = player;
         isOpen = true;
 
@@ -529,72 +527,6 @@ public class PortalConfirmationPopupUI : MonoBehaviour
         }
     }
 
-    public void OpenForCorruptedPortal(CorruptedVoidPortal portal)
-    {
-        currentCorruptedPortal = portal;
-        currentPortal = null;
-        isOpen = true;
-
-        gameObject.SetActive(true);
-        if (canvasGroup != null)
-        {
-            canvasGroup.alpha = 1f;
-            canvasGroup.interactable = true;
-            canvasGroup.blocksRaycasts = true;
-        }
-
-        bool isMulti = PvPMatchManager.IsCoopModeActive || PvPMatchManager.IsPvPModeActive;
-        if (!isMulti) Time.timeScale = 0f;
-        else Time.timeScale = 1.0f;
-        SoundManager.EnsureInstance()?.PlayButtonClick();
-
-        if (portalPulseCoroutine != null) StopCoroutine(portalPulseCoroutine);
-        portalPulseCoroutine = StartCoroutine(PortalPulseRoutine());
-
-        var nextRealm = CorruptedCycleManager.GetNextRealm();
-        int nextCycle = (int)nextRealm;
-        Color realmColor = CorruptedCycleManager.GetRealmColor(nextRealm);
-        string realmName = CorruptedCycleManager.GetRealmName(nextRealm);
-
-        if (portalImage != null) portalImage.sprite = GetPortalSprite("void");
-        if (portalOutline != null) portalOutline.effectColor = realmColor;
-        if (portalStatusBadge != null) portalStatusBadge.text = $"<color=#{ColorUtility.ToHtmlStringRGB(realmColor)}>VẾT NỨT ÁC MỘNG</color>";
-
-        if (titleText != null)
-        {
-            titleText.text = LocalizationManager.T($"CỔNG THẢM HỌA: {realmName}", $"CALAMITY GATE: {realmName}");
-            titleText.color = realmColor;
-        }
-        if (subtitleText != null)
-        {
-            subtitleText.text = LocalizationManager.T($"Vết nứt không gian kết nối tới Chu Kỳ {nextCycle} (Calamity Realm)", $"Dimensional rift connecting into Calamity Cycle {nextCycle}");
-        }
-        if (destTagText != null)
-        {
-            destTagText.text = LocalizationManager.T($"CÕI GIỚI THẢM HỌA (CHU KỲ {nextCycle})", $"CALAMITY REALM (CYCLE {nextCycle})");
-        }
-        if (destinationNameText != null)
-        {
-            destinationNameText.text = LocalizationManager.T($"MAP 1: KHỞI ĐẦU ({realmName})", $"MAP 1: THESTART ({realmName})");
-            destinationNameText.color = realmColor;
-        }
-        if (destinationDescText != null)
-        {
-            destinationDescText.text = CorruptedCycleManager.GetRealmDescription(nextRealm);
-        }
-        if (warningNoticeText != null)
-        {
-            warningNoticeText.text = LocalizationManager.T(
-                "Bạn có muốn dấn thân vào Cõi Thảm Họa tiếp theo?\n<color=#F43F5E>CẢNH BÁO: Môi trường biến dị khốc liệt & Quái vật, Boss tăng vọt sức mạnh!</color>",
-                "Do you dare to venture into the next Calamity Realm?\n<color=#F43F5E>WARNING: Harsh environmental hazards & Heavily empowered enemies!</color>"
-            );
-        }
-        if (proceedBtnText != null)
-        {
-            proceedBtnText.text = LocalizationManager.T($"TIẾN VÀO CHU KỲ {nextCycle}", $"ENTER CYCLE {nextCycle}");
-        }
-    }
-
     private void UpdateDestinationInfo()
     {
         string currentScene = SceneManager.GetActiveScene().name;
@@ -653,6 +585,25 @@ public class PortalConfirmationPopupUI : MonoBehaviour
                 destinationDescText.text = LocalizationManager.T(
                     "Thanh tẩy hoàn toàn tàn tích - Ghi danh chiến công sử thi",
                     "Total realm purification - Complete your legendary run"
+                );
+            }
+        }
+        else if (currentScene.Contains("Map4") || currentScene.Contains("Crimson") || currentScene.Contains("Survival"))
+        {
+            if (portalImage != null) portalImage.sprite = GetPortalSprite("heavenly");
+            if (portalOutline != null) portalOutline.effectColor = new Color(0.25f, 0.85f, 0.65f, 0.95f);
+            if (portalStatusBadge != null) portalStatusBadge.text = "<color=#6EE7B7>RÚT LUI AN TOÀN</color>";
+
+            if (destinationNameText != null)
+            {
+                destinationNameText.text = LocalizationManager.T("TRỞ VỀ SẢNH CHÍNH", "RETURN TO SANCTUARY");
+                destinationNameText.color = new Color(0.45f, 0.95f, 0.75f);
+            }
+            if (destinationDescText != null)
+            {
+                destinationDescText.text = LocalizationManager.T(
+                    "Rời khỏi vùng đất sinh tồn và mang chiến lợi phẩm về sảnh chính",
+                    "Extract from the survival wilds and return to the main sanctuary"
                 );
             }
         }
@@ -767,11 +718,7 @@ public class PortalConfirmationPopupUI : MonoBehaviour
         gameObject.SetActive(false);
         SoundManager.EnsureInstance()?.PlayButtonClick();
 
-        if (currentCorruptedPortal != null)
-        {
-            currentCorruptedPortal.EnterCorruptedCycle();
-        }
-        else if (currentPortal != null)
+        if (currentPortal != null)
         {
             currentPortal.ConfirmProceed(playerTransform);
         }

@@ -71,7 +71,6 @@ public static class EnemyNavigationHelper
         }
 
         col.sharedMaterial = sharedFrictionlessMat;
-        CorruptedEnemyBuff.AttachIfCorrupted(go);
     }
 
     /// <summary>

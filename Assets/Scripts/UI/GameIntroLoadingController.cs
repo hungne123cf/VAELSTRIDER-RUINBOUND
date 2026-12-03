@@ -324,7 +324,7 @@ public class GameIntroLoadingController : MonoBehaviour
         {
             isVi ? "Đang đánh thức linh hồn tàn tích..." : "Awakening ancient ruin spirits...",
             isVi ? "Đang chuẩn bị kho vũ khí & kỹ năng tướng..." : "Preparing arsenal and combat prowess...",
-            isVi ? "Đang nạp địa đồ các cõi tai ương..." : "Loading calamity realms and dungeons...",
+            isVi ? "Đang nạp địa đồ các vùng đất tàn tích..." : "Loading ancient realms and dungeons...",
             isVi ? "Đang khởi hành vào vương quốc..." : "Entering the Ruinbound realm..."
         };
 

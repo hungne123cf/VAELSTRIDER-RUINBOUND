@@ -30,9 +30,11 @@ public class MainMenuManager : MonoBehaviour
     private TextMeshProUGUI pvpBtnText;
     private bool _returnToPvPLobbyAfterHeroSelect = false;
     private bool _returnToProfileAfterHeroSelect = false;
+    private bool _isLaunchingSurvivalMode = false;
 
-    // 5 Nút Chế Độ Chiến Đấu Trực Tiếp Trên Main Menu
+    // Các Nút Chế Độ Chiến Đấu Trực Tiếp Trên Main Menu
     private Button _btnModeStory;
+    private Button _btnModeSurvival;
     private Button _btnModeQuickMatch;
     private Button _btnModeCreateRoom;
     private Button _btnModeJoinRoom;
@@ -40,6 +42,7 @@ public class MainMenuManager : MonoBehaviour
     private Button _btnSanctuary;
 
     private TextMeshProUGUI _txtModeStory;
+    private TextMeshProUGUI _txtModeSurvival;
     private TextMeshProUGUI _txtModeQuickMatch;
     private TextMeshProUGUI _txtModeCreateRoom;
     private TextMeshProUGUI _txtModeJoinRoom;
@@ -340,7 +343,6 @@ public class MainMenuManager : MonoBehaviour
                 PvPNetworkManager.Instance.ResetReadyStates();
             }
 
-            CorruptedCycleManager.ResetToNormalCycle();
             AccountDatabase.EnsureActiveSessionLoaded();
             EnsureHeroSprites();
             EnsureDynamicBackground();
@@ -647,10 +649,10 @@ public class MainMenuManager : MonoBehaviour
         // HIỂN THỊ 3 CHẾ ĐỘ CHIẾN ĐẤU THÀNH 1 HÀNG DỌC CÂN ĐỐI BÊN TRÁI MÀN HÌNH (RỘNG RÃI, THOÁNG ĐÃNG)
         float modeLeftX = 180f;
 
-        // 1. CỐT TRUYỆN / CHƠI ĐƠN - Nút trên (Phóng to cân bằng với Co-op)
+        // 1. CỐT TRUYỆN / CHƠI ĐƠN - Nút trên
         _btnModeStory = EnsureNavButton(modeParent, _btnModeStory, "Btn_Mode_Story",
             LocalizationManager.T("CHƠI ĐƠN", "SOLO STORY"),
-            new Vector2(modeLeftX, 60f), new Vector2(380f, 100f), new Color(0.78f, 0.52f, 0.16f, 1f), out _txtModeStory);
+            new Vector2(modeLeftX, 118f), new Vector2(380f, 94f), new Color(0.78f, 0.52f, 0.16f, 1f), out _txtModeStory);
         if (_btnModeStory != null)
         {
             _btnModeStory.transform.SetParent(modeParent, false);
@@ -661,8 +663,8 @@ public class MainMenuManager : MonoBehaviour
                 rt.anchorMin = new Vector2(0f, 0.5f);
                 rt.anchorMax = new Vector2(0f, 0.5f);
                 rt.pivot = new Vector2(0f, 0.5f);
-                rt.anchoredPosition = new Vector2(modeLeftX, 60f);
-                rt.sizeDelta = new Vector2(380f, 100f);
+                rt.anchoredPosition = new Vector2(modeLeftX, 118f);
+                rt.sizeDelta = new Vector2(380f, 94f);
             }
             _btnModeStory.gameObject.SetActive(true);
             _btnModeStory.onClick.RemoveAllListeners();
@@ -671,13 +673,40 @@ public class MainMenuManager : MonoBehaviour
         if (_txtModeStory != null)
         {
             _txtModeStory.text = LocalizationManager.T("CHƠI ĐƠN", "SOLO STORY");
-            _txtModeStory.fontSize = 32f;
+            _txtModeStory.fontSize = 30f;
         }
 
-        // 2. TỔ ĐỘI CO-OP (TẠM KHÓA ĐỂ TẬP TRUNG CHƠI ĐƠN HOÀN THIỆN)
+        // 2. SINH TỒN KHÁM PHÁ (EXPLORATION SURVIVAL) - Nút giữa
+        _btnModeSurvival = EnsureNavButton(modeParent, _btnModeSurvival, "Btn_Mode_Survival",
+            LocalizationManager.T("SINH TỒN KHÁM PHÁ", "SURVIVAL EXPLORE"),
+            new Vector2(modeLeftX, 0f), new Vector2(380f, 94f), new Color(0.14f, 0.54f, 0.44f, 1f), out _txtModeSurvival);
+        if (_btnModeSurvival != null)
+        {
+            _btnModeSurvival.transform.SetParent(modeParent, false);
+            _btnModeSurvival.transform.SetAsLastSibling();
+            RectTransform rt = _btnModeSurvival.GetComponent<RectTransform>();
+            if (rt != null)
+            {
+                rt.anchorMin = new Vector2(0f, 0.5f);
+                rt.anchorMax = new Vector2(0f, 0.5f);
+                rt.pivot = new Vector2(0f, 0.5f);
+                rt.anchoredPosition = new Vector2(modeLeftX, 0f);
+                rt.sizeDelta = new Vector2(380f, 94f);
+            }
+            _btnModeSurvival.gameObject.SetActive(true);
+            _btnModeSurvival.onClick.RemoveAllListeners();
+            _btnModeSurvival.onClick.AddListener(OnSurvivalModeClicked);
+        }
+        if (_txtModeSurvival != null)
+        {
+            _txtModeSurvival.text = LocalizationManager.T("SINH TỒN KHÁM PHÁ", "SURVIVAL EXPLORE");
+            _txtModeSurvival.fontSize = 28f;
+        }
+
+        // 3. TỔ ĐỘI CO-OP (TẠM KHÓA ĐỂ TẬP TRUNG CHƠI ĐƠN HOÀN THIỆN) - Nút dưới
         _btnModeQuickMatch = EnsureNavButton(modeParent, _btnModeQuickMatch, "Btn_Mode_QuickMatch",
             LocalizationManager.T("TỔ ĐỘI CO-OP (SẮP MỞ)", "CO-OP (COMING SOON)"),
-            new Vector2(modeLeftX, -60f), new Vector2(380f, 100f), new Color(0.38f, 0.40f, 0.48f, 0.85f), out _txtModeQuickMatch);
+            new Vector2(modeLeftX, -118f), new Vector2(380f, 94f), new Color(0.38f, 0.40f, 0.48f, 0.85f), out _txtModeQuickMatch);
         if (_btnModeQuickMatch != null)
         {
             _btnModeQuickMatch.transform.SetParent(modeParent, false);
@@ -688,8 +717,8 @@ public class MainMenuManager : MonoBehaviour
                 rt.anchorMin = new Vector2(0f, 0.5f);
                 rt.anchorMax = new Vector2(0f, 0.5f);
                 rt.pivot = new Vector2(0f, 0.5f);
-                rt.anchoredPosition = new Vector2(modeLeftX, -60f);
-                rt.sizeDelta = new Vector2(380f, 100f);
+                rt.anchoredPosition = new Vector2(modeLeftX, -118f);
+                rt.sizeDelta = new Vector2(380f, 94f);
             }
             _btnModeQuickMatch.gameObject.SetActive(true);
             _btnModeQuickMatch.onClick.RemoveAllListeners();
@@ -703,8 +732,8 @@ public class MainMenuManager : MonoBehaviour
         }
         if (_txtModeQuickMatch != null)
         {
-            _txtModeQuickMatch.text = LocalizationManager.T("TỔ ĐỘI CO-OP\n<size=20><color=#FFD54F>(COMING SOON)</color></size>", "CO-OP SQUAD\n<size=20><color=#FFD54F>(COMING SOON)</color></size>");
-            _txtModeQuickMatch.fontSize = 28f;
+            _txtModeQuickMatch.text = LocalizationManager.T("TỔ ĐỘI CO-OP\n<size=18><color=#FFD54F>(COMING SOON)</color></size>", "CO-OP SQUAD\n<size=18><color=#FFD54F>(COMING SOON)</color></size>");
+            _txtModeQuickMatch.fontSize = 26f;
         }
 
         // 3. THÁNH ĐIỆN CỔ XƯA: Đã chuyển vào trong mục Chọn Tướng (Hero Carousel Modal) theo yêu cầu thiết kế
@@ -4812,6 +4841,7 @@ public class MainMenuManager : MonoBehaviour
 
         // Tự động tìm lại component text nếu null
         if (_txtModeStory == null && _btnModeStory != null) _txtModeStory = _btnModeStory.GetComponentInChildren<TextMeshProUGUI>();
+        if (_txtModeSurvival == null && _btnModeSurvival != null) _txtModeSurvival = _btnModeSurvival.GetComponentInChildren<TextMeshProUGUI>();
         if (_txtModeQuickMatch == null && _btnModeQuickMatch != null) _txtModeQuickMatch = _btnModeQuickMatch.GetComponentInChildren<TextMeshProUGUI>();
         if (_txtModeCreateRoom == null && _btnModeCreateRoom != null) _txtModeCreateRoom = _btnModeCreateRoom.GetComponentInChildren<TextMeshProUGUI>();
         if (_txtModeJoinRoom == null && _btnModeJoinRoom != null) _txtModeJoinRoom = _btnModeJoinRoom.GetComponentInChildren<TextMeshProUGUI>();
@@ -4822,6 +4852,13 @@ public class MainMenuManager : MonoBehaviour
         {
             _txtModeStory.text = LocalizationManager.T("CHƠI ĐƠN", "SOLO STORY");
             _txtModeStory.fontSize = 28f;
+        }
+
+        // 2. SINH TỒN KHÁM PHÁ - Luôn mở, song ngữ linh hoạt
+        if (_txtModeSurvival != null)
+        {
+            _txtModeSurvival.text = LocalizationManager.T("SINH TỒN KHÁM PHÁ", "SURVIVAL EXPLORE");
+            _txtModeSurvival.fontSize = 26f;
         }
 
         // 2. TỔ ĐỘI CO-OP (TẠM KHÓA COMING SOON THEO YÊU CẦU NGƯỜI DÙNG)
@@ -4979,6 +5016,19 @@ public class MainMenuManager : MonoBehaviour
     public void OnPlayClicked()
     {
         _returnToPvPLobbyAfterHeroSelect = false;
+        _returnToProfileAfterHeroSelect = false;
+        _isLaunchingSurvivalMode = false;
+        PvPMatchManager.IsPvPModeActive = false;
+        PvPMatchManager.IsCoopModeActive = false;
+        if (SoundManager.Instance != null) SoundManager.Instance.PlayButtonClick();
+        OpenHeroSelectModal();
+    }
+
+    public void OnSurvivalModeClicked()
+    {
+        _returnToPvPLobbyAfterHeroSelect = false;
+        _returnToProfileAfterHeroSelect = false;
+        _isLaunchingSurvivalMode = true;
         PvPMatchManager.IsPvPModeActive = false;
         PvPMatchManager.IsCoopModeActive = false;
         if (SoundManager.Instance != null) SoundManager.Instance.PlayButtonClick();
@@ -4995,6 +5045,7 @@ public class MainMenuManager : MonoBehaviour
     {
         _returnToPvPLobbyAfterHeroSelect = true;
         _returnToProfileAfterHeroSelect = false;
+        _isLaunchingSurvivalMode = false;
         OpenHeroSelectModal();
     }
 
@@ -5002,6 +5053,7 @@ public class MainMenuManager : MonoBehaviour
     {
         _returnToPvPLobbyAfterHeroSelect = false;
         _returnToProfileAfterHeroSelect = true;
+        _isLaunchingSurvivalMode = false;
         OpenHeroSelectModal();
     }
 
@@ -5012,7 +5064,11 @@ public class MainMenuManager : MonoBehaviour
 
         string currentSelected = CharacterManager.EnsureInstance().GetSelectedCharacterId();
         int found = Array.IndexOf(carouselHeroIds, currentSelected);
-        if (found >= 0) currentCarouselIdx = found;
+        if (_isLaunchingSurvivalMode)
+        {
+            currentCarouselIdx = 0; // Sinh Tồn chỉ hỗ trợ Vaelstrider (Player 1)
+        }
+        else if (found >= 0) currentCarouselIdx = found;
         else currentCarouselIdx = 0;
 
         UpdateCarouselDisplay();
@@ -5089,6 +5145,17 @@ public class MainMenuManager : MonoBehaviour
         var charMgr = CharacterManager.EnsureInstance();
         bool isUnlocked = charMgr != null && charMgr.IsCharacterUnlocked(heroId);
 
+        if (_isLaunchingSurvivalMode && currentCarouselIdx != 0)
+        {
+            if (SoundManager.Instance != null) SoundManager.Instance.PlayUpgradeFail();
+            ShowCarouselToast(
+                LocalizationManager.T(
+                    "CHẾ ĐỘ SINH TỒN CHỈ HỖ TRỢ VAELSTRIDER (CÓ HOẠT ẢNH SINH TỒN & CÂU CÁ RIÊNG)! HÃY CHỌN VAELSTRIDER.",
+                    "SURVIVAL MODE SUPPORTS VAELSTRIDER ONLY (CUSTOM SURVIVAL & FISHING ANIMATIONS)! PLEASE SELECT VAELSTRIDER."),
+                new Color(1f, 0.42f, 0.36f, 1f));
+            return;
+        }
+
         if (!isUnlocked)
         {
             CharacterData cData = charMgr != null ? charMgr.GetCharacter(heroId) : null;
@@ -5151,12 +5218,24 @@ public class MainMenuManager : MonoBehaviour
             return;
         }
 
+        if (_isLaunchingSurvivalMode)
+        {
+            _isLaunchingSurvivalMode = false;
+            if (heroSelectCarouselModal != null) heroSelectCarouselModal.SetActive(false);
+            PvPMatchManager.IsPvPModeActive = false;
+            PvPMatchManager.IsCoopModeActive = false;
+            PlayerHealth.ResetRunPreservedHealth();
+            MatchTimerUI.ResetRunTimer();
+            Time.timeScale = 1.0f;
+            RealmTransitionManager.LoadSceneWithTransition("Map4_CrimsonLair", RealmTransitionManager.TransitionTheme.SurvivalExplore);
+            return;
+        }
+
         // Mở Popup Lựa chọn Độ Khó (Bình Thường / Khó / Cực Khó) trước khi xuất trận
         DifficultySelectionModalUI.Open(() =>
         {
             if (heroSelectCarouselModal != null) heroSelectCarouselModal.SetActive(false);
             PvPMatchManager.IsPvPModeActive = false;
-            CorruptedCycleManager.ResetToNormalCycle();
             PlayerHealth.ResetRunPreservedHealth();
             MatchTimerUI.ResetRunTimer();
             Time.timeScale = 1.0f;
@@ -6181,6 +6260,7 @@ public class MainMenuManager : MonoBehaviour
 
         // 3. Name & Role & Lock State
         bool isUnlocked = charMgr != null && charMgr.IsCharacterUnlocked(heroId);
+        bool lockedBySurvivalMode = _isLaunchingSurvivalMode && currentCarouselIdx != 0;
         int price = cData != null ? cData.unlockPrice : 0;
         long currentShards = AccountDatabase.GetAethelShards();
 
@@ -6192,7 +6272,12 @@ public class MainMenuManager : MonoBehaviour
         {
             carouselHeroRoleText.fontSize = 22f;
             carouselHeroRoleText.fontStyle = FontStyles.Bold;
-            if (isUnlocked)
+            if (lockedBySurvivalMode)
+            {
+                string survLock = LocalizationManager.T("KHÓA TRONG SINH TỒN — CHỈ VAELSTRIDER", "LOCKED IN SURVIVAL — VAELSTRIDER ONLY");
+                carouselHeroRoleText.text = $"{heroRole}  |  <color=#FF6B6B><b>({survLock})</b></color>";
+            }
+            else if (isUnlocked)
             {
                 string ownedStr = LocalizationManager.T("ĐÃ SỞ HỮU", "OWNED");
                 carouselHeroRoleText.text = $"{heroRole}  |  <color=#55FFAA><b>({ownedStr})</b></color>";
@@ -6325,7 +6410,21 @@ public class MainMenuManager : MonoBehaviour
         // 6. Action button text & unlock state
         if (carouselConfirmBtnText != null)
         {
-            if (isUnlocked)
+            if (lockedBySurvivalMode)
+            {
+                carouselConfirmBtnText.text = LocalizationManager.T("KHÓA TRONG SINH TỒN", "LOCKED IN SURVIVAL");
+                carouselConfirmBtnText.fontSize = 26f;
+                carouselConfirmBtnText.color = new Color(1f, 0.48f, 0.44f, 1f);
+                if (carouselConfirmBtnSubText != null)
+                {
+                    carouselConfirmBtnSubText.text = LocalizationManager.T("CHỈ HỖ TRỢ VAELSTRIDER", "VAELSTRIDER ONLY");
+                    carouselConfirmBtnSubText.fontSize = 20f;
+                    carouselConfirmBtnSubText.color = new Color(1f, 0.80f, 0.72f, 0.95f);
+                }
+                if (carouselConfirmBtnOutline != null) carouselConfirmBtnOutline.effectColor = new Color(0.75f, 0.22f, 0.22f, 0.9f);
+                if (carouselConfirmBtnImg != null) carouselConfirmBtnImg.color = new Color(0.22f, 0.10f, 0.10f, 1f);
+            }
+            else if (isUnlocked)
             {
                 if (_returnToProfileAfterHeroSelect)
                 {
@@ -6410,7 +6509,7 @@ public class MainMenuManager : MonoBehaviour
             if (carouselRosterCardObjs[i] == null) continue;
             bool isSelected = (i == currentCarouselIdx);
             string cardHeroId = (i >= 0 && i < carouselHeroIds.Length) ? carouselHeroIds[i] : "";
-            bool cardUnlocked = charMgr != null && charMgr.IsCharacterUnlocked(cardHeroId);
+            bool cardUnlocked = (charMgr != null && charMgr.IsCharacterUnlocked(cardHeroId)) && !(_isLaunchingSurvivalMode && i != 0);
 
             if (i < carouselRosterCardLocks.Count && carouselRosterCardLocks[i] != null)
             {

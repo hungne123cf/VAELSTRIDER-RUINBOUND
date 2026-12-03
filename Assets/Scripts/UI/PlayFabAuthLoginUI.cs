@@ -1356,11 +1356,11 @@ public class PlayFabAuthLoginUI : MonoBehaviour
         // Bệ Đá Ma Thuật Pedestal & Vòng Ma Pháp & Hero Toàn Thân
         GameObject magicAura = CreateBox(centerCol.transform, "MagicAura", new Vector2(0f, -20f), new Vector2(400f, 400f), new Color(0.35f, 0.25f, 0.75f, 0.22f));
         var auraImg = magicAura.GetComponent<Image>();
-        if (auraImg != null) auraImg.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+        if (auraImg != null) auraImg.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
 
         GameObject pedestal = CreateBox(centerCol.transform, "Pedestal", new Vector2(0f, -160f), new Vector2(480f, 90f), new Color(0.20f, 0.65f, 0.95f, 0.45f));
         var pedImg = pedestal.GetComponent<Image>();
-        if (pedImg != null) pedImg.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+        if (pedImg != null) pedImg.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
 
         // Mô hình Hero toàn thân to, rõ, ấn tượng
         GameObject heroFullObj = CreateBox(centerCol.transform, "HeroFullBody", new Vector2(0f, 10f), new Vector2(360f, 360f), Color.white);

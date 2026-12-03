@@ -894,10 +894,6 @@ public class MultiPathMapExpansionBuilder : MonoBehaviour
                 yield return new WaitForSeconds(1.2f);
                 Vector3 portalPos = room.roomCenter + new Vector3(0f, 2.0f, 0f);
                 RuinPortal.SpawnPortal(portalPos);
-                if (isMap3)
-                {
-                    CorruptedVoidPortal.Spawn(room.roomCenter + new Vector3(3.0f, 2.0f, 0f));
-                }
                 WanderingMerchant.SpawnMerchant(room.roomCenter + new Vector3(-3.0f, 1.6f, 0f));
             }
         }

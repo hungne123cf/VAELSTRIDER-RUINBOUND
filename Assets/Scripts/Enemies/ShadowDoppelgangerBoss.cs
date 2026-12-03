@@ -393,7 +393,7 @@ public class ShadowDoppelgangerBoss : MonoBehaviour, IDamageable, IEnemyHealth
             eye.transform.SetParent(eyeHolder.transform, false);
             eye.transform.localPosition = new Vector3(i * 0.13f, 0f, 0f);
             var eyeSr = eye.AddComponent<SpriteRenderer>();
-            eyeSr.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+            eyeSr.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
             eyeSr.color = new Color(1.0f, 0.05f, 0.15f, 1.0f); // Bright Glowing Crimson Red
             eyeSr.sortingOrder = 5200;
             eye.transform.localScale = Vector3.one * 0.18f;
@@ -408,7 +408,7 @@ public class ShadowDoppelgangerBoss : MonoBehaviour, IDamageable, IEnemyHealth
         voidAuraRing.transform.localPosition = new Vector3(0f, -0.65f, 0f);
 
         var aSr = voidAuraRing.AddComponent<SpriteRenderer>();
-        aSr.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+        aSr.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
         aSr.color = new Color(0.45f, 0.08f, 0.75f, 0.40f);
         aSr.sortingOrder = 4950;
         voidAuraRing.transform.localScale = new Vector3(2.4f, 1.1f, 1f);
@@ -429,7 +429,7 @@ public class ShadowDoppelgangerBoss : MonoBehaviour, IDamageable, IEnemyHealth
             fb.transform.localPosition = new Vector3(Mathf.Cos(ang * Mathf.Deg2Rad) * 1.55f, Mathf.Sin(ang * Mathf.Deg2Rad) * 1.55f, 0f);
 
             var fSr = fb.AddComponent<SpriteRenderer>();
-            fSr.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+            fSr.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
             fSr.color = new Color(1.0f, 0.15f, 0.25f, 0.95f);
             fSr.sortingOrder = 5300;
             fb.transform.localScale = Vector3.one * 0.42f;
@@ -449,7 +449,7 @@ public class ShadowDoppelgangerBoss : MonoBehaviour, IDamageable, IEnemyHealth
         GameObject wave = new GameObject("IntroShockwave");
         wave.transform.position = transform.position;
         var wSr = wave.AddComponent<SpriteRenderer>();
-        wSr.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+        wSr.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
         wSr.color = new Color(0.75f, 0.25f, 1f, 0.85f);
         wSr.sortingOrder = 5100;
 
@@ -757,7 +757,7 @@ public class ShadowDoppelgangerBoss : MonoBehaviour, IDamageable, IEnemyHealth
         orb.transform.localScale = Vector3.one * 0.45f;
 
         var oSr = orb.AddComponent<SpriteRenderer>();
-        oSr.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+        oSr.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
         oSr.color = new Color(0.75f, 0.25f, 1f, 1f);
         oSr.sortingOrder = 5500;
 
@@ -854,7 +854,7 @@ public class ShadowDoppelgangerBoss : MonoBehaviour, IDamageable, IEnemyHealth
         GameObject fx = new GameObject("HeroSlashFX");
         fx.transform.position = pos;
         var fSr = fx.AddComponent<SpriteRenderer>();
-        fSr.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+        fSr.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
 
         Color slashColor = (copiedHeroId == "azure") ? new Color(0.3f, 0.85f, 1f, 0.9f) :
                            (copiedHeroId == "titan") ? new Color(1f, 0.5f, 0.1f, 0.95f) :
@@ -880,7 +880,7 @@ public class ShadowDoppelgangerBoss : MonoBehaviour, IDamageable, IEnemyHealth
         GameObject shock = new GameObject("GroundShockwave");
         shock.transform.position = pos;
         var sSr = shock.AddComponent<SpriteRenderer>();
-        sSr.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+        sSr.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
         sSr.color = new Color(1f, 0.1f, 0.3f, 0.75f);
         sSr.sortingOrder = 5150;
         shock.transform.localScale = new Vector3(2.2f, 2.2f, 1f);
@@ -1044,7 +1044,7 @@ public class ShadowDoppelgangerBoss : MonoBehaviour, IDamageable, IEnemyHealth
         GameObject meteor = new GameObject("Doppelganger_Meteor");
         meteor.transform.position = targetPos + Vector3.up * 6.0f;
         var mSr = meteor.AddComponent<SpriteRenderer>();
-        mSr.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+        mSr.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
         mSr.color = new Color(0.85f, 0.15f, 0.35f, 0.95f);
         mSr.sortingOrder = 5600;
         meteor.transform.localScale = Vector3.one * 0.85f;
@@ -1072,7 +1072,7 @@ public class ShadowDoppelgangerBoss : MonoBehaviour, IDamageable, IEnemyHealth
             GameObject blast = new GameObject("MeteorBlast");
             blast.transform.position = targetPos;
             var bSr = blast.AddComponent<SpriteRenderer>();
-            bSr.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+            bSr.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
             bSr.color = new Color(1.0f, 0.25f, 0.1f, 0.85f);
             bSr.sortingOrder = 5550;
             blast.transform.localScale = Vector3.one * 2.2f; // Nerfed from 3.2f
@@ -1150,7 +1150,7 @@ public class ShadowDoppelgangerBoss : MonoBehaviour, IDamageable, IEnemyHealth
         parryShieldVisual.transform.localPosition = new Vector3(0f, 0.2f, 0f);
 
         var pSr = parryShieldVisual.AddComponent<SpriteRenderer>();
-        pSr.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+        pSr.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
         pSr.color = new Color(1f, 0.85f, 0.2f, 0.65f);
         pSr.sortingOrder = 5100;
         parryShieldVisual.transform.localScale = Vector3.one * 1.8f;
@@ -1197,7 +1197,7 @@ public class ShadowDoppelgangerBoss : MonoBehaviour, IDamageable, IEnemyHealth
         GameObject fx = new GameObject("ShadowWarningFX");
         fx.transform.position = pos;
         var fSr = fx.AddComponent<SpriteRenderer>();
-        fSr.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+        fSr.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
         fSr.color = new Color(0.6f, 0.1f, 0.8f, 0.45f);
         fSr.sortingOrder = 4900;
         fx.transform.localScale = Vector3.one * 1.8f;

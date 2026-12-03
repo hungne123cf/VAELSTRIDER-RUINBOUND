@@ -206,39 +206,19 @@ public class EndingCreditsUI : MonoBehaviour
         float m1Time = MatchTimerUI.Map1ClearTime;
         float m2Time = MatchTimerUI.Map2ClearTime;
         float m3Time = MatchTimerUI.Map3ClearTime;
-        float calTime = MatchTimerUI.CalamityClearTime;
-        string calName = MatchTimerUI.CalamityRealmName;
-        int calCycle = MatchTimerUI.CalamityCycleNumber;
         float totalTime = MatchTimerUI.CurrentElapsedTime;
 
-        bool reachedCalamity = CorruptedCycleManager.CurrentCycle >= 2 || CorruptedCycleManager.IsCorruptedActive || calTime > 0f || !string.IsNullOrEmpty(calName);
-
-        // Tự động suy luận thời gian Map 3 nếu hoàn thành tại Map 3 hoặc đã vào Cõi Thời Tiết Calamity:
-        if ((currentScene.Contains("Map3") || currentScene.Contains("Forgotten") || reachedCalamity) && m3Time <= 0f)
+        // Tự động suy luận thời gian Map 3 nếu hoàn thành tại Map 3:
+        if ((currentScene.Contains("Map3") || currentScene.Contains("Forgotten")) && m3Time <= 0f)
         {
             if (m1Time <= 0f) m1Time = Mathf.Max(60f, totalTime * 0.25f);
             if (m2Time <= 0f) m2Time = Mathf.Max(60f, totalTime * 0.35f);
-            float remaining = Mathf.Max(10f, totalTime - (m1Time + m2Time));
-            if (reachedCalamity && calTime <= 0f)
-            {
-                m3Time = Mathf.Max(60f, remaining * 0.6f);
-                calTime = Mathf.Max(30f, remaining * 0.4f);
-            }
-            else
-            {
-                m3Time = remaining;
-            }
-        }
-        else if (reachedCalamity && calTime <= 0f)
-        {
-            float prevTotal = m1Time + m2Time + m3Time;
-            calTime = Mathf.Max(1f, totalTime - prevTotal);
+            m3Time = Mathf.Max(10f, totalTime - (m1Time + m2Time));
         }
 
         string m1Str = m1Time > 0f ? MatchTimerUI.FormatTime(m1Time) : "--:--";
         string m2Str = m2Time > 0f ? MatchTimerUI.FormatTime(m2Time) : "--:--";
         string m3Str = m3Time > 0f ? MatchTimerUI.FormatTime(m3Time) : "--:--";
-        string calStr = calTime > 0f ? MatchTimerUI.FormatTime(calTime) : "--:--";
         string totalStr = MatchTimerUI.FormatTime(totalTime);
 
         int totalAugments = AugmentManager.Instance != null ? AugmentManager.Instance.GetSelectedAugments().Count : 0;
@@ -252,10 +232,9 @@ public class EndingCreditsUI : MonoBehaviour
             var sb = new System.Text.StringBuilder();
             sb.AppendLine(isVi ? "<color=#FFE066><b>HÀNH TRÌNH HOÀN THÀNH TOÀN DIỆN</b></color>" : "<color=#FFE066><b>COMPLETE JOURNEY CHRONICLE</b></color>");
 
-            bool showMap1 = m1Time > 0f || currentScene.Contains("Map1") || currentScene == "SampleScene" || reachedCalamity;
-            bool showMap2 = m2Time > 0f || currentScene.Contains("Map2") || currentScene.Contains("Valley") || reachedCalamity;
-            bool showMap3 = m3Time > 0f || currentScene.Contains("Map3") || currentScene.Contains("Forgotten") || reachedCalamity;
-            bool showCalamity = reachedCalamity;
+            bool showMap1 = m1Time > 0f || currentScene.Contains("Map1") || currentScene == "SampleScene";
+            bool showMap2 = m2Time > 0f || currentScene.Contains("Map2") || currentScene.Contains("Valley");
+            bool showMap3 = m3Time > 0f || currentScene.Contains("Map3") || currentScene.Contains("Forgotten");
 
             if (showMap1)
             {
@@ -276,16 +255,6 @@ public class EndingCreditsUI : MonoBehaviour
                 sb.AppendLine(isVi
                     ? $"<color=#E0E6ED>Map 3 (Ký Ức Lãng Quên):</color> <color=#52F0FF>{m3Str}</color>  |  <color=#FFD700>ĐẠI THẮNG</color>"
                     : $"<color=#E0E6ED>Realm 3 (Forgotten Memories):</color> <color=#52F0FF>{m3Str}</color>  |  <color=#FFD700>CONQUERED</color>");
-            }
-
-            // Ghi nhận Cõi Thời Tiết Tai Ương (Calamity Weather Cycle)
-            if (showCalamity)
-            {
-                string rName = !string.IsNullOrEmpty(calName) ? calName : CorruptedCycleManager.GetRealmName(CorruptedCycleManager.CurrentRealm);
-                int rCycle = calCycle >= 2 ? calCycle : Mathf.Max(2, CorruptedCycleManager.CurrentCycle);
-                sb.AppendLine(isVi
-                    ? $"<color=#FF7675>Cõi Thời Tiết (Chu Kỳ {rCycle} - {rName}):</color> <color=#52F0FF>{calStr}</color>  |  <color=#FFD700>CHINH PHỤC</color>"
-                    : $"<color=#FF7675>Calamity Weather (Cycle {rCycle} - {rName}):</color> <color=#52F0FF>{calStr}</color>  |  <color=#FFD700>CONQUERED</color>");
             }
 
             sb.AppendLine();
@@ -320,17 +289,10 @@ public class EndingCreditsUI : MonoBehaviour
 
     public void OnClickPlayAgain()
     {
-        CorruptedCycleManager.ResetToNormalCycle();
         PlayerInventory.ResetRunShards();
         PlayerHealth.ResetRunPreservedHealth();
         Time.timeScale = 1f;
         RealmTransitionManager.LoadSceneWithTransition("Map1_Thestart", RealmTransitionManager.TransitionTheme.DeployBattle);
-    }
-
-    public void OnClickEnterCorruptedCycle()
-    {
-        Time.timeScale = 1f;
-        CorruptedCycleManager.StartCorruptedCycle();
     }
 
     public void OnClickMainMenu()
@@ -418,7 +380,7 @@ public class EndingCreditsUI : MonoBehaviour
         creditsTmp.fontSize = 24;
         creditsTmp.lineSpacing = 16f;
 
-        // Buttons Container (Speed Up / Skip / Quick Corrupted Rift)
+        // Buttons Container (Speed Up / Skip)
         GameObject topBar = new GameObject("TopControls");
         topBar.transform.SetParent(root.transform, false);
         RectTransform topRt = topBar.AddComponent<RectTransform>();
@@ -426,9 +388,8 @@ public class EndingCreditsUI : MonoBehaviour
         topRt.anchorMax = new Vector2(1f, 1f);
         topRt.pivot = new Vector2(1f, 1f);
         topRt.anchoredPosition = new Vector2(-30f, -30f);
-        topRt.sizeDelta = new Vector2(580f, 50f);
+        topRt.sizeDelta = new Vector2(400f, 50f);
 
-        CreateSmallButton(topBar.transform, new Vector2(-380f, 0f), LocalizationManager.T("CỔNG THA HÓA >>", "CORRUPTED RIFT >>"), new Color(0.55f, 0.15f, 0.85f, 0.95f), ui.OnClickEnterCorruptedCycle);
         ui.btnSpeedUp = CreateSmallButton(topBar.transform, new Vector2(-190f, 0f), LocalizationManager.T("TĂNG TỐC", "SPEED UP"), new Color(0.18f, 0.28f, 0.45f, 0.95f), ui.ToggleSpeedUp);
         ui.speedUpText = ui.btnSpeedUp.GetComponentInChildren<TextMeshProUGUI>();
         ui.btnSkip = CreateSmallButton(topBar.transform, new Vector2(0f, 0f), LocalizationManager.T("BỎ QUA", "SKIP"), new Color(0.45f, 0.15f, 0.18f, 0.95f), ui.SkipCredits);
@@ -481,9 +442,8 @@ public class EndingCreditsUI : MonoBehaviour
         sBtnRt.anchoredPosition = new Vector2(0f, -195f);
         sBtnRt.sizeDelta = new Vector2(760f, 60f);
 
-        CreateActionButton(sBtnContainer.transform, new Vector2(-240f, 0f), LocalizationManager.T("CHƠI LẠI (RESET)", "PLAY AGAIN"), new Color(0.2f, 0.38f, 0.72f, 1f), ui.OnClickPlayAgain);
-        CreateActionButton(sBtnContainer.transform, new Vector2(0f, 0f), LocalizationManager.T("CỔNG THA HÓA (CYCLE II)", "CORRUPTED RIFT (CYCLE II)"), new Color(0.58f, 0.16f, 0.88f, 1f), ui.OnClickEnterCorruptedCycle);
-        CreateActionButton(sBtnContainer.transform, new Vector2(240f, 0f), LocalizationManager.T("TRANG CHỦ", "MAIN MENU"), new Color(0.24f, 0.58f, 0.35f, 1f), ui.OnClickMainMenu);
+        CreateActionButton(sBtnContainer.transform, new Vector2(-145f, 0f), LocalizationManager.T("CHƠI LẠI (RESET)", "PLAY AGAIN"), new Color(0.2f, 0.38f, 0.72f, 1f), ui.OnClickPlayAgain);
+        CreateActionButton(sBtnContainer.transform, new Vector2(145f, 0f), LocalizationManager.T("TRANG CHỦ", "MAIN MENU"), new Color(0.24f, 0.58f, 0.35f, 1f), ui.OnClickMainMenu);
 
         // Đảm bảo TopControls luôn ở lớp trên cùng
         topBar.transform.SetAsLastSibling();
@@ -524,11 +484,6 @@ public class EndingCreditsUI : MonoBehaviour
             "<color=#FFFFFF><b>Realm 1: Sunken Sepulcher (Vực Thẳm Khởi Đầu)</b></color>\n" +
             "<color=#FFFFFF><b>Realm 2: Valley Ruin of the Ancients (Tàn Tích Thung Lũng)</b></color>\n" +
             "<color=#FFFFFF><b>Realm 3: Forgotten Memories (Ký Ức Lãng Quên)</b></color>\n\n\n" +
-            "<color=#94A3B8><size=80%>CALAMITY & WEATHER REALMS (CÕI THỜI TIẾT TAI ƯƠNG)</size></color>\n" +
-            "<color=#FFFFFF><b>Calamity II: Void Nightmare (Ác Mộng Hư Không)</b></color>\n" +
-            "<color=#FFFFFF><b>Calamity III: Magma Calamity & Meteor Storm (Nham Thạch & Mưa Thiên Thạch)</b></color>\n" +
-            "<color=#FFFFFF><b>Calamity IV: Acid Downpour (Cõi Mưa Axit Ăn Mòn)</b></color>\n" +
-            "<color=#FFFFFF><b>Calamity V: Frostfall Blizzard (Cõi Bão Tuyết Băng Giá)</b></color>\n\n\n" +
             "---------------------------------\n\n" +
             "<color=#94A3B8><size=80%>SPECIAL DEDICATION & GRATITUDE</size></color>\n" +
             "<color=#E2E8F0>Chân thành cảm ơn bạn đã kiên cường vượt qua muôn vàn thử thách,</color>\n" +

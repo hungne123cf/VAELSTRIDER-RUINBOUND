@@ -13,7 +13,8 @@ public static class BuildScenesAutoRegistrar
         "Assets/Scenes/MainMenuScene.unity",
         "Assets/Scenes/Map1_Thestart.unity",
         "Assets/Scenes/Map2_ValleyRuin.unity",
-        "Assets/Scenes/Map3_ForgottenMemories.unity"
+        "Assets/Scenes/Map3_ForgottenMemories.unity",
+        "Assets/Scenes/Map4_CrimsonLair.unity"
     };
 
     static BuildScenesAutoRegistrar()
@@ -21,7 +22,7 @@ public static class BuildScenesAutoRegistrar
         EditorApplication.delayCall += EnsureBuildScenes;
     }
 
-    [MenuItem("Vaelstrider/Scenes/Cập Nhật Build Settings (5 Scenes Chuẩn)", false, 10)]
+    [MenuItem("Vaelstrider/Scenes/Cập Nhật Build Settings (6 Scenes Chuẩn)", false, 10)]
     public static void ForceSyncMenu()
     {
         EnsureBuildScenes(true);
@@ -74,7 +75,7 @@ public static class BuildScenesAutoRegistrar
         }
         else if (forceLog)
         {
-            Debug.Log("<color=green>[BuildScenesAutoRegistrar]</color> Build Settings đã chuẩn đầy đủ 5 scenes.");
+            Debug.Log($"<color=green>[BuildScenesAutoRegistrar]</color> Build Settings đã chuẩn đầy đủ {RequiredScenes.Length} scenes.");
         }
     }
 }

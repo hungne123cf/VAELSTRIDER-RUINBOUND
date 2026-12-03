@@ -48,7 +48,7 @@ public class BoneEggObstacle : MonoBehaviour, IDamageable
             if (breakSprites[i] == null)
                 breakSprites[i] = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/ART/Bosses/Skeleton King/SkeletonKing_Ostacle_Death_{i}.png");
 #endif
-            if (idleSprites[i] == null) idleSprites[i] = MagmaCalamityHazardManager.GetSoftCircleSprite();
+            if (idleSprites[i] == null) idleSprites[i] = ProceduralSpriteUtility.GetSoftCircleSprite();
             if (breakSprites[i] == null) breakSprites[i] = idleSprites[i];
         }
 

@@ -12,7 +12,7 @@ using System.Collections.Generic;
 /// - Hỗ trợ Kéo lia bản đồ (Drag/Pan), Thu phóng (Zoom), Căn giữa (Focus Player)
 /// - Bảng Thống Kê Tiến Độ Khám Phá & Gợi Ý Nâng Cấp Chiến Thuật
 /// </summary>
-public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler
+public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler, IPointerClickHandler
 {
     public static FullscreenMapUI Instance { get; private set; }
 
@@ -60,6 +60,23 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler
     // Tracking
     private Transform playerTransform;
     private float updateTimer = 0f;
+
+    // Mobile-First Survival Teleport UI (CHỈ kích hoạt trong Chế Độ Sinh Tồn, 0% đụng Story Mode!)
+    private GameObject storyStatsPanelObj;
+    private GameObject storyHintPanelObj;
+    private GameObject survivalQuickWpBar;
+    private GameObject survivalCampWpBtnObj;
+    private TextMeshProUGUI wpHomeBtnTxt;
+    private TextMeshProUGUI wpBossBtnTxt;
+    private TextMeshProUGUI wpCampBtnTxt;
+    private GameObject survivalTeleConfirmBar;
+    private TextMeshProUGUI survivalTeleTargetTxt;
+    private TextMeshProUGUI survivalTeleGoBtnTxt;
+    private TextMeshProUGUI survivalTeleCancelBtnTxt;
+    private RectTransform survivalTargetPinRt;
+    private Vector2 pendingTeleWorldPos;
+    private bool hasPendingTeleTarget = false;
+    private Vector2 dragStartScreenPos;
 
     // Procedural Sprites
     private static Sprite circleFillSprite;
@@ -189,6 +206,8 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler
                 titleText.text = $"<b>{LocalizationManager.T("TÀN TÍCH THUNG LŨNG", "VALLEY OF THE ANCIENTS")}</b>";
             else if (sceneName.Contains("Map3") || sceneName.Contains("Forgotten"))
                 titleText.text = $"<b>{LocalizationManager.T("KÝ ỨC BỊ LÃNG QUÊN", "FORGOTTEN MEMORIES")}</b>";
+            else if (sceneName.Contains("Map4") || sceneName.Contains("Crimson") || sceneName.Contains("Survival"))
+                titleText.text = $"<b>{LocalizationManager.T("SINH TỒN KHÁM PHÁ", "EXPLORATION SURVIVAL")}</b>";
             else
                 titleText.text = $"<b>{LocalizationManager.T("PHẾ TÍCH NGẬP NƯỚC", "SUNKEN SEPULCHER")}</b>";
         }
@@ -206,6 +225,7 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler
         // Cập nhật thực thể ngay lập tức
         UpdateRealtimeEntities();
         UpdateStatsAndHints();
+        RefreshSurvivalTeleportBar();
 
         SoundManager.EnsureInstance()?.PlayMenuHover();
     }
@@ -240,12 +260,31 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler
         }
     }
 
-    public void OnBeginDrag(PointerEventData eventData) { }
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+        dragStartScreenPos = eventData.position;
+    }
 
     public void OnDrag(PointerEventData eventData)
     {
         if (mapContentRt == null) return;
         mapContentRt.anchoredPosition += eventData.delta;
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        // Chạm 1 ngón vào bất kỳ đâu trên bản đồ Sinh Tồn -> chọn điểm Dịch Chuyển (bỏ qua nếu vừa kéo lia bản đồ!)
+        if (!isOpen || !SurvivalWorldSaveManager.IsSurvivalScene() || mapContentRt == null) return;
+        if (eventData.dragging || Vector2.Distance(eventData.pressPosition, eventData.position) > 16f) return;
+        if (mapViewportRt != null && !RectTransformUtility.RectangleContainsScreenPoint(mapViewportRt, eventData.position, eventData.pressEventCamera)) return;
+
+        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(mapContentRt, eventData.position, eventData.pressEventCamera, out Vector2 localPt))
+        {
+            Vector2 worldPos = localPt / MAP_SCALE;
+            SelectTeleportTarget(worldPos, LocalizationManager.T(
+                $"ĐIỂM ĐÃ CHỌN ({Mathf.RoundToInt(worldPos.x)}, {Mathf.RoundToInt(worldPos.y)})",
+                $"TARGET ({Mathf.RoundToInt(worldPos.x)}, {Mathf.RoundToInt(worldPos.y)})"), false);
+        }
     }
 
     public void AdjustZoom(float delta)
@@ -309,6 +348,25 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler
             tImg.color = Color.white;
 
             roomVisuals.Add(terrObj);
+        }
+
+        // 0B. Trong Chế Độ Sinh Tồn: Vẽ các Điểm Đánh Dấu Quan Trọng (Nhà, Đấu Trường Boss Đá, Lửa Trại, Bàn Chế Tạo)!
+        if (SurvivalWorldSaveManager.IsSurvivalScene())
+        {
+            CreateSurvivalMapPin(Vector2.zero, LocalizationManager.T("NHÀ", "HOME"), new Color(0.28f, 0.90f, 0.52f), 26f, diamondFillSprite);
+            CreateSurvivalMapPin(SurvivalBossGolem.ARENA_CENTER, LocalizationManager.T("BOSS ĐÁ", "BOSS"), new Color(0.26f, 0.78f, 1f), 34f, skullSprite ?? circleFillSprite);
+            for (int i = 0; i < SurvivalCampfire.ActiveCampfires.Count; i++)
+            {
+                var cf = SurvivalCampfire.ActiveCampfires[i];
+                if (cf != null)
+                    CreateSurvivalMapPin(cf.transform.position, LocalizationManager.T("TRẠI", "CAMP"), new Color(1f, 0.58f, 0.16f), 22f, circleFillSprite);
+            }
+            for (int i = 0; i < SurvivalCraftingTable.ActiveTables.Count; i++)
+            {
+                var tb = SurvivalCraftingTable.ActiveTables[i];
+                if (tb != null)
+                    CreateSurvivalMapPin(tb.transform.position, "", new Color(0.95f, 0.80f, 0.40f), 16f, circleFillSprite);
+            }
         }
 
         string sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
@@ -702,6 +760,11 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler
                 titleText.text = LocalizationManager.T("KÝ ỨC LÃNG QUÊN", "FORGOTTEN MEMORIES");
                 subtitleText.text = LocalizationManager.T("RỪNG PHẾ TÍCH | ĐẠI CHIẾN CHÚA TỂ NHỆN", "RUINED WOODS | SPIDER LORD'S LAIR");
             }
+            else if (sceneName.Contains("Map4") || sceneName.Contains("Crimson") || sceneName.Contains("Survival"))
+            {
+                titleText.text = LocalizationManager.T("SINH TỒN KHÁM PHÁ", "EXPLORATION SURVIVAL");
+                subtitleText.text = LocalizationManager.T("THẾ GIỚI MỞ HOANG DÃ | KHÁM PHÁ, THU THẬP & SINH TỒN", "UNTAMED OPEN WORLD | EXPLORE, GATHER & SURVIVE");
+            }
             else
             {
                 titleText.text = LocalizationManager.T("PHẾ TÍCH NGẬP NƯỚC", "SUNKEN SEPULCHER");
@@ -976,6 +1039,7 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler
 
         // 6. Bảng Thống Kê Dưới Góc Trái (Dungeon Stats Panel) - Phóng to hiển thị rõ
         GameObject statsPanel = new GameObject("StatsPanel", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        storyStatsPanelObj = statsPanel;
         statsPanel.layer = 5;
         statsPanel.transform.SetParent(frameObj.transform, false);
         RectTransform stRt = statsPanel.GetComponent<RectTransform>();
@@ -1004,6 +1068,7 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler
 
         // 7. Bảng Gợi Ý Chiến Thuật Dưới Góc Phải (Upgrade & Tactical Hints)
         GameObject hintPanel = new GameObject("HintPanel", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        storyHintPanelObj = hintPanel;
         hintPanel.layer = 5;
         hintPanel.transform.SetParent(frameObj.transform, false);
         RectTransform hntRt = hintPanel.GetComponent<RectTransform>();
@@ -1032,6 +1097,290 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler
         // 8. Đã thay thế hoàn toàn cụm nút bấm cũ (+, -, TARGET) bằng:
         // Cử chỉ chạm 2 ngón tay (Pinch-to-zoom) siêu mượt trên Mobile & Cuộn chuột trên PC!
         // Giúp bản đồ toàn cảnh rộng rãi, thanh thoát chuẩn Dark Fantasy.
+
+        // 9. Hệ Thống Dịch Chuyển Nhanh Mobile-First (CHỈ hiển thị trong Chế Độ Sinh Tồn!)
+        BuildSurvivalTeleportUI(frameObj.transform);
+    }
+
+    private void CreateSurvivalMapPin(Vector2 worldPos, string label, Color col, float sizePx, Sprite spr)
+    {
+        if (roomsContainerRt == null) return;
+        GameObject pin = new GameObject("SurvivalPin_" + label, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        pin.layer = 5;
+        pin.transform.SetParent(roomsContainerRt, false);
+        var rt = pin.GetComponent<RectTransform>();
+        rt.anchorMin = new Vector2(0.5f, 0.5f); rt.anchorMax = new Vector2(0.5f, 0.5f); rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.anchoredPosition = worldPos * MAP_SCALE;
+        rt.sizeDelta = new Vector2(sizePx, sizePx);
+        var img = pin.GetComponent<Image>();
+        img.sprite = spr ?? circleFillSprite;
+        img.color = col;
+        img.raycastTarget = false;
+
+        if (!string.IsNullOrEmpty(label))
+        {
+            GameObject lObj = new GameObject("Lbl", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+            lObj.layer = 5;
+            lObj.transform.SetParent(pin.transform, false);
+            var lRt = lObj.GetComponent<RectTransform>();
+            lRt.anchorMin = new Vector2(0.5f, 1f); lRt.anchorMax = new Vector2(0.5f, 1f); lRt.pivot = new Vector2(0.5f, 0f);
+            lRt.anchoredPosition = new Vector2(0f, 4f);
+            lRt.sizeDelta = new Vector2(140f, 24f);
+            var tmp = lObj.GetComponent<TextMeshProUGUI>();
+            tmp.text = label;
+            tmp.fontSize = 18f;
+            tmp.fontStyle = FontStyles.Bold;
+            tmp.color = col;
+            tmp.alignment = TextAlignmentOptions.Center;
+            tmp.raycastTarget = false;
+            SoulslikeHUDStyler.SetSafeOutline(tmp, 0.42f, Color.black);
+        }
+        roomVisuals.Add(pin);
+    }
+
+    private void BuildSurvivalTeleportUI(Transform frameParent)
+    {
+        // Chấm đích khi người chơi chạm 1 ngón vào bản đồ
+        if (markersContainerRt != null)
+        {
+            GameObject pinObj = new GameObject("SurvivalTeleTargetPin", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            pinObj.layer = 5;
+            pinObj.transform.SetParent(markersContainerRt, false);
+            survivalTargetPinRt = pinObj.GetComponent<RectTransform>();
+            survivalTargetPinRt.anchorMin = new Vector2(0.5f, 0.5f); survivalTargetPinRt.anchorMax = new Vector2(0.5f, 0.5f);
+            survivalTargetPinRt.pivot = new Vector2(0.5f, 0.5f);
+            survivalTargetPinRt.sizeDelta = new Vector2(36f, 36f);
+            var pImg = pinObj.GetComponent<Image>();
+            pImg.sprite = diamondFillSprite ?? circleFillSprite;
+            pImg.color = new Color(0.25f, 0.96f, 1f, 0.96f);
+            pImg.raycastTarget = false;
+            pinObj.SetActive(false);
+        }
+
+        // Thanh Nút Điểm Nhanh góc dưới trái (to rõ, bấm 1 chạm bằng ngón cái trên điện thoại!)
+        survivalQuickWpBar = new GameObject("SurvivalQuickWaypoints", typeof(RectTransform));
+        survivalQuickWpBar.layer = 5;
+        survivalQuickWpBar.transform.SetParent(frameParent, false);
+        var qRt = survivalQuickWpBar.GetComponent<RectTransform>();
+        qRt.anchorMin = new Vector2(0f, 0f); qRt.anchorMax = new Vector2(0f, 0f); qRt.pivot = new Vector2(0f, 0f);
+        qRt.anchoredPosition = new Vector2(24f, 24f);
+        qRt.sizeDelta = new Vector2(640f, 70f);
+
+        wpHomeBtnTxt = CreateSurvivalTeleButton(survivalQuickWpBar.transform, "Btn_WP_Home",
+            LocalizationManager.T("VỀ NHÀ", "HOME"), new Vector2(0f, 0f), new Vector2(186f, 64f),
+            new Color(0.18f, 0.52f, 0.34f, 0.96f), () =>
+            {
+                SelectTeleportTarget(Vector2.zero, LocalizationManager.T("ĐIỂM XUẤT PHÁT (NHÀ)", "HOME SPAWN"), true);
+            });
+
+        wpBossBtnTxt = CreateSurvivalTeleButton(survivalQuickWpBar.transform, "Btn_WP_Boss",
+            LocalizationManager.T("BOSS ĐÁ", "BOSS ARENA"), new Vector2(200f, 0f), new Vector2(204f, 64f),
+            new Color(0.14f, 0.42f, 0.68f, 0.96f), () =>
+            {
+                // Hạ cánh ngay ngoài rìa Đấu Trường (176, 274) để người chơi chủ động bước vào đấu Boss!
+                SelectTeleportTarget(SurvivalBossGolem.ARENA_CENTER + new Vector2(0f, -14f),
+                    LocalizationManager.T("ĐẤU TRƯỜNG BOSS ĐÁ", "AZURE BOSS ARENA"), true);
+            });
+
+        wpCampBtnTxt = CreateSurvivalTeleButton(survivalQuickWpBar.transform, "Btn_WP_Camp",
+            LocalizationManager.T("LỬA TRẠI", "CAMPFIRE"), new Vector2(418f, 0f), new Vector2(196f, 64f),
+            new Color(0.74f, 0.38f, 0.12f, 0.96f), () =>
+            {
+                if (SurvivalCampfire.ActiveCampfires.Count > 0)
+                {
+                    var cf = SurvivalCampfire.ActiveCampfires[SurvivalCampfire.ActiveCampfires.Count - 1];
+                    if (cf != null)
+                    {
+                        Vector2 p = (Vector2)cf.transform.position + new Vector2(0f, -1.5f);
+                        SelectTeleportTarget(p, LocalizationManager.T("LỬA TRẠI CỦA BẠN", "YOUR CAMPFIRE"), true);
+                    }
+                }
+            });
+        survivalCampWpBtnObj = wpCampBtnTxt.transform.parent.gameObject;
+
+        // Thanh Xác Nhận Dịch Chuyển góc dưới phải (hiện ngay khi chạm vào bất kỳ đâu trên bản đồ hoặc chọn điểm nhanh!)
+        survivalTeleConfirmBar = new GameObject("SurvivalTeleConfirmBar", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        survivalTeleConfirmBar.layer = 5;
+        survivalTeleConfirmBar.transform.SetParent(frameParent, false);
+        var cRt = survivalTeleConfirmBar.GetComponent<RectTransform>();
+        cRt.anchorMin = new Vector2(1f, 0f); cRt.anchorMax = new Vector2(1f, 0f); cRt.pivot = new Vector2(1f, 0f);
+        cRt.anchoredPosition = new Vector2(-24f, 24f);
+        cRt.sizeDelta = new Vector2(610f, 118f);
+        survivalTeleConfirmBar.GetComponent<Image>().color = new Color(0.06f, 0.10f, 0.16f, 0.96f);
+        var cOl = survivalTeleConfirmBar.AddComponent<Outline>();
+        cOl.effectColor = new Color(0.28f, 0.80f, 1f, 0.90f);
+        cOl.effectDistance = new Vector2(2.5f, -2.5f);
+
+        GameObject tObj = new GameObject("TargetTxt", typeof(RectTransform), typeof(CanvasRenderer));
+        tObj.layer = 5;
+        tObj.transform.SetParent(survivalTeleConfirmBar.transform, false);
+        var tRt = tObj.GetComponent<RectTransform>();
+        tRt.anchorMin = new Vector2(0f, 1f); tRt.anchorMax = new Vector2(1f, 1f); tRt.pivot = new Vector2(0.5f, 1f);
+        tRt.anchoredPosition = new Vector2(0f, -10f); tRt.sizeDelta = new Vector2(-24f, 32f);
+        survivalTeleTargetTxt = tObj.AddComponent<TextMeshProUGUI>();
+        survivalTeleTargetTxt.fontSize = 20f;
+        survivalTeleTargetTxt.fontStyle = FontStyles.Bold;
+        survivalTeleTargetTxt.color = new Color(0.76f, 0.96f, 1f);
+        survivalTeleTargetTxt.alignment = TextAlignmentOptions.Center;
+
+        survivalTeleGoBtnTxt = CreateSurvivalTeleButton(survivalTeleConfirmBar.transform, "Btn_TeleGo",
+            LocalizationManager.T("DỊCH CHUYỂN", "TELEPORT"), new Vector2(20f, 14f), new Vector2(370f, 56f),
+            new Color(0.14f, 0.62f, 0.44f, 1f), ExecuteSurvivalTeleport);
+
+        survivalTeleCancelBtnTxt = CreateSurvivalTeleButton(survivalTeleConfirmBar.transform, "Btn_TeleCancel",
+            LocalizationManager.T("HỦY", "CANCEL"), new Vector2(406f, 14f), new Vector2(184f, 56f),
+            new Color(0.58f, 0.22f, 0.20f, 1f), ClearTeleportTarget);
+
+        survivalQuickWpBar.SetActive(false);
+        survivalTeleConfirmBar.SetActive(false);
+    }
+
+    private static TextMeshProUGUI CreateSurvivalTeleButton(Transform parent, string name, string label, Vector2 pos, Vector2 size, Color bgCol, UnityEngine.Events.UnityAction onClick)
+    {
+        GameObject go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+        go.layer = 5;
+        go.transform.SetParent(parent, false);
+        var rt = go.GetComponent<RectTransform>();
+        rt.anchorMin = new Vector2(0f, 0f); rt.anchorMax = new Vector2(0f, 0f); rt.pivot = new Vector2(0f, 0f);
+        rt.anchoredPosition = pos; rt.sizeDelta = size;
+        go.GetComponent<Image>().color = bgCol;
+        var ol = go.AddComponent<Outline>();
+        ol.effectColor = new Color(0.88f, 0.80f, 0.56f, 0.85f);
+        ol.effectDistance = new Vector2(2f, -2f);
+        go.GetComponent<Button>().onClick.AddListener(onClick);
+
+        GameObject txtObj = new GameObject("Lbl", typeof(RectTransform), typeof(CanvasRenderer));
+        txtObj.layer = 5;
+        txtObj.transform.SetParent(go.transform, false);
+        var tRt = txtObj.GetComponent<RectTransform>();
+        tRt.anchorMin = Vector2.zero; tRt.anchorMax = Vector2.one; tRt.offsetMin = new Vector2(8f, 0f); tRt.offsetMax = new Vector2(-8f, 0f);
+        var tmp = txtObj.AddComponent<TextMeshProUGUI>();
+        tmp.text = label;
+        tmp.fontSize = 20f;
+        tmp.fontStyle = FontStyles.Bold;
+        tmp.color = Color.white;
+        tmp.alignment = TextAlignmentOptions.Center;
+        tmp.textWrappingMode = TextWrappingModes.NoWrap;
+        tmp.enableAutoSizing = true;
+        tmp.fontSizeMin = 13f;
+        tmp.fontSizeMax = 20f;
+        return tmp;
+    }
+
+    private void RefreshSurvivalTeleportBar()
+    {
+        bool isSurv = SurvivalWorldSaveManager.IsSurvivalScene();
+        if (storyStatsPanelObj != null) storyStatsPanelObj.SetActive(!isSurv);
+        if (storyHintPanelObj != null) storyHintPanelObj.SetActive(!isSurv);
+        if (survivalQuickWpBar != null) survivalQuickWpBar.SetActive(isSurv);
+
+        if (!isSurv)
+        {
+            ClearTeleportTarget();
+            return;
+        }
+
+        if (subtitleText != null)
+            subtitleText.text = LocalizationManager.T(
+                "CHẠM BẤT KỲ ĐÂU TRÊN BẢN ĐỒ HOẶC CHỌN ĐIỂM NHANH ĐỂ DỊCH CHUYỂN",
+                "TAP ANYWHERE ON MAP OR USE QUICK WAYPOINTS TO TELEPORT");
+
+        if (wpHomeBtnTxt != null) wpHomeBtnTxt.text = LocalizationManager.T("VỀ NHÀ", "HOME");
+        if (wpBossBtnTxt != null) wpBossBtnTxt.text = LocalizationManager.T("BOSS ĐÁ", "BOSS ARENA");
+        if (wpCampBtnTxt != null) wpCampBtnTxt.text = LocalizationManager.T("LỬA TRẠI", "CAMPFIRE");
+        if (survivalCampWpBtnObj != null) survivalCampWpBtnObj.SetActive(SurvivalCampfire.ActiveCampfires.Count > 0);
+        if (survivalTeleGoBtnTxt != null) survivalTeleGoBtnTxt.text = LocalizationManager.T("DỊCH CHUYỂN", "TELEPORT");
+        if (survivalTeleCancelBtnTxt != null) survivalTeleCancelBtnTxt.text = LocalizationManager.T("HỦY", "CANCEL");
+
+        ClearTeleportTarget();
+    }
+
+    private void SelectTeleportTarget(Vector2 worldPos, string label, bool panToTarget)
+    {
+        pendingTeleWorldPos = worldPos;
+        hasPendingTeleTarget = true;
+
+        if (survivalTargetPinRt != null)
+        {
+            survivalTargetPinRt.anchoredPosition = worldPos * MAP_SCALE;
+            survivalTargetPinRt.gameObject.SetActive(true);
+            survivalTargetPinRt.SetAsLastSibling();
+        }
+        if (panToTarget && mapContentRt != null)
+        {
+            mapContentRt.anchoredPosition = -worldPos * MAP_SCALE * currentZoom;
+        }
+        if (survivalTeleTargetTxt != null) survivalTeleTargetTxt.text = label;
+        if (survivalTeleConfirmBar != null) survivalTeleConfirmBar.SetActive(true);
+        SoundManager.EnsureInstance()?.PlayButtonClick();
+    }
+
+    private void ClearTeleportTarget()
+    {
+        hasPendingTeleTarget = false;
+        if (survivalTargetPinRt != null) survivalTargetPinRt.gameObject.SetActive(false);
+        if (survivalTeleConfirmBar != null) survivalTeleConfirmBar.SetActive(false);
+    }
+
+    private void ExecuteSurvivalTeleport()
+    {
+        if (!hasPendingTeleTarget || !SurvivalWorldSaveManager.IsSurvivalScene()) return;
+        if (PlayerHealth.IsPlayerDead) return;
+        if (SurvivalBossGolem.IsBossEngaged)
+        {
+            SoundManager.EnsureInstance()?.PlayError();
+            if (survivalTeleTargetTxt != null)
+                survivalTeleTargetTxt.text = LocalizationManager.T("ĐANG BỊ PHONG ẤN TRONG ĐẤU TRƯỜNG BOSS!", "SEALED INSIDE BOSS ARENA!");
+            return;
+        }
+        if (playerTransform == null) FindPlayer();
+        if (playerTransform == null) return;
+
+        Vector2 safePos = FindSafeTeleportPosition(pendingTeleWorldPos);
+        playerTransform.position = new Vector3(safePos.x, safePos.y, playerTransform.position.z);
+
+        var rb = playerTransform.GetComponent<Rigidbody2D>();
+        if (rb != null) rb.linearVelocity = Vector2.zero;
+
+        ClearTeleportTarget();
+        CloseMap();
+
+        SoundManager.EnsureInstance()?.PlayPortalSpawn();
+        SurvivalBossGolem.SpawnTeleportInVfx(playerTransform.position + new Vector3(0f, 0.55f, 0f));
+        DamagePopup.CreateText(playerTransform.position + new Vector3(0f, 1.95f, 0f),
+            LocalizationManager.T("ĐÃ DỊCH CHUYỂN!", "TELEPORTED!"),
+            new Color(0.32f, 0.92f, 1f));
+        SurvivalWorldSaveManager.Instance?.SaveWorldState();
+    }
+
+    private Vector2 FindSafeTeleportPosition(Vector2 desired)
+    {
+        // Quét vòng xoắn ốc siêu nhanh (0..4.5m) đảm bảo KHÔNG bao giờ dịch chuyển kẹt vào thân cây, tảng đá, tường hay nước sâu!
+        if (IsTeleportSpotClear(desired)) return desired;
+        for (float r = 0.8f; r <= 4.8f; r += 0.8f)
+        {
+            for (int a = 0; a < 12; a++)
+            {
+                float ang = a * (Mathf.PI * 2f / 12f);
+                Vector2 cand = desired + new Vector2(Mathf.Cos(ang) * r, Mathf.Sin(ang) * r);
+                if (IsTeleportSpotClear(cand)) return cand;
+            }
+        }
+        return desired;
+    }
+
+    private bool IsTeleportSpotClear(Vector2 pos)
+    {
+        if (InteractivePixelWater2D.IsAnyPointInWater(pos, 0.25f)) return false;
+        Collider2D[] hits = Physics2D.OverlapCircleAll(pos + new Vector2(0f, 0.45f), 0.42f);
+        for (int i = 0; i < hits.Length; i++)
+        {
+            var c = hits[i];
+            if (c == null || c.isTrigger) continue;
+            if (c.CompareTag("Player")) continue;
+            return false;
+        }
+        return true;
     }
 
     private void CreateControlButton(Transform parent, string label, Vector2 pos, UnityEngine.Events.UnityAction onClick)

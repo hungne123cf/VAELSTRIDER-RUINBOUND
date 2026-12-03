@@ -140,7 +140,7 @@ public class PlayerController : MonoBehaviour
                 goldenAuraObject = new GameObject("GoldenSanctuaryAura");
                 goldenAuraObject.transform.SetParent(transform, false);
                 var sr = goldenAuraObject.AddComponent<SpriteRenderer>();
-                sr.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+                sr.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
                 sr.color = new Color(1f, 0.85f, 0.18f, 0.40f);
                 sr.sortingOrder = 5400;
             }
@@ -210,7 +210,7 @@ public class PlayerController : MonoBehaviour
             if (obsSpr == null) obsSpr = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/ART/Bosses/Skeleton King/SkeletonKing_Obstacle_0.png");
         }
 #endif
-        if (obsSpr == null) obsSpr = MagmaCalamityHazardManager.GetSoftCircleSprite();
+        if (obsSpr == null) obsSpr = ProceduralSpriteUtility.GetSoftCircleSprite();
 
         srWeb.sprite = obsSpr;
         srWeb.color = Color.white;
@@ -281,7 +281,7 @@ public class PlayerController : MonoBehaviour
         iceBlock.transform.SetParent(transform, false);
         iceBlock.transform.localPosition = new Vector3(0f, 0.2f, 0f);
         var srIce = iceBlock.AddComponent<SpriteRenderer>();
-        srIce.sprite = MagmaCalamityHazardManager.GetSoftCircleSprite();
+        srIce.sprite = ProceduralSpriteUtility.GetSoftCircleSprite();
         srIce.color = new Color(0.35f, 0.85f, 1f, 0.75f);
         srIce.sortingOrder = 5500;
         iceBlock.transform.localScale = new Vector3(1.2f, 1.4f, 1f);
@@ -551,11 +551,19 @@ public class PlayerController : MonoBehaviour
         {
             var titan = GetComponent<TitanBerserkerSkill>();
             float speed = (titan != null && titan.enabled) ? 13.5f : dashSpeed;
+            if (SurvivalWorldSaveManager.IsSurvivalScene() && InteractivePixelWater2D.IsPlayerDeepSwimming)
+                speed *= 0.45f;
             rb.linearVelocity = lastFacingDirection * speed;
         }
         else
         {
             float curSpeed = moveSpeed;
+            if (SurvivalWorldSaveManager.IsSurvivalScene())
+            {
+                curSpeed *= InteractivePixelWater2D.CurrentPlayerSpeedMultiplier;
+                if (SurvivalInventorySystem.Instance != null)
+                    curSpeed *= SurvivalInventorySystem.Instance.GetEncumbranceSpeedMultiplier();
+            }
             var ronin = GetComponent<GaleRoninSkill>();
             if (ronin != null && ronin.IsChargingIaido)
             {
@@ -636,6 +644,12 @@ public class PlayerController : MonoBehaviour
         if (rb != null)
         {
             float curSpeed = moveSpeed;
+            if (SurvivalWorldSaveManager.IsSurvivalScene())
+            {
+                curSpeed *= InteractivePixelWater2D.CurrentPlayerSpeedMultiplier;
+                if (SurvivalInventorySystem.Instance != null)
+                    curSpeed *= SurvivalInventorySystem.Instance.GetEncumbranceSpeedMultiplier();
+            }
             var ronin = GetComponent<GaleRoninSkill>();
             if (ronin != null && ronin.IsChargingIaido)
             {
@@ -675,6 +689,7 @@ public class PlayerController : MonoBehaviour
 
     public void PerformDash()
     {
+        if (SurvivalBossGolem.IsPlayerStunned) return;
         // 1. Cơ chế Tàn Ảnh Tốc Biến & Thu Hồi Bóng (Murad S1 Style) cho Phong Lôi Lãng Khách (Player 2)
         var ronin = GetComponent<GaleRoninSkill>();
         if (ronin != null && ronin.enabled)
