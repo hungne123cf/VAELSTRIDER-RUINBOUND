@@ -1326,11 +1326,11 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler, I
     {
         if (!hasPendingTeleTarget || !SurvivalWorldSaveManager.IsSurvivalScene()) return;
         if (PlayerHealth.IsPlayerDead) return;
-        if (SurvivalBossGolem.IsBossEngaged)
+        if (SurvivalBossGolem.IsBossEngaged || SurvivalIndoorDoorPortal.IsPlayerIndoors)
         {
             SoundManager.EnsureInstance()?.PlayError();
             if (survivalTeleTargetTxt != null)
-                survivalTeleTargetTxt.text = LocalizationManager.T("ĐANG BỊ PHONG ẤN TRONG ĐẤU TRƯỜNG BOSS!", "SEALED INSIDE BOSS ARENA!");
+                survivalTeleTargetTxt.text = LocalizationManager.T("ĐANG BỊ PHONG ẤN TRONG HẦM NGỤC / ĐẤU TRƯỜNG!", "SEALED INSIDE DUNGEON / BOSS ARENA!");
             return;
         }
         if (playerTransform == null) FindPlayer();
@@ -1353,31 +1353,99 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler, I
         SurvivalWorldSaveManager.Instance?.SaveWorldState();
     }
 
+    private UnityEngine.Tilemaps.Tilemap teleTmMatDat, teleTmTuong, teleTmThanh, teleTmDa, teleTmCayGoc, teleTmMatHo;
+    private BoundsInt teleMapBounds;
+    private bool teleTilemapsCached = false;
+
+    private void EnsureTeleportTilemapsCached()
+    {
+        if (teleTilemapsCached && teleTmMatDat != null) return;
+        Grid g = FindAnyObjectByType<Grid>();
+        if (g == null) return;
+
+        UnityEngine.Tilemaps.Tilemap GetTm(string n)
+        {
+            Transform t = g.transform.Find(n);
+            return t != null ? t.GetComponent<UnityEngine.Tilemaps.Tilemap>() : null;
+        }
+
+        teleTmMatDat = GetTm("MatDat");
+        teleTmTuong  = GetTm("Tuong");
+        teleTmThanh  = GetTm("BacThem_Thanh");
+        teleTmDa     = GetTm("Da");
+        teleTmCayGoc = GetTm("Cay_Goc");
+        teleTmMatHo  = GetTm("MatHo");
+
+        if (teleTmMatDat != null)
+        {
+            teleTmMatDat.CompressBounds();
+            teleMapBounds = teleTmMatDat.cellBounds;
+            teleTilemapsCached = true;
+        }
+    }
+
     private Vector2 FindSafeTeleportPosition(Vector2 desired)
     {
-        // Quét vòng xoắn ốc siêu nhanh (0..4.5m) đảm bảo KHÔNG bao giờ dịch chuyển kẹt vào thân cây, tảng đá, tường hay nước sâu!
-        if (IsTeleportSpotClear(desired)) return desired;
-        for (float r = 0.8f; r <= 4.8f; r += 0.8f)
+        EnsureTeleportTilemapsCached();
+
+        // Kẹp trước điểm mong muốn vào sâu bên trong khung tường bao ngoài (tránh dải tường xanh dày 3-4 ô ở viền map!)
+        if (teleTilemapsCached && teleTmMatDat != null)
         {
-            for (int a = 0; a < 12; a++)
+            Vector3 minW = teleTmMatDat.CellToWorld(new Vector3Int(teleMapBounds.xMin + 2, teleMapBounds.yMin + 2, 0));
+            Vector3 maxW = teleTmMatDat.CellToWorld(new Vector3Int(teleMapBounds.xMax - 3, teleMapBounds.yMax - 5, 0));
+            desired.x = Mathf.Clamp(desired.x, minW.x, maxW.x);
+            desired.y = Mathf.Clamp(desired.y, minW.y, maxW.y);
+        }
+
+        // Quét vòng xoắn ốc rộng (0..14m) kiểm tra CẢ Tilemap lẫn Collider -> TUYỆT ĐỐI KHÔNG BAO GIỜ KẸT TƯỜNG!
+        if (IsTeleportSpotClear(desired)) return desired;
+        for (float r = 0.8f; r <= 14.0f; r += 0.8f)
+        {
+            for (int a = 0; a < 16; a++)
             {
-                float ang = a * (Mathf.PI * 2f / 12f);
+                float ang = a * (Mathf.PI * 2f / 16f);
                 Vector2 cand = desired + new Vector2(Mathf.Cos(ang) * r, Mathf.Sin(ang) * r);
                 if (IsTeleportSpotClear(cand)) return cand;
             }
         }
-        return desired;
+        return Vector2.zero; // Fallback an toàn về Nhà (0, 0) thay vì rơi vào tường!
     }
 
     private bool IsTeleportSpotClear(Vector2 pos)
     {
-        if (InteractivePixelWater2D.IsAnyPointInWater(pos, 0.25f)) return false;
-        Collider2D[] hits = Physics2D.OverlapCircleAll(pos + new Vector2(0f, 0.45f), 0.42f);
+        if (InteractivePixelWater2D.IsAnyPointInWater(pos, 0.35f)) return false;
+
+        // 1. Kiểm tra trực tiếp các ô Tilemap cứng (vì CompositeCollider2D dạng Outlines bị rỗng ở giữa tường dày 3 ô!)
+        if (teleTilemapsCached && teleTmMatDat != null)
+        {
+            Vector3Int c = teleTmMatDat.WorldToCell(new Vector3(pos.x, pos.y, 0f));
+            if (c.x < teleMapBounds.xMin + 2 || c.x > teleMapBounds.xMax - 3 ||
+                c.y < teleMapBounds.yMin + 2 || c.y > teleMapBounds.yMax - 5)
+                return false;
+
+            if (!teleTmMatDat.HasTile(c)) return false;
+
+            for (int dy = -1; dy <= 1; dy++)
+            {
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    Vector3Int nb = new Vector3Int(c.x + dx, c.y + dy, 0);
+                    if (teleTmTuong  != null && teleTmTuong.HasTile(nb))  return false;
+                    if (teleTmThanh  != null && teleTmThanh.HasTile(nb))  return false;
+                    if (teleTmDa     != null && teleTmDa.HasTile(nb))     return false;
+                    if (teleTmCayGoc != null && teleTmCayGoc.HasTile(nb)) return false;
+                    if (teleTmMatHo  != null && teleTmMatHo.HasTile(nb))  return false;
+                }
+            }
+        }
+
+        // 2. Kiểm tra thêm Physics2D Collider cho công trình / đạo cụ rời
+        Collider2D[] hits = Physics2D.OverlapCircleAll(pos + new Vector2(0f, 0.45f), 0.55f);
         for (int i = 0; i < hits.Length; i++)
         {
-            var c = hits[i];
-            if (c == null || c.isTrigger) continue;
-            if (c.CompareTag("Player")) continue;
+            var col = hits[i];
+            if (col == null || col.isTrigger) continue;
+            if (col.CompareTag("Player")) continue;
             return false;
         }
         return true;

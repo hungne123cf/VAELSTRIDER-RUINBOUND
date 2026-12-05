@@ -638,16 +638,8 @@ public static class LoginSceneBuilder
         so.FindProperty("statusFeedbackText").objectReferenceValue = statusTmp;
         so.ApplyModifiedProperties();
 
-        // 11. Register all 5 scenes in Build Settings
-        EditorBuildSettingsScene[] buildScenes = new EditorBuildSettingsScene[]
-        {
-            new EditorBuildSettingsScene(LOGIN_SCENE_PATH, true),
-            new EditorBuildSettingsScene(MAIN_MENU_SCENE_PATH, true),
-            new EditorBuildSettingsScene(MAP1_SCENE_PATH, true),
-            new EditorBuildSettingsScene(MAP2_SCENE_PATH, true),
-            new EditorBuildSettingsScene(MAP3_SCENE_PATH, true)
-        };
-        EditorBuildSettings.scenes = buildScenes;
+        // 11. Register all 6 scenes via BuildScenesAutoRegistrar (Single Source of Truth)
+        BuildScenesAutoRegistrar.EnsureBuildScenes(false);
 
         // 12. Save the scene
         string dir = Path.GetDirectoryName(LOGIN_SCENE_PATH);

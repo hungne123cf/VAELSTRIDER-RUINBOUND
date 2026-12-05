@@ -2,6 +2,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
 using TMPro;
 
 /// <summary>
@@ -83,10 +86,20 @@ public class SurvivalCraftingTable : MonoBehaviour
 
         if (hitsTaken >= 3)
         {
-            SurvivalLootDrop.Spawn(SurvivalItemType.CraftingTable, basePos + new Vector3(0f, 0.3f, 0f), 1);
-            Destroy(gameObject);
-            SurvivalWorldSaveManager.Instance?.SaveWorldState();
+            DestroyTableDropItem();
         }
+    }
+
+    public void DestroyByLightning()
+    {
+        DestroyTableDropItem();
+    }
+
+    private void DestroyTableDropItem()
+    {
+        SurvivalLootDrop.Spawn(SurvivalItemType.CraftingTable, basePos + new Vector3(0f, 0.3f, 0f), 1);
+        Destroy(gameObject);
+        SurvivalWorldSaveManager.Instance?.SaveWorldState();
     }
 }
 
@@ -197,6 +210,10 @@ public class SurvivalCraftingSystem : MonoBehaviour
     private SurvivalItemType draggingMaterialType;
 
     public bool IsModalOpen => modalPanel != null && modalPanel.activeSelf;
+    public bool IsAnyModalOpen =>
+        (modalPanel != null && modalPanel.activeSelf) ||
+        (encyclopediaModalPanel != null && encyclopediaModalPanel.activeSelf) ||
+        (campfireModalPanel != null && campfireModalPanel.activeSelf);
 
     public static SurvivalCraftingSystem EnsureInstance()
     {
@@ -264,22 +281,7 @@ public class SurvivalCraftingSystem : MonoBehaviour
                 hintVi = "Lửa Trại",
                 hintEn = "Campfire"
             },
-            // 2. Cần Câu Vàng: Chuẩn đường chéo 3 Gỗ + 1 Đá móc cân bằng
-            new CraftRecipe
-            {
-                outputItem = SurvivalItemType.ProFishingRod,
-                outputAmount = 1,
-                shapeless = false,
-                pattern = new SurvivalItemType?[]
-                {
-                    _, _, W,
-                    _, W, S,
-                    W, _, _
-                },
-                hintVi = "Cần Câu Vàng",
-                hintEn = "Golden Rod"
-            },
-            // 4. Xiên Nướng (Shapeless: 1 Gỗ + 1 bất kỳ loại Thịt / Hải Sản nào đặt ở đâu trên lưới cũng được!)
+            // 2. Xiên Nướng (Shapeless: 1 Gỗ + 1 bất kỳ loại Thịt / Hải Sản nào đặt ở đâu trên lưới cũng được!)
             new CraftRecipe
             {
                 outputItem = SurvivalItemType.CookedMeal,
@@ -326,21 +328,124 @@ public class SurvivalCraftingSystem : MonoBehaviour
             isNearTable = IsPlayerNearAnyCraftingTable();
             nearestCampfire = FindNearestCampfire();
 
-            bool showActionBtn = isNearTable || nearestCampfire != null;
-            if (craftBtnObj != null && craftBtnObj.activeSelf != showActionBtn)
-                craftBtnObj.SetActive(showActionBtn);
-
-            if (showActionBtn && craftBtnIconImg != null)
-            {
-                if (isNearTable)
-                    craftBtnIconImg.sprite = SurvivalCraftingTable.GetTableSprite();
-                else if (nearestCampfire != null)
-                    craftBtnIconImg.sprite = nearestCampfire.IsLit ? SurvivalCampfire.GetLitSprite() : SurvivalCampfire.GetOutSprite();
-            }
+            // BỎ nút tròn nổi Btn_SurvivalCraft — người chơi chạm thẳng trực tiếp vào Bàn Chế Tạo / Lửa Trại trong thế giới!
+            if (craftBtnObj != null && craftBtnObj.activeSelf)
+                craftBtnObj.SetActive(false);
 
             if (!isNearTable && IsModalOpen) CloseCraftingModal();
             if (nearestCampfire == null && campfireModalPanel != null && campfireModalPanel.activeSelf)
                 campfireModalPanel.SetActive(false);
+        }
+
+        HandleDirectWorldTapInteract();
+    }
+
+    /// <summary>
+    /// Chạm trực tiếp (Mobile Touch / PC Mouse) vào Bàn Chế Tạo hoặc Lửa Trại trong thế giới để mở ngay popup tương ứng!
+    /// </summary>
+    private void HandleDirectWorldTapInteract()
+    {
+        if (IsModalOpen) return;
+        if (campfireModalPanel != null && campfireModalPanel.activeSelf) return;
+        if (SurvivalRuneMosaicPuzzleUI.IsOpen) return;
+        if (SurvivalStructurePlacer.Instance != null && SurvivalStructurePlacer.Instance.IsPlacing) return;
+
+        bool pressed = false;
+        Vector2 screenPos = Vector2.zero;
+        int pointerId = -1;
+
+#if ENABLE_LEGACY_INPUT_MANAGER
+        if (Input.touchCount > 0)
+        {
+            UnityEngine.Touch t = Input.GetTouch(0);
+            if (t.phase == UnityEngine.TouchPhase.Began)
+            {
+                pressed = true;
+                screenPos = t.position;
+                pointerId = t.fingerId;
+            }
+        }
+        else if (Input.GetMouseButtonDown(0))
+        {
+            pressed = true;
+            screenPos = Input.mousePosition;
+            pointerId = -1;
+        }
+#elif ENABLE_INPUT_SYSTEM
+        if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
+        {
+            pressed = true;
+            screenPos = Touchscreen.current.primaryTouch.position.ReadValue();
+            pointerId = Touchscreen.current.primaryTouch.touchId.ReadValue();
+        }
+        else if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            pressed = true;
+            screenPos = Mouse.current.position.ReadValue();
+            pointerId = -1;
+        }
+#endif
+
+        if (!pressed) return;
+
+        // Bỏ qua nếu người chơi đang chạm vào bất kỳ nút UI / Joystick nào trên HUD
+        if (EventSystem.current != null)
+        {
+            if (pointerId >= 0 && EventSystem.current.IsPointerOverGameObject(pointerId)) return;
+            if (pointerId < 0 && EventSystem.current.IsPointerOverGameObject()) return;
+        }
+
+        Camera cam = Camera.main;
+        if (cam == null) return;
+        Vector3 wPos = cam.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, -cam.transform.position.z));
+        Vector2 tapWorld = new Vector2(wPos.x, wPos.y);
+        Vector2 playerPos = playerTf.position;
+
+        // 1. Kiểm tra chạm trực tiếp vào Bàn Chế Tạo
+        for (int i = 0; i < SurvivalCraftingTable.ActiveTables.Count; i++)
+        {
+            var table = SurvivalCraftingTable.ActiveTables[i];
+            if (table == null) continue;
+            if (Vector2.Distance(tapWorld, (Vector2)table.transform.position) <= 1.15f)
+            {
+                if (Vector2.Distance(playerPos, (Vector2)table.transform.position) <= 3.8f)
+                {
+                    isNearTable = true;
+                    if (campfireModalPanel != null) campfireModalPanel.SetActive(false);
+                    OpenCraftingModal();
+                }
+                else
+                {
+                    DamagePopup.CreateText(table.transform.position + new Vector3(0f, 1.1f, 0f),
+                        LocalizationManager.T("Lại gần hơn để dùng Bàn Chế Tạo!", "Move closer to use Crafting Table!"),
+                        new Color(1f, 0.85f, 0.45f));
+                }
+                return;
+            }
+        }
+
+        // 2. Kiểm tra chạm trực tiếp vào Lửa Trại / Bếp Lửa
+        for (int i = 0; i < SurvivalCampfire.ActiveCampfires.Count; i++)
+        {
+            var fire = SurvivalCampfire.ActiveCampfires[i];
+            if (fire == null) continue;
+            if (Vector2.Distance(tapWorld, (Vector2)fire.transform.position) <= 1.15f)
+            {
+                if (Vector2.Distance(playerPos, (Vector2)fire.transform.position) <= 3.8f)
+                {
+                    nearestCampfire = fire;
+                    if (IsModalOpen) CloseCraftingModal();
+                    if (campfireModalPanel != null && !campfireModalPanel.activeSelf)
+                        ToggleCampfireModal();
+                }
+                else
+                {
+                    DamagePopup.CreateText(fire.transform.position + new Vector3(0f, 1.1f, 0f),
+                        LocalizationManager.T("Lại gần hơn để dùng Lửa Trại!", "Move closer to use Campfire!"),
+                        new Color(1f, 0.85f, 0.45f));
+                }
+                return;
+            }
         }
     }
 
@@ -349,7 +454,7 @@ public class SurvivalCraftingSystem : MonoBehaviour
         if (playerTf == null || SurvivalCampfire.ActiveCampfires.Count == 0) return null;
         Vector2 p = playerTf.position;
         SurvivalCampfire best = null;
-        float bestD2 = 2.75f * 2.75f;
+        float bestD2 = 3.85f * 3.85f;
         for (int i = 0; i < SurvivalCampfire.ActiveCampfires.Count; i++)
         {
             var c = SurvivalCampfire.ActiveCampfires[i];
@@ -364,7 +469,7 @@ public class SurvivalCraftingSystem : MonoBehaviour
     {
         if (playerTf == null || SurvivalCraftingTable.ActiveTables.Count == 0) return false;
         Vector2 p = playerTf.position;
-        const float maxR2 = 2.8f * 2.8f;
+        const float maxR2 = 3.85f * 3.85f;
         for (int i = 0; i < SurvivalCraftingTable.ActiveTables.Count; i++)
         {
             var t = SurvivalCraftingTable.ActiveTables[i];
@@ -483,12 +588,26 @@ public class SurvivalCraftingSystem : MonoBehaviour
 
     public void OpenEncyclopediaModal()
     {
+        OpenEncyclopediaAtSpread(encCurrentSpread);
+    }
+
+    public void OpenEncyclopediaAtSpread(int spreadIdx)
+    {
         if (encyclopediaModalPanel == null) return;
+        encCurrentSpread = Mathf.Clamp(spreadIdx, 0, ENC_TOTAL_SPREADS - 1);
         encyclopediaModalPanel.SetActive(true);
         if (encFlipCoroutine != null) { StopCoroutine(encFlipCoroutine); encFlipCoroutine = null; }
         encIsFlipping = false;
         if (encFlipLeafRt != null) encFlipLeafRt.gameObject.SetActive(false);
         RenderEncyclopediaSpread(encCurrentSpread);
+    }
+
+    public void RefreshEncyclopediaIfOpen()
+    {
+        if (encyclopediaModalPanel != null && encyclopediaModalPanel.activeSelf)
+        {
+            RenderEncyclopediaSpread(encCurrentSpread);
+        }
     }
 
     public void CloseEncyclopediaModal()
@@ -739,6 +858,7 @@ public class SurvivalCraftingSystem : MonoBehaviour
         for (int i = 0; i < 9; i++) gridItems[i] = null;
 
         inv.AddItemSilent(rec.outputItem, rec.outputAmount);
+        SurvivalQuestEvents.Raise(SurvivalQuestEventType.Crafted, rec.outputAmount, (int)rec.outputItem);
         if (SoundManager.Instance != null) SoundManager.Instance.PlayItemPickup();
 
         if (playerTf != null)
@@ -1259,18 +1379,19 @@ public class SurvivalCraftingSystem : MonoBehaviour
         }
         AddOutline(bookCover, new Color(0.16f, 0.09f, 0.05f, 1f), 5f);
 
-        // 3 Thẻ Đánh Dấu Trang (Bookmark Tabs) nhô ra mép phải cuốn sách!
+        // 4 Thẻ Đánh Dấu Trang (Bookmark Tabs) nhô ra mép phải cuốn sách!
         encBookmarkTabRts.Clear();
         encBookmarkTabLabels.Clear();
         Color[] tabColors = new Color[]
         {
             new Color(0.76f, 0.28f, 0.22f, 1f), // Đỏ: Chế tạo
             new Color(0.82f, 0.52f, 0.16f, 1f), // Vàng cam: Món chín
-            new Color(0.24f, 0.52f, 0.30f, 1f)  // Xanh rừng: Tài nguyên
+            new Color(0.24f, 0.52f, 0.30f, 1f), // Xanh rừng: Tài nguyên
+            new Color(0.23f, 0.37f, 0.62f, 1f)  // Xanh lam cổ ngữ: Nhiệm vụ
         };
-        string[] tabNamesVi = new string[] { "CHẾ TẠO", "MÓN CHÍN", "TÀI NGUYÊN" };
-        string[] tabNamesEn = new string[] { "CRAFT", "COOKED", "LOOT" };
-        for (int t = 0; t < 3; t++)
+        string[] tabNamesVi = new string[] { "CHẾ TẠO", "MÓN CHÍN", "TÀI NGUYÊN", "NHIỆM VỤ" };
+        string[] tabNamesEn = new string[] { "CRAFT", "COOKED", "LOOT", "QUESTS" };
+        for (int t = 0; t < 4; t++)
         {
             int capturedTab = t;
             GameObject tabObj = CreatePanel(bookCover.transform, "BookmarkTab_" + t,
@@ -1447,7 +1568,7 @@ public class SurvivalCraftingSystem : MonoBehaviour
         public bool handCraftTable;
     }
 
-    private static readonly int ENC_TOTAL_SPREADS = 3;
+    private static readonly int ENC_TOTAL_SPREADS = 4;
 
     private void FlipToEncyclopediaSpread(int targetSpread)
     {
@@ -1532,9 +1653,9 @@ public class SurvivalCraftingSystem : MonoBehaviour
         if (encLeftPageNumText != null) encLeftPageNumText.text = (spreadIdx * 2 + 1).ToString();
         if (encRightPageNumText != null) encRightPageNumText.text = (spreadIdx * 2 + 2).ToString();
 
-        // Cập nhật vị trí nhô ra & chữ song ngữ cho 3 thẻ Bookmark bên phải
-        string[] tabVi = new string[] { "CHẾ TẠO", "MÓN CHÍN", "TÀI NGUYÊN" };
-        string[] tabEn = new string[] { "CRAFT", "COOKED", "LOOT" };
+        // Cập nhật vị trí nhô ra & chữ song ngữ cho 4 thẻ Bookmark bên phải
+        string[] tabVi = new string[] { "CHẾ TẠO", "MÓN CHÍN", "TÀI NGUYÊN", "NHIỆM VỤ" };
+        string[] tabEn = new string[] { "CRAFT", "COOKED", "LOOT", "QUESTS" };
         for (int i = 0; i < encBookmarkTabRts.Count; i++)
         {
             bool active = (i == spreadIdx);
@@ -1544,14 +1665,23 @@ public class SurvivalCraftingSystem : MonoBehaviour
                 encBookmarkTabLabels[i].text = LocalizationManager.T(tabVi[i], tabEn[i]);
         }
 
-        // Phân trang rõ ràng theo 3 chương (mỗi chương 2 trang Trái - Phải)
+        if (spreadIdx == 3)
+        {
+            SurvivalQuestManager.EnsureInstance()?.BuildBookPages(
+                encLeftPageContent, encRightPageContent, encLeftHeaderText, encRightHeaderText);
+            GameFontManager.EnsureInitialized();
+            GameFontManager.ApplyFontsGlobally(encyclopediaModalPanel);
+            return;
+        }
+
+        // Phân trang rõ ràng theo 3 chương đầu (mỗi chương 2 trang Trái - Phải)
         EncEntry[] leftItems;
         EncEntry[] rightItems;
 
         if (spreadIdx == 0)
         {
             if (encLeftHeaderText != null) encLeftHeaderText.text = LocalizationManager.T("CHƯƠNG I — CÔNG TRÌNH", "CH. I — STRUCTURES");
-            if (encRightHeaderText != null) encRightHeaderText.text = LocalizationManager.T("CHƯƠNG I — CÔNG CỤ & XIÊN", "CH. I — TOOLS & SKEWERS");
+            if (encRightHeaderText != null) encRightHeaderText.text = LocalizationManager.T("CHƯƠNG I — CHẾ BIẾN", "CH. I — COOKING");
             leftItems = new EncEntry[]
             {
                 new EncEntry { item = SurvivalItemType.CraftingTable,
@@ -1563,9 +1693,6 @@ public class SurvivalCraftingSystem : MonoBehaviour
             };
             rightItems = new EncEntry[]
             {
-                new EncEntry { item = SurvivalItemType.ProFishingRod,
-                    recipeVi = "Bàn 3x3: 3 Gỗ chéo + 1 Đá (Độ bền: 45).\nTự mở rộng vùng Chuẩn/Hoàn Hảo khi câu!",
-                    recipeEn = "3x3 Table: 3 Diagonal Wood + 1 Stone (45 uses).\nAuto-widens Good/Perfect fishing zones!" },
                 new EncEntry { item = SurvivalItemType.CookedMeal,
                     recipeVi = "Bàn 3x3: 1 Gỗ + 1 Thịt/Hải sản bất kỳ.\nĂn hồi +70 Máu và +75% Độ No!",
                     recipeEn = "3x3 Table: 1 Wood + Any 1 Raw Meat/Seafood.\nRestores +70 HP and +75% Hunger!" }

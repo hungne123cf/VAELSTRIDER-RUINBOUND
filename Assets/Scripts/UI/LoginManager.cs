@@ -178,6 +178,8 @@ public class LoginManager : MonoBehaviour
 
     private TextMeshProUGUI _loggedInPlayerBadgeText;
     private GameObject _loggedInSwitchBtnObj;
+    private GameObject _renamePopupRoot;
+    private TMP_InputField _renameInputField;
 
     private void SetTapToStartReadyState(bool readyToStart)
     {
@@ -200,17 +202,18 @@ public class LoginManager : MonoBehaviour
         if (tapToStartPanel == null) return;
 
         Transform existingBanner = tapToStartPanel.transform.Find("LoggedInAccountBanner");
+        GameObject bannerObj;
         if (existingBanner == null)
         {
-            GameObject bannerObj = new GameObject("LoggedInAccountBanner", typeof(RectTransform), typeof(Image));
+            bannerObj = new GameObject("LoggedInAccountBanner", typeof(RectTransform), typeof(Image), typeof(Button));
             bannerObj.transform.SetParent(tapToStartPanel.transform, false);
             RectTransform bRt = bannerObj.GetComponent<RectTransform>();
             bRt.anchorMin = new Vector2(0.5f, 0.5f);
             bRt.anchorMax = new Vector2(0.5f, 0.5f);
             bRt.pivot = new Vector2(0.5f, 0.5f);
             bRt.anchoredPosition = new Vector2(0f, -85f);
-            bRt.sizeDelta = new Vector2(760f, 58f);
-            bannerObj.GetComponent<Image>().color = new Color(0.06f, 0.09f, 0.16f, 0.92f);
+            bRt.sizeDelta = new Vector2(760f, 62f);
+            bannerObj.GetComponent<Image>().color = new Color(0.06f, 0.09f, 0.16f, 0.94f);
 
             GameObject txtObj = new GameObject("BannerText", typeof(RectTransform));
             txtObj.transform.SetParent(bannerObj.transform, false);
@@ -228,6 +231,19 @@ public class LoginManager : MonoBehaviour
             SoulslikeHUDStyler.SetSafeOutline(_loggedInPlayerBadgeText, 0.28f, Color.black);
             GameFontManager.ApplyFontToText(_loggedInPlayerBadgeText, true);
         }
+        else
+        {
+            bannerObj = existingBanner.gameObject;
+            if (_loggedInPlayerBadgeText == null)
+                _loggedInPlayerBadgeText = bannerObj.GetComponentInChildren<TextMeshProUGUI>(true);
+        }
+
+        // Cho phép chạm trực tiếp vào thanh "CHIẾN BINH: ..." để đổi tên ngay trên điện thoại!
+        Button bannerBtn = bannerObj.GetComponent<Button>();
+        if (bannerBtn == null) bannerBtn = bannerObj.AddComponent<Button>();
+        bannerBtn.onClick.RemoveAllListeners();
+        bannerBtn.onClick.AddListener(OpenWarriorRenamePopup);
+        bannerObj.transform.SetAsLastSibling(); // Đứng trên fullScreenTapButton để chạm đổi tên không bị bấm nhầm vào game
 
         Transform existingSwitch = tapToStartPanel.transform.Find("Btn_TopRightSwitchAccount");
         if (existingSwitch != null)
@@ -241,23 +257,189 @@ public class LoginManager : MonoBehaviour
             existingOfflineBtn.gameObject.SetActive(false); // Ẩn nút offline thừa
         }
 
-        if (_loggedInPlayerBadgeText != null)
-        {
-            var acc = AccountDatabase.GetActiveAccount();
-            string dispName = acc != null && !string.IsNullOrEmpty(acc.displayName) ? acc.displayName : "Chiến Binh";
-            if (dispName == "Player" || dispName == "Wanderer")
-            {
-                string savedName = PlayerPrefs.GetString("Player_Name", "");
-                if (!string.IsNullOrEmpty(savedName) && savedName != "Player" && savedName != "Wanderer")
-                    dispName = savedName;
-                else
-                    dispName = "Hiệp Sĩ Tàn Tích";
-            }
+        RefreshWarriorBannerText();
+    }
 
-            _loggedInPlayerBadgeText.text = LocalizationManager.T(
-                $"CHIẾN BINH: <color=#FFE066>{dispName}</color>",
-                $"FIGHTER: <color=#FFE066>{dispName}</color>");
+    private string GetCurrentWarriorDisplayName()
+    {
+        string savedName = PlayerPrefs.GetString("Player_Name", "").Trim();
+        if (!string.IsNullOrEmpty(savedName) && savedName != "Player" && savedName != "Wanderer")
+            return savedName;
+
+        var acc = AccountDatabase.GetActiveAccount();
+        string dispName = acc != null && !string.IsNullOrEmpty(acc.displayName) ? acc.displayName.Trim() : "";
+        if (!string.IsNullOrEmpty(dispName) && dispName != "Player" && dispName != "Wanderer")
+            return dispName;
+
+        return LocalizationManager.T("Hiệp Sĩ", "Warrior");
+    }
+
+    private void RefreshWarriorBannerText()
+    {
+        if (_loggedInPlayerBadgeText == null) return;
+        string dispName = GetCurrentWarriorDisplayName();
+        _loggedInPlayerBadgeText.text = LocalizationManager.T(
+            $"CHIẾN BINH: <color=#FFE066>{dispName}</color>   <size=85%><color=#99DDFF>(ĐỔI TÊN)</color></size>",
+            $"FIGHTER: <color=#FFE066>{dispName}</color>   <size=85%><color=#99DDFF>(EDIT)</color></size>");
+    }
+
+    private void OpenWarriorRenamePopup()
+    {
+        if (tapToStartPanel == null) return;
+        if (SoundManager.Instance != null) SoundManager.Instance.PlayButtonClick();
+
+        if (_renamePopupRoot == null)
+        {
+            _renamePopupRoot = new GameObject("WarriorRenamePopup", typeof(RectTransform), typeof(Image));
+            _renamePopupRoot.transform.SetParent(tapToStartPanel.transform, false);
+            var rootRt = _renamePopupRoot.GetComponent<RectTransform>();
+            rootRt.anchorMin = Vector2.zero;
+            rootRt.anchorMax = Vector2.one;
+            rootRt.offsetMin = Vector2.zero;
+            rootRt.offsetMax = Vector2.zero;
+            _renamePopupRoot.GetComponent<Image>().color = new Color(0.02f, 0.03f, 0.06f, 0.84f);
+
+            // Hộp đổi tên trung tâm
+            GameObject card = new GameObject("Card", typeof(RectTransform), typeof(Image));
+            card.transform.SetParent(_renamePopupRoot.transform, false);
+            var cRt = card.GetComponent<RectTransform>();
+            cRt.anchorMin = new Vector2(0.5f, 0.5f);
+            cRt.anchorMax = new Vector2(0.5f, 0.5f);
+            cRt.sizeDelta = new Vector2(680f, 320f);
+            card.GetComponent<Image>().color = new Color(0.09f, 0.11f, 0.17f, 0.98f);
+
+            // Tiêu đề
+            GameObject titleGo = new GameObject("Title", typeof(RectTransform), typeof(TextMeshProUGUI));
+            titleGo.transform.SetParent(card.transform, false);
+            var tRt = titleGo.GetComponent<RectTransform>();
+            tRt.anchoredPosition = new Vector2(0f, 108f);
+            tRt.sizeDelta = new Vector2(620f, 46f);
+            var tTmp = titleGo.GetComponent<TextMeshProUGUI>();
+            tTmp.text = LocalizationManager.T("ĐẶT TÊN CHIẾN BINH", "ENTER FIGHTER NAME");
+            tTmp.fontSize = 28f;
+            tTmp.fontStyle = FontStyles.Bold;
+            tTmp.alignment = TextAlignmentOptions.Center;
+            tTmp.color = new Color(1f, 0.88f, 0.45f, 1f);
+            GameFontManager.ApplyFontToText(tTmp, true);
+
+            // Ô nhập tên TMP_InputField (mở bàn phím Android trực tiếp!)
+            GameObject inpGo = new GameObject("NameInput", typeof(RectTransform), typeof(Image), typeof(TMP_InputField));
+            inpGo.transform.SetParent(card.transform, false);
+            var iRt = inpGo.GetComponent<RectTransform>();
+            iRt.anchoredPosition = new Vector2(0f, 22f);
+            iRt.sizeDelta = new Vector2(560f, 68f);
+            inpGo.GetComponent<Image>().color = new Color(0.15f, 0.18f, 0.26f, 1f);
+
+            GameObject textArea = new GameObject("TextArea", typeof(RectTransform), typeof(RectMask2D));
+            textArea.transform.SetParent(inpGo.transform, false);
+            var taRt = textArea.GetComponent<RectTransform>();
+            taRt.anchorMin = Vector2.zero; taRt.anchorMax = Vector2.one;
+            taRt.offsetMin = new Vector2(18f, 8f); taRt.offsetMax = new Vector2(-18f, -8f);
+
+            GameObject txtGo = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
+            txtGo.transform.SetParent(textArea.transform, false);
+            var txRt = txtGo.GetComponent<RectTransform>();
+            txRt.anchorMin = Vector2.zero; txRt.anchorMax = Vector2.one;
+            txRt.offsetMin = Vector2.zero; txRt.offsetMax = Vector2.zero;
+            var inpText = txtGo.GetComponent<TextMeshProUGUI>();
+            inpText.fontSize = 28f;
+            inpText.color = Color.white;
+            inpText.alignment = TextAlignmentOptions.MidlineLeft;
+            GameFontManager.ApplyFontToText(inpText, false);
+
+            GameObject phGo = new GameObject("Placeholder", typeof(RectTransform), typeof(TextMeshProUGUI));
+            phGo.transform.SetParent(textArea.transform, false);
+            var phRt = phGo.GetComponent<RectTransform>();
+            phRt.anchorMin = Vector2.zero; phRt.anchorMax = Vector2.one;
+            phRt.offsetMin = Vector2.zero; phRt.offsetMax = Vector2.zero;
+            var phText = phGo.GetComponent<TextMeshProUGUI>();
+            phText.text = LocalizationManager.T("Nhập tên của bạn...", "Type your name...");
+            phText.fontSize = 24f;
+            phText.color = new Color(0.62f, 0.66f, 0.75f, 0.75f);
+            phText.alignment = TextAlignmentOptions.MidlineLeft;
+            GameFontManager.ApplyFontToText(phText, false);
+
+            _renameInputField = inpGo.GetComponent<TMP_InputField>();
+            _renameInputField.textViewport = taRt;
+            _renameInputField.textComponent = inpText;
+            _renameInputField.placeholder = phText;
+            _renameInputField.characterLimit = 18;
+            _renameInputField.contentType = TMP_InputField.ContentType.Standard;
+            _renameInputField.keyboardType = TouchScreenKeyboardType.Default;
+            _renameInputField.shouldHideSoftKeyboard = false;
+            _renameInputField.shouldHideMobileInput = false;
+
+            // Nút LƯU
+            CreatePopupBtn(card.transform, "BtnSave", new Vector2(-135f, -92f), new Vector2(230f, 64f),
+                new Color(0.18f, 0.58f, 0.42f, 1f), LocalizationManager.T("LƯU TÊN", "SAVE"), () =>
+                {
+                    string entered = _renameInputField != null ? _renameInputField.text.Trim() : "";
+                    if (!string.IsNullOrEmpty(entered))
+                    {
+                        PlayerPrefs.SetString("Player_Name", entered);
+                        PlayerPrefs.Save();
+                        var acc = AccountDatabase.GetActiveAccount();
+                        if (acc != null)
+                        {
+                            acc.displayName = entered;
+                            AccountDatabase.SaveDatabase();
+                        }
+                        RefreshWarriorBannerText();
+                    }
+                    if (_renamePopupRoot != null) _renamePopupRoot.SetActive(false);
+                });
+
+            // Nút HỦY
+            CreatePopupBtn(card.transform, "BtnCancel", new Vector2(135f, -92f), new Vector2(230f, 64f),
+                new Color(0.52f, 0.22f, 0.24f, 1f), LocalizationManager.T("HỦY", "CANCEL"), () =>
+                {
+                    if (_renamePopupRoot != null) _renamePopupRoot.SetActive(false);
+                });
         }
+
+        _renamePopupRoot.transform.SetAsLastSibling();
+        _renamePopupRoot.SetActive(true);
+        if (_renameInputField != null)
+        {
+            _renameInputField.text = GetCurrentWarriorDisplayName();
+            StartCoroutine(FocusRenameInputNextFrame());
+        }
+    }
+
+    private System.Collections.IEnumerator FocusRenameInputNextFrame()
+    {
+        // Đợi 1 frame sau khi bật popup để Android chắc chắn bật bàn phím ảo tự động!
+        yield return null;
+        if (_renameInputField != null && _renamePopupRoot != null && _renamePopupRoot.activeInHierarchy)
+        {
+            if (UnityEngine.EventSystems.EventSystem.current != null)
+                UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(_renameInputField.gameObject);
+            _renameInputField.ActivateInputField();
+        }
+    }
+
+    private static void CreatePopupBtn(Transform parent, string name, Vector2 pos, Vector2 size, Color bgCol, string label, UnityEngine.Events.UnityAction onClick)
+    {
+        GameObject go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
+        go.transform.SetParent(parent, false);
+        var rt = go.GetComponent<RectTransform>();
+        rt.anchoredPosition = pos;
+        rt.sizeDelta = size;
+        go.GetComponent<Image>().color = bgCol;
+        go.GetComponent<Button>().onClick.AddListener(onClick);
+
+        GameObject txt = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
+        txt.transform.SetParent(go.transform, false);
+        var trt = txt.GetComponent<RectTransform>();
+        trt.anchorMin = Vector2.zero; trt.anchorMax = Vector2.one;
+        trt.offsetMin = Vector2.zero; trt.offsetMax = Vector2.zero;
+        var tmp = txt.GetComponent<TextMeshProUGUI>();
+        tmp.text = label;
+        tmp.fontSize = 24f;
+        tmp.fontStyle = FontStyles.Bold;
+        tmp.alignment = TextAlignmentOptions.Center;
+        tmp.color = Color.white;
+        GameFontManager.ApplyFontToText(tmp, true);
     }
 
     private void ApplySoulslikeTheme()

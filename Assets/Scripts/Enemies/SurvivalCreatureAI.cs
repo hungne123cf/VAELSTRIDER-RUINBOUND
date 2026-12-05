@@ -23,6 +23,7 @@ public class SurvivalCreatureAI : MonoBehaviour, IDamageable, IEnemyHealth
     public static readonly System.Collections.Generic.List<SurvivalCreatureAI> ActiveCreatures = new System.Collections.Generic.List<SurvivalCreatureAI>(64);
 
     public Vector2 FootPosition => (Vector2)transform.position + new Vector2(0f, species == CreatureSpecies.Goru ? -0.35f : -0.22f);
+    public CreatureSpecies Species => species;
     public Vector2 LastMoveDir { get; private set; } = Vector2.down;
     public bool IsMovingNow => !isDead && rb != null && rb.linearVelocity.sqrMagnitude > 0.08f;
     public bool IsInCombatWithPlayer { get; private set; } = false;

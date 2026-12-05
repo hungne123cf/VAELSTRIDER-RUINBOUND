@@ -16,9 +16,23 @@ public class GameAutoBootstrap : MonoBehaviour
         Screen.autorotateToLandscapeLeft = true;
         Screen.autorotateToLandscapeRight = true;
 
-        // Đảm bảo kết nối mạng không bị ngắt quãng khi app bị mất focus hoặc chạy nền
+        // Tối ưu 60 FPS mượt cho Android (tắt VSync khóa 30fps, giữ màn hình sáng)
+        QualitySettings.vSyncCount = 0;
+        Application.targetFrameRate = 60;
         Application.runInBackground = true;
         Screen.sleepTimeout = SleepTimeout.NeverSleep;
+
+#if UNITY_ANDROID && !UNITY_EDITOR
+        // Giảm áp lực fillrate GPU trên điện thoại màn hình 2K/FHD+ bằng cách chuẩn hóa chiều cao về 720p (giữ nguyên tỷ lệ màn hình)
+        if (Screen.height > 720)
+        {
+            float aspect = (float)Screen.width / Mathf.Max(1, Screen.height);
+            int targetH = 720;
+            int targetW = Mathf.RoundToInt(targetH * aspect);
+            if (targetW % 2 != 0) targetW++;
+            Screen.SetResolution(targetW, targetH, true);
+        }
+#endif
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -40,11 +54,47 @@ public class GameAutoBootstrap : MonoBehaviour
         BootstrapAll();
     }
 
+    private static void EnsureEventSystemInputModule()
+    {
+#if !ENABLE_INPUT_SYSTEM
+        var es = Object.FindAnyObjectByType<UnityEngine.EventSystems.EventSystem>();
+        if (es == null) return;
+
+        // Khi Active Input Handling = Input Manager (Old), tắt mọi InputSystemUIInputModule cũ để UI nhận cảm ứng 100%
+        var comps = es.GetComponents<UnityEngine.EventSystems.BaseInputModule>();
+        bool hasStandalone = false;
+        for (int i = 0; i < comps.Length; i++)
+        {
+            if (comps[i] is UnityEngine.EventSystems.StandaloneInputModule)
+            {
+                comps[i].enabled = true;
+                hasStandalone = true;
+            }
+            else if (comps[i] != null)
+            {
+                comps[i].enabled = false;
+            }
+        }
+        if (!hasStandalone)
+        {
+            es.gameObject.AddComponent<UnityEngine.EventSystems.StandaloneInputModule>();
+        }
+#endif
+    }
+
     public static void BootstrapAll()
     {
+        QualitySettings.vSyncCount = 0;
         Application.targetFrameRate = 60;
         Time.timeScale = 1.0f; // Dam bao thoi gian luon chay binh thuong khi vao map
         AudioListener.pause = false;
+
+        Camera mainCam = Camera.main;
+        if (mainCam != null)
+        {
+            mainCam.allowMSAA = false;
+            mainCam.allowHDR = false;
+        }
 
         // Đảm bảo không bị lưu cờ Co-op/PvP rác trong chế độ chơi đơn
         if (PvPNetworkManager.Instance == null || !PvPNetworkManager.Instance.IsRunning)
@@ -54,6 +104,7 @@ public class GameAutoBootstrap : MonoBehaviour
         }
 
         GameLifecycleManager.EnsureLifecycleManager();
+        EnsureEventSystemInputModule();
         AccountDatabase.EnsureActiveSessionLoaded();
         string currentScene = SceneManager.GetActiveScene().name;
         if (currentScene == "LoginScene")
@@ -202,7 +253,22 @@ public class GameAutoBootstrap : MonoBehaviour
             PlayerExpBarUI.EnsureUIExists();
             GuardianShieldHUDTracker.EnsureTrackerExists();
             ApplySelectedCharacterToPlayer();
-            MapSpiritSparksManager.EnsureInstance();
+            // Tối ưu GPU/CPU Android riêng cho Chế Độ Sinh Tồn (bản đồ lớn 650x456, 14 lớp Tilemap)
+            if (Application.isMobilePlatform)
+            {
+                QualitySettings.vSyncCount = 0;
+                Application.targetFrameRate = 60;
+                QualitySettings.shadows = ShadowQuality.Disable;
+                QualitySettings.antiAliasing = 0;
+                if (Screen.height > 900 && UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline is UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset urp)
+                {
+                    urp.renderScale = 0.80f;
+                }
+            }
+            else
+            {
+                MapSpiritSparksManager.EnsureInstance();
+            }
             TilemapCanopyOcclusionFader.EnsureAttachedToCanopyLayer();
             TilemapStairStepFX.EnsureAttachedToStairLayer();
             InteractivePixelWater2D.EnsureInitializedForLake();
@@ -213,6 +279,8 @@ public class GameAutoBootstrap : MonoBehaviour
             SurvivalCraftingSystem.EnsureInstance();
             SurvivalStructurePlacer.EnsureInstance();
             SurvivalBossGolem.EnsureSpawned();
+            SurvivalQuestManager.EnsureInstance();
+            SurvivalQuestTrackerHUD.EnsureInstance();
             SurvivalWorldSaveManager.EnsureInstance();
 
             // Ẩn khung Linh Hồn (AethelShards) chỉ riêng trong Chế Độ Sinh Tồn

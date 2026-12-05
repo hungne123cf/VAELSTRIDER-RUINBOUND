@@ -457,6 +457,7 @@ public class SurvivalResourceHarvester : MonoBehaviour
 
         SpawnHitChips(worldPos + new Vector3(0f, 0.6f, 0f), WoodChipColors, Mathf.Clamp(8 + maxHits * 2, 10, 20));
         SurvivalLootDrop.Spawn(SurvivalItemType.Wood, worldPos, Random.Range(minDrop, maxDrop + 1));
+        SurvivalQuestEvents.Raise(SurvivalQuestEventType.TreeFelled);
 
         // Để lại Mầm Non ngay tại gốc cây vừa đốn (Giai đoạn 1: 0..45s -> Cây Con 45..95s -> Cây Cổ Thụ >= 95s)
         GameObject sproutGo = null;
@@ -531,6 +532,7 @@ public class SurvivalResourceHarvester : MonoBehaviour
 
         SpawnHitChips(worldPos + new Vector3(0f, 0.3f, 0f), StoneChipColors, Mathf.Clamp(8 + maxHits * 2, 10, 20));
         SurvivalLootDrop.Spawn(SurvivalItemType.Iron, worldPos, Random.Range(minDrop, maxDrop + 1));
+        SurvivalQuestEvents.Raise(SurvivalQuestEventType.RockBroken);
 
         regrowthQueue.Add(new RegrowthTask
         {
@@ -549,6 +551,112 @@ public class SurvivalResourceHarvester : MonoBehaviour
         fishCooldown = 5.0f;
         InteractivePixelWater2D.CreateWorldSplash(lakePos, 2.5f, 3);
         SurvivalLootDrop.Spawn(SurvivalItemType.Fish, cachedPlayer.position + new Vector3(0f, 0.3f, 0f), 1);
+        SurvivalQuestEvents.Raise(SurvivalQuestEventType.FishCaught);
+    }
+
+    /// <summary>
+    /// Phá vỡ ngay lập tức toàn bộ Cây và Đá trong bán kính sét đánh (dùng lô SetTiles() 0ms lag + xếp tái tạo tự nhiên).
+    /// </summary>
+    public void DestroyResourcesByLightning(Vector3 worldPos, float radius)
+    {
+        int rCells = Mathf.CeilToInt(radius);
+        if (tmCayGoc != null)
+        {
+            Vector3Int center = tmCayGoc.WorldToCell(worldPos);
+            for (int dx = -rCells; dx <= rCells; dx++)
+            {
+                for (int dy = -rCells; dy <= rCells; dy++)
+                {
+                    Vector3Int c = new Vector3Int(center.x + dx, center.y + dy, center.z);
+                    if (!tmCayGoc.HasTile(c)) continue;
+                    Vector3 cw = tmCayGoc.GetCellCenterWorld(c);
+                    if (Vector2.Distance(cw, worldPos) > radius) continue;
+
+                    List<Vector3Int> trunkCluster = CollectConnectedCells(tmCayGoc, c, 24);
+                    List<Vector3Int> canopyCluster = FindOverheadCanopy(trunkCluster);
+                    int totalTiles = trunkCluster.Count + canopyCluster.Count;
+                    ComputeSizeScaledHarvest(totalTiles, false, out int maxHits, out int minDrop, out int maxDrop);
+                    hitCounters.Remove(GetCanonicalAnchor(trunkCluster, c));
+
+                    var saved = new List<SavedTileEntry>();
+                    if (trunkCluster.Count > 0)
+                    {
+                        Vector3Int[] tPos = new Vector3Int[trunkCluster.Count];
+                        TileBase[] tNull = new TileBase[trunkCluster.Count];
+                        for (int i = 0; i < trunkCluster.Count; i++)
+                        {
+                            tPos[i] = trunkCluster[i];
+                            TileBase tb = tmCayGoc.GetTile(tPos[i]);
+                            if (tb != null) saved.Add(new SavedTileEntry { layer = tmCayGoc, cell = tPos[i], tile = tb });
+                        }
+                        tmCayGoc.SetTiles(tPos, tNull);
+                    }
+                    if (canopyCluster.Count > 0)
+                    {
+                        Vector3Int[] cPos = new Vector3Int[canopyCluster.Count];
+                        TileBase[] cNull = new TileBase[canopyCluster.Count];
+                        for (int i = 0; i < canopyCluster.Count; i++)
+                        {
+                            cPos[i] = canopyCluster[i];
+                            TileBase tb = tmCay.GetTile(cPos[i]);
+                            if (tb != null) saved.Add(new SavedTileEntry { layer = tmCay, cell = cPos[i], tile = tb });
+                        }
+                        tmCay.SetTiles(cPos, cNull);
+                    }
+
+                    SpawnHitChips(cw + new Vector3(0f, 0.6f, 0f), WoodChipColors, 12);
+                    SurvivalLootDrop.Spawn(SurvivalItemType.Wood, cw, Random.Range(minDrop, maxDrop + 1));
+                    regrowthQueue.Add(new RegrowthTask
+                    {
+                        isTree = true, elapsed = 0f, stage2Time = 45f, matureTime = 95f,
+                        minedDay = SurvivalDayNightCycle.Instance != null ? SurvivalDayNightCycle.Instance.DayNumber : 1,
+                        worldCenter = cw, currentStage = 0, entries = saved
+                    });
+                }
+            }
+        }
+
+        if (tmDa != null)
+        {
+            Vector3Int center = tmDa.WorldToCell(worldPos);
+            for (int dx = -rCells; dx <= rCells; dx++)
+            {
+                for (int dy = -rCells; dy <= rCells; dy++)
+                {
+                    Vector3Int c = new Vector3Int(center.x + dx, center.y + dy, center.z);
+                    if (!tmDa.HasTile(c)) continue;
+                    Vector3 cw = tmDa.GetCellCenterWorld(c);
+                    if (Vector2.Distance(cw, worldPos) > radius) continue;
+
+                    List<Vector3Int> rockCluster = CollectConnectedCells(tmDa, c, 36);
+                    ComputeSizeScaledHarvest(Mathf.Max(1, rockCluster.Count), true, out int maxHits, out int minDrop, out int maxDrop);
+                    hitCounters.Remove(GetCanonicalAnchor(rockCluster, c));
+
+                    var saved = new List<SavedTileEntry>();
+                    if (rockCluster.Count > 0)
+                    {
+                        Vector3Int[] rPos = new Vector3Int[rockCluster.Count];
+                        TileBase[] rNull = new TileBase[rockCluster.Count];
+                        for (int i = 0; i < rockCluster.Count; i++)
+                        {
+                            rPos[i] = rockCluster[i];
+                            TileBase tb = tmDa.GetTile(rPos[i]);
+                            if (tb != null) saved.Add(new SavedTileEntry { layer = tmDa, cell = rPos[i], tile = tb });
+                        }
+                        tmDa.SetTiles(rPos, rNull);
+                    }
+
+                    SpawnHitChips(cw + new Vector3(0f, 0.3f, 0f), StoneChipColors, 12);
+                    SurvivalLootDrop.Spawn(SurvivalItemType.Iron, cw, Random.Range(minDrop, maxDrop + 1));
+                    regrowthQueue.Add(new RegrowthTask
+                    {
+                        isTree = false, elapsed = 0f, stage2Time = 999f, matureTime = 180f,
+                        minedDay = SurvivalDayNightCycle.Instance != null ? SurvivalDayNightCycle.Instance.DayNumber : 1,
+                        worldCenter = cw, entries = saved
+                    });
+                }
+            }
+        }
     }
 
     private List<Vector3Int> FindOverheadCanopy(List<Vector3Int> trunkCluster)

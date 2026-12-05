@@ -65,6 +65,7 @@ public class SurvivalInventorySystem : MonoBehaviour
     private int lastDisplayedHungerPct = -1;
 
     private GameObject bagModalPanel;
+    public bool IsBagOpen => bagModalPanel != null && bagModalPanel.activeSelf;
     private RectTransform bagBtnRt;
     private CanvasGroup bagBtnCg;
     private Image bagCoreImg;
@@ -749,35 +750,35 @@ public class SurvivalInventorySystem : MonoBehaviour
         if (selectedDetailItem == SurvivalItemType.CookedMeal)
         {
             if (ConsumeItem(SurvivalItemType.CookedMeal, 1))
-                HealAndFeed(70, 75f, LocalizationManager.T("Đã ăn Xiên Nướng (+70 Máu, +75 No)", "Ate Roast Skewer (+70 HP, +75 Hunger)"));
+                HealAndFeed(70, 75f, LocalizationManager.T("Đã ăn Xiên Nướng (+70 Máu, +75 No)", "Ate Roast Skewer (+70 HP, +75 Hunger)"), true);
             RefreshItemDetailPopup();
             return;
         }
         if (selectedDetailItem == SurvivalItemType.CookedMeat)
         {
             if (ConsumeItem(SurvivalItemType.CookedMeat, 1))
-                HealAndFeed(60, 65f, LocalizationManager.T("Đã ăn Thịt Nướng (+60 Máu, +65 No)", "Ate Grilled Steak (+60 HP, +65 Hunger)"));
+                HealAndFeed(60, 65f, LocalizationManager.T("Đã ăn Thịt Nướng (+60 Máu, +65 No)", "Ate Grilled Steak (+60 HP, +65 Hunger)"), true);
             RefreshItemDetailPopup();
             return;
         }
         if (selectedDetailItem == SurvivalItemType.CookedFish)
         {
             if (ConsumeItem(SurvivalItemType.CookedFish, 1))
-                HealAndFeed(52, 60f, LocalizationManager.T("Đã ăn Cá Nướng (+52 Máu, +60 No)", "Ate Grilled Fish (+52 HP, +60 Hunger)"));
+                HealAndFeed(52, 60f, LocalizationManager.T("Đã ăn Cá Nướng (+52 Máu, +60 No)", "Ate Grilled Fish (+52 HP, +60 Hunger)"), true);
             RefreshItemDetailPopup();
             return;
         }
         if (selectedDetailItem == SurvivalItemType.CookedOctopus)
         {
             if (ConsumeItem(SurvivalItemType.CookedOctopus, 1))
-                HealAndFeed(58, 64f, LocalizationManager.T("Đã ăn Xúc Tu Nướng (+58 Máu, +64 No)", "Ate Grilled Tentacle (+58 HP, +64 Hunger)"));
+                HealAndFeed(58, 64f, LocalizationManager.T("Đã ăn Xúc Tu Nướng (+58 Máu, +64 No)", "Ate Grilled Tentacle (+58 HP, +64 Hunger)"), true);
             RefreshItemDetailPopup();
             return;
         }
         if (selectedDetailItem == SurvivalItemType.CookedShellfish)
         {
             if (ConsumeItem(SurvivalItemType.CookedShellfish, 1))
-                HealAndFeed(50, 58f, LocalizationManager.T("Đã ăn Sò Ốc Nướng (+50 Máu, +58 No)", "Ate Roasted Shellfish (+50 HP, +58 Hunger)"));
+                HealAndFeed(50, 58f, LocalizationManager.T("Đã ăn Sò Ốc Nướng (+50 Máu, +58 No)", "Ate Roasted Shellfish (+50 HP, +58 Hunger)"), true);
             RefreshItemDetailPopup();
             return;
         }
@@ -858,6 +859,7 @@ public class SurvivalInventorySystem : MonoBehaviour
         {
             AddItemSilent(SurvivalItemType.CraftingTable, 1);
             if (SoundManager.Instance != null) SoundManager.Instance.PlayItemPickup();
+            SurvivalQuestEvents.Raise(SurvivalQuestEventType.Crafted, 1, (int)SurvivalItemType.CraftingTable);
             return true;
         }
         if (SoundManager.Instance != null) SoundManager.Instance.PlayError();
@@ -949,13 +951,14 @@ public class SurvivalInventorySystem : MonoBehaviour
         RefreshUI();
     }
 
-    private void HealAndFeed(int healAmount, float hungerAmount, string msg)
+    private void HealAndFeed(int healAmount, float hungerAmount, string msg, bool isCookedDish = false)
     {
         currentHunger = Mathf.Min(maxHunger, currentHunger + hungerAmount);
         var ph = PlayerHealth.Instance ?? FindAnyObjectByType<PlayerHealth>();
         if (ph != null) ph.Heal(healAmount);
         UpdateHungerBar();
         ShowToast(msg);
+        if (isCookedDish) SurvivalQuestEvents.Raise(SurvivalQuestEventType.AteCooked);
     }
 
     private Transform FindPlayerTransform()
@@ -1132,7 +1135,7 @@ public class SurvivalInventorySystem : MonoBehaviour
             new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f),
             new Vector2(0f, -84f), new Vector2(-52f, 3f), new Color(0.52f, 0.39f, 0.24f, 0.65f));
 
-        // 16 ô tài nguyên, đồ ăn sống/chín, tinh thể Boss & đồ chế tạo (Lưới 4 cột x 4 hàng cực gọn đẹp!)
+        // 15 ô tài nguyên, đồ ăn sống/chín, tinh thể Boss & đồ chế tạo (Lưới 4 cột gọn đẹp!)
         SurvivalItemType[] activeItems = new SurvivalItemType[]
         {
             SurvivalItemType.Wood,
@@ -1149,8 +1152,7 @@ public class SurvivalInventorySystem : MonoBehaviour
             SurvivalItemType.CookedOctopus,
             SurvivalItemType.CookedShellfish,
             SurvivalItemType.CraftingTable,
-            SurvivalItemType.Campfire,
-            SurvivalItemType.ProFishingRod
+            SurvivalItemType.Campfire
         };
 
         for (int i = 0; i < activeItems.Length; i++)
@@ -1858,6 +1860,9 @@ public class SurvivalCampfire : MonoBehaviour
             DamagePopup.CreateText(transform.position + new Vector3(0f, 1.25f, 0f),
                 LocalizationManager.T("ĐÃ NHÓM LỬA!", "FIRE IGNITED!"),
                 new Color(1f, 0.72f, 0.20f));
+            SurvivalQuestEvents.Raise(SurvivalQuestEventType.CampfireIgnited);
+            if (SurvivalDayNightCycle.IsNightTime)
+                SurvivalQuestEvents.Raise(SurvivalQuestEventType.NightCampfireIgnited);
             return;
         }
 
@@ -1867,17 +1872,27 @@ public class SurvivalCampfire : MonoBehaviour
 
         if (hitsTaken >= 3)
         {
-            for (int i = 0; i < cookingSlots.Count; i++)
-            {
-                SurvivalLootDrop.Spawn(cookingSlots[i].rawItem, basePos + new Vector3(0f, 0.3f, 0f), 1);
-                if (cookingSlots[i].visualObj != null) Destroy(cookingSlots[i].visualObj);
-            }
-            cookingSlots.Clear();
-
-            SurvivalLootDrop.Spawn(SurvivalItemType.Campfire, basePos + new Vector3(0f, 0.3f, 0f), 1);
-            Destroy(gameObject);
-            SurvivalWorldSaveManager.Instance?.SaveWorldState();
+            DestroyCampfireDropItems();
         }
+    }
+
+    public void DestroyByLightning()
+    {
+        DestroyCampfireDropItems();
+    }
+
+    private void DestroyCampfireDropItems()
+    {
+        for (int i = 0; i < cookingSlots.Count; i++)
+        {
+            SurvivalLootDrop.Spawn(cookingSlots[i].rawItem, basePos + new Vector3(0f, 0.3f, 0f), 1);
+            if (cookingSlots[i].visualObj != null) Destroy(cookingSlots[i].visualObj);
+        }
+        cookingSlots.Clear();
+
+        SurvivalLootDrop.Spawn(SurvivalItemType.Campfire, basePos + new Vector3(0f, 0.3f, 0f), 1);
+        Destroy(gameObject);
+        SurvivalWorldSaveManager.Instance?.SaveWorldState();
     }
 
     void Update()
@@ -1956,6 +1971,7 @@ public class SurvivalCampfire : MonoBehaviour
                 float ang = Random.Range(0f, Mathf.PI * 2f);
                 Vector3 popOrigin = transform.position + new Vector3(Mathf.Cos(ang) * 0.85f, Mathf.Sin(ang) * 0.65f + 0.25f, 0f);
                 SurvivalLootDrop.Spawn(cookedOut, popOrigin, 1, 0.35f);
+                SurvivalQuestEvents.Raise(SurvivalQuestEventType.Cooked);
                 if (SoundManager.Instance != null) SoundManager.Instance.PlayItemPickup();
             }
         }

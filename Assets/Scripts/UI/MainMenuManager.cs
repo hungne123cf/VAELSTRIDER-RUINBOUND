@@ -676,9 +676,9 @@ public class MainMenuManager : MonoBehaviour
             _txtModeStory.fontSize = 30f;
         }
 
-        // 2. SINH TỒN KHÁM PHÁ (EXPLORATION SURVIVAL) - Nút giữa
+        // 2. SINH TỒN (SURVIVAL) - Nút giữa (gọn đẹp)
         _btnModeSurvival = EnsureNavButton(modeParent, _btnModeSurvival, "Btn_Mode_Survival",
-            LocalizationManager.T("SINH TỒN KHÁM PHÁ", "SURVIVAL EXPLORE"),
+            LocalizationManager.T("SINH TỒN", "SURVIVAL"),
             new Vector2(modeLeftX, 0f), new Vector2(380f, 94f), new Color(0.14f, 0.54f, 0.44f, 1f), out _txtModeSurvival);
         if (_btnModeSurvival != null)
         {
@@ -699,7 +699,7 @@ public class MainMenuManager : MonoBehaviour
         }
         if (_txtModeSurvival != null)
         {
-            _txtModeSurvival.text = LocalizationManager.T("SINH TỒN KHÁM PHÁ", "SURVIVAL EXPLORE");
+            _txtModeSurvival.text = LocalizationManager.T("SINH TỒN", "SURVIVAL");
             _txtModeSurvival.fontSize = 28f;
         }
 
@@ -4722,68 +4722,56 @@ public class MainMenuManager : MonoBehaviour
         if (existing != null)
         {
             badgeObj = existing.gameObject;
+            // Nếu badge đã tồn tại trong scene -> ẩn AvatarFrame & tắt Button mở Profile
+            Transform av = badgeObj.transform.Find("AvatarFrame");
+            if (av != null) av.gameObject.SetActive(false);
+            Button oldBtn = badgeObj.GetComponent<Button>();
+            if (oldBtn != null) oldBtn.enabled = false;
+            RectTransform existRt = badgeObj.GetComponent<RectTransform>();
+            if (existRt != null) existRt.sizeDelta = new Vector2(310f, 52f);
+            Transform existTxt = badgeObj.transform.Find("ProfileNameLvText");
+            if (existTxt != null)
+            {
+                var trt = existTxt.GetComponent<RectTransform>();
+                if (trt != null) { trt.offsetMin = new Vector2(18f, 6f); trt.offsetMax = new Vector2(-14f, -6f); }
+                if (_topLeftProfileNameLvText == null)
+                    _topLeftProfileNameLvText = existTxt.GetComponent<TextMeshProUGUI>();
+            }
         }
         else
         {
-            badgeObj = new GameObject("TopLeftPlayerProfileBadge", typeof(RectTransform), typeof(Image), typeof(Button));
+            // Đóng gọn phần Profile — chỉ hiện duy nhất tên Chiến Binh đã đặt lúc bắt đầu (ẩn Avatar & Lv/Offline, tắt popup Profile)
+            badgeObj = new GameObject("TopLeftPlayerProfileBadge", typeof(RectTransform), typeof(Image));
             badgeObj.transform.SetParent(topParent, false);
             RectTransform rt = badgeObj.GetComponent<RectTransform>();
             rt.anchorMin = new Vector2(0f, 1f);
             rt.anchorMax = new Vector2(0f, 1f);
             rt.pivot = new Vector2(0f, 1f);
             rt.anchoredPosition = new Vector2(28f, -24f);
-            rt.sizeDelta = new Vector2(310f, 74f);
+            rt.sizeDelta = new Vector2(310f, 52f);
 
             Image bg = badgeObj.GetComponent<Image>();
-            bg.color = new Color(0.08f, 0.11f, 0.18f, 0.96f);
+            bg.color = new Color(0.08f, 0.11f, 0.18f, 0.92f);
+            bg.raycastTarget = false;
 
-            // Khung Avatar bên trái
-            GameObject avFrame = new GameObject("AvatarFrame", typeof(RectTransform), typeof(Image));
-            avFrame.transform.SetParent(badgeObj.transform, false);
-            RectTransform avRt = avFrame.GetComponent<RectTransform>();
-            avRt.anchorMin = new Vector2(0f, 0.5f);
-            avRt.anchorMax = new Vector2(0f, 0.5f);
-            avRt.pivot = new Vector2(0f, 0.5f);
-            avRt.anchoredPosition = new Vector2(8f, 0f);
-            avRt.sizeDelta = new Vector2(58f, 58f);
-            avFrame.GetComponent<Image>().color = new Color(0.18f, 0.34f, 0.62f, 1f);
-
-            GameObject avIcon = new GameObject("AvatarIcon", typeof(RectTransform), typeof(Image));
-            avIcon.transform.SetParent(avFrame.transform, false);
-            RectTransform icRt = avIcon.GetComponent<RectTransform>();
-            icRt.anchorMin = Vector2.zero;
-            icRt.anchorMax = Vector2.one;
-            icRt.offsetMin = new Vector2(3f, 3f);
-            icRt.offsetMax = new Vector2(-3f, -3f);
-            _topLeftProfileAvatarImg = avIcon.GetComponent<Image>();
-            _topLeftProfileAvatarImg.preserveAspect = true;
-
-            // Dòng chữ Lv. X + Tên Tài Khoản bên phải Avatar
             GameObject txtObj = new GameObject("ProfileNameLvText", typeof(RectTransform));
             txtObj.transform.SetParent(badgeObj.transform, false);
             RectTransform txtRt = txtObj.GetComponent<RectTransform>();
-            txtRt.anchorMin = new Vector2(0f, 0f);
-            txtRt.anchorMax = new Vector2(1f, 1f);
-            txtRt.offsetMin = new Vector2(76f, 6f);
-            txtRt.offsetMax = new Vector2(-10f, -6f);
+            txtRt.anchorMin = Vector2.zero;
+            txtRt.anchorMax = Vector2.one;
+            txtRt.offsetMin = new Vector2(18f, 6f);
+            txtRt.offsetMax = new Vector2(-14f, -6f);
 
             _topLeftProfileNameLvText = txtObj.AddComponent<TextMeshProUGUI>();
-            _topLeftProfileNameLvText.fontSize = 18f;
+            _topLeftProfileNameLvText.fontSize = 20f;
             _topLeftProfileNameLvText.fontStyle = FontStyles.Bold;
-            _topLeftProfileNameLvText.alignment = TextAlignmentOptions.Left;
+            _topLeftProfileNameLvText.alignment = TextAlignmentOptions.MidlineLeft;
             _topLeftProfileNameLvText.enableAutoSizing = true;
-            _topLeftProfileNameLvText.fontSizeMin = 12f;
-            _topLeftProfileNameLvText.fontSizeMax = 18f;
+            _topLeftProfileNameLvText.fontSizeMin = 13f;
+            _topLeftProfileNameLvText.fontSizeMax = 20f;
             _topLeftProfileNameLvText.raycastTarget = false;
             SoulslikeHUDStyler.SetSafeOutline(_topLeftProfileNameLvText, 0.28f, Color.black);
             GameFontManager.ApplyFontToText(_topLeftProfileNameLvText, true);
-
-            Button b = badgeObj.GetComponent<Button>();
-            b.onClick.AddListener(() =>
-            {
-                if (SoundManager.Instance != null) SoundManager.Instance.PlayButtonClick();
-                PlayFabAuthLoginUI.OpenProfileModal();
-            });
         }
         badgeObj.transform.SetAsLastSibling();
         RefreshTopLeftPlayerProfileBadge();
@@ -4791,45 +4779,20 @@ public class MainMenuManager : MonoBehaviour
 
     public void RefreshTopLeftPlayerProfileBadge()
     {
-        if (_topLeftProfileNameLvText == null) return;
-        var acc = AccountDatabase.GetActiveAccount();
-        bool isOffline = PlayFabClientService.IsOfflineMode;
-
-        string playerName = acc != null && !string.IsNullOrEmpty(acc.displayName) ? acc.displayName : "Chiến Binh";
-        if (playerName == "Player" || playerName == "Wanderer")
+        if (_topLeftProfileNameLvText != null)
         {
-            string savedName = PlayerPrefs.GetString("Player_Name", "");
-            if (!string.IsNullOrEmpty(savedName) && savedName != "Player" && savedName != "Wanderer")
-            {
-                playerName = savedName;
-                if (acc != null) acc.displayName = savedName;
-            }
-            else
-            {
-                playerName = isOffline ? "Hiệp Sĩ Offline" : "Chiến Binh";
-            }
-        }
+            string savedName = PlayerPrefs.GetString("Player_Name", "").Trim();
+            var acc = AccountDatabase.GetActiveAccount();
 
-        string selectedHero = CharacterManager.EnsureInstance().GetSelectedCharacterId();
-        int heroLv = AccountDatabase.GetHeroLevel(selectedHero);
+            string playerName = !string.IsNullOrEmpty(savedName) && savedName != "Player" && savedName != "Wanderer"
+                ? savedName
+                : (acc != null && !string.IsNullOrEmpty(acc.displayName) && acc.displayName != "Player" && acc.displayName != "Wanderer"
+                    ? acc.displayName.Trim()
+                    : LocalizationManager.T("Hiệp Sĩ", "Warrior"));
 
-        int rating = acc != null && acc.pvpRating > 0 ? acc.pvpRating : 1000;
-
-        string statusTag = isOffline ? "<size=13><color=#FFAA55> (OFFLINE)</color></size>" : "<size=13><color=#55FF88> (ONLINE)</color></size>";
-        _topLeftProfileNameLvText.text = $"<color=#FFE066>Lv. {heroLv}</color>{statusTag}\n<color=#FFFFFF>{playerName}</color>";
-
-        if (_topLeftProfileAvatarImg != null)
-        {
-            Sprite customAv = OAuthAuthenticator.GetSavedAvatarSprite();
-            if (customAv != null)
-            {
-                _topLeftProfileAvatarImg.sprite = customAv;
-            }
-            else
-            {
-                Sprite sp = PvPRemoteOpponent.GetHeroPortraitSprite(selectedHero);
-                if (sp != null) _topLeftProfileAvatarImg.sprite = sp;
-            }
+            _topLeftProfileNameLvText.text = LocalizationManager.T(
+                $"CHIẾN BINH: <color=#FFE066>{playerName}</color>",
+                $"FIGHTER: <color=#FFE066>{playerName}</color>");
         }
 
         RefreshPvPModeLockState();
@@ -4854,11 +4817,11 @@ public class MainMenuManager : MonoBehaviour
             _txtModeStory.fontSize = 28f;
         }
 
-        // 2. SINH TỒN KHÁM PHÁ - Luôn mở, song ngữ linh hoạt
+        // 2. SINH TỒN - Luôn mở, song ngữ linh hoạt
         if (_txtModeSurvival != null)
         {
-            _txtModeSurvival.text = LocalizationManager.T("SINH TỒN KHÁM PHÁ", "SURVIVAL EXPLORE");
-            _txtModeSurvival.fontSize = 26f;
+            _txtModeSurvival.text = LocalizationManager.T("SINH TỒN", "SURVIVAL");
+            _txtModeSurvival.fontSize = 28f;
         }
 
         // 2. TỔ ĐỘI CO-OP (TẠM KHÓA COMING SOON THEO YÊU CẦU NGƯỜI DÙNG)

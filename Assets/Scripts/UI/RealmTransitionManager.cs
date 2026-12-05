@@ -291,7 +291,7 @@ public class RealmTransitionManager : MonoBehaviour
         }
 
         _currentTiltOffset = Vector2.Lerp(_currentTiltOffset, targetTilt, Time.unscaledDeltaTime * 6f);
-        if (_backgroundImage != null)
+        if (_backgroundImage != null && _backgroundImage.sprite != null)
         {
             _backgroundImage.rectTransform.anchoredPosition = _baseBackgroundPos + _currentTiltOffset;
         }
@@ -406,7 +406,7 @@ public class RealmTransitionManager : MonoBehaviour
                 maxLoadWait -= dt;
                 kenBurnsElapsed += dt;
 
-                if (_backgroundImage != null)
+                if (_backgroundImage != null && _backgroundImage.sprite != null)
                 {
                     float scale = 1.10f + Mathf.PingPong(kenBurnsElapsed * 0.02f, 0.04f);
                     _backgroundImage.rectTransform.localScale = new Vector3(scale, scale, 1f);
@@ -533,12 +533,34 @@ public class RealmTransitionManager : MonoBehaviour
                 break;
 
             case TransitionTheme.SurvivalExplore:
-                chosenBg = LoadSprite("Backgrounds/transition_map4_crimson") ?? LoadSprite("Backgrounds/mainmenu_bg_epic");
-                if (_loreTipText != null)
                 {
-                    _loreTipText.text = isVi
-                        ? "\" Vùng Đất Hoang Dã — Tự do khám phá, thu thập tài nguyên và sinh tồn \""
-                        : "\" Untamed Wilds — Explore freely, gather resources, and survive \"";
+                    int bgIdx = PlayerPrefs.GetInt("Survival_LoadingBg_Idx", 0) % 3;
+                    PlayerPrefs.SetInt("Survival_LoadingBg_Idx", (bgIdx + 1) % 3);
+                    PlayerPrefs.Save();
+
+                    string[] survivalBgs =
+                    {
+                        "Backgrounds/transition_survival_1",
+                        "Backgrounds/transition_survival_2",
+                        "Backgrounds/transition_survival_3"
+                    };
+                    chosenBg = LoadSprite(survivalBgs[bgIdx]);
+
+                    if (_loreTipText != null)
+                    {
+                        if (bgIdx == 0)
+                            _loreTipText.text = isVi
+                                ? "\" Bình minh bên hồ cổ — Dựng Bàn Chế Tạo, nhóm Lửa Trại và sẵn sàng khám phá \""
+                                : "\" Dawn by the ancient lake — Build a Workbench, spark a Campfire, and explore \"";
+                        else if (bgIdx == 1)
+                            _loreTipText.text = isVi
+                                ? "\" Hoàng hôn buông xuống — Nướng chín thịt cá trên Lửa Trại trước khi đêm đen ập tới \""
+                                : "\" Dusk falls across the wilds — Grill meat and fish over a Campfire before nightfall \"";
+                        else
+                            _loreTipText.text = isVi
+                                ? "\" Góc Đông Bắc rừng sâu — Vệ Thần Đá Tinh Thể Xanh đang chờ kẻ đủ bản lĩnh \""
+                                : "\" Deep in the Northeast wilds — The Azure Crystal Sentinel awaits the worthy \"";
+                    }
                 }
                 break;
 
@@ -554,17 +576,27 @@ public class RealmTransitionManager : MonoBehaviour
                 break;
         }
 
-        if (chosenBg != null && _backgroundImage != null)
+        if (_backgroundImage != null)
         {
-            _backgroundImage.sprite = chosenBg;
-            _backgroundImage.color = Color.white;
-            _backgroundImage.preserveAspect = false;
-
-            var bgArf = _backgroundImage.GetComponent<AspectRatioFitter>();
-            if (bgArf != null && chosenBg.rect.height > 0)
+            if (chosenBg != null)
             {
-                bgArf.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
-                bgArf.aspectRatio = (float)chosenBg.rect.width / chosenBg.rect.height;
+                _backgroundImage.sprite = chosenBg;
+                _backgroundImage.color = Color.white;
+                _backgroundImage.preserveAspect = false;
+
+                var bgArf = _backgroundImage.GetComponent<AspectRatioFitter>();
+                if (bgArf != null && chosenBg.rect.height > 0)
+                {
+                    bgArf.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+                    bgArf.aspectRatio = (float)chosenBg.rect.width / chosenBg.rect.height;
+                }
+            }
+            else
+            {
+                _backgroundImage.sprite = null;
+                _backgroundImage.color = new Color(0.06f, 0.08f, 0.06f, 1f);
+                _backgroundImage.rectTransform.localScale = Vector3.one;
+                _backgroundImage.rectTransform.anchoredPosition = _baseBackgroundPos;
             }
         }
     }
@@ -573,6 +605,14 @@ public class RealmTransitionManager : MonoBehaviour
     {
         Sprite sp = Resources.Load<Sprite>(path);
         if (sp != null) return sp;
+
+        // Fallback an toàn cho Android (Zero-Bug): tạo Sprite trực tiếp từ Texture2D trong Resources nếu chưa set Sprite Mode
+        Texture2D tex = Resources.Load<Texture2D>(path);
+        if (tex != null)
+        {
+            return Sprite.Create(tex, new Rect(0f, 0f, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
+        }
+
 #if UNITY_EDITOR
         sp = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/" + path + ".png");
         if (sp != null) return sp;

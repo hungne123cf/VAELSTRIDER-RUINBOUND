@@ -30,6 +30,11 @@ public class AutoDepthSort : MonoBehaviour
     {
         if (myRenderer == null) myRenderer = GetComponent<Renderer>();
         UpdateOrder();
+        // Tối ưu CPU Android: Vật tĩnh không cần Unity gọi LateUpdate() hàng trăm lần mỗi frame!
+        if (isStatic && Application.isPlaying)
+        {
+            enabled = false;
+        }
     }
 
     void LateUpdate()

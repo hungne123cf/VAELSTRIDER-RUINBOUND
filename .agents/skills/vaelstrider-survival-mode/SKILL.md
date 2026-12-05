@@ -52,7 +52,7 @@ Bản đồ Sinh Tồn là thế giới mở lớn (`~650 × 456` ô) tự xây 
   - Tự động cắt ẩn hoàn toàn phần cơ thể chìm dưới mặt nước trực tiếp trên GPU bằng shader **`SpriteWaterClip2D.shader` (`if (worldY < _ClipWorldY) discard;`)** (kèm vòng bọt sóng trắng ngay mép cắt mặt nước), 0 phụ thuộc `SpriteMask`/Stencil.
   - **Tầng 1 Nông (`0.0–0.30`):** Ngập mắt cá (`0.14–0.22m`), tốc độ `90%`.
   - **Tầng 2 Trung bình (`0.30–0.65`):** Ngập đầu gối → ngang hông (`0.22–0.44m`), lực cản nước giảm tốc còn `68%`.
-  - **Tầng 3 Sâu / Bơi (`> 0.65`):** Ngập tới ngực/vai (`0.46–0.64m`), bơi chậm `46%` (Dash giảm còn `45%`), tự chạy **animation quạt tay bơi 4 hướng 8-frame** (`Resources/Survival/Swimming/swim_down/up/left/right.png`, `8.5 FPS` khi bơi / `3.5 FPS` khi đứng nước; bản gốc lưu gọn trong `Assets/ART/Map5/Swimming/`), và tốn **Thanh Thể Lực Bơi (`Stamina`)** nổi gọn trên đầu Player (**Xanh lá → Vàng → Nhấp nháy đỏ**, `-10.5/s` khi bơi, `-5.5/s` khi đứng nước; hồi `+28/s` khi vào bờ/nước nông; cạn thể lực trừ `-8 HP/s` + popup `KIỆT SỨC! / EXHAUSTED!`).
+  - **Tầng 3 Sâu / Bơi (`> 0.65`):** Ngập tới ngực/vai (`0.46–0.64m`), bơi chậm `46%`, tự chạy **animation quạt tay bơi 4 hướng 8-frame** (`Resources/Survival/Swimming/swim_down/up/left/right.png`, `8.5 FPS` khi bơi / `3.5 FPS` khi đứng nước; bản gốc lưu gọn trong `Assets/ART/Map5/Swimming/`), tốn **Thanh Thể Lực Bơi (`Stamina`)** nổi gọn trên đầu Player (**Xanh lá → Vàng → Nhấp nháy đỏ**, `-10.5/s` khi bơi, `-5.5/s` khi đứng nước; hồi `+28/s` khi vào bờ/nước nông; cạn thể lực trừ `-8 HP/s` + popup `KIỆT SỨC! / EXHAUSTED!`), **VÀ khóa hoàn toàn mọi chiêu (`Attack`, `Dash`, `Skill`, `Btn_SurvivalFish`) kèm hiển thị ổ khóa vàng trên tất cả nút** cho đến khi bơi về nước nông/lên bờ.
 - **Tái tạo tự nhiên:**
   - **Cây (`Cay_Goc` + `Cay`):** Đốn xong để lại **Mầm Non** (`tree_sprout.png`, `0–45s`) → lớn thành **Cây Con** (`tree_sapling.png`, `45–95s`) → nở thành **Cây Cổ Thụ 4×6** (`>= 95s` & Player cách >3.5m để không kẹt).
   - **Đá (`Da`):** Chỉ tái tạo âm thầm khi **qua ngày mới** (hoặc 180s) **VÀ Player ở xa ngoài tầm nhìn (`> 35m`)**.
@@ -68,7 +68,9 @@ Bản đồ Sinh Tồn là thế giới mở lớn (`~650 × 456` ô) tự xây 
 ### B2. Hệ Thống Câu Cá 4 Hướng Chuẩn Play Together (`SurvivalFishingSystem.cs`, `SurvivalLakeEcosystem.cs`)
 - **Bóng cá bí ẩn 4 cỡ dưới nước:** Mọi sinh vật dưới hồ chỉ hiển thị **bóng tối xanh-đen mờ** theo 4 cỡ bóng (**Nhỏ `S` / Vừa `M` / Lớn `L` / Khổng Lồ `XL` ánh gợn nhẹ**), lội nước sát gần sẽ làm bóng hoảng sợ biến mất, ngủ đông `0% CPU` khi xa >28m.
 - **Nút vòng tròn đồng bộ cụm chiêu + Tùy Chỉnh Nút:** Toàn bộ nút tròn trong Chế Độ Sinh Tồn (`Attack`, `Dash`, `Skill`, `Btn_SurvivalFish`, `Btn_SurvivalBag`, `Btn_SurvivalCraft`) tự động dùng **viền đồng-vàng trơn liền mạch không nét đứt** (`Resources/Survival/btn_ring_smooth.png` qua `SoulslikeHUDStyler.GetActionButtonRingSprite()`, không ảnh hưởng Story Mode), cỡ `88×88` (chỉ icon, không chữ), kéo thả & đổi cỡ/độ mờ được trong `MobileControlsLayoutEditor`. Nút `Btn_SurvivalBag` tự **chớp cam/đỏ** khi túi nặng (`>= 80%`) hoặc quá tải (`>= 100%`).
-- **Thanh Lực Ném Ngang trên đầu Player (Mẫu 1):** Nhấn **GIỮ** nút Câu Cá để kim chạy qua 5 vùng (**Đỏ Trượt 0% / Vàng Thường 75% / Xanh Lá Chuẩn 95% / Vàng Kim Hoàn Hảo 100% + ưu tiên bóng Lớn/XL & +0.22s phản xạ**), **THẢ** tay để ném phao ra xa/gần tương ứng.
+- **Thanh Lực Câu Cá Hardcore (Ném & Kéo Cá):** Toàn bộ thanh màu **Đỏ**, chỉ có **duy nhất 1 vùng Xanh Lá rộng đúng 5%** tự **di chuyển qua lại liên tục** cùng kim chạy. Áp dụng cho cả 2 pha:
+  - **Ném cần:** Giữ nút Câu Cá → thả đúng lúc kim nằm trong vùng Xanh 5% mới ném trúng mặt hồ (thả vùng Đỏ là trượt ngay).
+  - **Kéo cá khi cá cắn (`!`):** Hiện lại thanh lực Đỏ + vùng Xanh 5% di chuyển (cá càng to vùng xanh chạy càng nhanh) → bấm trúng vùng Xanh 5% mới giật được cá lên bờ, bấm trượt vùng Đỏ là tuột cá ngay!
 - **Nhử mồi & Lộ nguyên màu thật:** Bóng cá gần phao nhất quay đầu bơi tới ngửi phao → rỉa nhẹ 1–3 nhịp (giật sớm sẽ làm cá sợ biến mất!) → cắn thật (phao chìm + `!` vàng + nút đỏ) → giật lên mới **lộ nguyên màu thật** và rớt đúng 1 trong 4 nhóm thịt/mỹ vị (**Phi Lê Cá**, **Xúc Tu**, **Thịt Sò Ốc**, **Mỹ Vị Hồ**).
 
 ### B3. Bàn Chế Tạo 3x3 Kéo-Thả, Lửa Trại Nấu Ăn, Độ Bền Công Cụ & Sổ Bách Khoa (`SurvivalCraftingSystem.cs`, `SurvivalStructurePlacer.cs`)
@@ -78,9 +80,8 @@ Bản đồ Sinh Tồn là thế giới mở lớn (`~650 × 456` ô) tự xây 
   - **Bàn Chế Tạo & Lửa Trại:** Hoàn trả **100%** vật phẩm mang về túi.
   - **Mọi công trình chế tạo khác sau này:** Chỉ hoàn trả **50% nguyên liệu chế tạo ban đầu** (làm tròn xuống).
 - **Lửa Trại — Tự Đánh Lửa Ma Sát, Nấu Ăn Riêng Từng Món, Bị Bỏng & Tắt Khi Mưa:** Lửa Trại mới chế tạo & mới đặt ra ở **trạng thái TẮT (`out`)**. Muốn nhóm lửa: mở Lửa Trại bấm **`CHO CỦI (1 GỖ)`** → **chém 1 nhát bằng Attack vào bếp để tạo lực ma sát đánh lửa bùng cháy** (`campfire_lit_anim.png` 8 frame)! Đặt tối đa 4 miếng Thịt/Cá/Xúc Tu/Sò Ốc sống lên lửa nướng (`3.5s`) — **chín xong tự quăng đúng món chín tương ứng (`Thịt Nướng`, `Cá Nướng`, `Xúc Tu Nướng`, `Sò Ốc Nướng`) ra xung quanh**, còn `Xiên Nướng` chế riêng ở Bàn 3x3. **Ăn đồ sống bị ngộ độc `-12..-15 HP`.** **Dẫm lên lửa đang cháy bị BỊ BỎNG (`-6 HP / 0.85s`)!** Mưa ~`5.5s` làm tắt lửa (`campfire_out_anim.png` 8 frame); đập 3 nhát thu hồi 100% Lửa Trại + đồ đang nướng dở (mọi `SurvivalLootDrop` tự chuẩn hóa về `0.62m` + quầng sáng vàng `1.25m`).
-- **Độ Bền Dụng Cụ (Durability) — Chỉ giữ Cần Câu, KHÔNG gắn công cụ cầm tay rời:**
-  - Chặt cây & đập đá sử dụng trực tiếp **đòn vung kiếm gốc** của từng tướng (gọn đẹp, không ghép dụng cụ rời lơ lửng trên tay).
-  - Các loại Cần Câu nâng cấp (như `Cần Câu Vàng`: độ bền `45` lần ném) có **Thanh Độ Bền** (Xanh → Vàng → Đỏ) ngay trong Túi Đồ, tự động kích hoạt khi câu cá và sẽ gãy khi dùng hết độ bền. Riêng Bàn Chế Tạo dùng vĩnh viễn.
+- **Không chế tạo Cần Câu / KHÔNG gắn công cụ cầm tay rời:**
+  - Chặt cây & đập đá sử dụng trực tiếp **đòn vung kiếm gốc** của từng tướng; câu cá dùng trực tiếp khi đứng gần mép nước (đã bỏ công thức chế tạo Cần Câu Vàng khỏi Bàn 3x3, Sổ Tay & Túi Đồ). Bàn Chế Tạo dùng vĩnh viễn.
 - **Túi Đồ & Sổ Tay Sinh Tồn FULL MÀN HÌNH + KHÔNG DÙNG KÝ TỰ TOFU:**
   - Cả **Túi Đồ (`SURVIVAL BAG`)** (lưới `5×3` rộng rãi bên trái + bảng chi tiết gắn cố định bên phải) và **Sổ Tay Sinh Tồn Mở 2 Trang (`SURVIVAL FIELD GUIDE`)** đều mở **Full màn hình** có nền tối phủ kín HUD chiến đấu phía sau, không đè chữ/nút.
   - **Sổ Tay Sinh Tồn Mở 2 Trang (`Survival Field Guide`):** Dùng bộ `Humble Gift - Paper UI System` (`Resources/Survival/Book/`), có **bìa gỗ/da, bóng gáy sách, 3 thẻ Bookmark** (*Chế Tạo / Món Chín / Tài Nguyên*), nút **`< TRƯỚC / SAU >`** (dùng ký tự ASCII `<`, `>`, `-`, **tuyệt đối không dùng `◀`, `▶`, `→` dễ vỡ ô vuông Tofu**) và **animation lật trang qua gáy sách** — **mọi vật phẩm/công cụ mới thêm vào game sau này BẮT BUỘC đăng ký vào cuốn sách này!**
@@ -92,8 +93,8 @@ Bản đồ Sinh Tồn là thế giới mở lớn (`~650 × 456` ô) tự xây 
 
 ### D. Chu Kỳ Ngày & Đêm + Thời Tiết Mưa Động (`SurvivalDayNightCycle.cs`)
 - 4 pha (**Bình Minh → Ban Ngày → Hoàng Hôn → Ban Đêm**, **`7200s` = 2 tiếng / ngày**) dùng đồng hồ tròn từ bộ **Paper UI System** (`Resources/Survival/Clock/`).
-- **Ban đêm tối sâu (`alpha = 0.72`):** Rừng về đêm tối rõ rệt; **KHÔNG có quầng sáng đèn tự động quanh Player** để dành hoàn toàn vai trò chiếu sáng ban đêm cho **Lửa Trại (`Campfire`)** và cơ chế **Đuốc (`Torch`)** sau này.
-- **Thời tiết Mưa động (60 FPS Android):** Luân phiên tự nhiên giữa Trời Quang (`160–320s`) và Mưa Rào (`90–180s`), bắn hạt mưa xiên `ParticleSystem` bám Camera (`max 110` hạt), phủ sắc trời âm u, hiện nhãn `• MƯA` trên đồng hồ, và tạo gợn sóng hạt mưa lăn tăn trực tiếp trên các mặt hồ `InteractivePixelWater2D`.
+- **Ban đêm tối sâu đồng đều cả Map lẫn nút HUD (`alpha = 0.92`, `SurvivalAtmosphere_Canvas = 26` khi chơi / `-50` khi mở Modal):** Khi đêm xuống, toàn bộ map và mọi nút UI/HUD (HP, Độ No, Túi Đồ, Cần Câu, Attack/Dash/Skill, Đồng Hồ) đều dịu tối đồng đều không chói mắt; khi mở Bag / Sổ Tay / Crafting / Settings / Map thì màn tối tự lùi xuống dưới để bảng chữ sáng rõ 100%. Khi đứng gần **Lửa Trại đang cháy (`< 9.5m`)**, màn tối tự dịu đi để ánh lửa soi rõ đường.
+- **Thời tiết Mưa động & Sấm Sét (`SurvivalRainLightningSystem.cs`, 60 FPS Android):** Luân phiên tự nhiên giữa Trời Quang (`160–320s`) và Mưa Rào (`90–180s`). **TRONG HANG (`SurvivalIndoorDoorPortal.IsPlayerIndoors`) TUYỆT ĐỐI KHÔNG CÓ MƯA VÀ KHÔNG CÓ SẤM SÉT!** Ngoài trời khi mưa: mỗi `6.5–13.5s` xuất hiện vòng cảnh báo `1.05s` rồi giáng tia sét `vfx_lightning_strike` + `vfx_thunderclap` kèm 2 nhịp chớp trời & vết cháy đen trên đất (tự mờ sau 25s). Sét đánh trúng Player/Quái gây **Sát Thương Chuẩn bỏ qua 100% giáp/khiên/bảo hộ** (`TakeTrueDamageIgnoreAll`), đánh trúng Cây/Đá/Bàn Chế Tạo/Lửa Trại sẽ **phá vỡ ngay lập tức**.
 
 ### E. Vùng Quái Sống, Boss Vệ Thần Đá & Tương Tác Môi Trường (`SurvivalMonsterZone.cs`, `SurvivalCreatureAI.cs`, `SurvivalBossGolem.cs`)
 - Quái sống theo **Lãnh Địa** (Gobu: `gobu_walk` + `gobu_hurt`; Goru: `goru_walk`), ngủ đông `0% CPU` khi cách Player >50m, tự quay về tổ nếu Player chạy thoát.
@@ -105,20 +106,31 @@ Bản đồ Sinh Tồn là thế giới mở lớn (`~650 × 456` ô) tự xây 
 - Spawn & tuần tra luôn kiểm tra `Physics2D.OverlapCircleAll` để **không bao giờ đứng đè lên tường/đá/gốc cây**.
 - Quái đi ngang cỏ/nước/bậc thềm đều kích hoạt đầy đủ hiệu ứng rẽ cỏ (`FloraBatchManager`), sóng nước (`InteractivePixelWater2D`), và bụi bậc thềm (`TilemapStairStepFX`).
 
+### F. Hệ Thống Nhiệm Vụ Sinh Tồn (`SurvivalQuestManager.cs`, `SurvivalQuestEvents.cs`, `SurvivalQuestTrackerHUD.cs`)
+- **Hướng sự kiện 100% (0 `Update()` polling):** Mọi mục tiêu được đếm tại **đúng nguồn phát sinh** qua `SurvivalQuestEvents.Raise(...)` (cây đổ, đá vỡ, cá kéo lên, chế tạo, đặt công trình, nhóm lửa, nướng chín, ăn món chín, hạ Gobu/Goru/Boss) — **KHÔNG đếm khi nhặt đồ** để tránh lách luật vứt/nhặt lại hoặc nhặt túi chết.
+- **QUY TẮC MỞ RỘNG (BẮT BUỘC):** Mọi cơ chế gameplay Sinh Tồn mới thêm vào sau này **BẮT BUỘC** gọi `SurvivalQuestEvents.Raise(...)` để có thể dùng làm nhiệm vụ.
+- **2 lớp nhiệm vụ:**
+  - **Hành Trình (`Journey`, 12 bước tuần tự):** dẫn người chơi mới qua toàn bộ vòng lặp sinh tồn (chặt cây → đập đá → Bàn Chế Tạo → Lửa Trại → câu cá → nướng & ăn → Gobu → Goru → Boss Đá).
+  - **Hằng Ngày (`DailyPool`, 3 nhiệm vụ / ngày):** bốc tất định theo `DayNumber` (tải lại save cùng ngày ra đúng 3 nhiệm vụ cũ), reset mỗi **Bình Minh** (`SurvivalDayNightCycle.OnNewDay`). Nhiệm vụ đã xong nhưng chưa bấm `NHẬN` sẽ **tự động cộng thưởng** trước khi reset. Xong cả 3 có thưởng phụ (`+1 Tinh Thể Xanh + 30 EXP`).
+- **Giữ tiến độ khi tử trận:** Khi Player chết, Cấp độ reset về 1 nhưng tiến độ Nhiệm Vụ **được giữ nguyên** và lưu trong `survival_world_save.json` (`quests`).
+- **Giao diện:** **KHÔNG hiện thanh nhiệm vụ thường trực trên màn hình** để giữ HUD gọn sạch. Người chơi xem & nhận thưởng trong **Sổ Tay Sinh Tồn** (thẻ Bookmark thứ 4 **`NHIỆM VỤ / QUESTS`**). Khi hoàn thành nhiệm vụ (hoặc sang Bình Minh có nhiệm vụ hằng ngày mới), `SurvivalQuest_Canvas` (`sortingOrder = 21`) tự hiện 1 dòng thông báo song ngữ linh hoạt VI/EN rồi mờ dần tự ẩn (chạm vào lúc đang hiện sẽ mở thẳng Sổ Tay). Bake sẵn vào `Map4_CrimsonLair.unity` qua `Tools/Vaelstrider/Survival/Bake Quest System Into Map4`.
+
 ---
 
 ## 4. QUY TẮC UI MOBILE-FIRST, SONG NGỮ VI/EN & HIỆU NĂNG ANDROID 60 FPS
 - **Song ngữ linh hoạt 100% (`LocalizationManager`):** Mọi chữ hiển thị trên UI/Popup của Chế Độ Sinh Tồn (Đồng hồ Ngày/Đêm/Mưa, Túi Đồ, tên & mô tả vật phẩm, Thanh Lực Ném & thông báo Câu Cá, Minimap, Bản Đồ Toàn Cảnh, Tùy Chỉnh Nút) **BẮT BUỘC** dùng `LocalizationManager.T(vi, en)` và đăng ký `LocalizationManager.OnLanguageChanged` để đổi **Việt ↔ Anh tức thì** ngay trong trận khi chỉnh ở Settings.
 - **Tuyệt đối không hiển thị ký tự phím tắt bàn phím** (`(E)`, `(B)`, `[Tab]`) trên bất kỳ nút UI nào.
 - **Ẩn sạch UI Story không thuộc Sinh Tồn:** Không hiện `MatchTimerUI`, `ShardsCounter`, `AugmentHUDBar`, `PlayerSkyEntranceFX`, `PlayerLevelUpFX`, hay khung toast đen `+1`.
-- **Sorting Order chuẩn:** `SurvivalDayNight_Canvas = 20`, `SurvivalPaperUI_Canvas = 25`, và **tự động tắt Canvas** khi `SettingsUI` hoặc `FullscreenMapUI` đang mở.
+- **Sorting Order chuẩn:** `SurvivalDayNight_Canvas = 20`, `SurvivalQuest_Canvas = 21`, `SurvivalFish_Canvas = 22`, `SurvivalPaperUI_Canvas = 25`, `SurvivalAtmosphere_Canvas = 26` (tự hạ `-50` khi mở Modal), và **tự động tắt Canvas** khi `SettingsUI` hoặc `FullscreenMapUI` đang mở.
 - **Dịch Chuyển Nhanh trên Bản Đồ Toàn Cảnh (`FullscreenMapUI.cs`, Mobile-First, chỉ riêng Sinh Tồn):**
   - Mở **Bản Đồ Toàn Cảnh** (bấm vào Minimap): hiện sẵn các điểm đánh dấu **NHÀ**, **BOSS ĐÁ `(176, 288)`**, **LỬA TRẠI**, và **BÀN CHẾ TẠO**.
   - **Chạm 1 ngón vào bất kỳ đâu trên bản đồ** (không kích nhầm khi kéo lia bản đồ) HOẶC bấm nút chọn nhanh ở góc dưới trái (**`VỀ NHÀ`**, **`BOSS ĐÁ`**, **`LỬA TRẠI`**) → hiện thanh xác nhận lớn **`DỊCH CHUYỂN / TELEPORT`** ở góc dưới phải (tự quét điểm đáp an toàn tránh cây/đá/tường/nước sâu + tự lưu vị trí).
+- **QUY TẮC CHỐNG KẸT TƯỜNG TUYỆT ĐỐI (BẮT BUỘC — `SurvivalAntiWallStuckGuard.cs`):** Bất kể người chơi cố ý hay vô tình bị lọt/kẹt vào tường, cột, đá, gốc cây hay viền tường bao ngoài (do Dash, Dịch Chuyển Bản Đồ, kỹ năng đẩy lùi hay tải Save), hệ thống **BẮT BUỘC phát hiện tức thì (12.5 Hz) và đẩy ngay Player ra ô trống gần nhất** (kiểm tra trực tiếp cả Tilemap `Tuong/BacThem_Thanh/Da/Cay_Goc/RuinNW_InteriorWall` lẫn Collider vì `CompositeCollider2D` Outlines bị rỗng ở giữa tường dày).
 - **100% `Resources.Load` ở Runtime:** Toàn bộ sprite/shader/audio sinh tồn nằm trong `Assets/Resources/Survival/`, `Assets/Resources/Enemies/Survival/`, `Assets/Resources/Shaders/`, và bộ 5 nhạc nền động trong `Assets/Resources/Audio/Music/`:
   - `bgm_survival_ambient.mp3` (`Light Ambient 1 (Loop)` — khám phá bình thường)
-  - `bgm_survival_action.mp3` (`Action 1 (Loop)` — khi giao chiến với quái)
-  - `bgm_survival_victory.mp3` (`Victory.mp3` — khi vừa chiến thắng hạ gục xong bầy quái, sau đó dịu lại về Ambient)
+  - `bgm_survival_action.mp3` (`Action 1 (Loop)` — khi giao chiến với quái ngoài trời)
+  - `bgm_survival_cave_action.mp3` (`Action 5 (Loop)` — nhạc chiến đấu riêng trong Hang Ngầm Sinh Tồn, ưu tiên cao hơn nhạc ngoài trời)
+  - `bgm_survival_victory.mp3` (`Victory.mp3` — khi vừa chiến thắng hạ gục xong bầy quái / vượt hang / hoàn thành Nhiệm Vụ Sinh Tồn, sau đó dịu lại về nhạc nền hiện tại)
   - `bgm_survival_death.mp3` (`Death.mp3` — khi Player tử trận)
   - `bgm_survival_bag.mp3` (`Strange.mp3` — khi mở Túi Đồ `TÚI ĐỒ`, đóng túi tự trả lại nhạc hiện tại)
   - **0 lệnh `AssetDatabase`** trong runtime code.

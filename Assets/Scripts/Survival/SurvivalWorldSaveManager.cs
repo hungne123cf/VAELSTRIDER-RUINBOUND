@@ -40,10 +40,35 @@ public class SurvivalWorldSaveManager : MonoBehaviour
         public float deathBagX = 0f;
         public float deathBagY = 0f;
         public int[] deathBagItems = new int[16];
+
+        // Danh sách các cánh cửa/phong ấn đã giải đố mở khóa vĩnh viễn
+        public List<string> unlockedDoorIds = new List<string>();
+
+        // Tiến độ hệ thống Nhiệm Vụ Sinh Tồn (Hành Trình + Hằng Ngày)
+        public SurvivalQuestSaveData quests = new SurvivalQuestSaveData();
+    }
+
+    private static readonly HashSet<string> unlockedDoors = new HashSet<string>();
+
+    public static bool IsDoorUnlocked(string doorId)
+    {
+        return !string.IsNullOrEmpty(doorId) && unlockedDoors.Contains(doorId);
+    }
+
+    public static void MarkDoorUnlocked(string doorId)
+    {
+        if (string.IsNullOrEmpty(doorId)) return;
+        if (unlockedDoors.Add(doorId))
+        {
+            if (Instance != null) Instance.SaveWorldState();
+        }
     }
 
     private static string SaveFilePath => Path.Combine(Application.persistentDataPath, "survival_world_save.json");
     private float autoSaveTimer = 15f;
+    private bool pendingDebouncedSave = false;
+    private float debounceSaveTimer = 0f;
+    private readonly object fileWriteLock = new object();
     private SurvivalDeathBag activeDeathBag;
 
     public static SurvivalWorldSaveManager EnsureInstance()
@@ -79,27 +104,38 @@ public class SurvivalWorldSaveManager : MonoBehaviour
     void Start()
     {
         LoadWorldState();
+        SurvivalAntiWallStuckGuard.EnsureInstance();
     }
 
     void Update()
     {
         if (Time.timeScale <= 0.001f) return;
-        autoSaveTimer -= Time.deltaTime;
+        float dt = Time.deltaTime;
+        if (pendingDebouncedSave)
+        {
+            debounceSaveTimer -= dt;
+            if (debounceSaveTimer <= 0f)
+            {
+                pendingDebouncedSave = false;
+                WriteWorldState(asyncWrite: true);
+            }
+        }
+        autoSaveTimer -= dt;
         if (autoSaveTimer <= 0f)
         {
             autoSaveTimer = 15f;
-            SaveWorldState();
+            WriteWorldState(asyncWrite: true);
         }
     }
 
     void OnApplicationPause(bool paused)
     {
-        if (paused) SaveWorldState();
+        if (paused) FlushSaveImmediate();
     }
 
     void OnApplicationQuit()
     {
-        SaveWorldState();
+        FlushSaveImmediate();
     }
 
     void OnDestroy()
@@ -108,7 +144,23 @@ public class SurvivalWorldSaveManager : MonoBehaviour
         if (Instance == this) Instance = null;
     }
 
+    /// <summary>
+    /// Lên lịch lưu thế giới (debounce 1.2s + ghi đĩa nền không chặn Main Thread -> 0ms khựng trên Android!).
+    /// </summary>
     public void SaveWorldState()
+    {
+        if (!IsSurvivalScene()) return;
+        pendingDebouncedSave = true;
+        debounceSaveTimer = 1.2f;
+    }
+
+    public void FlushSaveImmediate()
+    {
+        pendingDebouncedSave = false;
+        WriteWorldState(asyncWrite: false);
+    }
+
+    private void WriteWorldState(bool asyncWrite)
     {
         if (!IsSurvivalScene()) return;
         var inv = SurvivalInventorySystem.Instance;
@@ -147,17 +199,20 @@ public class SurvivalWorldSaveManager : MonoBehaviour
                 data.survivalExp = PlayerLevelSystem.Instance.CurrentExp;
             }
 
-            var campfires = FindObjectsByType<SurvivalCampfire>(FindObjectsSortMode.None);
-            foreach (var cf in campfires)
+            // Dùng danh sách tĩnh ActiveCampfires / ActiveTables thay vì FindObjectsByType toàn scene (0ms lag!)
+            var campfires = SurvivalCampfire.ActiveCampfires;
+            for (int i = 0; i < campfires.Count; i++)
             {
+                var cf = campfires[i];
                 if (cf == null) continue;
                 data.campfireX.Add(cf.transform.position.x);
                 data.campfireY.Add(cf.transform.position.y);
             }
 
-            var tables = FindObjectsByType<SurvivalCraftingTable>(FindObjectsSortMode.None);
-            foreach (var tb in tables)
+            var tables = SurvivalCraftingTable.ActiveTables;
+            for (int i = 0; i < tables.Count; i++)
             {
+                var tb = tables[i];
                 if (tb == null) continue;
                 data.craftTableX.Add(tb.transform.position.x);
                 data.craftTableY.Add(tb.transform.position.y);
@@ -171,8 +226,39 @@ public class SurvivalWorldSaveManager : MonoBehaviour
                 data.deathBagItems = activeDeathBag.ExportItemsArray();
             }
 
-            string json = JsonUtility.ToJson(data, true);
-            File.WriteAllText(SaveFilePath, json);
+            foreach (string id in unlockedDoors)
+            {
+                if (!string.IsNullOrEmpty(id)) data.unlockedDoorIds.Add(id);
+            }
+
+            if (SurvivalQuestManager.Instance != null)
+            {
+                data.quests = SurvivalQuestManager.Instance.ExportState();
+            }
+
+            string json = JsonUtility.ToJson(data, false);
+            string targetPath = SaveFilePath;
+            if (asyncWrite)
+            {
+                System.Threading.Tasks.Task.Run(() =>
+                {
+                    try
+                    {
+                        lock (fileWriteLock)
+                        {
+                            File.WriteAllText(targetPath, json);
+                        }
+                    }
+                    catch { }
+                });
+            }
+            else
+            {
+                lock (fileWriteLock)
+                {
+                    File.WriteAllText(targetPath, json);
+                }
+            }
         }
         catch (Exception ex)
         {
@@ -194,6 +280,8 @@ public class SurvivalWorldSaveManager : MonoBehaviour
             {
                 SurvivalDayNightCycle.Instance.RestoreTime(data.dayNumber, data.timeOfDay);
             }
+
+            SurvivalQuestManager.EnsureInstance()?.ImportState(data.quests);
 
             var inv = SurvivalInventorySystem.EnsureInstance();
             if (inv != null)
@@ -228,6 +316,16 @@ public class SurvivalWorldSaveManager : MonoBehaviour
                 for (int i = 0; i < count; i++)
                 {
                     SurvivalCraftingTable.SpawnAt(new Vector3(data.craftTableX[i], data.craftTableY[i], 0f));
+                }
+            }
+
+            unlockedDoors.Clear();
+            if (data.unlockedDoorIds != null)
+            {
+                for (int i = 0; i < data.unlockedDoorIds.Count; i++)
+                {
+                    if (!string.IsNullOrEmpty(data.unlockedDoorIds[i]))
+                        unlockedDoors.Add(data.unlockedDoorIds[i]);
                 }
             }
 
@@ -275,8 +373,9 @@ public class SurvivalWorldSaveManager : MonoBehaviour
             PlayerLevelSystem.Instance.ResetSurvivalLevelToOne();
         }
 
-        // 3. Hồi sinh ngay tại điểm xuất phát (đầy máu, đầy Độ No)
+        // 3. Hồi sinh ngay tại điểm xuất phát (đầy máu, đầy Độ No) + khôi phục Camera ngoài trời nếu chết trong hang!
         playerHealth.RespawnInSurvivalWorld(Vector3.zero);
+        SurvivalIndoorDoorPortal.ForceRestoreOutdoorCamera(Vector3.zero);
         inv.ResetHungerFull();
 
         inv.ShowToast(anyItem

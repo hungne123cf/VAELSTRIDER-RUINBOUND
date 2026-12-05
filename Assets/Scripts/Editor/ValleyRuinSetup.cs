@@ -180,14 +180,8 @@ public static class ValleyRuinSetup
         EditorSceneManager.MarkSceneDirty(map2Scene);
         EditorSceneManager.SaveScene(map2Scene);
 
-        // 8. Register both scenes in Build Settings
-        EditorBuildSettingsScene[] scenes = new EditorBuildSettingsScene[]
-        {
-            new EditorBuildSettingsScene(MAP1_SCENE_PATH, true),
-            new EditorBuildSettingsScene(MAP2_SCENE_PATH, true)
-        };
-        EditorBuildSettings.scenes = scenes;
-        AssetDatabase.SaveAssets();
+        // 8. Register all scenes via BuildScenesAutoRegistrar (Single Source of Truth)
+        BuildScenesAutoRegistrar.EnsureBuildScenes(false);
 
         Debug.Log("<color=green>[MAP 2]</color> Da tao thanh cong Scene Map 2 (Valley Ruin) hoan toan trong trang de ban tu tay ve!");
         EditorUtility.DisplayDialog("Map 2 Scene Created", 

@@ -110,13 +110,14 @@ public class TilemapCanopyOcclusionFader : MonoBehaviour
             HasCanopyAtWorld(bodyCenter + new Vector3(-0.28f, 0f, 0f));
 
         float targetStrength = isBehindCanopy ? 1f : 0f;
+        float prevStrength = currentStrength;
         currentStrength = Mathf.MoveTowards(currentStrength, targetStrength, fadeSpeed * Time.deltaTime);
 
-        cutoutMat.SetVector(PropCutoutCenter, new Vector4(bodyCenter.x, bodyCenter.y, 0f, 0f));
-        cutoutMat.SetFloat(PropCutoutRadius, cutoutRadius);
-        cutoutMat.SetFloat(PropCutoutSoftness, cutoutSoftness);
-        cutoutMat.SetFloat(PropMinAlpha, minAlphaInsideCircle);
-        cutoutMat.SetFloat(PropCutoutStrength, currentStrength);
+        if (currentStrength > 0.001f || prevStrength > 0.001f)
+        {
+            cutoutMat.SetVector(PropCutoutCenter, new Vector4(bodyCenter.x, bodyCenter.y, 0f, 0f));
+            cutoutMat.SetFloat(PropCutoutStrength, currentStrength);
+        }
     }
 
     private bool HasCanopyAtWorld(Vector3 worldPos)

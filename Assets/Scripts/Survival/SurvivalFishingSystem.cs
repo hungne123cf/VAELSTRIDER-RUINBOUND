@@ -72,9 +72,14 @@ public class SurvivalFishingSystem : MonoBehaviour
     private int bobberAnimFrame = 0;
     private float probeTimer = 0f;
 
-    // Thanh lực ném (Mẫu 1)
-    private float castPower = 0f;       // 0..1
-    private float castPowerDir = 1f;    // +1 lên, -1 xuống
+    // Thanh lực ném & kéo cá hardcore (toàn bộ Đỏ + duy nhất 1 vùng Xanh 5% di chuyển qua lại!)
+    private const float GREEN_ZONE_WIDTH = 0.05f;
+    private float castPower = 0f;         // 0..1 vị trí kim
+    private float castPowerDir = 1f;      // +1 phải, -1 trái
+    private float greenZoneCenter = 0.5f; // 0.025..0.975 tâm vùng xanh 5%
+    private float greenZoneDir = -1f;     // hướng di chuyển vùng xanh
+    private float greenZoneSpeed = 0.42f; // tốc độ di chuyển vùng xanh
+    private RectTransform greenZoneRt;
     private bool isPerfectCast = false;
 
     // Cơ chế Play Together: Bóng cá bơi tới & nhử mồi (1–3 lần rỉa nhẹ trước khi cắn thật)
@@ -121,6 +126,8 @@ public class SurvivalFishingSystem : MonoBehaviour
     private CanvasGroup fishBtnCg;
     private Image fishBtnBg;
     private Image fishBtnIconImg;
+    private GameObject fishLockOverlayObj;
+    private Image fishLockIconImg;
     private float userButtonScale = 1.25f;
 
     // Mẫu 1: Thanh Lực Ném Ngang (Paper UI) trên đầu nhân vật
@@ -259,7 +266,9 @@ public class SurvivalFishingSystem : MonoBehaviour
         bool modalBlocking =
             (SettingsUI.Instance != null && SettingsUI.Instance.IsOpen()) ||
             (FullscreenMapUI.Instance != null && FullscreenMapUI.Instance.gameObject.activeInHierarchy) ||
-            (MobileControlsLayoutEditor.Instance != null);
+            (MobileControlsLayoutEditor.Instance != null) ||
+            (SurvivalInventorySystem.Instance != null && SurvivalInventorySystem.Instance.IsBagOpen) ||
+            (SurvivalCraftingSystem.Instance != null && SurvivalCraftingSystem.Instance.IsAnyModalOpen);
         if (fishCanvas != null && fishCanvas.enabled == modalBlocking)
             fishCanvas.enabled = !modalBlocking;
 
@@ -273,6 +282,23 @@ public class SurvivalFishingSystem : MonoBehaviour
             if (IsFishing) CancelFishing(false);
             SetFishButtonVisible(false);
             return;
+        }
+
+        // Khi đang bơi sâu (hiện thanh thể lực bơi) hoặc bị Boss choáng: khóa hoàn toàn nút Câu Cá + hiện ổ khóa vàng!
+        bool fishLocked = InteractivePixelWater2D.IsPlayerDeepSwimming || SurvivalBossGolem.IsPlayerStunned;
+        if (fishLocked && IsFishing)
+        {
+            CancelFishing(false);
+        }
+        if (fishLockOverlayObj != null)
+        {
+            if (fishLockOverlayObj.activeSelf != fishLocked)
+                fishLockOverlayObj.SetActive(fishLocked);
+            if (fishLocked && fishLockIconImg != null)
+            {
+                float pulse = 1f + Mathf.Sin(Time.time * 6f) * 0.08f;
+                fishLockIconImg.transform.localScale = new Vector3(pulse, pulse, 1f);
+            }
         }
 
         float dt = Time.deltaTime;
@@ -331,7 +357,7 @@ public class SurvivalFishingSystem : MonoBehaviour
     {
         if (!IsFishing || playerTf == null) return;
         UpdateFishingLine();
-        if (state == FishingState.Charging) UpdateCastGaugeScreenPosition();
+        if (state == FishingState.Charging || state == FishingState.Biting) UpdateCastGaugeScreenPosition();
     }
 
     // ─── ĐIỀU KHIỂN NHẤN GIỮ & THẢ NÚT CÂU CÁ (MOBILE-FIRST) ──────────────
@@ -339,6 +365,7 @@ public class SurvivalFishingSystem : MonoBehaviour
     private void OnFishPointerDown()
     {
         if (PlayerHealth.IsPlayerDead || Time.timeScale <= 0.001f) return;
+        if (InteractivePixelWater2D.IsPlayerDeepSwimming || SurvivalBossGolem.IsPlayerStunned) return;
         CachePlayer();
         if (playerTf == null) return;
 
@@ -369,8 +396,25 @@ public class SurvivalFishingSystem : MonoBehaviour
         }
         else if (state == FishingState.Biting)
         {
-            // Bấm đúng lúc cá cắn thật -> GIẬT CẦN THÀNH CÔNG!
-            StartReelingCatch();
+            // Cá đang cắn -> PHẢI bấm trúng vùng Xanh 5% đang di chuyển mới giật được cá!
+            if (castGaugeRoot != null) castGaugeRoot.SetActive(false);
+            if (IsPointerInGreenZone())
+            {
+                DamagePopup.CreateText(
+                    playerTf.position + new Vector3(0f, 2.0f, 0f),
+                    LocalizationManager.T("GIẬT CHUẨN!", "PERFECT PULL!"),
+                    new Color(0.32f, 0.96f, 0.48f));
+                StartReelingCatch();
+            }
+            else
+            {
+                if (SoundManager.Instance != null) SoundManager.Instance.PlayError();
+                DamagePopup.CreateText(
+                    new Vector3(targetWaterPoint.x, targetWaterPoint.y + 0.7f, 0f),
+                    LocalizationManager.T("Kéo trượt! Cá tuột mất!", "Missed! Fish escaped!"),
+                    new Color(1f, 0.38f, 0.32f));
+                CancelFishing(true);
+            }
         }
     }
 
@@ -393,6 +437,7 @@ public class SurvivalFishingSystem : MonoBehaviour
         stateTimer = 0f;
         castPower = 0.05f;
         castPowerDir = 1f;
+        ResetMovingGreenZone(0.42f);
 
         LockPlayerForFishing(cardDir);
 
@@ -408,13 +453,33 @@ public class SurvivalFishingSystem : MonoBehaviour
         UpdateButtonVisual(btnIconIdle, CoreBgCharge, 0.95f);
     }
 
-    private void UpdateCharging(float dt)
+    private void ResetMovingGreenZone(float speed)
     {
-        // Kim chạy qua lại nhịp nhàng (~1.15s cho 1 lượt)
-        castPower += castPowerDir * dt * 0.92f;
+        greenZoneCenter = Random.Range(0.20f, 0.85f);
+        greenZoneDir = Random.value < 0.5f ? -1f : 1f;
+        greenZoneSpeed = speed;
+    }
+
+    private void StepMovingGauge(float dt, float pointerSpeed)
+    {
+        castPower += castPowerDir * dt * pointerSpeed;
         if (castPower >= 1f) { castPower = 1f; castPowerDir = -1f; }
         else if (castPower <= 0f) { castPower = 0f; castPowerDir = 1f; }
 
+        float half = GREEN_ZONE_WIDTH * 0.5f;
+        greenZoneCenter += greenZoneDir * dt * greenZoneSpeed;
+        if (greenZoneCenter >= 1f - half) { greenZoneCenter = 1f - half; greenZoneDir = -1f; }
+        else if (greenZoneCenter <= half) { greenZoneCenter = half; greenZoneDir = 1f; }
+    }
+
+    private bool IsPointerInGreenZone()
+    {
+        return Mathf.Abs(castPower - greenZoneCenter) <= (GREEN_ZONE_WIDTH * 0.5f + 0.008f);
+    }
+
+    private void UpdateCharging(float dt)
+    {
+        StepMovingGauge(dt, 0.96f);
         ApplyChargeAnimationFrame();
         UpdateCastGaugeVisual();
     }
@@ -452,47 +517,26 @@ public class SurvivalFishingSystem : MonoBehaviour
     {
         if (castGaugeRoot != null) castGaugeRoot.SetActive(false);
 
-        CastQuality quality = EvaluateCastQuality(castPower, out float successChance, out float desiredDist);
-
-        // 1. Ném vào vùng Đỏ -> Trượt ngay lập tức!
-        if (quality == CastQuality.Fail)
+        // Chỉ thành công khi thả trúng đúng vùng Xanh 5% đang di chuyển!
+        if (!IsPointerInGreenZone())
         {
-            if (SoundManager.Instance != null) SoundManager.Instance.PlayButtonClick();
+            if (SoundManager.Instance != null) SoundManager.Instance.PlayError();
             DamagePopup.CreateText(
                 playerTf.position + new Vector3(0f, 1.9f, 0f),
-                castPower < 0.24f
-                    ? LocalizationManager.T("Ném quá yếu!", "Too weak!")
-                    : LocalizationManager.T("Quá tay rối dây!", "Overcast tangle!"),
-                new Color(1f, 0.42f, 0.36f));
+                LocalizationManager.T("Ném trượt!", "Cast missed!"),
+                new Color(1f, 0.38f, 0.32f));
             FinishFishingCleanly();
             return;
         }
 
-        // 2. Tung xúc xắc tỉ lệ thành công (75% Thường / 95% Chuẩn / 100% Hoàn Hảo)
-        if (Random.value > successChance)
-        {
-            if (SoundManager.Instance != null) SoundManager.Instance.PlayButtonClick();
-            InteractivePixelWater2D.CreateWorldSplash(detectedWaterPoint, 1.2f, 2);
-            DamagePopup.CreateText(
-                playerTf.position + new Vector3(0f, 1.9f, 0f),
-                LocalizationManager.T("Ném trượt rồi!", "Cast missed!"),
-                new Color(1f, 0.56f, 0.36f));
-            FinishFishingCleanly();
-            return;
-        }
-
-        // 3. Ném thành công! Nếu đang cầm Cần Câu Vàng -> trừ 1 độ bền!
-        if (HasProFishingRod()) SurvivalInventorySystem.Instance.ConsumeToolDurability(SurvivalItemType.ProFishingRod, 1);
-        isPerfectCast = (quality == CastQuality.Perfect);
+        isPerfectCast = true;
+        float desiredDist = Mathf.Lerp(2.8f, 5.2f, castPower);
         targetWaterPoint = FindWaterPointByPower(playerTf.position, currentCardinalVec, desiredDist, detectedWaterPoint);
 
-        if (isPerfectCast)
-        {
-            DamagePopup.CreateText(
-                playerTf.position + new Vector3(0f, 2.0f, 0f),
-                LocalizationManager.T("HOÀN HẢO!", "PERFECT!"),
-                new Color(1f, 0.88f, 0.24f));
-        }
+        DamagePopup.CreateText(
+            playerTf.position + new Vector3(0f, 2.0f, 0f),
+            LocalizationManager.T("NÉM CHUẨN!", "PERFECT CAST!"),
+            new Color(0.32f, 0.96f, 0.48f));
 
         BeginCastArc();
     }
@@ -677,19 +721,26 @@ public class SurvivalFishingSystem : MonoBehaviour
         stateTimer = 0f;
         rippleTimer = 0f;
 
-        // Xác định thời gian phản xạ theo cỡ bóng (bóng càng to càng cần phản xạ nhanh, ném Hoàn Hảo +0.22s!)
+        // Cá cắn thật: mở thanh lực đỏ + vùng xanh 5% di chuyển để canh bấm kéo cá!
         SurvivalLakeEcosystem.ShadowSize sz = (activeShadow != null && activeShadow.IsValid)
             ? activeShadow.Size
             : SurvivalLakeEcosystem.ShadowSize.Medium;
 
+        float biteGreenSpeed;
         switch (sz)
         {
-            case SurvivalLakeEcosystem.ShadowSize.Small:  biteWindowDuration = 1.55f; break;
-            case SurvivalLakeEcosystem.ShadowSize.Large:  biteWindowDuration = 1.25f; break;
-            case SurvivalLakeEcosystem.ShadowSize.Giant:  biteWindowDuration = 1.12f; break;
-            default:                                      biteWindowDuration = 1.40f; break;
+            case SurvivalLakeEcosystem.ShadowSize.Small:  biteWindowDuration = 3.20f; biteGreenSpeed = 0.44f; break;
+            case SurvivalLakeEcosystem.ShadowSize.Large:  biteWindowDuration = 2.80f; biteGreenSpeed = 0.58f; break;
+            case SurvivalLakeEcosystem.ShadowSize.Giant:  biteWindowDuration = 2.60f; biteGreenSpeed = 0.68f; break;
+            default:                                      biteWindowDuration = 3.00f; biteGreenSpeed = 0.50f; break;
         }
-        if (isPerfectCast) biteWindowDuration += 0.22f;
+
+        castPower = Random.value < 0.5f ? 0.05f : 0.95f;
+        castPowerDir = castPower < 0.5f ? 1f : -1f;
+        ResetMovingGreenZone(biteGreenSpeed);
+        if (castGaugeRoot != null) castGaugeRoot.SetActive(true);
+        UpdateCastGaugeVisual();
+        UpdateCastGaugeScreenPosition();
 
         InteractivePixelWater2D.CreateWorldSplash(targetWaterPoint, 3.6f, 4);
         if (SoundManager.Instance != null) SoundManager.Instance.PlayHitImpact();
@@ -709,6 +760,10 @@ public class SurvivalFishingSystem : MonoBehaviour
         Sprite[] strip = GetCastStrip(currentDir);
         int shakeFrame = (Mathf.FloorToInt(stateTimer * 14f) % 2 == 0) ? 4 : 5;
         ApplyPlayerFishingFrame(strip, shakeFrame);
+
+        // Chạy thanh lực kéo cá (kim + vùng xanh 5% cùng di chuyển qua lại)
+        StepMovingGauge(dt, 1.08f);
+        UpdateCastGaugeVisual();
 
         if (fishBtnRt != null)
         {
@@ -843,6 +898,9 @@ public class SurvivalFishingSystem : MonoBehaviour
 
             SurvivalItemType dropType = MapSpeciesToLootItem(caughtSpeciesIdx, out int dropAmount);
             SurvivalLootDrop.Spawn(dropType, playerTf.position + new Vector3(0f, 0.45f, 0f), dropAmount);
+            SurvivalQuestEvents.Raise(SurvivalQuestEventType.FishCaught);
+            if (caughtShadowSize >= SurvivalLakeEcosystem.ShadowSize.Large)
+                SurvivalQuestEvents.Raise(SurvivalQuestEventType.BigFishCaught);
 
             FinishFishingCleanly();
         }
@@ -999,6 +1057,15 @@ public class SurvivalFishingSystem : MonoBehaviour
 
     private void UpdateCastGaugeVisual()
     {
+        if (greenZoneRt != null)
+        {
+            float half = GREEN_ZONE_WIDTH * 0.5f;
+            greenZoneRt.anchorMin = new Vector2(Mathf.Clamp01(greenZoneCenter - half), 0f);
+            greenZoneRt.anchorMax = new Vector2(Mathf.Clamp01(greenZoneCenter + half), 1f);
+            greenZoneRt.offsetMin = Vector2.zero;
+            greenZoneRt.offsetMax = Vector2.zero;
+        }
+
         if (castPointerRt != null)
         {
             float x = -GAUGE_BAR_W * 0.5f + castPower * GAUGE_BAR_W;
@@ -1007,28 +1074,20 @@ public class SurvivalFishingSystem : MonoBehaviour
 
         if (castGaugeTitle != null)
         {
-            int pct = Mathf.RoundToInt(castPower * 100f);
-            string pfx = LocalizationManager.T("LỰC", "CAST");
-            CastQuality q = EvaluateCastQuality(castPower, out _, out _);
-            switch (q)
+            bool hit = IsPointerInGreenZone();
+            if (state == FishingState.Biting)
             {
-                case CastQuality.Fail:
-                    castGaugeTitle.text = $"{pfx}: {pct}% • {LocalizationManager.T("TRƯỢT", "MISS")}";
-                    castGaugeTitle.color = new Color(0.76f, 0.16f, 0.12f, 1f);
-                    break;
-                case CastQuality.Normal:
-                    castGaugeTitle.text = $"{pfx}: {pct}% • {LocalizationManager.T("THƯỜNG (75%)", "NORMAL (75%)")}";
-                    castGaugeTitle.color = new Color(0.68f, 0.44f, 0.06f, 1f);
-                    break;
-                case CastQuality.Good:
-                    castGaugeTitle.text = $"{pfx}: {pct}% • {LocalizationManager.T("CHUẨN (95%)", "GOOD (95%)")}";
-                    castGaugeTitle.color = new Color(0.16f, 0.52f, 0.18f, 1f);
-                    break;
-                case CastQuality.Perfect:
-                    castGaugeTitle.text = $"{pfx}: {pct}% • {LocalizationManager.T("HOÀN HẢO!", "PERFECT!")}";
-                    castGaugeTitle.color = new Color(0.74f, 0.46f, 0.04f, 1f);
-                    break;
+                castGaugeTitle.text = hit
+                    ? LocalizationManager.T("KÉO NGAY! (TRÚNG)", "PULL NOW! (HIT)")
+                    : LocalizationManager.T("CANH VÙNG XANH ĐỂ KÉO!", "HIT GREEN ZONE TO PULL!");
             }
+            else
+            {
+                castGaugeTitle.text = hit
+                    ? LocalizationManager.T("THẢ NGAY! (CHUẨN)", "RELEASE! (PERFECT)")
+                    : LocalizationManager.T("CANH VÙNG XANH (5%)", "AIM GREEN ZONE (5%)");
+            }
+            castGaugeTitle.color = hit ? new Color(0.10f, 0.52f, 0.18f, 1f) : new Color(0.68f, 0.14f, 0.12f, 1f);
         }
     }
 
@@ -1111,7 +1170,7 @@ public class SurvivalFishingSystem : MonoBehaviour
         GameObject canvasObj = new GameObject("SurvivalFishing_Canvas");
         fishCanvas = canvasObj.AddComponent<Canvas>();
         fishCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        fishCanvas.sortingOrder = 25;
+        fishCanvas.sortingOrder = 22; // Nằm dưới SurvivalPaperUI_Canvas (25) để không bao giờ đè Bag/Sổ Tay
 
         var scaler = canvasObj.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
@@ -1166,6 +1225,33 @@ public class SurvivalFishingSystem : MonoBehaviour
         fishBtnIconImg.sprite = btnIconIdle;
         fishBtnIconImg.preserveAspect = true;
         fishBtnIconImg.raycastTarget = false;
+
+        // Lớp phủ ổ khóa vàng đồng bộ 100% với MobileActionButton khi đang bơi sâu / bị choáng
+        fishLockOverlayObj = new GameObject("SwimLockOverlay", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        fishLockOverlayObj.transform.SetParent(fishBtnObj.transform, false);
+        var lRt = fishLockOverlayObj.GetComponent<RectTransform>();
+        lRt.anchorMin = Vector2.zero;
+        lRt.anchorMax = Vector2.one;
+        lRt.offsetMin = Vector2.zero;
+        lRt.offsetMax = Vector2.zero;
+        var lBg = fishLockOverlayObj.GetComponent<Image>();
+        lBg.sprite = coreSpr;
+        lBg.color = new Color(0.05f, 0.04f, 0.04f, 0.72f);
+        lBg.raycastTarget = false;
+
+        GameObject lockIcGo = new GameObject("LockIcon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        lockIcGo.transform.SetParent(fishLockOverlayObj.transform, false);
+        var liRt = lockIcGo.GetComponent<RectTransform>();
+        liRt.anchorMin = new Vector2(0.24f, 0.24f);
+        liRt.anchorMax = new Vector2(0.76f, 0.76f);
+        liRt.offsetMin = Vector2.zero;
+        liRt.offsetMax = Vector2.zero;
+        fishLockIconImg = lockIcGo.GetComponent<Image>();
+        fishLockIconImg.sprite = WhiteIconLoader.GetSprite("Locker-Locked") ?? WhiteIconLoader.GetSprite("lock");
+        fishLockIconImg.color = new Color(1f, 0.85f, 0.25f, 0.95f);
+        fishLockIconImg.preserveAspect = true;
+        fishLockIconImg.raycastTarget = false;
+        fishLockOverlayObj.SetActive(false);
 
         // 2. Mẫu 1: Thanh Lực Ném Ngang Paper UI trên đầu nhân vật
         BuildCastGaugeHorizontal(canvasObj.transform);
@@ -1234,12 +1320,18 @@ public class SurvivalFishingSystem : MonoBehaviour
         bfOl.effectColor = paperDark;
         bfOl.effectDistance = new Vector2(2f, -2f);
 
-        // 5 vùng màu tăng độ khó: Đỏ (0–24%) | Vàng (24–62%) | Xanh Lá gọn (62–76%) | Vàng Kim (76–84%) | Đỏ (84–100%)
-        AddGaugeZone(barFrame.transform, 0.00f, 0.24f, new Color(0.82f, 0.24f, 0.21f, 1f));
-        AddGaugeZone(barFrame.transform, 0.24f, 0.62f, new Color(0.90f, 0.70f, 0.21f, 1f));
-        AddGaugeZone(barFrame.transform, 0.62f, 0.76f, new Color(0.30f, 0.72f, 0.33f, 1f));
-        AddGaugeZone(barFrame.transform, 0.76f, 0.84f, new Color(1.00f, 0.84f, 0.18f, 1f));
-        AddGaugeZone(barFrame.transform, 0.84f, 1.00f, new Color(0.78f, 0.19f, 0.17f, 1f));
+        // Thanh hoàn toàn màu ĐỎ, chỉ có duy nhất 1 vùng Xanh Lá 5% tự di chuyển qua lại!
+        AddGaugeZone(barFrame.transform, 0.00f, 1.00f, new Color(0.80f, 0.18f, 0.16f, 1f));
+        GameObject greenObj = new GameObject("MovingGreenZone", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        greenObj.transform.SetParent(barFrame.transform, false);
+        greenZoneRt = greenObj.GetComponent<RectTransform>();
+        greenZoneRt.anchorMin = new Vector2(0.475f, 0f);
+        greenZoneRt.anchorMax = new Vector2(0.525f, 1f);
+        greenZoneRt.offsetMin = Vector2.zero;
+        greenZoneRt.offsetMax = Vector2.zero;
+        var gImg = greenObj.GetComponent<Image>();
+        gImg.color = new Color(0.22f, 0.86f, 0.34f, 1f);
+        gImg.raycastTarget = false;
 
         // Kim chỉ trắng nổi bật chạy qua lại
         GameObject ptrObj = new GameObject("Pointer", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));

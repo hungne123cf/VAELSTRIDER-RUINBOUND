@@ -182,14 +182,15 @@ public class MobileActionButton : MonoBehaviour, IPointerDownHandler, IPointerUp
         EnsureCooldownVisuals();
         EnsureLockVisuals();
 
-        bool isPlayerStunned = (playerController != null && playerController.IsStunned);
+        bool isSwimmingLocked = SurvivalWorldSaveManager.IsSurvivalScene() && InteractivePixelWater2D.IsPlayerDeepSwimming;
+        bool isActionLocked = (playerController != null && playerController.IsStunned) || SurvivalBossGolem.IsPlayerStunned || isSwimmingLocked;
         if (lockOverlayObj != null)
         {
-            if (lockOverlayObj.activeSelf != isPlayerStunned)
+            if (lockOverlayObj.activeSelf != isActionLocked)
             {
-                lockOverlayObj.SetActive(isPlayerStunned);
+                lockOverlayObj.SetActive(isActionLocked);
             }
-            if (isPlayerStunned && lockIconImg != null)
+            if (isActionLocked && lockIconImg != null)
             {
                 float pulse = 1f + Mathf.Sin(Time.time * 6f) * 0.08f;
                 lockIconImg.transform.localScale = new Vector3(pulse, pulse, 1f);
@@ -1863,7 +1864,7 @@ public class MobileActionButton : MonoBehaviour, IPointerDownHandler, IPointerUp
 
     public void OnPointerDown(PointerEventData eventData)
     {
-        if (SurvivalBossGolem.IsPlayerStunned) return;
+        if (SurvivalBossGolem.IsPlayerStunned || (SurvivalWorldSaveManager.IsSurvivalScene() && InteractivePixelWater2D.IsPlayerDeepSwimming)) return;
         EnsureTargets();
         if (playerHealth != null && playerHealth.IsDead) return;
 

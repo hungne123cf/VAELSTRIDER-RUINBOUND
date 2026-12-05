@@ -689,7 +689,7 @@ public class PlayerController : MonoBehaviour
 
     public void PerformDash()
     {
-        if (SurvivalBossGolem.IsPlayerStunned) return;
+        if (SurvivalBossGolem.IsPlayerStunned || (SurvivalWorldSaveManager.IsSurvivalScene() && InteractivePixelWater2D.IsPlayerDeepSwimming)) return;
         // 1. Cơ chế Tàn Ảnh Tốc Biến & Thu Hồi Bóng (Murad S1 Style) cho Phong Lôi Lãng Khách (Player 2)
         var ronin = GetComponent<GaleRoninSkill>();
         if (ronin != null && ronin.enabled)

@@ -275,9 +275,9 @@ public class MainMenuDynamicBackground : MonoBehaviour
         Vector2 inputNorm = Vector2.zero;
         try
         {
-            if (UnityEngine.InputSystem.Mouse.current != null && UnityEngine.InputSystem.Mouse.current.wasUpdatedThisFrame)
+            if (Screen.width > 0 && Screen.height > 0)
             {
-                Vector2 mousePos = UnityEngine.InputSystem.Mouse.current.position.ReadValue();
+                Vector2 mousePos = Input.mousePosition;
                 inputNorm = new Vector2(
                     (mousePos.x / Screen.width - 0.5f) * 2f,
                     (mousePos.y / Screen.height - 0.5f) * 2f

@@ -479,7 +479,7 @@ public class PlayerCombat : MonoBehaviour
 
     public void PerformAttackInDirection(Vector2 direction)
     {
-        if (SurvivalBossGolem.IsPlayerStunned) return;
+        if (SurvivalBossGolem.IsPlayerStunned || (SurvivalWorldSaveManager.IsSurvivalScene() && InteractivePixelWater2D.IsPlayerDeepSwimming)) return;
         if (direction.sqrMagnitude > 0.01f && playerController != null)
         {
             playerController.SetFacingDirection(direction.normalized);
@@ -913,7 +913,7 @@ public class PlayerCombat : MonoBehaviour
 
     public void PerformAttack()
     {
-        if (SurvivalBossGolem.IsPlayerStunned) return;
+        if (SurvivalBossGolem.IsPlayerStunned || (SurvivalWorldSaveManager.IsSurvivalScene() && InteractivePixelWater2D.IsPlayerDeepSwimming)) return;
         if (playerHealth != null && playerHealth.IsDead) return;
         if (isUltiActive) return;
         if (playerController != null && (playerController.IsDashing() || playerController.IsStunned)) return;

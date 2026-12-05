@@ -73,7 +73,7 @@ public class SanctuaryTalentUI : MonoBehaviour, IBeginDragHandler, IDragHandler,
         public SanctuaryTalentManager.ConstellationNode node;
         public GameObject rootObj;
         public Image frameBg;
-        public Outline frameOutline;
+        public Image frameBorder;
         public Image gemImg;
         public TextMeshProUGUI nameTxt;
         public Button btn;
@@ -675,8 +675,20 @@ public class SanctuaryTalentUI : MonoBehaviour, IBeginDragHandler, IDragHandler,
         nrt.anchoredPosition = node.canvasPos;
         nrt.sizeDelta = new Vector2(frameSize, frameSize);
 
-        // 2. Khung Socket Kim Loại Nền Đục (Bọc bảo vệ & Che hoàn toàn dây nối bên dưới)
-        GameObject frameGo = new GameObject("GemFrame", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Outline), typeof(Button));
+        // 2. Viền khung đơn gọn nhẹ (thay thế Outline để giảm 5x số đỉnh UI khi kéo/zoom 200 ngọc trên Android!)
+        float borderPad = (node.tier == SanctuaryTalentManager.NodeTier.Keystone) ? 7f : 4f;
+        GameObject borderGo = new GameObject("GemBorder", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        borderGo.transform.SetParent(nodeRoot.transform, false);
+        RectTransform bRt = borderGo.GetComponent<RectTransform>();
+        bRt.anchorMin = new Vector2(0.5f, 0.5f);
+        bRt.anchorMax = new Vector2(0.5f, 0.5f);
+        bRt.pivot = new Vector2(0.5f, 0.5f);
+        bRt.anchoredPosition = Vector2.zero;
+        bRt.sizeDelta = new Vector2(frameSize + borderPad, frameSize + borderPad);
+        Image borderImg = borderGo.GetComponent<Image>();
+        borderImg.raycastTarget = false;
+
+        GameObject frameGo = new GameObject("GemFrame", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
         frameGo.transform.SetParent(nodeRoot.transform, false);
         RectTransform fRt = frameGo.GetComponent<RectTransform>();
         fRt.anchorMin = new Vector2(0.5f, 0.5f);
@@ -687,9 +699,6 @@ public class SanctuaryTalentUI : MonoBehaviour, IBeginDragHandler, IDragHandler,
 
         Image bg = frameGo.GetComponent<Image>();
         bg.color = new Color(0.06f, 0.08f, 0.12f, 1f); // Nền đen đục 100% che tuyệt đối mọi đường dây nối
-
-        Outline outl = frameGo.GetComponent<Outline>();
-        outl.effectDistance = (node.tier == SanctuaryTalentManager.NodeTier.Keystone) ? new Vector2(3.5f, -3.5f) : new Vector2(2f, -2f);
 
         Button btn = frameGo.GetComponent<Button>();
         string capturedId = node.id;
@@ -737,7 +746,7 @@ public class SanctuaryTalentUI : MonoBehaviour, IBeginDragHandler, IDragHandler,
             node = node,
             rootObj = nodeRoot,
             frameBg = bg,
-            frameOutline = outl,
+            frameBorder = borderImg,
             gemImg = gemImg,
             nameTxt = nameTxt,
             btn = btn
@@ -767,29 +776,28 @@ public class SanctuaryTalentUI : MonoBehaviour, IBeginDragHandler, IDragHandler,
             {
                 unlockedCount++;
                 view.frameBg.color = new Color(tierColor.r * 0.35f, tierColor.g * 0.35f, tierColor.b * 0.35f, 1f);
-                view.frameOutline.effectColor = tierColor;
+                if (view.frameBorder != null) view.frameBorder.color = tierColor;
                 view.gemImg.color = Color.white;
                 if (view.nameTxt != null) view.nameTxt.color = new Color(1f, 0.95f, 0.85f, 1f);
             }
             else if (canUnlock)
             {
                 view.frameBg.color = new Color(0.12f, 0.16f, 0.22f, 1f);
-                view.frameOutline.effectColor = new Color(1f, 0.88f, 0.35f, 0.95f);
+                if (view.frameBorder != null) view.frameBorder.color = new Color(1f, 0.88f, 0.35f, 0.95f);
                 view.gemImg.color = new Color(1f, 0.92f, 0.70f, 0.95f);
                 if (view.nameTxt != null) view.nameTxt.color = new Color(1f, 0.88f, 0.35f, 1f);
             }
             else
             {
                 view.frameBg.color = new Color(0.06f, 0.08f, 0.11f, 1f);
-                view.frameOutline.effectColor = new Color(0.25f, 0.28f, 0.35f, 0.50f);
+                if (view.frameBorder != null) view.frameBorder.color = new Color(0.25f, 0.28f, 0.35f, 0.55f);
                 view.gemImg.color = new Color(0.35f, 0.40f, 0.48f, 0.65f);
                 if (view.nameTxt != null) view.nameTxt.color = new Color(0.55f, 0.60f, 0.70f, 0.70f);
             }
 
             if (node.id == selectedNodeId)
             {
-                view.frameOutline.effectColor = new Color(0.25f, 1f, 0.95f, 1f);
-                view.frameOutline.effectDistance = new Vector2(4.5f, -4.5f);
+                if (view.frameBorder != null) view.frameBorder.color = new Color(0.25f, 1f, 0.95f, 1f);
                 if (view.nameTxt != null) view.nameTxt.color = new Color(0.35f, 1f, 0.95f, 1f);
             }
         }

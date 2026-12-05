@@ -137,6 +137,7 @@ public class SurvivalStructurePlacer : MonoBehaviour
         }
 
         if (SoundManager.Instance != null) SoundManager.Instance.PlayChestOpen();
+        SurvivalQuestEvents.Raise(SurvivalQuestEventType.Placed, 1, (int)placingItem);
         SurvivalWorldSaveManager.Instance?.SaveWorldState();
 
         // Nếu vẫn còn thêm cái nữa trong túi thì thoát gọn (tránh đặt lỡ tay 2 cái liên tiếp)

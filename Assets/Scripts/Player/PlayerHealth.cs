@@ -174,6 +174,74 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         PlayerPrefs.SetInt("Saved_CurrentHealth", currentHealth);
     }
 
+    /// <summary>
+    /// Chỉ dùng cho Chế Độ Sinh Tồn (Boss Laser): phá hủy một tỷ lệ % (ví dụ 0.5f = 50%) toàn bộ Giáp Ảo của Player.
+    /// </summary>
+    public int ShatterVirtualShieldPercent(float percent)
+    {
+        if (!SurvivalWorldSaveManager.IsSurvivalScene() || isDead || percent <= 0f) return 0;
+        float ratio = Mathf.Clamp01(percent);
+        int totalLost = 0;
+
+        if (player1WhiteShield > 0)
+        {
+            int loss = Mathf.Max(1, Mathf.RoundToInt(player1WhiteShield * ratio));
+            player1WhiteShield = Mathf.Max(0, player1WhiteShield - loss);
+            PlayerPrefs.SetInt("Saved_CurrentShield", player1WhiteShield);
+            totalLost += loss;
+        }
+        if (isVirtualHealthActive && currentVirtualHealth > 0)
+        {
+            int loss = Mathf.Max(1, Mathf.RoundToInt(currentVirtualHealth * ratio));
+            currentVirtualHealth = Mathf.Max(0, currentVirtualHealth - loss);
+            if (currentVirtualHealth <= 0) isVirtualHealthActive = false;
+            totalLost += loss;
+        }
+
+        if (totalLost > 0 && spriteRenderer != null)
+        {
+            StartCoroutine(FlashColorRoutine(new Color(0.35f, 0.90f, 1f, 0.85f)));
+        }
+        return totalLost;
+    }
+
+    /// <summary>
+    /// Chỉ dùng cho Chế Độ Sinh Tồn: Rơi xuống hố vực thẳm do Boss gỡ địa hình -> tử trận ngay lập tức bất kể còn bao nhiêu HP hay Giáp Ảo!
+    /// </summary>
+    public void KillInstantByAbyss()
+    {
+        if (!SurvivalWorldSaveManager.IsSurvivalScene() || isDead) return;
+        isInvulnerable = false;
+        Die();
+    }
+
+    /// <summary>
+    /// Chỉ dùng cho Chế Độ Sinh Tồn (Sét Đánh Trong Mưa): gây Sát Thương Chuẩn bỏ qua 100% mọi loại giáp, khiên ảo & miễn thương!
+    /// </summary>
+    public void TakeTrueDamageIgnoreAll(int damage)
+    {
+        if (!SurvivalWorldSaveManager.IsSurvivalScene() || isDead || damage <= 0) return;
+
+        currentHealth = Mathf.Max(0, currentHealth - damage);
+        RunPreservedCurrentHealth = currentHealth;
+        PlayerPrefs.SetInt("Saved_CurrentHealth", currentHealth);
+
+        if (spriteRenderer != null)
+        {
+            StartCoroutine(FlashColorRoutine(new Color(0.55f, 0.90f, 1f, 0.95f)));
+        }
+
+        DamagePopup.CreateText(transform.position + new Vector3(0f, 1.45f, 0f),
+            LocalizationManager.T($"SÉT ĐÁNH -{damage}!", $"LIGHTNING -{damage}!"),
+            new Color(0.50f, 0.95f, 1f));
+
+        if (currentHealth <= 0)
+        {
+            isInvulnerable = false;
+            Die();
+        }
+    }
+
 
     private SpriteRenderer spriteRenderer;
     private Color originalColor;

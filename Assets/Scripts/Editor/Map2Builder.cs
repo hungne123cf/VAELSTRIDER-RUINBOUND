@@ -45,13 +45,8 @@ public static class Map2Builder
 
         Scene scene = EditorSceneManager.OpenScene(MAP2_SCENE_PATH, OpenSceneMode.Single);
 
-        // 2. Build Settings
-        EditorBuildSettingsScene[] buildScenes = new EditorBuildSettingsScene[]
-        {
-            new EditorBuildSettingsScene(MAP1_SCENE_PATH, true),
-            new EditorBuildSettingsScene(MAP2_SCENE_PATH, true)
-        };
-        EditorBuildSettings.scenes = buildScenes;
+        // 2. Build Settings (Single Source of Truth)
+        BuildScenesAutoRegistrar.EnsureBuildScenes(false);
 
         // 3. Remove obsolete objects
         string[] cleanupNames = new string[] {

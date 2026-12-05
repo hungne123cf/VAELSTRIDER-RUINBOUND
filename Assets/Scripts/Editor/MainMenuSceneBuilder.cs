@@ -141,16 +141,7 @@ public class MainMenuSceneBuilder
 
     public static void UpdateBuildSettings()
     {
-        EditorBuildSettingsScene[] scenes = new EditorBuildSettingsScene[]
-        {
-            new EditorBuildSettingsScene(LOGIN_SCENE_PATH, true),
-            new EditorBuildSettingsScene(MAIN_MENU_SCENE_PATH, true),
-            new EditorBuildSettingsScene(MAP1_SCENE_PATH, true),
-            new EditorBuildSettingsScene(MAP2_SCENE_PATH, true),
-            new EditorBuildSettingsScene(MAP3_SCENE_PATH, true)
-        };
-        EditorBuildSettings.scenes = scenes;
-        AssetDatabase.SaveAssets();
+        BuildScenesAutoRegistrar.EnsureBuildScenes(false);
     }
 
     [MenuItem("Vaelstrider/Scenes/Mo Main Menu Scene")]

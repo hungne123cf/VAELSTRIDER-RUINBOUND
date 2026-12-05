@@ -25,6 +25,7 @@ public class SurvivalBossGolem : MonoBehaviour, IDamageable, IEnemyHealth
 
     public static bool IsBossEngaged => Instance != null && Instance.isEngaged && !Instance.isDead;
     public static bool IsPlayerStunned { get; private set; } = false;
+    public static void SetExternalPlayerStun(bool stunned) => IsPlayerStunned = stunned;
 
     // IEnemyHealth (Raid Boss Sinh Tồn: 100,000 HP!)
     public int MaxHealth { get; private set; } = 100000;
@@ -821,6 +822,7 @@ public class SurvivalBossGolem : MonoBehaviour, IDamageable, IEnemyHealth
         SurvivalLootDrop.Spawn(SurvivalItemType.Iron, dropCenter, Random.Range(16, 21), 0.55f);
         SurvivalLootDrop.Spawn(SurvivalItemType.StarCrystal, dropCenter, Random.Range(3, 6), 0.55f);
         PlayerLevelSystem.Instance?.AddExp(120);
+        SurvivalQuestEvents.Raise(SurvivalQuestEventType.BossKilled);
 
         DamagePopup.CreateText(dropCenter + new Vector3(0f, 1.6f, 0f),
             LocalizationManager.T("ĐÃ HẠ VỆ THẦN ĐÁ! +120 EXP", "AZURE SENTINEL DEFEATED! +120 EXP"),

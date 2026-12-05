@@ -1,0 +1,744 @@
+fileFormatVersion: 2
+guid: a007fa8ee4569b141a6dc18cdd09dbbd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2399363275081393922
+    second: vfx_dripping_runoff_0
+  - first:
+      213: -7519941219211676495
+    second: vfx_dripping_runoff_1
+  - first:
+      213: 7826817441116179854
+    second: vfx_dripping_runoff_2
+  - first:
+      213: -2645555728136618930
+    second: vfx_dripping_runoff_3
+  - first:
+      213: -3475289894723046372
+    second: vfx_dripping_runoff_4
+  - first:
+      213: -7750811867376264228
+    second: vfx_dripping_runoff_5
+  - first:
+      213: -7994368468965227333
+    second: vfx_dripping_runoff_6
+  - first:
+      213: 5525962627684196857
+    second: vfx_dripping_runoff_7
+  - first:
+      213: -7342778982367153042
+    second: vfx_dripping_runoff_8
+  - first:
+      213: -2529028596731004207
+    second: vfx_dripping_runoff_9
+  - first:
+      213: -2017944841169367615
+    second: vfx_dripping_runoff_10
+  - first:
+      213: 4580915051391836110
+    second: vfx_dripping_runoff_11
+  - first:
+      213: 5370396129240775469
+    second: vfx_dripping_runoff_12
+  - first:
+      213: 5809217086663656786
+    second: vfx_dripping_runoff_13
+  - first:
+      213: -218917304613416499
+    second: vfx_dripping_runoff_14
+  - first:
+      213: 9215415501744256625
+    second: vfx_dripping_runoff_15
+  - first:
+      213: -3045034163259800389
+    second: vfx_dripping_runoff_16
+  - first:
+      213: -9126254702254571835
+    second: vfx_dripping_runoff_17
+  - first:
+      213: -2404087966628184447
+    second: vfx_dripping_runoff_18
+  - first:
+      213: -6594239067509658441
+    second: vfx_dripping_runoff_19
+  - first:
+      213: -5460275578700814256
+    second: vfx_dripping_runoff_20
+  - first:
+      213: -1239954246754249605
+    second: vfx_dripping_runoff_21
+  - first:
+      213: 1475015212952560384
+    second: vfx_dripping_runoff_22
+  - first:
+      213: 2828125886531924714
+    second: vfx_dripping_runoff_23
+  - first:
+      213: -6566463918116582381
+    second: vfx_dripping_runoff_24
+  - first:
+      213: 5409080625309704268
+    second: vfx_dripping_runoff_25
+  - first:
+      213: 234508321473009921
+    second: vfx_dripping_runoff_26
+  - first:
+      213: 6111349723156487526
+    second: vfx_dripping_runoff_27
+  - first:
+      213: 2585680405196531383
+    second: vfx_dripping_runoff_28
+  - first:
+      213: 5813859873557529055
+    second: vfx_dripping_runoff_29
+  - first:
+      213: 4537284509217815344
+    second: vfx_dripping_runoff_30
+  - first:
+      213: -5604285790909110781
+    second: vfx_dripping_runoff_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 28
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: drip_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8de3a632261f55743afa5951bf7e1fe2
+      internalID: 1892911126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drip_01
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 288
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37400b0d84bc2f04dbd14443761bd150
+      internalID: -1753202753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drip_02
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 288
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b32fc2122dbd9624bb012334e62873e1
+      internalID: -2054068405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drip_03
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 288
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 433425263e6b1194b8ebe3047f390e1a
+      internalID: -481563342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drip_04
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 288
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75fd2022ae86d4a4da798bbf598f8ed0
+      internalID: 769758451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drip_05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fb09e2eef4c1c44589ed7b970137ccc
+      internalID: -1684022865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drip_06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 192
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 528e654f53a2abb41bf1a69a413b5cb5
+      internalID: -597284907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drip_07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecb816957c5947542afc7ab14b0f15d4
+      internalID: -1512806556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drip_08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 192
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23dc71a1da91cda439118a6eee785051
+      internalID: -2084944523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drip_09
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d34e3531dd1c1294c8f7bdabefcdc563
+      internalID: -1417701030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drip_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8158f7f2e47fe5242b48e25e6f82b8ef
+      internalID: 1711522231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drip_11
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfff003088b27604a950d3346b0c7c3d
+      internalID: 183170214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drip_12
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21d36e47ffcc77f4688084c257ac1617
+      internalID: -77308520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drip_13
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 96
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb845e817dacbbf4c85dd68931bec04c
+      internalID: 1353072658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drip_14
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 96
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f4cfc34638b9734e8696bfad563caa7
+      internalID: -686076739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drip_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d283a19ad9b7e0c408d94c26c2d2c487
+      internalID: 1946339323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drip_16
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6da74298aace7d44bbbcc9fc8d30b6de
+      internalID: -1990280580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drip_17
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82921e7e7786d3d4b8f06383f35200bc
+      internalID: 1721935225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drip_18
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8749374f03cbb364ca3339b8575e82b1
+      internalID: -1693652001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drip_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fdb5f0b8c2a73f409890382605c3fcd
+      internalID: 57893284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 040832d209145164da5c5ee1c0ebb73f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      drip_00: 1892911126
+      drip_01: -1753202753
+      drip_02: -2054068405
+      drip_03: -481563342
+      drip_04: 769758451
+      drip_05: -1684022865
+      drip_06: -597284907
+      drip_07: -1512806556
+      drip_08: -2084944523
+      drip_09: -1417701030
+      drip_10: 1711522231
+      drip_11: 183170214
+      drip_12: -77308520
+      drip_13: 1353072658
+      drip_14: -686076739
+      drip_15: 1946339323
+      drip_16: -1990280580
+      drip_17: 1721935225
+      drip_18: -1693652001
+      drip_19: 57893284
+      vfx_dripping_runoff_0: -2399363275081393922
+      vfx_dripping_runoff_1: -7519941219211676495
+      vfx_dripping_runoff_10: -2017944841169367615
+      vfx_dripping_runoff_11: 4580915051391836110
+      vfx_dripping_runoff_12: 5370396129240775469
+      vfx_dripping_runoff_13: 5809217086663656786
+      vfx_dripping_runoff_14: -218917304613416499
+      vfx_dripping_runoff_15: 9215415501744256625
+      vfx_dripping_runoff_16: -3045034163259800389
+      vfx_dripping_runoff_17: -9126254702254571835
+      vfx_dripping_runoff_18: -2404087966628184447
+      vfx_dripping_runoff_19: -6594239067509658441
+      vfx_dripping_runoff_2: 7826817441116179854
+      vfx_dripping_runoff_20: -5460275578700814256
+      vfx_dripping_runoff_21: -1239954246754249605
+      vfx_dripping_runoff_22: 1475015212952560384
+      vfx_dripping_runoff_23: 2828125886531924714
+      vfx_dripping_runoff_24: -6566463918116582381
+      vfx_dripping_runoff_25: 5409080625309704268
+      vfx_dripping_runoff_26: 234508321473009921
+      vfx_dripping_runoff_27: 6111349723156487526
+      vfx_dripping_runoff_28: 2585680405196531383
+      vfx_dripping_runoff_29: 5813859873557529055
+      vfx_dripping_runoff_3: -2645555728136618930
+      vfx_dripping_runoff_30: 4537284509217815344
+      vfx_dripping_runoff_31: -5604285790909110781
+      vfx_dripping_runoff_4: -3475289894723046372
+      vfx_dripping_runoff_5: -7750811867376264228
+      vfx_dripping_runoff_6: -7994368468965227333
+      vfx_dripping_runoff_7: 5525962627684196857
+      vfx_dripping_runoff_8: -7342778982367153042
+      vfx_dripping_runoff_9: -2529028596731004207
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

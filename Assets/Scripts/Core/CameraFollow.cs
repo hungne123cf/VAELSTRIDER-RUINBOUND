@@ -176,6 +176,8 @@ public class CameraFollow : MonoBehaviour
             foreach (var tm in m4Tilemaps)
             {
                 if (tm == null) continue;
+                // Bỏ qua các lớp Tilemap phòng trong nhà/hang tách biệt để không kéo giãn biên bản đồ ngoài trời
+                if (tm.name.Contains("Interior")) continue;
                 tm.CompressBounds();
                 if (tm.GetUsedTilesCount() <= 0) continue;
 

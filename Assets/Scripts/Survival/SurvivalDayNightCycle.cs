@@ -12,6 +12,7 @@ public class SurvivalDayNightCycle : MonoBehaviour
 {
     public static SurvivalDayNightCycle Instance { get; private set; }
     public static bool IsNightTime => Instance != null && Instance.isNight;
+    public static event System.Action<int> OnNewDay;
 
     [Header("Thời Lượng Chu Kỳ Ngày & Đêm")]
     [Tooltip("Tổng số giây cho 1 ngày trọn vẹn (7200s = 2 tiếng / ngày)")]
@@ -22,8 +23,8 @@ public class SurvivalDayNightCycle : MonoBehaviour
 
     public int DayNumber { get; private set; } = 1;
     public float TimeOfDay => timeOfDay;
-    public bool IsRaining => rainIntensity > 0.25f;
-    public float RainIntensity => rainIntensity;
+    public bool IsRaining => !SurvivalIndoorDoorPortal.IsPlayerIndoors && rainIntensity > 0.25f;
+    public float RainIntensity => SurvivalIndoorDoorPortal.IsPlayerIndoors ? 0f : rainIntensity;
     private bool isNight = false;
 
     // Hệ thống thời tiết Mưa động (60 FPS Android)
@@ -44,6 +45,7 @@ public class SurvivalDayNightCycle : MonoBehaviour
 
     private Sprite spDawn, spDay, spNoon, spNight;
     private Canvas clockCanvas;
+    private Canvas atmosphereCanvas;
     private Image clockDialImg;
     private TextMeshProUGUI dayPhaseText;
     private Image screenAtmosphereOverlay;
@@ -123,6 +125,7 @@ public class SurvivalDayNightCycle : MonoBehaviour
         LocalizationManager.OnLanguageChanged -= OnLanguageChanged;
         if (Instance == this) Instance = null;
         if (clockCanvas != null) Destroy(clockCanvas.gameObject);
+        if (atmosphereCanvas != null) Destroy(atmosphereCanvas.gameObject);
         if (playerNightLantern != null) Destroy(playerNightLantern.gameObject);
         if (rainEmitterObj != null) Destroy(rainEmitterObj);
     }
@@ -154,9 +157,16 @@ public class SurvivalDayNightCycle : MonoBehaviour
         scaler.referenceResolution = new Vector2(1920, 1080);
         scaler.matchWidthOrHeight = 0.5f;
 
-        // 1. Lớp phủ ánh sáng Ngày/Đêm toàn màn hình (raycastTarget = false, 0% cản chạm cảm ứng!)
+        // 1. Lớp phủ ánh sáng Ngày/Đêm tách riêng Canvas:
+        //    - Khi chơi bình thường: sortingOrder = 26 -> dịu tối đồng đều cả map lẫn toàn bộ nút HUD (HP, Độ No, Bag, Cần Câu, Attack/Dash/Skill)!
+        //    - Khi mở Bag / Sổ Tay / Crafting / Settings / Map: tự hạ xuống -50 để bảng chữ luôn sáng rõ!
+        GameObject atmCanvasObj = new GameObject("SurvivalAtmosphere_Canvas");
+        atmosphereCanvas = atmCanvasObj.AddComponent<Canvas>();
+        atmosphereCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        atmosphereCanvas.sortingOrder = 26;
+
         GameObject overlayObj = new GameObject("AtmosphereTint");
-        overlayObj.transform.SetParent(canvasObj.transform, false);
+        overlayObj.transform.SetParent(atmCanvasObj.transform, false);
         var oRt = overlayObj.AddComponent<RectTransform>();
         oRt.anchorMin = Vector2.zero;
         oRt.anchorMax = Vector2.one;
@@ -165,6 +175,7 @@ public class SurvivalDayNightCycle : MonoBehaviour
         screenAtmosphereOverlay = overlayObj.AddComponent<Image>();
         screenAtmosphereOverlay.color = new Color(0f, 0f, 0f, 0f);
         screenAtmosphereOverlay.raycastTarget = false;
+        screenAtmosphereOverlay.enabled = false;
 
         // 2. Đồng hồ Ngày/Đêm phong cách Paper UI (góc trên chính giữa, lệch phải nhẹ tránh MatchTimer)
         GameObject widget = new GameObject("DayNightClockWidget");
@@ -226,6 +237,15 @@ public class SurvivalDayNightCycle : MonoBehaviour
         {
             clockCanvas.enabled = !modalBlocking;
         }
+        if (atmosphereCanvas != null)
+        {
+            bool anyPopupOpen = modalBlocking ||
+                (SurvivalInventorySystem.Instance != null && SurvivalInventorySystem.Instance.IsBagOpen) ||
+                (SurvivalCraftingSystem.Instance != null && SurvivalCraftingSystem.Instance.IsAnyModalOpen);
+            int desiredOrder = anyPopupOpen ? -50 : 26;
+            if (atmosphereCanvas.sortingOrder != desiredOrder)
+                atmosphereCanvas.sortingOrder = desiredOrder;
+        }
 
         if (Time.timeScale <= 0.001f) return;
 
@@ -234,6 +254,7 @@ public class SurvivalDayNightCycle : MonoBehaviour
         {
             timeOfDay -= 1f;
             DayNumber++;
+            OnNewDay?.Invoke(DayNumber);
             if (SurvivalInventorySystem.Instance != null)
             {
                 SurvivalInventorySystem.Instance.ShowToast(LocalizationManager.T(
@@ -321,13 +342,26 @@ public class SurvivalDayNightCycle : MonoBehaviour
         float target = targetRainState ? 1f : 0f;
         rainIntensity = Mathf.MoveTowards(rainIntensity, target, dt * 0.20f);
 
+        // QUY TẮC BẮT BUỘC: Trong hang tuyệt đối KHÔNG có mưa, KHÔNG có gợn sóng hồ, KHÔNG có sấm sét!
+        bool indoors = SurvivalIndoorDoorPortal.IsPlayerIndoors;
+        if (indoors)
+        {
+            if (rainParticles != null && (rainParticles.isPlaying || rainParticles.particleCount > 0))
+            {
+                rainParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            }
+            SurvivalRainLightningSystem.Instance?.TickStorm(dt, false);
+            return;
+        }
+
         if (rainIntensity > 0.02f)
         {
             EnsureRainParticleSystem();
             if (rainParticles != null)
             {
                 var emission = rainParticles.emission;
-                emission.rateOverTime = Mathf.Lerp(0f, 75f, rainIntensity);
+                float maxRate = Application.isMobilePlatform ? 40f : 75f;
+                emission.rateOverTime = Mathf.Lerp(0f, maxRate, rainIntensity);
                 if (!rainParticles.isPlaying) rainParticles.Play();
             }
 
@@ -347,6 +381,9 @@ public class SurvivalDayNightCycle : MonoBehaviour
         {
             rainParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
         }
+
+        // Kích hoạt sấm sét khi trời đang mưa ngoài trời
+        SurvivalRainLightningSystem.EnsureInstance().TickStorm(dt, IsRaining);
     }
 
     private void EnsureRainParticleSystem()
@@ -360,7 +397,7 @@ public class SurvivalDayNightCycle : MonoBehaviour
         main.loop = true;
         main.playOnAwake = false;
         main.simulationSpace = ParticleSystemSimulationSpace.World;
-        main.maxParticles = 110;
+        main.maxParticles = Application.isMobilePlatform ? 55 : 110;
         main.startLifetime = new ParticleSystem.MinMaxCurve(0.55f, 0.85f);
         main.startSpeed = new ParticleSystem.MinMaxCurve(18f, 24f);
         main.startSize = new ParticleSystem.MinMaxCurve(0.06f, 0.09f);
@@ -414,7 +451,8 @@ public class SurvivalDayNightCycle : MonoBehaviour
         // 0.18 - 0.58: Ban Ngày (Day)
         // 0.58 - 0.74: Hoàng Hôn (Dusk)
         // 0.74 - 1.00: Ban Đêm (Night - tối sâu hơn rõ rệt!)
-        Color nightDeep = new Color(0.02f, 0.04f, 0.12f, 0.72f);
+        // Ban đêm tối sâu đồng đều cả map lẫn toàn bộ nút HUD (alpha = 0.92)
+        Color nightDeep = new Color(0.005f, 0.01f, 0.03f, 0.92f);
         Color tint;
         Sprite dial;
         string phaseLabel;
@@ -448,12 +486,52 @@ public class SurvivalDayNightCycle : MonoBehaviour
             nowNight = true;
         }
 
-        // Phủ thêm lớp màu trời mưa âm u mát lạnh khi đang mưa
-        if (rainIntensity > 0.02f)
+        // Phủ thêm lớp màu trời mưa âm u khi ban ngày/hoàng hôn ngoài trời (trong hang & ban đêm KHÔNG phủ tint mưa!)
+        if (!SurvivalIndoorDoorPortal.IsPlayerIndoors && rainIntensity > 0.02f)
         {
-            Color rainTint = new Color(0.08f, 0.14f, 0.24f, Mathf.Clamp01(tint.a + 0.22f * rainIntensity));
-            tint = Color.Lerp(tint, rainTint, rainIntensity * 0.65f);
+            if (!nowNight)
+            {
+                Color rainTint = new Color(0.05f, 0.09f, 0.16f, Mathf.Clamp01(tint.a + 0.24f * rainIntensity));
+                tint = Color.Lerp(tint, rainTint, rainIntensity * 0.65f);
+            }
             if (IsRaining) phaseLabel += LocalizationManager.T(" • MƯA", " • RAIN");
+        }
+
+        if (cachedPlayer == null)
+        {
+            GameObject p = GameObject.FindGameObjectWithTag("Player");
+            if (p == null)
+            {
+                var pc = FindAnyObjectByType<PlayerController>();
+                if (pc != null) p = pc.gameObject;
+            }
+            if (p != null) cachedPlayer = p.transform;
+        }
+
+        // Khi đứng gần Lửa Trại đang cháy vào ban đêm: bừng sáng ấm áp cả khu vực xung quanh lẫn các nút HUD!
+        if (tint.a > 0.30f && cachedPlayer != null && SurvivalCampfire.ActiveCampfires.Count > 0)
+        {
+            float bestFactor = 0f;
+            Vector2 pPos = cachedPlayer.position;
+            const float lightRadius = 10.5f;
+            for (int i = 0; i < SurvivalCampfire.ActiveCampfires.Count; i++)
+            {
+                var cf = SurvivalCampfire.ActiveCampfires[i];
+                if (cf == null || !cf.IsLit) continue;
+                float d = Vector2.Distance(pPos, cf.transform.position);
+                if (d < lightRadius)
+                {
+                    float f = Mathf.Clamp01(1f - (d / lightRadius));
+                    // Đứng trong bán kính 3.5m quanh lửa gần như sáng tối đa
+                    float boosted = Mathf.Clamp01(f * 1.45f);
+                    if (boosted > bestFactor) bestFactor = boosted;
+                }
+            }
+            if (bestFactor > 0.01f)
+            {
+                Color warmFireTint = new Color(0.16f, 0.09f, 0.03f, 0.14f);
+                tint = Color.Lerp(tint, warmFireTint, bestFactor);
+            }
         }
 
         if (nowNight && !isNight && SurvivalInventorySystem.Instance != null)
@@ -467,6 +545,9 @@ public class SurvivalDayNightCycle : MonoBehaviour
         {
             lastOverlayColor = tint;
             screenAtmosphereOverlay.color = tint;
+            bool needOverlay = tint.a > 0.005f;
+            if (screenAtmosphereOverlay.enabled != needOverlay)
+                screenAtmosphereOverlay.enabled = needOverlay;
         }
         if (clockDialImg != null && dial != null && clockDialImg.sprite != dial) clockDialImg.sprite = dial;
         if (dayPhaseText != null && (lastDisplayedDay != DayNumber || lastDisplayedPhase != phaseLabel))

@@ -1,0 +1,910 @@
+fileFormatVersion: 2
+guid: 001bd240350749c4286c62a89be88454
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2915957592191075882
+    second: vfx_thunderclap_0
+  - first:
+      213: 2840507281666082516
+    second: vfx_thunderclap_1
+  - first:
+      213: 6520793362277833709
+    second: vfx_thunderclap_2
+  - first:
+      213: -7518581804903873457
+    second: vfx_thunderclap_3
+  - first:
+      213: -209945975488128416
+    second: vfx_thunderclap_4
+  - first:
+      213: 8030989264078785077
+    second: vfx_thunderclap_5
+  - first:
+      213: 8742623712882391392
+    second: vfx_thunderclap_6
+  - first:
+      213: 4792144020496193627
+    second: vfx_thunderclap_7
+  - first:
+      213: -3771414350712971956
+    second: vfx_thunderclap_8
+  - first:
+      213: -1731066405188771475
+    second: vfx_thunderclap_9
+  - first:
+      213: 6243623743307269411
+    second: vfx_thunderclap_10
+  - first:
+      213: -5319613405037789050
+    second: vfx_thunderclap_11
+  - first:
+      213: -9182814463415675536
+    second: vfx_thunderclap_12
+  - first:
+      213: 6317068205557320396
+    second: vfx_thunderclap_13
+  - first:
+      213: 2649815554883445374
+    second: vfx_thunderclap_14
+  - first:
+      213: -2120912502975569484
+    second: vfx_thunderclap_15
+  - first:
+      213: 580624797338436316
+    second: vfx_thunderclap_16
+  - first:
+      213: 8486850504492095302
+    second: vfx_thunderclap_17
+  - first:
+      213: -5479106696297140335
+    second: vfx_thunderclap_18
+  - first:
+      213: 9063313839614956931
+    second: vfx_thunderclap_19
+  - first:
+      213: 5212380866628014166
+    second: vfx_thunderclap_20
+  - first:
+      213: -6946422027127352950
+    second: vfx_thunderclap_21
+  - first:
+      213: -1918378034527177694
+    second: vfx_thunderclap_22
+  - first:
+      213: -8599583163451561461
+    second: vfx_thunderclap_23
+  - first:
+      213: -6628621982834034800
+    second: vfx_thunderclap_24
+  - first:
+      213: 4410546044585655561
+    second: vfx_thunderclap_25
+  - first:
+      213: 9138831067479746520
+    second: vfx_thunderclap_26
+  - first:
+      213: 2842630834932180688
+    second: vfx_thunderclap_27
+  - first:
+      213: -975556975120617653
+    second: vfx_thunderclap_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: vfx_thunderclap_0
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 23
+        width: 68
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2607ae0bff877820800000000000000
+      internalID: 2915957592191075882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_1
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 36
+        width: 63
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d60e91b2528b6720800000000000000
+      internalID: 2840507281666082516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_2
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 138
+        width: 52
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deb9b4ca3038e7a50800000000000000
+      internalID: 6520793362277833709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_3
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 134
+        width: 66
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f444dfffea1a8a790800000000000000
+      internalID: -7518581804903873457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_4
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 129
+        width: 79
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06ad1056f3f161df0800000000000000
+      internalID: -209945975488128416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_5
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 136
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53a44688f2ec37f60800000000000000
+      internalID: 8030989264078785077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_6
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 162
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 069f24b42f9045970800000000000000
+      internalID: 8742623712882391392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_7
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 141
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b581036c89d118240800000000000000
+      internalID: 4792144020496193627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_8
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 160
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4d51fc31ae39abc0800000000000000
+      internalID: -3771414350712971956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_9
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 137
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d616c1ca6440af7e0800000000000000
+      internalID: -1731066405188771475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_10
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 128
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3254603e6bec5a650800000000000000
+      internalID: 6243623743307269411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_11
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 168
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 680015aeacfec26b0800000000000000
+      internalID: -5319613405037789050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_12
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 156
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0751acde5e6109080800000000000000
+      internalID: -9182814463415675536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_13
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 145
+        width: 39
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cca882e401cbaa750800000000000000
+      internalID: 6317068205557320396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_14
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 136
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e72e125353906c420800000000000000
+      internalID: 2649815554883445374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_15
+      rect:
+        serializedVersion: 2
+        x: 829
+        y: 157
+        width: 28
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b1e47cc0510192e0800000000000000
+      internalID: -2120912502975569484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_16
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 140
+        width: 10
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd204294d2bce0800800000000000000
+      internalID: 580624797338436316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_17
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 140
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 647981e819957c570800000000000000
+      internalID: 8486850504492095302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_18
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 147
+        width: 35
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19faeb04d7d46f3b0800000000000000
+      internalID: -5479106696297140335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_19
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 127
+        width: 37
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 385912aeaeb57cd70800000000000000
+      internalID: 9063313839614956931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_20
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 127
+        width: 29
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 650d76528c8165840800000000000000
+      internalID: 5212380866628014166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_21
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 136
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a81102558f9599f90800000000000000
+      internalID: -6946422027127352950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_22
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 128
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2247813775d8065e0800000000000000
+      internalID: -1918378034527177694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_23
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 137
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0a2a06eca428a880800000000000000
+      internalID: -8599583163451561461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_24
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 126
+        width: 29
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 097f4d23d676204a0800000000000000
+      internalID: -6628621982834034800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_25
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 135
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90d380d6248653d30800000000000000
+      internalID: 4410546044585655561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_26
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 137
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d72f6faf66a3de70800000000000000
+      internalID: 9138831067479746520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_27
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 127
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d664b7fead037720800000000000000
+      internalID: 2842630834932180688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_thunderclap_28
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 127
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4fe7cf89102672f0800000000000000
+      internalID: -975556975120617653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      vfx_thunderclap_0: 2915957592191075882
+      vfx_thunderclap_1: 2840507281666082516
+      vfx_thunderclap_10: 6243623743307269411
+      vfx_thunderclap_11: -5319613405037789050
+      vfx_thunderclap_12: -9182814463415675536
+      vfx_thunderclap_13: 6317068205557320396
+      vfx_thunderclap_14: 2649815554883445374
+      vfx_thunderclap_15: -2120912502975569484
+      vfx_thunderclap_16: 580624797338436316
+      vfx_thunderclap_17: 8486850504492095302
+      vfx_thunderclap_18: -5479106696297140335
+      vfx_thunderclap_19: 9063313839614956931
+      vfx_thunderclap_2: 6520793362277833709
+      vfx_thunderclap_20: 5212380866628014166
+      vfx_thunderclap_21: -6946422027127352950
+      vfx_thunderclap_22: -1918378034527177694
+      vfx_thunderclap_23: -8599583163451561461
+      vfx_thunderclap_24: -6628621982834034800
+      vfx_thunderclap_25: 4410546044585655561
+      vfx_thunderclap_26: 9138831067479746520
+      vfx_thunderclap_27: 2842630834932180688
+      vfx_thunderclap_28: -975556975120617653
+      vfx_thunderclap_3: -7518581804903873457
+      vfx_thunderclap_4: -209945975488128416
+      vfx_thunderclap_5: 8030989264078785077
+      vfx_thunderclap_6: 8742623712882391392
+      vfx_thunderclap_7: 4792144020496193627
+      vfx_thunderclap_8: -3771414350712971956
+      vfx_thunderclap_9: -1731066405188771475
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
