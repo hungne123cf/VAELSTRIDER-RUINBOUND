@@ -21,7 +21,17 @@ public enum SurvivalQuestEventType
     AteCooked = 9,              // Ăn 1 món chín
     KilledGobu = 10,
     KilledGoru = 11,
-    BossKilled = 12
+    BossKilled = 12,
+    FishSpeciesCaught = 13,     // param = speciesIdx (0..14 trên fish_anim_sheet.png)
+    RareFishCaught = 14,        // Bóng Khổng Lồ XL (Kỳ Nhông Hồng / Sao Biển)
+    AnyEnemyKilled = 15,        // Mọi quái Sinh Tồn bị hạ (Gobu + Goru + Boss)
+    DaySurvived = 16,           // Qua mỗi Bình Minh ngày mới
+    SurvivalLevelReached = 17,  // Lên cấp Sinh Tồn
+    BuildPiecePlaced = 18,      // param = (int)SurvivalBuildPieceType
+    RoomEnclosed = 19,          // Hoàn thành 1 phòng kín có lợp Mái Gỗ
+    SleptInBed = 20,            // Ngủ qua đêm trên Giường
+    ItemStored = 21,            // Cất vật phẩm vào Rương
+    RaidSurvived = 22           // Sống sót qua đêm đột kích Trăng Máu
 }
 
 public static class SurvivalQuestEvents

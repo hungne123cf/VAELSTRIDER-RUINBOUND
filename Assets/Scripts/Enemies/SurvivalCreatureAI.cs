@@ -27,6 +27,7 @@ public class SurvivalCreatureAI : MonoBehaviour, IDamageable, IEnemyHealth
     public Vector2 LastMoveDir { get; private set; } = Vector2.down;
     public bool IsMovingNow => !isDead && rb != null && rb.linearVelocity.sqrMagnitude > 0.08f;
     public bool IsInCombatWithPlayer { get; private set; } = false;
+    public bool IsBloodMoonRaider { get; set; } = false;
     public float CreatureRippleRadius => species == CreatureSpecies.Goru ? 2 : 1;
 
     [Header("Loài Quái & Chỉ Số")]
@@ -295,7 +296,9 @@ public class SurvivalCreatureAI : MonoBehaviour, IDamageable, IEnemyHealth
             float playerDistFromHome = Vector2.Distance(playerPos, homePosition);
 
             // Nếu đã chạy quá xa khỏi tổ -> quay về lãnh địa (không đuổi theo 500m!)
-            if (distFromHome > leashRadius || (isReturningHome && distFromHome > patrolRadius * 0.5f))
+            float effLeash = IsBloodMoonRaider ? 42f : leashRadius;
+            float effAggro = IsBloodMoonRaider ? 36f : aggroRange;
+            if (!IsBloodMoonRaider && (distFromHome > effLeash || (isReturningHome && distFromHome > patrolRadius * 0.5f)))
             {
                 isReturningHome = true;
                 MoveTowards(homePosition, moveSpeed * 1.1f, dt);
@@ -304,9 +307,23 @@ public class SurvivalCreatureAI : MonoBehaviour, IDamageable, IEnemyHealth
             }
 
             // Phát hiện Player trong tầm nhìn hoặc Player xâm phạm lãnh địa
-            if (!isReturningHome && (distToPlayer <= aggroRange || playerDistFromHome <= patrolRadius * 0.9f))
+            if (!isReturningHome && (distToPlayer <= effAggro || playerDistFromHome <= patrolRadius * 0.9f))
             {
                 IsInCombatWithPlayer = true;
+
+                // Đêm Trăng Máu: nếu đường đuổi tới Player bị tường/cửa nhà chặn -> đánh phá công trình!
+                if (attackTimer <= 0f && IsBloodMoonWallBreakActive())
+                {
+                    SurvivalBuildPiece blockingPiece = FindBlockingBuildPiece(myPos, playerPos);
+                    if (blockingPiece != null)
+                    {
+                        attackTimer = attackCooldown;
+                        rb.linearVelocity = Vector2.zero;
+                        blockingPiece.TakeMonsterDamage(attackDamage);
+                        return;
+                    }
+                }
+
                 if (distToPlayer <= meleeRange && attackTimer <= 0f)
                 {
                     StartCoroutine(AttackRoutine());
@@ -320,6 +337,24 @@ public class SurvivalCreatureAI : MonoBehaviour, IDamageable, IEnemyHealth
 
         IsInCombatWithPlayer = false;
         DoPatrolBehavior(dt);
+    }
+
+    private bool IsBloodMoonWallBreakActive()
+    {
+        if (IsBloodMoonRaider) return true;
+        return SurvivalDayNightCycle.IsNightTime &&
+               SurvivalStatusSystem.Instance != null &&
+               SurvivalStatusSystem.Instance.CurrentMoonPhase == SurvivalMoonPhase.BloodMoon;
+    }
+
+    private SurvivalBuildPiece FindBlockingBuildPiece(Vector2 myPos, Vector2 playerPos)
+    {
+        RaycastHit2D hit = Physics2D.Linecast(myPos, playerPos);
+        if (hit.collider == null) return null;
+        var piece = hit.collider.GetComponent<SurvivalBuildPiece>();
+        if (piece == null) return null;
+        if (hit.distance <= meleeRange + 0.95f) return piece;
+        return null;
     }
 
     private void DoPatrolBehavior(float dt)
@@ -378,7 +413,21 @@ public class SurvivalCreatureAI : MonoBehaviour, IDamageable, IEnemyHealth
 
         dir.Normalize();
         LastMoveDir = dir;
-        rb.linearVelocity = dir * speed;
+
+        // Đồng bộ vật lý mùa Đông giống hệt Player: trượt quán tính trên mặt băng & lội chậm nhẹ -10% trong tuyết dày
+        if (InteractivePixelWater2D.IsPointOnFrozenIce(FootPosition))
+        {
+            Vector2 targetVel = dir * (speed * 1.15f);
+            rb.linearVelocity = Vector2.Lerp(rb.linearVelocity, targetVel, Mathf.Clamp01(2.2f * dt));
+        }
+        else
+        {
+            float snowCov = SurvivalWinterSnowSystem.SnowCoverage;
+            float snowMul = snowCov >= 0.60f
+                ? Mathf.Lerp(1f, 0.90f, Mathf.Clamp01((snowCov - 0.60f) / 0.35f))
+                : 1f;
+            rb.linearVelocity = dir * (speed * snowMul);
+        }
 
         // Cập nhật hướng 4 chiều Top-Down
         if (Mathf.Abs(dir.x) > Mathf.Abs(dir.y) * 0.95f)

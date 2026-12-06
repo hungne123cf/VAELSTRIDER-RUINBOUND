@@ -433,7 +433,8 @@ public class SurvivalLakeEcosystem : MonoBehaviour
         {
             float dx = Mathf.Max(0f, Mathf.Max(lakeMin.x - playerPos.x, playerPos.x - (lakeMin.x + lakeSize.x)));
             float dy = Mathf.Max(0f, Mathf.Max(lakeMin.y - playerPos.y, playerPos.y - (lakeMin.y + lakeSize.y)));
-            if (dx * dx + dy * dy > 28f * 28f) return;
+            float lakeWake = SurvivalPerformanceProfile.LakeWakeDistance;
+        if (dx * dx + dy * dy > lakeWake * lakeWake) return;
         }
 
         bool playerInWater = cachedPlayer != null && InteractivePixelWater2D.IsAnyPointInWater(playerPos, 0.06f);

@@ -76,11 +76,13 @@ public class SurvivalMonsterZone : MonoBehaviour
 
         float dist = Vector2.Distance(transform.position, cachedPlayer.position);
 
-        if (!isZoneAwake && dist <= wakeDistance)
+        float effWake = Mathf.Min(wakeDistance, SurvivalPerformanceProfile.MonsterWakeDistance);
+        float effSleep = Mathf.Min(sleepDistance, SurvivalPerformanceProfile.MonsterSleepDistance);
+        if (!isZoneAwake && dist <= effWake)
         {
             WakeZone();
         }
-        else if (isZoneAwake && dist >= sleepDistance)
+        else if (isZoneAwake && dist >= effSleep)
         {
             SleepZone();
         }

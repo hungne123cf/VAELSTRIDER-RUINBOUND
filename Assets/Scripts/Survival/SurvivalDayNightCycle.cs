@@ -43,6 +43,16 @@ public class SurvivalDayNightCycle : MonoBehaviour
         UpdateAtmosphereAndClock();
     }
 
+    /// <summary>Gọi khi Player ngủ trên Giường: nhảy thẳng tới Bình Minh ngày mới và kích hoạt OnNewDay.</summary>
+    public void AdvanceToNextDawn()
+    {
+        if (!SurvivalWorldSaveManager.IsSurvivalScene()) return;
+        DayNumber++;
+        timeOfDay = 0.04f;
+        UpdateAtmosphereAndClock();
+        OnNewDay?.Invoke(DayNumber);
+    }
+
     private Sprite spDawn, spDay, spNoon, spNight;
     private Canvas clockCanvas;
     private Canvas atmosphereCanvas;
@@ -53,6 +63,7 @@ public class SurvivalDayNightCycle : MonoBehaviour
     private Transform cachedPlayer;
     private SpriteRenderer cachedPlayerSr;
     private SpriteRenderer playerNightLantern;
+    private int lastWeatherParticleMode = -1; // 0 = Mưa, 1 = Tuyết Pixel-Art
 
     // Cache tránh rebuild UI Canvas & cấp phát string mỗi frame (60 FPS Android!)
     private float atmosphereTickTimer = 0f;
@@ -177,7 +188,7 @@ public class SurvivalDayNightCycle : MonoBehaviour
         screenAtmosphereOverlay.raycastTarget = false;
         screenAtmosphereOverlay.enabled = false;
 
-        // 2. Đồng hồ Ngày/Đêm phong cách Paper UI (góc trên chính giữa, lệch phải nhẹ tránh MatchTimer)
+        // 2. Đồng hồ Ngày/Đêm gọn đẹp, chữ to rõ (góc trên chính giữa)
         GameObject widget = new GameObject("DayNightClockWidget");
         widget.transform.SetParent(canvasObj.transform, false);
         var wRt = widget.AddComponent<RectTransform>();
@@ -185,7 +196,7 @@ public class SurvivalDayNightCycle : MonoBehaviour
         wRt.anchorMax = new Vector2(0.5f, 1f);
         wRt.pivot = new Vector2(0.5f, 1f);
         wRt.anchoredPosition = new Vector2(0f, -14f);
-        wRt.sizeDelta = new Vector2(230f, 92f);
+        wRt.sizeDelta = new Vector2(288f, 102f);
 
         var bg = widget.AddComponent<Image>();
         bg.color = new Color(0.16f, 0.13f, 0.10f, 0.85f);
@@ -208,16 +219,16 @@ public class SurvivalDayNightCycle : MonoBehaviour
         clockDialImg.preserveAspect = true;
         clockDialImg.raycastTarget = false;
 
-        // Chữ NGÀY 1 / BAN NGÀY
+        // Chữ NGÀY 1 / BAN NGÀY to rõ dễ đọc trên điện thoại
         GameObject txtObj = new GameObject("DayPhaseText");
         txtObj.transform.SetParent(widget.transform, false);
         var tRt = txtObj.AddComponent<RectTransform>();
         tRt.anchorMin = new Vector2(0f, 0f);
         tRt.anchorMax = new Vector2(1f, 1f);
-        tRt.offsetMin = new Vector2(92f, 6f);
-        tRt.offsetMax = new Vector2(-10f, -6f);
+        tRt.offsetMin = new Vector2(94f, 4f);
+        tRt.offsetMax = new Vector2(-12f, -4f);
         dayPhaseText = txtObj.AddComponent<TextMeshProUGUI>();
-        dayPhaseText.fontSize = 19;
+        dayPhaseText.fontSize = 30;
         dayPhaseText.fontStyle = FontStyles.Bold;
         dayPhaseText.color = new Color(0.98f, 0.93f, 0.78f);
         dayPhaseText.alignment = TextAlignmentOptions.MidlineLeft;
@@ -241,7 +252,10 @@ public class SurvivalDayNightCycle : MonoBehaviour
         {
             bool anyPopupOpen = modalBlocking ||
                 (SurvivalInventorySystem.Instance != null && SurvivalInventorySystem.Instance.IsBagOpen) ||
-                (SurvivalCraftingSystem.Instance != null && SurvivalCraftingSystem.Instance.IsAnyModalOpen);
+                (SurvivalCraftingSystem.Instance != null && SurvivalCraftingSystem.Instance.IsAnyModalOpen) ||
+                (SurvivalStorageChestUI.Instance != null && SurvivalStorageChestUI.Instance.IsOpen) ||
+                (SurvivalBedUI.Instance != null && SurvivalBedUI.Instance.IsOpen) ||
+                (SurvivalBuildModeUI.Instance != null && SurvivalBuildModeUI.Instance.IsBuildModeActive);
             int desiredOrder = anyPopupOpen ? -50 : 26;
             if (atmosphereCanvas.sortingOrder != desiredOrder)
                 atmosphereCanvas.sortingOrder = desiredOrder;
@@ -335,8 +349,12 @@ public class SurvivalDayNightCycle : MonoBehaviour
         if (weatherSwitchTimer <= 0f)
         {
             targetRainState = !targetRainState;
-            // Mưa kéo dài 90–180s, trời quang kéo dài 160–320s
-            weatherSwitchTimer = targetRainState ? Random.Range(90f, 180f) : Random.Range(160f, 320f);
+            var season = SurvivalStatusSystem.Instance != null ? SurvivalStatusSystem.Instance.CurrentSeason : SurvivalSeason.Spring;
+            if (targetRainState)
+                weatherSwitchTimer = (season == SurvivalSeason.Spring) ? Random.Range(120f, 200f) : Random.Range(90f, 165f);
+            else
+                weatherSwitchTimer = (season == SurvivalSeason.Summer) ? Random.Range(260f, 420f)
+                                   : (season == SurvivalSeason.Spring ? Random.Range(110f, 210f) : Random.Range(160f, 300f));
         }
 
         float target = targetRainState ? 1f : 0f;
@@ -354,19 +372,44 @@ public class SurvivalDayNightCycle : MonoBehaviour
             return;
         }
 
-        if (rainIntensity > 0.02f)
+        bool isWinter = SurvivalStatusSystem.Instance != null && SurvivalStatusSystem.Instance.CurrentSeason == SurvivalSeason.Winter;
+
+        // Mùa Đông ngoài trời LUÔN có tuyết rơi nhẹ tự nhiên (khi bão tuyết IsRaining sẽ rơi dày hơn!)
+        float effectiveWeatherIntensity = isWinter ? Mathf.Max(rainIntensity, 0.45f) : rainIntensity;
+
+        if (effectiveWeatherIntensity > 0.02f)
         {
-            EnsureRainParticleSystem();
-            if (rainParticles != null)
+            bool sheltered = SurvivalBuildingGrid.IsPlayerInShelter;
+            if (SurvivalPerformanceProfile.EnableRainParticles && !sheltered)
             {
-                var emission = rainParticles.emission;
-                float maxRate = Application.isMobilePlatform ? 40f : 75f;
-                emission.rateOverTime = Mathf.Lerp(0f, maxRate, rainIntensity);
-                if (!rainParticles.isPlaying) rainParticles.Play();
+                EnsureRainParticleSystem();
+                if (rainParticles != null)
+                {
+                    ConfigureWeatherParticleStyle(isWinter);
+                    var emission = rainParticles.emission;
+                    float maxRate = SurvivalPerformanceProfile.IsLowQuality
+                        ? (isWinter ? 18f : 22f)
+                        : (Application.isMobilePlatform ? (isWinter ? 32f : 40f) : (isWinter ? 55f : 75f));
+                    emission.rateOverTime = Mathf.Lerp(0f, maxRate, effectiveWeatherIntensity);
+                    if (!rainParticles.isPlaying)
+                    {
+                        // Đưa emitter về đúng phía trên Camera rồi Pre-warm tuyết 3.5s để vừa vào game đã thấy tuyết rơi khắp màn hình ngay!
+                        if (isWinter)
+                        {
+                            UpdateRainEmitterFollowCamera();
+                            rainParticles.Simulate(3.5f, true, true);
+                        }
+                        rainParticles.Play();
+                    }
+                }
+            }
+            else if (rainParticles != null && (rainParticles.isPlaying || rainParticles.particleCount > 0))
+            {
+                rainParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             }
 
-            // Tạo gợn sóng hạt mưa rơi lăn tăn trên mặt hồ gần Player!
-            if (rainIntensity > 0.25f && cachedPlayer != null)
+            // Tạo gợn sóng hạt mưa rơi lăn tăn trên mặt hồ gần Player (mùa Đông tuyết rơi không tạo sóng mạnh)
+            if (!isWinter && rainIntensity > 0.25f && cachedPlayer != null)
             {
                 lakeRainRippleTimer -= dt;
                 if (lakeRainRippleTimer <= 0f)
@@ -382,8 +425,8 @@ public class SurvivalDayNightCycle : MonoBehaviour
             rainParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
         }
 
-        // Kích hoạt sấm sét khi trời đang mưa ngoài trời
-        SurvivalRainLightningSystem.EnsureInstance().TickStorm(dt, IsRaining);
+        // Kích hoạt sấm sét khi trời đang mưa ngoài trời (mùa Đông tuyết rơi không có sấm sét)
+        SurvivalRainLightningSystem.EnsureInstance().TickStorm(dt, IsRaining && !isWinter);
     }
 
     private void EnsureRainParticleSystem()
@@ -431,11 +474,81 @@ public class SurvivalDayNightCycle : MonoBehaviour
             m.mainTexture = Texture2D.whiteTexture;
             pr.sharedMaterial = m;
         }
+        lastWeatherParticleMode = -1;
+    }
+
+    /// <summary>Chuyển mượt giữa Hạt Mưa (vệt dài rơi nhanh) và Bông Tuyết Pixel-Art (rơi chậm bồng bềnh lắc lư).</summary>
+    private void ConfigureWeatherParticleStyle(bool isWinter)
+    {
+        int targetMode = isWinter ? 1 : 0;
+        if (lastWeatherParticleMode == targetMode || rainParticles == null) return;
+        lastWeatherParticleMode = targetMode;
+
+        var main = rainParticles.main;
+        var vel = rainParticles.velocityOverLifetime;
+        var noise = rainParticles.noise;
+        var rot = rainParticles.rotationOverLifetime;
+        var pr = rainEmitterObj.GetComponent<ParticleSystemRenderer>();
+
+        if (isWinter)
+        {
+            main.startLifetime = new ParticleSystem.MinMaxCurve(3.4f, 5.2f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0.2f, 0.6f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.18f, 0.30f);
+            main.startColor = new Color(0.96f, 0.99f, 1f, 0.92f);
+
+            vel.enabled = true;
+            vel.x = new ParticleSystem.MinMaxCurve(-2.2f, -1.0f);
+            vel.y = new ParticleSystem.MinMaxCurve(-3.6f, -2.1f);
+            vel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+
+            noise.enabled = true;
+            noise.separateAxes = true;
+            noise.strengthX = 1.05f;
+            noise.strengthY = 0.15f;
+            noise.strengthZ = 0f;
+            noise.frequency = 0.55f;
+
+            rot.enabled = true;
+            rot.z = new ParticleSystem.MinMaxCurve(-1.2f, 1.2f);
+
+            if (pr != null)
+            {
+                pr.renderMode = ParticleSystemRenderMode.Billboard;
+                if (pr.sharedMaterial != null)
+                    pr.sharedMaterial.mainTexture = SurvivalWinterSnowSystem.GetSnowflakeTexture();
+            }
+        }
+        else
+        {
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.55f, 0.85f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(18f, 24f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.06f, 0.09f);
+            main.startColor = new Color(0.75f, 0.88f, 1f, 0.52f);
+
+            vel.enabled = true;
+            vel.x = new ParticleSystem.MinMaxCurve(-4.5f, -3.5f);
+            vel.y = new ParticleSystem.MinMaxCurve(-20f, -16f);
+            vel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+
+            noise.enabled = false;
+            rot.enabled = false;
+
+            if (pr != null)
+            {
+                pr.renderMode = ParticleSystemRenderMode.Stretch;
+                pr.velocityScale = 0.045f;
+                pr.lengthScale = 1.6f;
+                if (pr.sharedMaterial != null)
+                    pr.sharedMaterial.mainTexture = Texture2D.whiteTexture;
+            }
+        }
     }
 
     private void UpdateRainEmitterFollowCamera()
     {
-        if (rainEmitterObj == null || rainIntensity <= 0.01f) return;
+        bool isWinter = SurvivalStatusSystem.Instance != null && SurvivalStatusSystem.Instance.CurrentSeason == SurvivalSeason.Winter;
+        if (rainEmitterObj == null || (!isWinter && rainIntensity <= 0.01f)) return;
         if (cachedMainCam == null) cachedMainCam = Camera.main ?? FindAnyObjectByType<Camera>();
         if (cachedMainCam == null) return;
 
@@ -451,8 +564,16 @@ public class SurvivalDayNightCycle : MonoBehaviour
         // 0.18 - 0.58: Ban Ngày (Day)
         // 0.58 - 0.74: Hoàng Hôn (Dusk)
         // 0.74 - 1.00: Ban Đêm (Night - tối sâu hơn rõ rệt!)
-        // Ban đêm tối sâu đồng đều cả map lẫn toàn bộ nút HUD (alpha = 0.92)
-        Color nightDeep = new Color(0.005f, 0.01f, 0.03f, 0.92f);
+        // Ban đêm tối sâu đồng đều cả map lẫn toàn bộ nút HUD (biến thiên theo Chu kỳ Mặt Trăng: Trăng Tròn sáng hơn nhẹ, Trăng Máu phủ sắc đỏ!)
+        var st = SurvivalStatusSystem.Instance;
+        var moon = st != null ? st.CurrentMoonPhase : SurvivalMoonPhase.NewMoon;
+        bool isWinterSeason = st != null && st.CurrentSeason == SurvivalSeason.Winter;
+
+        Color nightDeep = moon == SurvivalMoonPhase.BloodMoon
+            ? new Color(0.14f, 0.01f, 0.02f, 0.88f)
+            : (moon == SurvivalMoonPhase.FullMoon
+                ? new Color(0.02f, 0.04f, 0.09f, 0.80f)
+                : new Color(0.005f, 0.01f, 0.03f, 0.92f));
         Color tint;
         Sprite dial;
         string phaseLabel;
@@ -460,8 +581,12 @@ public class SurvivalDayNightCycle : MonoBehaviour
 
         if (timeOfDay < 0.18f)
         {
-            float t = timeOfDay / 0.18f;
-            tint = Color.Lerp(nightDeep, new Color(1f, 0.72f, 0.35f, 0.10f), t);
+            // Bình Minh: sáng bừng ngay (chỉ chuyển mượt 1.5% đầu từ đêm -> ánh nắng sớm vàng ấm nhẹ, KHÔNG bị tối om suốt Bình Minh!)
+            Color dawnWarm = new Color(1f, 0.76f, 0.42f, 0.08f);
+            if (timeOfDay < 0.015f)
+                tint = Color.Lerp(nightDeep, dawnWarm, timeOfDay / 0.015f);
+            else
+                tint = Color.Lerp(dawnWarm, new Color(1f, 0.80f, 0.50f, 0f), (timeOfDay - 0.015f) / 0.165f);
             dial = spDawn ?? spDay;
             phaseLabel = LocalizationManager.T("BÌNH MINH", "DAWN");
         }
@@ -473,8 +598,13 @@ public class SurvivalDayNightCycle : MonoBehaviour
         }
         else if (timeOfDay < 0.74f)
         {
-            float t = (timeOfDay - 0.58f) / 0.16f;
-            tint = Color.Lerp(new Color(0.95f, 0.48f, 0.18f, 0.14f), nightDeep, t);
+            // Hoàng Hôn: ánh cam dịu sáng rõ (0.58..0.71), chỉ sập tối mượt ở 3% cuối sát Ban Đêm (0.71..0.74)
+            Color duskLight = new Color(0.95f, 0.50f, 0.20f, 0.10f);
+            Color duskDeep  = new Color(0.85f, 0.36f, 0.16f, 0.22f);
+            if (timeOfDay < 0.71f)
+                tint = Color.Lerp(duskLight, duskDeep, (timeOfDay - 0.58f) / 0.13f);
+            else
+                tint = Color.Lerp(duskDeep, nightDeep, (timeOfDay - 0.71f) / 0.03f);
             dial = spNoon ?? spDawn;
             phaseLabel = LocalizationManager.T("HOÀNG HÔN", "DUSK");
         }
@@ -486,15 +616,23 @@ public class SurvivalDayNightCycle : MonoBehaviour
             nowNight = true;
         }
 
-        // Phủ thêm lớp màu trời mưa âm u khi ban ngày/hoàng hôn ngoài trời (trong hang & ban đêm KHÔNG phủ tint mưa!)
+        // Phủ thêm lớp màu trời mưa/tuyết âm u khi ban ngày/hoàng hôn ngoài trời (trong hang & ban đêm KHÔNG phủ tint mưa!)
         if (!SurvivalIndoorDoorPortal.IsPlayerIndoors && rainIntensity > 0.02f)
         {
             if (!nowNight)
             {
-                Color rainTint = new Color(0.05f, 0.09f, 0.16f, Mathf.Clamp01(tint.a + 0.24f * rainIntensity));
-                tint = Color.Lerp(tint, rainTint, rainIntensity * 0.65f);
+                Color weatherTint = isWinterSeason
+                    ? new Color(0.65f, 0.78f, 0.92f, Mathf.Clamp01(tint.a + 0.18f * rainIntensity))
+                    : new Color(0.05f, 0.09f, 0.16f, Mathf.Clamp01(tint.a + 0.24f * rainIntensity));
+                tint = Color.Lerp(tint, weatherTint, rainIntensity * 0.65f);
             }
-            if (IsRaining) phaseLabel += LocalizationManager.T(" • MƯA", " • RAIN");
+            if (IsRaining) phaseLabel += isWinterSeason
+                ? LocalizationManager.T(" - TUYẾT", " - SNOW")
+                : LocalizationManager.T(" - MƯA", " - RAIN");
+        }
+        if (nowNight && (moon == SurvivalMoonPhase.FullMoon || moon == SurvivalMoonPhase.BloodMoon) && st != null)
+        {
+            phaseLabel += " - " + st.GetMoonName();
         }
 
         if (cachedPlayer == null)
@@ -555,7 +693,7 @@ public class SurvivalDayNightCycle : MonoBehaviour
             lastDisplayedDay = DayNumber;
             lastDisplayedPhase = phaseLabel;
             string dayPrefix = LocalizationManager.T("NGÀY", "DAY");
-            dayPhaseText.text = $"{dayPrefix} {DayNumber}\n<size=14><color=#FDE68A>{phaseLabel}</color></size>";
+            dayPhaseText.text = $"<size=32>{dayPrefix} {DayNumber}</size>\n<size=22><color=#FDE68A>{phaseLabel}</color></size>";
         }
     }
 

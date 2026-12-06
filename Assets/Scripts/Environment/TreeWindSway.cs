@@ -26,11 +26,14 @@ public class TreeWindSway : MonoBehaviour
     private float phaseOffset;
     private float playerRustleBonus = 0f;
     private Transform playerTransform;
+    private Renderer cachedRenderer;
 
     void Start()
     {
         baseRotation = transform.localRotation;
         baseScale = transform.localScale;
+        cachedRenderer = GetComponent<Renderer>();
+        if (cachedRenderer == null) cachedRenderer = GetComponentInChildren<Renderer>();
 
         // Tao do lech pha dua tren toa do the gioi de cac cay khong dong loat lay giong het nhau
         phaseOffset = transform.position.x * 1.85f + transform.position.y * 2.37f;
@@ -41,6 +44,9 @@ public class TreeWindSway : MonoBehaviour
 
     void Update()
     {
+        // Ngung cap nhat hoan toan khi cay nam ngoai tam nhin Camera (0% CPU)
+        if (cachedRenderer != null && !cachedRenderer.isVisible) return;
+
         float time = Time.time;
 
         // 1. Con gio chinh (Sine wave) ket hop dot gio ngau nhien (Perlin Noise)
@@ -50,12 +56,13 @@ public class TreeWindSway : MonoBehaviour
         // 2. Phan ung khi Nguoi choi chay ngang qua cay
         if (reactToPlayer && playerTransform != null)
         {
-            float dist = Vector2.Distance(transform.position, playerTransform.position);
-            if (dist < 2.0f)
+            Vector3 diff = transform.position - playerTransform.position;
+            float distSq = diff.x * diff.x + diff.y * diff.y;
+            if (distSq < 4.0f)
             {
                 playerRustleBonus = Mathf.Lerp(playerRustleBonus, 1.8f, Time.deltaTime * 6f);
             }
-            else
+            else if (playerRustleBonus > 0.001f)
             {
                 playerRustleBonus = Mathf.Lerp(playerRustleBonus, 0f, Time.deltaTime * 2.5f);
             }

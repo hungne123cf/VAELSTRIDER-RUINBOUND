@@ -316,11 +316,25 @@ public class SurvivalResourceHarvester : MonoBehaviour
             }
         }
 
+        // 0C. Chém trúng mảnh công trình xây dựng (Tường, Cửa, Giường, Rương -> hoàn 50% vật liệu)
+        for (int i = 0; i < SurvivalBuildPiece.Active.Count; i++)
+        {
+            var bp = SurvivalBuildPiece.Active[i];
+            if (bp == null) continue;
+            if (((Vector2)bp.transform.position - (Vector2)hitOrigin).sqrMagnitude <= 1.15f * 1.15f)
+            {
+                attackHarvestCooldown = 0.22f;
+                bp.OnHitByPlayer();
+                return;
+            }
+        }
+
         // 1. Chém trúng Gốc Cây (Cay_Goc) ngay trước mũi kiếm
         if (tmCayGoc != null && FindNearestTileInRadius(tmCayGoc, hitOrigin, 1, 2.25f, out Vector3Int treeCell, out Vector3 treeWorld))
         {
             attackHarvestCooldown = 0.22f;
             HitTree(treeCell, treeWorld);
+            SurvivalWinterSnowSystem.Instance?.SpawnTreeSnowFallBurst(treeWorld, 6);
             return;
         }
 
@@ -329,6 +343,13 @@ public class SurvivalResourceHarvester : MonoBehaviour
         {
             attackHarvestCooldown = 0.22f;
             HitRock(rockCell, rockWorld);
+            return;
+        }
+
+        // 3. Nếu không trúng cây/đá/tường -> cho phép phá Mái Gỗ hoặc Nền tại ô trước mặt
+        if (SurvivalBuildingGrid.Instance != null && SurvivalBuildingGrid.Instance.TryHitFloorOrRoofAt(hitOrigin))
+        {
+            attackHarvestCooldown = 0.22f;
             return;
         }
     }

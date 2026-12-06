@@ -93,9 +93,14 @@ public class SurvivalStructurePlacer : MonoBehaviour
 
         if (ghostSr != null)
         {
-            ghostSr.sprite = (itemType == SurvivalItemType.CraftingTable)
-                ? SurvivalCraftingTable.GetTableSprite()
-                : SurvivalCampfire.GetOutSprite();
+            if (itemType == SurvivalItemType.CraftingTable)
+                ghostSr.sprite = SurvivalCraftingTable.GetTableSprite();
+            else if (itemType == SurvivalItemType.Campfire)
+                ghostSr.sprite = SurvivalCampfire.GetOutSprite();
+            else if (itemType == SurvivalItemType.Bed)
+                ghostSr.sprite = SurvivalBuildPieceDatabase.GetPrimarySprite(SurvivalBuildPieceType.Bed);
+            else if (itemType == SurvivalItemType.Chest)
+                ghostSr.sprite = SurvivalBuildPieceDatabase.GetPrimarySprite(SurvivalBuildPieceType.Chest);
             ghostObj.transform.localScale = Vector3.one;
         }
 
@@ -134,6 +139,18 @@ public class SurvivalStructurePlacer : MonoBehaviour
         else if (placingItem == SurvivalItemType.Campfire)
         {
             SurvivalCampfire.SpawnAt(currentTargetPos);
+        }
+        else if (placingItem == SurvivalItemType.Bed || placingItem == SurvivalItemType.Chest)
+        {
+            var grid = SurvivalBuildingGrid.EnsureInstance();
+            if (grid != null)
+            {
+                var pType = placingItem == SurvivalItemType.Bed
+                    ? SurvivalBuildPieceType.Bed
+                    : SurvivalBuildPieceType.Chest;
+                Vector2Int cell = grid.WorldToCell(currentTargetPos);
+                grid.PlacePiece(pType, cell, consumeMaterials: false, saveNow: false);
+            }
         }
 
         if (SoundManager.Instance != null) SoundManager.Instance.PlayChestOpen();
@@ -205,6 +222,13 @@ public class SurvivalStructurePlacer : MonoBehaviour
 
     private bool CheckPositionValid(Vector2 pos)
     {
+        // 0. Nếu đang ở trong Phòng Nội Thất nhà -> BẮT BUỘC vị trí đặt phải nằm gọn bên trong sàn phòng, cấm đặt xuyên tường ra khoảng đen!
+        if (SurvivalIndoorDoorPortal.IsPlayerInHouseInterior)
+        {
+            if (!SurvivalHouseInteriorRoom.IsPointInsideAnyInteriorFloor(pos))
+                return false;
+        }
+
         // 1. Cấm đặt xuống giữa hồ nước
         if (InteractivePixelWater2D.IsAnyPointInWater(pos, 0.04f)) return false;
 
@@ -219,6 +243,10 @@ public class SurvivalStructurePlacer : MonoBehaviour
         }
 
         // 3. Cấm đặt quá sát một Bàn Chế Tạo hoặc Lửa Trại đã có
+        if (SurvivalBuildingGrid.Instance != null &&
+            SurvivalBuildingGrid.Instance.HasStructureAt(SurvivalBuildingGrid.Instance.WorldToCell(pos)))
+            return false;
+
         for (int i = 0; i < SurvivalCraftingTable.ActiveTables.Count; i++)
         {
             var t = SurvivalCraftingTable.ActiveTables[i];

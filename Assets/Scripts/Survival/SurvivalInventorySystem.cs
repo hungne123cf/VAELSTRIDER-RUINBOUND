@@ -24,7 +24,9 @@ public enum SurvivalItemType
     CookedMeat,
     CookedFish,
     CookedOctopus,
-    CookedShellfish
+    CookedShellfish,
+    Bed,
+    Chest
 }
 
 /// <summary>
@@ -70,11 +72,12 @@ public class SurvivalInventorySystem : MonoBehaviour
     private CanvasGroup bagBtnCg;
     private Image bagCoreImg;
     private Image bagRingImg;
+    private RectTransform bookBtnRt;
+    private CanvasGroup bookBtnCg;
     private bool bagIsOverloaded = false;
     private bool bagIsHeavy = false;
     private TextMeshProUGUI bagModalTitleText;
     private TextMeshProUGUI bagCloseBtnText;
-    private TextMeshProUGUI bagCraftTableBtnText;
     private TextMeshProUGUI detailUseBtnText;
     private TextMeshProUGUI detailDropBtnText;
     private GameObject itemDetailPopup;
@@ -134,8 +137,6 @@ public class SurvivalInventorySystem : MonoBehaviour
             bagModalTitleText.text = LocalizationManager.T("TÚI ĐỒ SINH TỒN", "SURVIVAL BAG");
         if (bagCloseBtnText != null)
             bagCloseBtnText.text = LocalizationManager.T("ĐÓNG", "CLOSE");
-        if (bagCraftTableBtnText != null)
-            bagCraftTableBtnText.text = LocalizationManager.T("SỔ CÔNG THỨC", "RECIPES");
         if (detailUseBtnText != null)
             detailUseBtnText.text = LocalizationManager.T("DÙNG", "USE");
         if (detailDropBtnText != null)
@@ -219,6 +220,8 @@ public class SurvivalInventorySystem : MonoBehaviour
         LoadFullTextureItemSprite(SurvivalItemType.CookedFish,      "Survival/Items/item_cooked_fish");
         LoadFullTextureItemSprite(SurvivalItemType.CookedOctopus,   "Survival/Items/item_cooked_octopus");
         LoadFullTextureItemSprite(SurvivalItemType.CookedShellfish, "Survival/Items/item_cooked_shellfish");
+        LoadFullTextureItemSprite(SurvivalItemType.Bed,             "Survival/Building/bed");
+        LoadFullTextureItemSprite(SurvivalItemType.Chest,           "Survival/Building/chest_closed");
     }
 
     private static void LoadFullTextureItemSprite(SurvivalItemType type, string resPath)
@@ -278,6 +281,8 @@ public class SurvivalInventorySystem : MonoBehaviour
             case SurvivalItemType.CookedShellfish: return LocalizationManager.T("Sò Ốc Nướng", "Roasted Shellfish");
             case SurvivalItemType.StarCrystal:     return LocalizationManager.T("Tinh Thể Xanh", "Azure Crystal");
             case SurvivalItemType.Iron:            return LocalizationManager.T("Đá", "Stone");
+            case SurvivalItemType.Bed:             return LocalizationManager.T("Giường Ngủ", "Bed");
+            case SurvivalItemType.Chest:           return LocalizationManager.T("Rương Đồ", "Storage Chest");
             default: return type.ToString();
         }
     }
@@ -318,6 +323,8 @@ public class SurvivalInventorySystem : MonoBehaviour
             case SurvivalItemType.CookedShellfish: return 0.30f;
             case SurvivalItemType.CraftingTable:   return 4.0f;
             case SurvivalItemType.Campfire:        return 3.5f;
+            case SurvivalItemType.Bed:             return 4.5f;
+            case SurvivalItemType.Chest:           return 3.8f;
             case SurvivalItemType.ProFishingRod:   return 1.2f;
             case SurvivalItemType.StarCrystal:     return 0.5f;
             default:                               return 0.2f;
@@ -554,6 +561,14 @@ public class SurvivalInventorySystem : MonoBehaviour
         bagBtnRt.anchoredPosition = new Vector2(posX, posY);
         bagBtnRt.localScale = Vector3.one * scale;
         if (bagBtnCg != null) bagBtnCg.alpha = opacity;
+
+        // Nút Sổ Công Thức nằm độc lập ngay bên trái nút Túi Đồ (đồng bộ scale & opacity)
+        if (bookBtnRt != null)
+        {
+            bookBtnRt.anchoredPosition = new Vector2(posX - 102f * scale, posY);
+            bookBtnRt.localScale = Vector3.one * scale;
+            if (bookBtnCg != null) bookBtnCg.alpha = opacity;
+        }
     }
 
     public void ToggleBagModal()
@@ -697,6 +712,16 @@ public class SurvivalInventorySystem : MonoBehaviour
                         "Lõi tinh thể xanh quý hiếm rơi từ Boss Vệ Thần Đá (góc Đông Bắc).\nNguyên liệu cao cấp để chế tạo trang bị Sinh Tồn đặc biệt!",
                         "Rare azure core dropped by the Azure Crystal Sentinel Boss (Northeast).\nHigh-tier material for crafting special survival gear!");
                     break;
+                case SurvivalItemType.Bed:
+                    detailDescText.text = LocalizationManager.T(
+                        "Giường ngủ chế tạo từ Bàn 3x3 (5 Gỗ + 1 Đá).\nBấm ĐẶT XUỐNG trong nhà để đặt điểm hồi sinh và ngủ qua đêm!",
+                        "Bed crafted at the 3x3 Table (5 Wood + 1 Stone).\nTap PLACE inside a house to set respawn point and sleep through the night!");
+                    break;
+                case SurvivalItemType.Chest:
+                    detailDescText.text = LocalizationManager.T(
+                        "Rương chứa đồ chế tạo từ Bàn 3x3 (8 Gỗ + 1 Đá).\nBấm ĐẶT XUỐNG để cất trữ vật phẩm không tính cân nặng, an toàn khi chết!",
+                        "Storage Chest crafted at the 3x3 Table (8 Wood + 1 Stone).\nTap PLACE to store items weight-free and safe on death!");
+                    break;
                 default:
                     detailDescText.text = LocalizationManager.T(
                         "Tài nguyên thu thập được trong thế giới sinh tồn.",
@@ -705,11 +730,13 @@ public class SurvivalInventorySystem : MonoBehaviour
             }
         }
 
-        // Hiện nút DÙNG với đồ ăn, hoặc nút ĐẶT XUỐNG với Bàn Chế Tạo & Lửa Trại
+        // Hiện nút DÙNG với đồ ăn, hoặc nút ĐẶT XUỐNG với Bàn Chế Tạo, Lửa Trại, Giường, Rương
         if (detailUseBtnObj != null)
         {
             bool isPlaceable = selectedDetailItem == SurvivalItemType.CraftingTable ||
-                               selectedDetailItem == SurvivalItemType.Campfire;
+                               selectedDetailItem == SurvivalItemType.Campfire ||
+                               selectedDetailItem == SurvivalItemType.Bed ||
+                               selectedDetailItem == SurvivalItemType.Chest;
             bool isEdible = selectedDetailItem == SurvivalItemType.Meat ||
                             selectedDetailItem == SurvivalItemType.Fish ||
                             selectedDetailItem == SurvivalItemType.OctopusMeat ||
@@ -732,7 +759,10 @@ public class SurvivalInventorySystem : MonoBehaviour
 
     private void OnDetailUseClicked()
     {
-        if (selectedDetailItem == SurvivalItemType.CraftingTable || selectedDetailItem == SurvivalItemType.Campfire)
+        if (selectedDetailItem == SurvivalItemType.CraftingTable ||
+            selectedDetailItem == SurvivalItemType.Campfire ||
+            selectedDetailItem == SurvivalItemType.Bed ||
+            selectedDetailItem == SurvivalItemType.Chest)
         {
             if (GetCount(selectedDetailItem) > 0)
             {
@@ -850,6 +880,12 @@ public class SurvivalInventorySystem : MonoBehaviour
     private void OnOpenEncyclopediaClicked()
     {
         if (SoundManager.Instance != null) SoundManager.Instance.PlayButtonClick();
+        if (bagModalPanel != null && bagModalPanel.activeSelf)
+        {
+            bagModalPanel.SetActive(false);
+            if (itemDetailPopup != null) itemDetailPopup.SetActive(false);
+            if (SoundManager.Instance != null) SoundManager.Instance.SetSurvivalBagMusic(false);
+        }
         SurvivalCraftingSystem.EnsureInstance()?.OpenEncyclopediaModal();
     }
 
@@ -958,7 +994,11 @@ public class SurvivalInventorySystem : MonoBehaviour
         if (ph != null) ph.Heal(healAmount);
         UpdateHungerBar();
         ShowToast(msg);
-        if (isCookedDish) SurvivalQuestEvents.Raise(SurvivalQuestEventType.AteCooked);
+        if (isCookedDish)
+        {
+            SurvivalQuestEvents.Raise(SurvivalQuestEventType.AteCooked);
+            SurvivalStatusSystem.Instance?.OnAteCookedFood();
+        }
     }
 
     private Transform FindPlayerTransform()
@@ -991,11 +1031,12 @@ public class SurvivalInventorySystem : MonoBehaviour
         Color paperDark  = new Color(0.32f, 0.23f, 0.14f, 1f);
         Color paperEdge  = new Color(0.55f, 0.42f, 0.26f, 1f);
 
-        // 1. Thanh Độ No đồng bộ 100% phong cách Soulslike mảnh tối-viền đồng-vàng y hệt 3 thanh HP / Năng Lượng / XP phía trên!
+        // 1. Ẩn thanh Độ No ngang cũ vì đã nâng cấp thành Huy Hiệu Tròn Bao Tử đồng bộ cùng 3 huy hiệu Nhiệt Độ / Ướt / Lý Trí trong SurvivalStatusSystem!
         GameObject hudStrip = CreatePanel(canvasObj.transform, "SurvivalHUDStrip",
             new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
             new Vector2(138f, -124f), new Vector2(280f, 22f), new Color(0.05f, 0.06f, 0.10f, 0.94f));
         AddOutline(hudStrip, new Color(0.42f, 0.34f, 0.20f, 0.88f), 1.5f);
+        hudStrip.SetActive(false);
 
         // Thanh fill full-bleed bên trong giống hệt thanh Năng Lượng & XP
         GameObject barBg = CreatePanel(hudStrip.transform, "HungerBarBg",
@@ -1093,6 +1134,53 @@ public class SurvivalInventorySystem : MonoBehaviour
         biImg.preserveAspect = true;
         biImg.raycastTarget = false;
 
+        // 1C. Nút SỔ CÔNG THỨC / SỔ TAY tách riêng ngay cạnh nút Túi Đồ (đồng bộ khung đồng-vàng, không để trong Bag)
+        GameObject bookBtnObj = new GameObject("Btn_SurvivalBook", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(CanvasGroup));
+        bookBtnObj.transform.SetParent(canvasObj.transform, false);
+        bookBtnRt = bookBtnObj.GetComponent<RectTransform>();
+        bookBtnRt.anchorMin = new Vector2(1f, 0f);
+        bookBtnRt.anchorMax = new Vector2(1f, 0f);
+        bookBtnRt.pivot = new Vector2(0.5f, 0.5f);
+        bookBtnRt.sizeDelta = new Vector2(88f, 88f);
+        bookBtnCg = bookBtnObj.GetComponent<CanvasGroup>();
+
+        var bookCoreImg = bookBtnObj.GetComponent<Image>();
+        if (bagCoreSpr != null) bookCoreImg.sprite = bagCoreSpr;
+        bookCoreImg.color = new Color(0.08f, 0.10f, 0.14f, 0.94f);
+
+        var bookBtn = bookBtnObj.AddComponent<Button>();
+        bookBtn.targetGraphic = bookCoreImg;
+        bookBtn.onClick.AddListener(OnOpenEncyclopediaClicked);
+
+        GameObject bookRingObj = new GameObject("RingFrame", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        bookRingObj.transform.SetParent(bookBtnObj.transform, false);
+        var bookRingRt = bookRingObj.GetComponent<RectTransform>();
+        bookRingRt.anchorMin = Vector2.zero;
+        bookRingRt.anchorMax = Vector2.one;
+        bookRingRt.sizeDelta = Vector2.zero;
+        var bookRingImg = bookRingObj.GetComponent<Image>();
+        bookRingImg.sprite = SoulslikeHUDStyler.GetActionButtonRingSprite();
+        bookRingImg.color = Color.white;
+        bookRingImg.raycastTarget = false;
+
+        GameObject bookIconObj = new GameObject("BookIcon");
+        bookIconObj.transform.SetParent(bookBtnObj.transform, false);
+        var bkRt = bookIconObj.AddComponent<RectTransform>();
+        bkRt.anchorMin = new Vector2(0.18f, 0.18f);
+        bkRt.anchorMax = new Vector2(0.82f, 0.82f);
+        bkRt.offsetMin = Vector2.zero;
+        bkRt.offsetMax = Vector2.zero;
+        var bkImg = bookIconObj.AddComponent<Image>();
+        Sprite bookSp = Resources.Load<Sprite>("Survival/icon_book");
+        if (bookSp == null)
+        {
+            Texture2D bkTex = Resources.Load<Texture2D>("Survival/icon_book");
+            if (bkTex != null) { bkTex.filterMode = FilterMode.Point; bookSp = Sprite.Create(bkTex, new Rect(0, 0, bkTex.width, bkTex.height), new Vector2(0.5f, 0.5f), 16f); }
+        }
+        if (bookSp != null) bkImg.sprite = bookSp;
+        bkImg.preserveAspect = true;
+        bkImg.raycastTarget = false;
+
         ApplyCustomControlLayout();
 
         // 2. Modal Túi Đồ Sinh Tồn FULL MÀN HÌNH (nền tối phủ kín HUD chiến đấu + khung sổ giấy lớn 5x3 ô bên trái + bảng chi tiết bên phải!)
@@ -1116,14 +1204,6 @@ public class SurvivalInventorySystem : MonoBehaviour
         bagModalTitleText.rectTransform.pivot = new Vector2(0.5f, 1f);
         bagModalTitleText.fontStyle = FontStyles.Bold;
 
-        // Nút mở Sổ Tay Sinh Tồn (Mở 2 trang full màn hình!)
-        GameObject craftTblBtn = CreateButton(bagInner.transform, "Btn_RecipeEncyclopedia",
-            LocalizationManager.T("SỔ CÔNG THỨC", "RECIPES"),
-            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
-            new Vector2(26f, -18f), new Vector2(210f, 52f), new Color(0.26f, 0.44f, 0.58f), Color.white, OnOpenEncyclopediaClicked);
-        bagCraftTableBtnText = craftTblBtn.GetComponentInChildren<TextMeshProUGUI>();
-        if (bagCraftTableBtnText != null) bagCraftTableBtnText.fontSize = 18f;
-
         GameObject closeBtnObj = CreateButton(bagInner.transform, "Btn_Close", LocalizationManager.T("ĐÓNG", "CLOSE"),
             new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f),
             new Vector2(-26f, -18f), new Vector2(150f, 52f), new Color(0.76f, 0.28f, 0.24f), Color.white, ToggleBagModal);
@@ -1135,7 +1215,7 @@ public class SurvivalInventorySystem : MonoBehaviour
             new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f),
             new Vector2(0f, -84f), new Vector2(-52f, 3f), new Color(0.52f, 0.39f, 0.24f, 0.65f));
 
-        // 15 ô tài nguyên, đồ ăn sống/chín, tinh thể Boss & đồ chế tạo (Lưới 4 cột gọn đẹp!)
+        // 17 ô tài nguyên, đồ ăn sống/chín, tinh thể Boss & công trình chế tạo (Lưới 5 cột x 4 hàng rộng thoáng!)
         SurvivalItemType[] activeItems = new SurvivalItemType[]
         {
             SurvivalItemType.Wood,
@@ -1152,20 +1232,22 @@ public class SurvivalInventorySystem : MonoBehaviour
             SurvivalItemType.CookedOctopus,
             SurvivalItemType.CookedShellfish,
             SurvivalItemType.CraftingTable,
-            SurvivalItemType.Campfire
+            SurvivalItemType.Campfire,
+            SurvivalItemType.Bed,
+            SurvivalItemType.Chest
         };
 
         for (int i = 0; i < activeItems.Length; i++)
         {
             SurvivalItemType t = activeItems[i];
-            int col = i % 4;
-            int row = i / 4;
-            float sx = 30f + col * 290f;
+            int col = i % 5;
+            int row = i / 5;
+            float sx = 24f + col * 234f;
             float sy = -106f - row * 170f;
 
             GameObject slot = CreatePanel(bagInner.transform, "Slot_" + t,
                 new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
-                new Vector2(sx, sy), new Vector2(274f, 158f), new Color(0.86f, 0.79f, 0.65f, 1f));
+                new Vector2(sx, sy), new Vector2(220f, 158f), new Color(0.86f, 0.79f, 0.65f, 1f));
             AddOutline(slot, paperEdge, 2.5f);
 
             var slotBtn = slot.AddComponent<Button>();

@@ -46,6 +46,20 @@ public class SurvivalWorldSaveManager : MonoBehaviour
 
         // Tiến độ hệ thống Nhiệm Vụ Sinh Tồn (Hành Trình + Hằng Ngày)
         public SurvivalQuestSaveData quests = new SurvivalQuestSaveData();
+
+        // Chỉ số sinh tồn nâng cao (Nhiệt Độ, Độ Ướt, Lý Trí) & độ dày tuyết mùa Đông
+        public bool hasStatusData = false;
+        public float bodyTemp = 36.5f;
+        public float wetness = 0f;
+        public float sanity = 100f;
+        public float snowCoverage = -1f;
+
+        // Hệ thống Xây Nhà Có Sẵn & Sửa Nhà (tương thích ngược: save cũ = danh sách rỗng)
+        public List<SurvivalBuildPieceSave> buildPieces = new List<SurvivalBuildPieceSave>();
+        public List<BuiltHouseSave> builtHouses = new List<BuiltHouseSave>();
+        public bool hasBedSpawn = false;
+        public int bedCellX = 0;
+        public int bedCellY = 0;
     }
 
     private static readonly HashSet<string> unlockedDoors = new HashSet<string>();
@@ -103,6 +117,15 @@ public class SurvivalWorldSaveManager : MonoBehaviour
 
     void Start()
     {
+        if (IsSurvivalScene())
+        {
+            SurvivalBuildingGrid.EnsureInstance();
+            SurvivalHouseBuilder.EnsureInstance();
+            SurvivalBuildModeUI.EnsureInstance();
+            SurvivalBloodMoonRaid.EnsureInstance();
+            SurvivalWinterSnowSystem.EnsureInstance();
+            SurvivalSunShadowSystem.EnsureInstance();
+        }
         LoadWorldState();
         SurvivalAntiWallStuckGuard.EnsureInstance();
     }
@@ -175,6 +198,7 @@ public class SurvivalWorldSaveManager : MonoBehaviour
                 data.dayNumber = SurvivalDayNightCycle.Instance.DayNumber;
                 data.timeOfDay = SurvivalDayNightCycle.Instance.TimeOfDay;
             }
+            data.snowCoverage = SurvivalWinterSnowSystem.SnowCoverage;
 
             data.hunger = inv.currentHunger;
             data.weaponForgeLevel = inv.WeaponForgeLevel;
@@ -236,6 +260,26 @@ public class SurvivalWorldSaveManager : MonoBehaviour
                 data.quests = SurvivalQuestManager.Instance.ExportState();
             }
 
+            if (SurvivalStatusSystem.Instance != null)
+            {
+                data.hasStatusData = true;
+                data.bodyTemp = SurvivalStatusSystem.Instance.BodyTemperature;
+                data.wetness = SurvivalStatusSystem.Instance.Wetness;
+                data.sanity = SurvivalStatusSystem.Instance.Sanity;
+            }
+
+            if (SurvivalBuildingGrid.Instance != null)
+            {
+                data.buildPieces = SurvivalBuildingGrid.Instance.ExportState();
+                data.hasBedSpawn = SurvivalBuildingGrid.Instance.HasBedSpawn;
+                data.bedCellX = SurvivalBuildingGrid.Instance.BedSpawnCell.x;
+                data.bedCellY = SurvivalBuildingGrid.Instance.BedSpawnCell.y;
+            }
+            if (SurvivalHouseBuilder.Instance != null)
+            {
+                data.builtHouses = SurvivalHouseBuilder.Instance.ExportHouses();
+            }
+
             string json = JsonUtility.ToJson(data, false);
             string targetPath = SaveFilePath;
             if (asyncWrite)
@@ -280,8 +324,13 @@ public class SurvivalWorldSaveManager : MonoBehaviour
             {
                 SurvivalDayNightCycle.Instance.RestoreTime(data.dayNumber, data.timeOfDay);
             }
+            SurvivalWinterSnowSystem.EnsureInstance()?.RestoreSnowCoverage(data.snowCoverage, data.dayNumber, data.timeOfDay);
 
             SurvivalQuestManager.EnsureInstance()?.ImportState(data.quests);
+            if (data.hasStatusData)
+            {
+                SurvivalStatusSystem.EnsureInstance()?.RestoreState(data.bodyTemp, data.wetness, data.sanity);
+            }
 
             var inv = SurvivalInventorySystem.EnsureInstance();
             if (inv != null)
@@ -334,6 +383,23 @@ public class SurvivalWorldSaveManager : MonoBehaviour
                 SpawnDeathBag(new Vector3(data.deathBagX, data.deathBagY, 0f), data.deathBagItems);
             }
 
+            if (data.buildPieces != null && data.buildPieces.Count > 0)
+            {
+                SurvivalBuildingGrid.EnsureInstance()?.ImportState(
+                    data.buildPieces, data.hasBedSpawn, data.bedCellX, data.bedCellY);
+            }
+            if (data.builtHouses != null && data.builtHouses.Count > 0)
+            {
+                SurvivalHouseBuilder.EnsureInstance()?.ImportHouses(data.builtHouses);
+
+                // Nếu Player đang ở trong Phòng Nội Thất của nhà mình lúc thoát game -> khóa trạng thái Indoor NGAY LẬP TỨC (trước LateUpdate) để không bị đẩy ra ngoài!
+                if (p != null && SurvivalHouseInteriorRoom.TryFindRoomContaining(p.transform.position, out var loadedRoom))
+                {
+                    SurvivalIndoorDoorPortal.EnterPlayerHouseInteriorImmediate(
+                        p.transform.position, loadedRoom.BoundsMin, loadedRoom.BoundsMax);
+                }
+            }
+
             Debug.Log($"<color=#34D399>[SURVIVAL WORLD]</color> Đã tải lại thế giới Sinh Tồn (Ngày {data.dayNumber}, Cấp {data.survivalLevel}, {data.campfireX.Count} lửa trại)!");
         }
         catch (Exception ex)
@@ -373,10 +439,16 @@ public class SurvivalWorldSaveManager : MonoBehaviour
             PlayerLevelSystem.Instance.ResetSurvivalLevelToOne();
         }
 
-        // 3. Hồi sinh ngay tại điểm xuất phát (đầy máu, đầy Độ No) + khôi phục Camera ngoài trời nếu chết trong hang!
-        playerHealth.RespawnInSurvivalWorld(Vector3.zero);
-        SurvivalIndoorDoorPortal.ForceRestoreOutdoorCamera(Vector3.zero);
+        // 3. Hồi sinh tại Giường (nếu đã đặt điểm hồi sinh trong phòng kín) hoặc điểm xuất phát + khôi phục Camera ngoài trời!
+        Vector3 spawnPos = Vector3.zero;
+        if (SurvivalBuildingGrid.Instance != null && SurvivalBuildingGrid.Instance.TryGetBedSpawn(out Vector3 bedPos))
+        {
+            spawnPos = SurvivalIndoorDoorPortal.FindSafeTeleportLanding(bedPos);
+        }
+        playerHealth.RespawnInSurvivalWorld(spawnPos);
+        SurvivalIndoorDoorPortal.ForceRestoreOutdoorCamera(spawnPos);
         inv.ResetHungerFull();
+        SurvivalStatusSystem.Instance?.ResetOnRespawn();
 
         inv.ShowToast(anyItem
             ? LocalizationManager.T(

@@ -49,8 +49,53 @@ public class SurvivalIndoorDoorPortal : MonoBehaviour
     [SerializeField] private float retriggerCooldown = 1.0f;
 
     public static bool IsPlayerIndoors { get; private set; }
+    public static bool IsPlayerInHouseInterior { get; private set; }
+
+    /// <summary>Đồng bộ tức thì (cùng frame, KHÔNG chờ yield) khi Load Save hoặc Dịch Chuyển thẳng vào Phòng Nội Thất nhà người chơi.</summary>
+    public static void EnterPlayerHouseInteriorImmediate(Vector2 playerPos, Vector2 boundsMin, Vector2 boundsMax)
+    {
+        IsPlayerIndoors = true;
+        IsPlayerInHouseInterior = true;
+
+        Camera mainCam = Camera.main;
+        if (mainCam != null)
+        {
+            if (!hasSavedOutdoorBg)
+            {
+                savedOutdoorBgColor = mainCam.backgroundColor;
+                hasSavedOutdoorBg = true;
+            }
+            mainCam.backgroundColor = new Color(0.05f, 0.05f, 0.07f, 1f);
+        }
+
+        if (CameraFollow.Instance != null)
+        {
+            CameraFollow.Instance.SetMapBounds(boundsMin, boundsMax);
+            Vector3 camPos = CameraFollow.Instance.transform.position;
+            CameraFollow.Instance.transform.position = CameraFollow.Instance.ClampPositionToBounds(new Vector3(playerPos.x, playerPos.y, camPos.z));
+        }
+    }
+
+    /// <summary>Thoát tức thì trạng thái Phòng Nội Thất khi người chơi dịch chuyển từ trong nhà ra ngoài bản đồ.</summary>
+    public static void ExitPlayerHouseInteriorImmediate(Vector2 outdoorPos)
+    {
+        IsPlayerIndoors = false;
+        IsPlayerInHouseInterior = false;
+
+        Camera mainCam = Camera.main;
+        if (mainCam != null && hasSavedOutdoorBg)
+            mainCam.backgroundColor = savedOutdoorBgColor;
+
+        if (CameraFollow.Instance != null)
+        {
+            CameraFollow.Instance.AutoDetectMapBounds();
+            Vector3 camPos = CameraFollow.Instance.transform.position;
+            CameraFollow.Instance.transform.position = CameraFollow.Instance.ClampPositionToBounds(new Vector3(outdoorPos.x, outdoorPos.y, camPos.z));
+        }
+    }
     private static bool isTransitioning = false;
     private static float globalCooldownUntil = 0f;
+    private bool isPlayerHousePortal = false;
 
     // UI Fade Overlay dùng chung cho mọi cửa (tạo 1 lần duy nhất, 0 rác bộ nhớ)
     private static Canvas fadeCanvas;
@@ -70,6 +115,7 @@ public class SurvivalIndoorDoorPortal : MonoBehaviour
     public static void ForceRestoreOutdoorCamera(Vector3 targetWorldPos)
     {
         IsPlayerIndoors = false;
+        IsPlayerInHouseInterior = false;
 
         Camera mainCam = Camera.main;
         if (mainCam != null)
@@ -136,6 +182,19 @@ public class SurvivalIndoorDoorPortal : MonoBehaviour
         areaNameEn = nameEn;
     }
 
+    public void ConfigureForPlayerHouse(Transform destination, bool isIndoor, string nameVi, string nameEn, Vector2 boundsMin, Vector2 boundsMax)
+    {
+        destinationPoint = destination;
+        destinationIsIndoor = isIndoor;
+        areaNameVi = nameVi;
+        areaNameEn = nameEn;
+        useIndoorCameraBounds = isIndoor;
+        indoorBoundsMin = boundsMin;
+        indoorBoundsMax = boundsMax;
+        isPlayerHousePortal = true;
+        requirePuzzleUnlock = false;
+    }
+
     private void Reset()
     {
         var col = GetComponent<BoxCollider2D>();
@@ -171,6 +230,7 @@ public class SurvivalIndoorDoorPortal : MonoBehaviour
         if (!insideThisRoom) yield break;
 
         IsPlayerIndoors = true;
+        IsPlayerInHouseInterior = isPlayerHousePortal;
 
         Camera mainCam = Camera.main;
         if (mainCam != null)
@@ -190,7 +250,13 @@ public class SurvivalIndoorDoorPortal : MonoBehaviour
             CameraFollow.Instance.transform.position = CameraFollow.Instance.ClampPositionToBounds(new Vector3(pos.x, pos.y, camPos.z));
         }
 
-        CaveDungeonWaveController.NotifyPlayerEnteredCave();
+        if (!isPlayerHousePortal)
+            CaveDungeonWaveController.NotifyPlayerEnteredCave();
+    }
+
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        if (isPlayerHousePortal) OnTriggerEnter2D(other);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -276,6 +342,7 @@ public class SurvivalIndoorDoorPortal : MonoBehaviour
         if (rb != null) rb.linearVelocity = Vector2.zero;
 
         IsPlayerIndoors = destinationIsIndoor;
+        IsPlayerInHouseInterior = destinationIsIndoor && isPlayerHousePortal;
 
         Camera mainCam = Camera.main;
         if (mainCam != null)
@@ -345,6 +412,7 @@ public class SurvivalIndoorDoorPortal : MonoBehaviour
         // 5. Nếu vừa bước vào Hang -> kích hoạt ngay chuỗi 4 đợt quái + Boss Mecha-Stone Golem!
         if (destinationIsIndoor)
         {
+            if (!isPlayerHousePortal)
             CaveDungeonWaveController.NotifyPlayerEnteredCave();
         }
     }

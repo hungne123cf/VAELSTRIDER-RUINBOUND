@@ -353,7 +353,10 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler, I
         // 0B. Trong Chế Độ Sinh Tồn: Vẽ các Điểm Đánh Dấu Quan Trọng (Nhà, Đấu Trường Boss Đá, Lửa Trại, Bàn Chế Tạo)!
         if (SurvivalWorldSaveManager.IsSurvivalScene())
         {
-            CreateSurvivalMapPin(Vector2.zero, LocalizationManager.T("NHÀ", "HOME"), new Color(0.28f, 0.90f, 0.52f), 26f, diamondFillSprite);
+            Vector2 homePinPos = (SurvivalBuildingGrid.Instance != null && SurvivalBuildingGrid.Instance.TryGetBedSpawn(out Vector3 bedPin))
+                ? (Vector2)bedPin
+                : Vector2.zero;
+            CreateSurvivalMapPin(homePinPos, LocalizationManager.T("NHÀ", "HOME"), new Color(0.28f, 0.90f, 0.52f), 26f, diamondFillSprite);
             CreateSurvivalMapPin(SurvivalBossGolem.ARENA_CENTER, LocalizationManager.T("BOSS ĐÁ", "BOSS"), new Color(0.26f, 0.78f, 1f), 34f, skullSprite ?? circleFillSprite);
             for (int i = 0; i < SurvivalCampfire.ActiveCampfires.Count; i++)
             {
@@ -1170,7 +1173,10 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler, I
             LocalizationManager.T("VỀ NHÀ", "HOME"), new Vector2(0f, 0f), new Vector2(186f, 64f),
             new Color(0.18f, 0.52f, 0.34f, 0.96f), () =>
             {
-                SelectTeleportTarget(Vector2.zero, LocalizationManager.T("ĐIỂM XUẤT PHÁT (NHÀ)", "HOME SPAWN"), true);
+                Vector2 homePos = (SurvivalBuildingGrid.Instance != null && SurvivalBuildingGrid.Instance.TryGetBedSpawn(out Vector3 bedSpawn))
+                    ? (Vector2)bedSpawn
+                    : Vector2.zero;
+                SelectTeleportTarget(homePos, LocalizationManager.T("NHÀ (GIƯỜNG / ĐIỂM XUẤT PHÁT)", "HOME (BED / SPAWN)"), true);
             });
 
         wpBossBtnTxt = CreateSurvivalTeleButton(survivalQuickWpBar.transform, "Btn_WP_Boss",
@@ -1326,7 +1332,7 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler, I
     {
         if (!hasPendingTeleTarget || !SurvivalWorldSaveManager.IsSurvivalScene()) return;
         if (PlayerHealth.IsPlayerDead) return;
-        if (SurvivalBossGolem.IsBossEngaged || SurvivalIndoorDoorPortal.IsPlayerIndoors)
+        if (SurvivalBossGolem.IsBossEngaged || (SurvivalIndoorDoorPortal.IsPlayerIndoors && !SurvivalIndoorDoorPortal.IsPlayerInHouseInterior))
         {
             SoundManager.EnsureInstance()?.PlayError();
             if (survivalTeleTargetTxt != null)
@@ -1336,8 +1342,23 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler, I
         if (playerTransform == null) FindPlayer();
         if (playerTransform == null) return;
 
-        Vector2 safePos = FindSafeTeleportPosition(pendingTeleWorldPos);
-        playerTransform.position = new Vector3(safePos.x, safePos.y, playerTransform.position.z);
+        // Nếu điểm dịch chuyển là Giường bên trong Phòng Nội Thất của nhà người chơi -> đưa thẳng vào phòng và kích hoạt Indoor ngay lập tức!
+        if (SurvivalHouseInteriorRoom.TryFindRoomContaining(pendingTeleWorldPos, out var targetHouseRoom))
+        {
+            Rect r = targetHouseRoom.InnerFloorRect;
+            Vector2 insidePos = new Vector2(
+                Mathf.Clamp(pendingTeleWorldPos.x, r.xMin + 0.35f, r.xMax - 0.35f),
+                Mathf.Clamp(pendingTeleWorldPos.y, r.yMin + 0.35f, r.yMax - 0.35f));
+            playerTransform.position = new Vector3(insidePos.x, insidePos.y, playerTransform.position.z);
+            SurvivalIndoorDoorPortal.EnterPlayerHouseInteriorImmediate(insidePos, targetHouseRoom.BoundsMin, targetHouseRoom.BoundsMax);
+        }
+        else
+        {
+            Vector2 safePos = FindSafeTeleportPosition(pendingTeleWorldPos);
+            playerTransform.position = new Vector3(safePos.x, safePos.y, playerTransform.position.z);
+            if (SurvivalIndoorDoorPortal.IsPlayerInHouseInterior)
+                SurvivalIndoorDoorPortal.ExitPlayerHouseInteriorImmediate(safePos);
+        }
 
         var rb = playerTransform.GetComponent<Rigidbody2D>();
         if (rb != null) rb.linearVelocity = Vector2.zero;

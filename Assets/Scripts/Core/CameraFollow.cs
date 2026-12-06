@@ -169,15 +169,38 @@ public class CameraFollow : MonoBehaviour
         // 2. Kiểm tra theo tên Scene
         if (isSurvivalTilemap)
         {
-            // Bản đồ Sinh Tồn Khám Phá tự xây bằng Tilemap: tự động đo biên thực tế của toàn bộ các lớp Tilemap đã vẽ
+            // Bản đồ Sinh Tồn Khám Phá: ưu tiên đo chính xác biên của lớp nền chính "MatDat"
+            // (tránh các ô lẻ/công trình ngoài rìa làm giãn biên khiến Camera quay ra vùng nền trống ngoài map!)
             var m4Tilemaps = FindObjectsByType<UnityEngine.Tilemaps.Tilemap>(FindObjectsSortMode.None);
+            UnityEngine.Tilemaps.Tilemap matDatTm = null;
+            for (int i = 0; i < m4Tilemaps.Length; i++)
+            {
+                if (m4Tilemaps[i] != null && string.Equals(m4Tilemaps[i].name, "MatDat", System.StringComparison.OrdinalIgnoreCase))
+                {
+                    matDatTm = m4Tilemaps[i];
+                    break;
+                }
+            }
+
+            if (matDatTm != null)
+            {
+                matDatTm.CompressBounds();
+                if (matDatTm.GetUsedTilesCount() > 0)
+                {
+                    Vector3 wMin = matDatTm.transform.TransformPoint(matDatTm.localBounds.min);
+                    Vector3 wMax = matDatTm.transform.TransformPoint(matDatTm.localBounds.max);
+                    // Thu nhẹ 0.5m vào sát tường bao để khung hình không bao giờ hở viền nền xanh bên ngoài map
+                    SetMapBounds(new Vector2(wMin.x + 0.5f, wMin.y + 0.5f), new Vector2(wMax.x - 0.5f, wMax.y - 0.5f));
+                    return;
+                }
+            }
+
             Bounds m4Bounds = new Bounds();
             bool hasTiles = false;
             foreach (var tm in m4Tilemaps)
             {
                 if (tm == null) continue;
-                // Bỏ qua các lớp Tilemap phòng trong nhà/hang tách biệt để không kéo giãn biên bản đồ ngoài trời
-                if (tm.name.Contains("Interior")) continue;
+                if (tm.name.Contains("Interior") || tm.name.Contains("XayDung")) continue;
                 tm.CompressBounds();
                 if (tm.GetUsedTilesCount() <= 0) continue;
 

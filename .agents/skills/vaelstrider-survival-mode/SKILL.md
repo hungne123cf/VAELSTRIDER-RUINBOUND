@@ -95,6 +95,11 @@ Bản đồ Sinh Tồn là thế giới mở lớn (`~650 × 456` ô) tự xây 
 - 4 pha (**Bình Minh → Ban Ngày → Hoàng Hôn → Ban Đêm**, **`7200s` = 2 tiếng / ngày**) dùng đồng hồ tròn từ bộ **Paper UI System** (`Resources/Survival/Clock/`).
 - **Ban đêm tối sâu đồng đều cả Map lẫn nút HUD (`alpha = 0.92`, `SurvivalAtmosphere_Canvas = 26` khi chơi / `-50` khi mở Modal):** Khi đêm xuống, toàn bộ map và mọi nút UI/HUD (HP, Độ No, Túi Đồ, Cần Câu, Attack/Dash/Skill, Đồng Hồ) đều dịu tối đồng đều không chói mắt; khi mở Bag / Sổ Tay / Crafting / Settings / Map thì màn tối tự lùi xuống dưới để bảng chữ sáng rõ 100%. Khi đứng gần **Lửa Trại đang cháy (`< 9.5m`)**, màn tối tự dịu đi để ánh lửa soi rõ đường.
 - **Thời tiết Mưa động & Sấm Sét (`SurvivalRainLightningSystem.cs`, 60 FPS Android):** Luân phiên tự nhiên giữa Trời Quang (`160–320s`) và Mưa Rào (`90–180s`). **TRONG HANG (`SurvivalIndoorDoorPortal.IsPlayerIndoors`) TUYỆT ĐỐI KHÔNG CÓ MƯA VÀ KHÔNG CÓ SẤM SÉT!** Ngoài trời khi mưa: mỗi `6.5–13.5s` xuất hiện vòng cảnh báo `1.05s` rồi giáng tia sét `vfx_lightning_strike` + `vfx_thunderclap` kèm 2 nhịp chớp trời & vết cháy đen trên đất (tự mờ sau 25s). Sét đánh trúng Player/Quái gây **Sát Thương Chuẩn bỏ qua 100% giáp/khiên/bảo hộ** (`TakeTrueDamageIgnoreAll`), đánh trúng Cây/Đá/Bàn Chế Tạo/Lửa Trại sẽ **phá vỡ ngay lập tức**.
+- **Hệ Thống Chỉ Số Sinh Tồn Nâng Cao — 4 Mùa, Mặt Trăng, Nhiệt Độ, Độ Ướt & Lý Trí (`SurvivalStatusSystem.cs`, 4 Hz 60 FPS Android):**
+  - **4 Mùa (`3 ngày / mùa`):** Xuân (mưa & sét nhiều), Hạ (nóng `43C`, dễ say nắng `> 42C` → lội hồ hạ nhiệt), Thu (ôn hòa), Đông (lạnh `-8C`, mưa đổi thành **Tuyết rơi** không sét, cần giữ Lửa Trại).
+  - **Chu kỳ Mặt Trăng (`8 ngày / vòng`):** Đêm **Trăng Tròn** (Ngày 4, 12...) sáng nhẹ hơn (`alpha = 0.80`) & hồi nhẹ Lý Trí; đêm **Trăng Máu** (Ngày 8, 16...) phủ sắc đỏ thẫm (`alpha = 0.88`) & tụt Lý Trí nhanh hơn.
+  - **3 ô mini gọn dưới Thanh Độ No (`SurvivalStatus_Canvas = 24`):** Thân Nhiệt (`°C`: cóng `< 5C` / say nắng `> 42C` trừ máu), Độ Ướt (`%`: tăng khi mưa/bơi, hong khô cạnh Lửa Trại, ướt tăng `+25%` sát thương sét), Lý Trí (`%`: tụt khi đêm tối/hang/đói/ướt, hồi bên Lửa Trại hoặc ăn món chín `+18%`, `< 20%` hiện viền tím ảo giác).
+  - Lưu chung trong `survival_world_save.json` (tương thích ngược save cũ) và reset an toàn khi hồi sinh.
 
 ### E. Vùng Quái Sống, Boss Vệ Thần Đá & Tương Tác Môi Trường (`SurvivalMonsterZone.cs`, `SurvivalCreatureAI.cs`, `SurvivalBossGolem.cs`)
 - Quái sống theo **Lãnh Địa** (Gobu: `gobu_walk` + `gobu_hurt`; Goru: `goru_walk`), ngủ đông `0% CPU` khi cách Player >50m, tự quay về tổ nếu Player chạy thoát.
@@ -115,6 +120,28 @@ Bản đồ Sinh Tồn là thế giới mở lớn (`~650 × 456` ô) tự xây 
 - **Giữ tiến độ khi tử trận:** Khi Player chết, Cấp độ reset về 1 nhưng tiến độ Nhiệm Vụ **được giữ nguyên** và lưu trong `survival_world_save.json` (`quests`).
 - **Giao diện:** **KHÔNG hiện thanh nhiệm vụ thường trực trên màn hình** để giữ HUD gọn sạch. Người chơi xem & nhận thưởng trong **Sổ Tay Sinh Tồn** (thẻ Bookmark thứ 4 **`NHIỆM VỤ / QUESTS`**). Khi hoàn thành nhiệm vụ (hoặc sang Bình Minh có nhiệm vụ hằng ngày mới), `SurvivalQuest_Canvas` (`sortingOrder = 21`) tự hiện 1 dòng thông báo song ngữ linh hoạt VI/EN rồi mờ dần tự ẩn (chạm vào lúc đang hiện sẽ mở thẳng Sổ Tay). Bake sẵn vào `Map4_CrimsonLair.unity` qua `Tools/Vaelstrider/Survival/Bake Quest System Into Map4`.
 
+### G. Hệ Thống Xây Nhà Dựng Sẵn & Sửa Nhà (`SurvivalHouseBlueprints.cs`, `SurvivalHouseBuilder.cs`, `SurvivalBuildingGrid.cs`, `SurvivalBuildModeUI.cs`, `SurvivalBed.cs`, `SurvivalStorageChest.cs`, `SurvivalBloodMoonRaid.cs`)
+- **6 mẫu nhà dựng sẵn trong Sổ Tay Sinh Tồn (không nút nổi HUD, xây được ở mọi vùng đất trống):** Mở **Sổ Tay Sinh Tồn** → thẻ Bookmark thứ 5 **`XÂY NHÀ / BUILD`** → bấm **`XÂY NHÀ`** trên 1 trong 6 mẫu: **Chòi Gỗ `5×5`** (`22 Gỗ + 2 Đá`, `4s`), **Tháp Đá `4×4`** (`10 Gỗ + 18 Đá`, `3.5s`), **Nhà Kho `7×5`** (`30 Gỗ + 4 Đá`, `5s`, 3 Rương), **Nhà Gỗ Lớn `7×6`** (`38 Gỗ + 5 Đá`, `6s`), **Pháo Đài Đá `6×6`** (`18 Gỗ + 36 Đá`, `8s`), **Biệt Thự Đá `8×7`** (`32 Gỗ + 56 Đá`, `10s`, 2 Cửa + 3 Rương).
+- **Thi công theo thời gian thực:** Canh khung mặt bằng Xanh/Đỏ → bấm **XÂY** → ngôi nhà tự động dựng từng lớp (Nền → Tường → Cửa/Giường/Rương → Mái) trong `3.5s–10s` kèm thanh tiến độ ngay trên công trường!
+- **Sửa từng phần bị hư hại (`SỬA NHÀ`):** Khi tường/cửa/mái/nền bị quái đêm Trăng Máu hoặc sét làm hư hại/phá vỡ, đứng gần nhà bấm nút **SỬA** để chỉ tốn nguyên liệu tương ứng với đúng các phần hỏng/vỡ và khôi phục lại 100% nguyên vẹn!
+- **Phòng kín, Mái tự ẩn & Shelter:** Mái (`sortingOrder = 15500`) tự mờ alpha về `0` trong `0.25s` khi bước vào trong; Cửa tự mở cho Player & chặn quái; trong nhà tránh mưa/tuyết/sét, điều hòa nhiệt độ về gần `18°C`, hồi Lý Trí `+0.9/s`. Giường đặt điểm hồi sinh & ngủ qua đêm (`+40% HP`, `-20% Độ No`, chặn khi có quái trong `12m`); Rương chứa 20 loại vật phẩm không cân nặng, an toàn khi chết.
+- **Lưu & Sổ Tay & Scene Baker:** Lưu `buildPieces`, `builtHouses`, `hasBedSpawn`, `bedCellX/Y` trong `survival_world_save.json` (tương thích ngược); có thẻ Bookmark thứ 5 **`XÂY NHÀ / BUILD`** trong Sổ Tay; hiển thị hư hại bên ngoài nhà (rung lắc, 3 cấp vết nứt, khói, thanh độ bền, sập nhà khi 0%).
+
+### H. Tuyết Mùa Đông, Rãnh Tuyết Sâu, Hồ Đóng Băng & Ánh Nắng Đổ Bóng (`SurvivalWinterSnowSystem.cs`, `SurvivalSunShadowSystem.cs`, `InteractivePixelWater2D.cs`)
+- **Tuyết Mùa Đông & Rãnh Tuyết Sâu (kiểu *thirteenautumns*, 100% Object Pool 0 GC alloc):**
+  - Mùa Đông luôn có bông tuyết pixel-art rơi chéo kèm vệt gió tuyết thổi ngang (`WindStreak`), tuyết phủ dần mặt đất từ `0% → 100%` (lớp phủ nằm ở `sortingOrder = -475` dưới mặt hồ `-465`), vòng tan tuyết quanh Lửa Trại, Hoa mờ dần dưới tuyết, chặt cây rơi bụi tuyết từ tán, và tường/đá phủ sương giá.
+  - Player & Quái vật để lại **rãnh tuyết sâu nối liền có gờ tuyết đùn trắng 2 bên** + tung bụi tuyết khi bước, đồng thời giảm nhẹ `-10%` tốc độ khi lội tuyết dày (`>= 60%`).
+- **QUY TẮC BẮT BUỘC KHI PHỦ TUYẾT LÊN MÁI NHÀ (`roof_snow_*.png`):**
+  - Lớp tuyết mái nhà **CHỈ ĐƯỢC PHÉP phủ đúng bề mặt 2 cánh mái dốc chính & thanh sống nóc mái** (cắt chính xác theo dải chữ V mái dốc `[slopeTopY(x) .. slopeTopY(x) + roofThickness]` từ sprite `roof_*.png` gốc, giữ nguyên đường viền đen outline pixel-art).
+  - **TUYỆT ĐỐI KHÔNG** để tuyết lem xuống **tường mặt tiền, cửa sổ, cửa ra vào, gầm mái tam giác dưới hiên, mái hiên nhỏ trên cửa, hay thân/miệng ống khói**, và **KHÔNG** vẽ viền răng cưa/tam giác nhân tạo ở mép dưới mái!
+  - Mọi sprite `roof_snow_*.png` sau khi tạo **PHẢI kiểm tra trực quan** để chắc chắn 100% chỉ phủ đúng phần mái.
+- **Hồ Đóng Băng Dần & Trượt Băng (`InteractivePixelWater2D.cs`, 0 lag):**
+  - Mặt hồ đóng băng dần từ bờ nông vào lòng hồ sâu theo `depthMap` (`LakeFreezeProgress: 0% → 100%`) và tan ngược từ giữa hồ ra bờ vào mùa Xuân. Khi đóng băng `100%`, tắt hẳn mô phỏng sóng CPU (`0%` tải).
+  - Player & Quái đi thoải mái trên phần đã đóng băng kèm vật lý trượt băng theo quán tính (`+15..18%` tốc độ, giảm lực bám cua rộng); nếu đi vượt qua mép băng ra vùng nước giữa hồ chưa kịp đóng băng vẫn rơi xuống bơi bình thường.
+- **Ánh Nắng & Đổ Bóng Động (`SurvivalSunShadowSystem.cs`):**
+  - **KHÔNG vẽ đĩa tròn Mặt Trời trên UI** — chỉ dùng luồng ánh nắng mềm (`SunlightWash`) chuyển từ Đông (phải) → Trưa → Tây (trái).
+  - Bóng đổ và dấu chân Player **BẮT BUỘC căn theo tọa độ đế giày thật** (`bounds.min.y + bounds.size.y * 0.275f`, khớp `InteractivePixelWater2D`), tuyệt đối không trừ cố định `transform.position.y` gây cảm giác nhân vật đang bay.
+
 ---
 
 ## 4. QUY TẮC UI MOBILE-FIRST, SONG NGỮ VI/EN & HIỆU NĂNG ANDROID 60 FPS
@@ -126,7 +153,15 @@ Bản đồ Sinh Tồn là thế giới mở lớn (`~650 × 456` ô) tự xây 
   - Mở **Bản Đồ Toàn Cảnh** (bấm vào Minimap): hiện sẵn các điểm đánh dấu **NHÀ**, **BOSS ĐÁ `(176, 288)`**, **LỬA TRẠI**, và **BÀN CHẾ TẠO**.
   - **Chạm 1 ngón vào bất kỳ đâu trên bản đồ** (không kích nhầm khi kéo lia bản đồ) HOẶC bấm nút chọn nhanh ở góc dưới trái (**`VỀ NHÀ`**, **`BOSS ĐÁ`**, **`LỬA TRẠI`**) → hiện thanh xác nhận lớn **`DỊCH CHUYỂN / TELEPORT`** ở góc dưới phải (tự quét điểm đáp an toàn tránh cây/đá/tường/nước sâu + tự lưu vị trí).
 - **QUY TẮC CHỐNG KẸT TƯỜNG TUYỆT ĐỐI (BẮT BUỘC — `SurvivalAntiWallStuckGuard.cs`):** Bất kể người chơi cố ý hay vô tình bị lọt/kẹt vào tường, cột, đá, gốc cây hay viền tường bao ngoài (do Dash, Dịch Chuyển Bản Đồ, kỹ năng đẩy lùi hay tải Save), hệ thống **BẮT BUỘC phát hiện tức thì (12.5 Hz) và đẩy ngay Player ra ô trống gần nhất** (kiểm tra trực tiếp cả Tilemap `Tuong/BacThem_Thanh/Da/Cay_Goc/RuinNW_InteriorWall` lẫn Collider vì `CompositeCollider2D` Outlines bị rỗng ở giữa tường dày).
-- **100% `Resources.Load` ở Runtime:** Toàn bộ sprite/shader/audio sinh tồn nằm trong `Assets/Resources/Survival/`, `Assets/Resources/Enemies/Survival/`, `Assets/Resources/Shaders/`, và bộ 5 nhạc nền động trong `Assets/Resources/Audio/Music/`:
+- **Tối Ưu Máy Android Yếu — 3 Mức Đồ Họa & 30/60 FPS (`SurvivalPerformanceProfile.cs` + `SettingsUI.cs`):**
+  - Tự nhận diện máy Android yếu ở lần chạy đầu (`RAM <= 4GB` hoặc `CPU <= 4 nhân` → mặc định `Thấp / 30 FPS`; máy tầm trung `RAM <= 6GB` → `Trung Bình / 60 FPS`; PC/Flagship → `Cao / 60 FPS`) và cho người chơi đổi trực tiếp trong **Cài Đặt (`ĐỒ HỌA: THẤP / TRUNG BÌNH / CAO` & `KHUNG HÌNH: 30 / 60 FPS`)**.
+  - Khi ở mức **Thấp**: `URP.renderScale = 0.65`, `Time.fixedDeltaTime = 0.030s` (chỉ trong Sinh Tồn), mặt hồ `InteractivePixelWater2D` vẽ tĩnh 1 lần (**0% CPU** nhưng giữ nguyên lội nước & câu cá), tắt rung hoa (`FloraBatchManager`), tắt hạt mưa (`SurvivalDayNightCycle`), rút ngắn bán kính đánh thức `SurvivalMonsterZone` (`28m`) và `SurvivalLakeEcosystem` (`18m`).
+  - **Audio Streaming bắt buộc:** Toàn bộ 6 file `bgm_survival_*.mp3` trong `Assets/Resources/Audio/Music/` đặt `loadType: 2` (`Streaming`, `quality: 0.7`) để giảm ~130–150MB RAM trên Android.
+- **100% TỰ ĐỘNG HÓA — KHÔNG BẮT NGƯỜI DÙNG CHẠY MENU THỦ CÔNG (`Tools → ... → Bake ...`):**
+  - **TUYỆT ĐỐI KHÔNG** yêu cầu người dùng phải tự bấm các menu `Tools/Vaelstrider/.../Bake...` hay tự Reimport/Setup bằng tay trong Unity Editor.
+  - Mọi cấu hình import sprite (`FilterMode.Point`, `Uncompressed`, `Clamp`, không mipmap) **BẮT BUỘC** tự động hóa bằng `AssetPostprocessor` (tự áp ngay khi file ảnh xuất hiện).
+  - Mọi hệ thống/UI mới phải tự động sẵn sàng ngay khi Unity biên dịch xong (`[InitializeOnLoad]` hoặc tự đồng bộ `EnsureInstance()` an toàn), để người dùng **chỉ việc bấm Play là chạy ngay 100%**!
+- **100% `Resources.Load` ở Runtime:** Toàn bộ sprite/shader/audio sinh tồn nằm trong `Assets/Resources/Survival/`, `Assets/Resources/Enemies/Survival/`, `Assets/Resources/Shaders/`, và bộ 6 nhạc nền động (`Streaming`) trong `Assets/Resources/Audio/Music/`:
   - `bgm_survival_ambient.mp3` (`Light Ambient 1 (Loop)` — khám phá bình thường)
   - `bgm_survival_action.mp3` (`Action 1 (Loop)` — khi giao chiến với quái ngoài trời)
   - `bgm_survival_cave_action.mp3` (`Action 5 (Loop)` — nhạc chiến đấu riêng trong Hang Ngầm Sinh Tồn, ưu tiên cao hơn nhạc ngoài trời)

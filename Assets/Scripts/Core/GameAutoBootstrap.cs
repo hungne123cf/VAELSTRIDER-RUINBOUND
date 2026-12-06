@@ -253,19 +253,9 @@ public class GameAutoBootstrap : MonoBehaviour
             PlayerExpBarUI.EnsureUIExists();
             GuardianShieldHUDTracker.EnsureTrackerExists();
             ApplySelectedCharacterToPlayer();
-            // Tối ưu GPU/CPU Android riêng cho Chế Độ Sinh Tồn (bản đồ lớn 650x456, 14 lớp Tilemap)
-            if (Application.isMobilePlatform)
-            {
-                QualitySettings.vSyncCount = 0;
-                Application.targetFrameRate = 60;
-                QualitySettings.shadows = ShadowQuality.Disable;
-                QualitySettings.antiAliasing = 0;
-                if (Screen.height > 900 && UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline is UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset urp)
-                {
-                    urp.renderScale = 0.80f;
-                }
-            }
-            else
+            // Tối ưu GPU/CPU đa dòng máy cho Chế Độ Sinh Tồn (tự nhận diện máy yếu + áp dụng Đồ Họa & FPS từ Settings)
+            SurvivalPerformanceProfile.ApplyNow();
+            if (!Application.isMobilePlatform && !SurvivalPerformanceProfile.IsLowQuality)
             {
                 MapSpiritSparksManager.EnsureInstance();
             }
@@ -281,6 +271,7 @@ public class GameAutoBootstrap : MonoBehaviour
             SurvivalBossGolem.EnsureSpawned();
             SurvivalQuestManager.EnsureInstance();
             SurvivalQuestTrackerHUD.EnsureInstance();
+            SurvivalStatusSystem.EnsureInstance();
             SurvivalWorldSaveManager.EnsureInstance();
 
             // Ẩn khung Linh Hồn (AethelShards) chỉ riêng trong Chế Độ Sinh Tồn

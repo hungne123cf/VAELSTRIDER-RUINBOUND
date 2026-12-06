@@ -73,10 +73,18 @@ public class InteractivePixelWater2D : MonoBehaviour
 
     // Hệ thống Độ Sâu 3 Tầng & Bơi + Thanh Hơi Thở (Kiểu A - dùng chung an toàn cho tất cả các hồ!)
     private static InteractivePixelWater2D activePlayerLake;
+    private static InteractivePixelWater2D activeFrozenIceLake;
     public static float CurrentPlayerWaterDepth { get; private set; } = 0f;
     public static float CurrentPlayerSpeedMultiplier { get; private set; } = 1f;
     public static bool IsPlayerDeepSwimming => CurrentPlayerWaterDepth > 0.65f;
     public static float PlayerBreath { get; private set; } = 100f;
+    public static float LakeFreezeProgress => SurvivalWorldSaveManager.IsSurvivalScene()
+        ? Mathf.Clamp01((SurvivalWinterSnowSystem.SnowCoverage - 0.16f) / 0.68f)
+        : 0f;
+    public static bool IsLakeFrozen => LakeFreezeProgress >= 0.995f;
+    public static bool IsPlayerOnFrozenIce { get; private set; } = false;
+    private bool renderedAsFrozenIce = false;
+    private float lastRenderedFreezeProgress = -1f;
     private static float drownTickTimer = 0.35f;
     private static int lastBreathFrame = -1;
     private static GameObject breathBarRoot;
@@ -235,6 +243,11 @@ public class InteractivePixelWater2D : MonoBehaviour
                 sharedPlayerClipMat = null;
             }
             savedPlayerOrigMat = null;
+        }
+        if (activeFrozenIceLake == this)
+        {
+            activeFrozenIceLake = null;
+            IsPlayerOnFrozenIce = false;
         }
         if (waterTex != null) Destroy(waterTex);
         if (sandTex != null) Destroy(sandTex);
@@ -552,7 +565,40 @@ public class InteractivePixelWater2D : MonoBehaviour
         }
 
         TrackPlayerInteraction();
+
+        float freezeProg = LakeFreezeProgress;
+
+        // Đóng băng hoàn toàn (100%): render mặt băng 1 LẦN DUY NHẤT và tắt hoàn toàn mô phỏng sóng CPU -> 0% LAG!
+        if (freezeProg >= 0.995f)
+        {
+            if (!renderedAsFrozenIce)
+            {
+                renderedAsFrozenIce = true;
+                lastRenderedFreezeProgress = 1f;
+                RenderFrozenIceTexture();
+            }
+            return;
+        }
+        else if (renderedAsFrozenIce)
+        {
+            renderedAsFrozenIce = false;
+            baseColorsBaked = false;
+            lastRenderedFreezeProgress = freezeProg;
+            RenderWaterTexture();
+        }
+
         TrackCreaturesInteraction();
+
+        // Chế độ Máy Yếu (Low): chỉ vẽ lại khi mặt băng lan thêm >= 4% -> 0% lag mà vẫn thấy băng đóng dần từ bờ vào giữa!
+        if (!SurvivalPerformanceProfile.EnableWaterWaveSim)
+        {
+            if (!baseColorsBaked || Mathf.Abs(freezeProg - lastRenderedFreezeProgress) >= 0.04f)
+            {
+                lastRenderedFreezeProgress = freezeProg;
+                RenderWaterTexture();
+            }
+            return;
+        }
 
         // Chạy mô phỏng sóng ở nhịp cố định (Android 14Hz, PC 24Hz)
         float effTickRate = Application.isMobilePlatform ? Mathf.Min(simTickRate, 14f) : simTickRate;
@@ -635,6 +681,26 @@ public class InteractivePixelWater2D : MonoBehaviour
         float movedDist = Vector2.Distance(footPos, lastPlayerPos);
         bool isDashing = cachedPlayerCtrl != null && cachedPlayerCtrl.IsDashing();
         bool nowInWater = WorldToGrid(footPos, out int gx, out int gy) && waterMask[gy * gridW + gx];
+        float freezeProg = LakeFreezeProgress;
+        bool onFrozenCell = nowInWater && IsCellFrozenAt(gx, gy, freezeProg);
+
+        // Nếu đúng ô dưới chân Player đã đóng băng (lan dần từ bờ vào giữa): đi & trượt băng thoải mái!
+        // Nếu đi vượt qua mép băng ra vùng giữa hồ chưa kịp đóng băng -> vẫn rơi xuống nước bơi như thật!
+        if (onFrozenCell)
+        {
+            isPlayerInWater = false;
+            UpdateAnkleWaterFX(footPos, false, 0f, movedDist, isDashing);
+            activeFrozenIceLake = this;
+            IsPlayerOnFrozenIce = true;
+            lastPlayerPos = footPos;
+            return;
+        }
+        else if (activeFrozenIceLake == this)
+        {
+            activeFrozenIceLake = null;
+            IsPlayerOnFrozenIce = false;
+        }
+
         float waterDepth = nowInWater ? depthMap[gy * gridW + gx] : 0f;
         isPlayerInWater = nowInWater;
 
@@ -1136,6 +1202,23 @@ public class InteractivePixelWater2D : MonoBehaviour
         return false;
     }
 
+    /// <summary>Kiểm tra nhanh một điểm thế giới có đang nằm trên phần mặt hồ đã đóng băng hay không (0 GC alloc).</summary>
+    public static bool IsPointOnFrozenIce(Vector2 worldPos)
+    {
+        float freezeProg = LakeFreezeProgress;
+        if (freezeProg <= 0.005f || activeLakes.Count == 0) return false;
+        for (int i = 0; i < activeLakes.Count; i++)
+        {
+            var lake = activeLakes[i];
+            if (lake == null || lake.waterMask == null) continue;
+            if (lake.WorldToGrid(worldPos, out int gx, out int gy) && lake.waterMask[gy * lake.gridW + gx])
+            {
+                if (lake.IsCellFrozenAt(gx, gy, freezeProg)) return true;
+            }
+        }
+        return false;
+    }
+
     /// <summary>
     /// Kiểm tra xem Player có đang đứng gần hồ nước để thả cần câu không.
     /// Ưu tiên hướng Player đang nhìn, sau đó quét 8 hướng xung quanh để luôn tìm được điểm mặt hồ gần nhất.
@@ -1144,16 +1227,16 @@ public class InteractivePixelWater2D : MonoBehaviour
     {
         waterPoint = Vector2.zero;
         cardinalDir = Vector2.down;
-        if (activeLakes.Count == 0) return false;
+        if (activeLakes.Count == 0 || IsLakeFrozen) return false;
 
         Vector2 dir = facingDir.sqrMagnitude > 0.01f ? facingDir.normalized : Vector2.down;
         float[] probeDists = new float[] { 2.4f, 3.3f, 4.2f, 1.8f, 5.0f };
 
-        // 1. Ưu tiên kiểm tra thẳng theo hướng Player đang quay mặt
+        // 1. Ưu tiên kiểm tra thẳng theo hướng Player đang quay mặt (bỏ qua các điểm đã đóng băng!)
         for (int d = 0; d < probeDists.Length; d++)
         {
             Vector2 p = playerPos + dir * probeDists[d];
-            if (IsAnyPointInWater(p, 0.08f))
+            if (IsAnyPointInWater(p, 0.08f) && !IsPointOnFrozenIce(p))
             {
                 waterPoint = p;
                 cardinalDir = SnapToCardinal(dir);
@@ -1161,7 +1244,7 @@ public class InteractivePixelWater2D : MonoBehaviour
             }
         }
 
-        // 2. Nếu Player quay lưng ra hồ nhưng vẫn đứng sát bờ -> quét 8 hướng tìm mặt hồ gần nhất
+        // 2. Nếu Player quay lưng ra hồ nhưng vẫn đứng sát bờ -> quét 8 hướng tìm mặt nước lỏng chưa đóng băng gần nhất
         Vector2[] dirs8 = new Vector2[]
         {
             Vector2.down, Vector2.up, Vector2.left, Vector2.right,
@@ -1176,7 +1259,7 @@ public class InteractivePixelWater2D : MonoBehaviour
             for (int d = 0; d < probeDists.Length; d++)
             {
                 Vector2 p = playerPos + dirs8[i] * probeDists[d];
-                if (IsAnyPointInWater(p, 0.08f))
+                if (IsAnyPointInWater(p, 0.08f) && !IsPointOnFrozenIce(p))
                 {
                     float sq = (p - playerPos).sqrMagnitude;
                     if (sq < bestDistSq)
@@ -1287,12 +1370,72 @@ public class InteractivePixelWater2D : MonoBehaviour
         }
     }
 
+    private bool IsCellFrozenAt(int gx, int gy, float freezeProg)
+    {
+        if (freezeProg <= 0.005f) return false;
+        if (freezeProg >= 0.995f) return true;
+        int idx = gy * gridW + gx;
+        float jitter = (((gx * 37 ^ gy * 91) & 15) * 0.005f) - 0.0375f;
+        return (depthMap[idx] + jitter) <= freezeProg;
+    }
+
+    private static Color32 ComputeIcePixel(int x, int y, float d, bool isEdgeRim)
+    {
+        if (isEdgeRim)
+            return new Color32(236, 249, 255, 224);
+
+        byte r = (byte)Mathf.Lerp(228f, 162f, d);
+        byte g = (byte)Mathf.Lerp(244f, 218f, d);
+        byte b = (byte)Mathf.Lerp(255f, 245f, d);
+
+        int diag = (x + y * 2) % 23;
+        if (diag == 0 || diag == 1)
+        {
+            r = (byte)Mathf.Min(255, r + 32);
+            g = (byte)Mathf.Min(255, g + 26);
+            b = (byte)Mathf.Min(255, b + 14);
+        }
+        else if (((x * 13 ^ y * 29) & 63) == 7 && d > 0.2f)
+        {
+            r = (byte)Mathf.Max(120, r - 22);
+            g = (byte)Mathf.Max(175, g - 16);
+            b = (byte)Mathf.Min(255, b + 5);
+        }
+
+        return new Color32(r, g, b, 242);
+    }
+
+    private void RenderFrozenIceTexture()
+    {
+        if (waterMask == null || pixelBuffer == null || waterTex == null) return;
+        Color32 clear32 = new Color32(0, 0, 0, 0);
+        for (int y = 0; y < gridH; y++)
+        {
+            int row = y * gridW;
+            for (int x = 0; x < gridW; x++)
+            {
+                int idx = row + x;
+                if (!waterMask[idx])
+                {
+                    pixelBuffer[idx] = clear32;
+                    continue;
+                }
+                pixelBuffer[idx] = ComputeIcePixel(x, y, depthMap[idx], isEdgeRim: false);
+            }
+        }
+        waterTex.SetPixels32(pixelBuffer);
+        waterTex.Apply(false, false);
+    }
+
     private void RenderWaterTexture()
     {
         if (!baseColorsBaked) BakeBaseDepthColors();
 
         float time = Time.time;
         int timeBucket = (int)(time * 3.5f);
+        float freezeProg = LakeFreezeProgress;
+        bool partialFreeze = freezeProg > 0.005f;
+        lastRenderedFreezeProgress = freezeProg;
         Color32 foam32 = (Color32)foamColor;
         Color32 clear32 = new Color32(0, 0, 0, 0);
 
@@ -1308,8 +1451,20 @@ public class InteractivePixelWater2D : MonoBehaviour
                     continue;
                 }
 
-                Color32 c = baseDepthColors[idx];
                 float depth = depthMap[idx];
+                if (partialFreeze)
+                {
+                    float jitter = (((x * 37 ^ y * 91) & 15) * 0.005f) - 0.0375f;
+                    float effDepth = depth + jitter;
+                    if (effDepth <= freezeProg)
+                    {
+                        bool isRim = (freezeProg - effDepth) < 0.055f;
+                        pixelBuffer[idx] = ComputeIcePixel(x, y, depth, isRim);
+                        continue;
+                    }
+                }
+
+                Color32 c = baseDepthColors[idx];
                 float h = waveCur[idx];
                 float foam = 0f;
 

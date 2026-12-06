@@ -89,7 +89,12 @@ public class SurvivalRainLightningSystem : MonoBehaviour
 
     private static void EnsureAssetsLoaded()
     {
-        if (assetsLoaded) return;
+        bool stillValid = assetsLoaded
+            && sharedUnlitMat != null
+            && warnRingSprite != null
+            && scorchSprite != null
+            && strikeFrames != null && strikeFrames.Length > 0 && strikeFrames[0] != null;
+        if (stillValid) return;
         assetsLoaded = true;
 
         Shader sh = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
@@ -224,15 +229,17 @@ public class SurvivalRainLightningSystem : MonoBehaviour
 
     private Vector3 PickStrikePosition(Vector3 playerPos)
     {
-        // 45% nhắm gần quanh Player (1.2m - 4.5m) để người chơi phải quan sát né; 55% đánh quanh màn hình (4.5m - 11.5m)
-        bool nearPlayer = Random.value < 0.45f;
-        float dist = nearPlayer ? Random.Range(1.2f, 4.5f) : Random.Range(4.5f, 11.5f);
+        // Khi Player ở trong phòng kín có mái (Shelter) -> không nhắm sát Player, chỉ đánh xa ngoài trời
+        bool nearPlayer = !SurvivalBuildingGrid.IsPlayerInShelter && Random.value < 0.45f;
+        float dist = nearPlayer ? Random.Range(1.2f, 4.5f) : Random.Range(5.5f, 11.5f);
         float ang = Random.Range(0f, Mathf.PI * 2f);
         return new Vector3(playerPos.x + Mathf.Cos(ang) * dist, playerPos.y + Mathf.Sin(ang) * dist, 0f);
     }
 
     private IEnumerator LightningStrikeSequence(Vector3 targetPos)
     {
+        EnsureAssetsLoaded();
+
         // 1. PHA CẢNH BÁO (~1.05s): Vòng cảnh báo nhấp nháy + thu hẹp vòng tâm trước khi sét giáng xuống!
         GameObject warnObj = new GameObject("LightningWarn");
         warnObj.transform.position = targetPos;
@@ -294,8 +301,8 @@ public class SurvivalRainLightningSystem : MonoBehaviour
 
     private void ApplyLightningImpact(Vector3 pos)
     {
-        // A. Đánh trúng Player -> Sát thương chuẩn bỏ qua 100% giáp, khiên ảo & miễn thương!
-        if (cachedPlayer != null && !PlayerHealth.IsPlayerDead)
+        // A. Đánh trúng Player -> Sát thương chuẩn bỏ qua 100% giáp, khiên ảo & miễn thương! (Không trúng khi ở trong phòng kín có mái)
+        if (cachedPlayer != null && !PlayerHealth.IsPlayerDead && !SurvivalBuildingGrid.IsPlayerInShelter)
         {
             if (Vector2.Distance(cachedPlayer.position, pos) <= DAMAGE_RADIUS)
             {
@@ -303,6 +310,8 @@ public class SurvivalRainLightningSystem : MonoBehaviour
                 if (ph != null)
                 {
                     int dmg = Mathf.Max(45, Mathf.RoundToInt(ph.MaxHealth * 0.28f));
+                    if (SurvivalStatusSystem.Instance != null && SurvivalStatusSystem.Instance.IsWet)
+                        dmg = Mathf.RoundToInt(dmg * 1.25f); // Đang ướt chịu thêm +25% sát thương sét!
                     ph.TakeTrueDamageIgnoreAll(dmg);
                 }
             }
@@ -352,6 +361,14 @@ public class SurvivalRainLightningSystem : MonoBehaviour
             var cf = campfires[i];
             if (cf != null && Vector2.Distance(cf.transform.position, pos) <= DESTROY_RADIUS)
                 cf.DestroyByLightning();
+        }
+        // F. Phá công trình xây dựng ngoài trời (mảnh nằm dưới Mái Gỗ được bảo vệ)
+        var buildPieces = SurvivalBuildPiece.Active;
+        for (int i = buildPieces.Count - 1; i >= 0; i--)
+        {
+            var bp = buildPieces[i];
+            if (bp != null && Vector2.Distance(bp.transform.position, pos) <= DESTROY_RADIUS)
+                bp.DestroyByLightning();
         }
     }
 

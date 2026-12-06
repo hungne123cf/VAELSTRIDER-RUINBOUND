@@ -91,6 +91,8 @@ public class SurvivalAntiWallStuckGuard : MonoBehaviour
     {
         if (!SurvivalWorldSaveManager.IsSurvivalScene() || PlayerHealth.IsPlayerDead || Time.timeScale <= 0.001f)
             return;
+        if (SurvivalIndoorDoorPortal.IsPlayerInHouseInterior)
+            return;
 
         // Nếu đang trượt đẩy êm ra khỏi tường (0.14s, 1 lần duy nhất -> 0 giật!)
         if (isEjecting && playerTf != null)
@@ -218,6 +220,7 @@ public class SurvivalAntiWallStuckGuard : MonoBehaviour
             if (tmThanh  != null && tmThanh.HasTile(c))  return true;
             if (tmDa     != null && tmDa.HasTile(c))     return true;
             if (tmCayGoc != null && tmCayGoc.HasTile(c)) return true;
+            if (SurvivalBuildingGrid.Instance != null && SurvivalBuildingGrid.Instance.IsPointBlockedForPlayer(worldPos)) return true;
             return false;
         }
     }

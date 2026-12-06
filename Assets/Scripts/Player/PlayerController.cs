@@ -539,11 +539,13 @@ public class PlayerController : MonoBehaviour
     {
         if (Time.timeScale <= 0.001f)
         {
+            iceSlideVelocity = Vector2.zero;
             if (rb != null) rb.linearVelocity = Vector2.zero;
             return;
         }
         if (IsMovementBlocked())
         {
+            iceSlideVelocity = Vector2.zero;
             rb.linearVelocity = Vector2.zero;
             return;
         }
@@ -554,13 +556,17 @@ public class PlayerController : MonoBehaviour
             if (SurvivalWorldSaveManager.IsSurvivalScene() && InteractivePixelWater2D.IsPlayerDeepSwimming)
                 speed *= 0.45f;
             rb.linearVelocity = lastFacingDirection * speed;
+            iceSlideVelocity = rb.linearVelocity;
         }
         else
         {
             float curSpeed = moveSpeed;
+            bool onFrozenIce = false;
             if (SurvivalWorldSaveManager.IsSurvivalScene())
             {
+                onFrozenIce = InteractivePixelWater2D.IsPlayerOnFrozenIce;
                 curSpeed *= InteractivePixelWater2D.CurrentPlayerSpeedMultiplier;
+                curSpeed *= SurvivalWinterSnowSystem.DeepSnowSpeedMultiplier;
                 if (SurvivalInventorySystem.Instance != null)
                     curSpeed *= SurvivalInventorySystem.Instance.GetEncumbranceSpeedMultiplier();
             }
@@ -576,11 +582,27 @@ public class PlayerController : MonoBehaviour
                     curSpeed *= 0.5f;
                 }
             }
-            rb.linearVelocity = moveInput * curSpeed;
+            if (onFrozenIce)
+            {
+                // Vật lý trượt băng theo quán tính: lướt nhanh hơn +18% nhưng khó phanh & trượt cua rộng!
+                Vector2 targetVel = moveInput * (curSpeed * 1.18f);
+                float rate = moveInput.sqrMagnitude > 0.01f ? 2.5f : 1.55f;
+                iceSlideVelocity = Vector2.Lerp(iceSlideVelocity, targetVel, Mathf.Clamp01(rate * Time.fixedDeltaTime));
+                if (moveInput.sqrMagnitude <= 0.01f && iceSlideVelocity.sqrMagnitude < 0.04f)
+                    iceSlideVelocity = Vector2.zero;
+                rb.linearVelocity = iceSlideVelocity;
+            }
+            else
+            {
+                Vector2 normalVel = moveInput * curSpeed;
+                rb.linearVelocity = normalVel;
+                iceSlideVelocity = normalVel;
+            }
         }
     }
 
     private SpriteRenderer cachedPlayerSr;
+    private Vector2 iceSlideVelocity = Vector2.zero;
 
     void LateUpdate()
     {
@@ -647,6 +669,7 @@ public class PlayerController : MonoBehaviour
             if (SurvivalWorldSaveManager.IsSurvivalScene())
             {
                 curSpeed *= InteractivePixelWater2D.CurrentPlayerSpeedMultiplier;
+                curSpeed *= SurvivalWinterSnowSystem.DeepSnowSpeedMultiplier;
                 if (SurvivalInventorySystem.Instance != null)
                     curSpeed *= SurvivalInventorySystem.Instance.GetEncumbranceSpeedMultiplier();
             }
@@ -662,7 +685,8 @@ public class PlayerController : MonoBehaviour
                     curSpeed *= 0.5f;
                 }
             }
-            rb.linearVelocity = moveInput * curSpeed;
+            if (!SurvivalWorldSaveManager.IsSurvivalScene() || !InteractivePixelWater2D.IsPlayerOnFrozenIce)
+                rb.linearVelocity = moveInput * curSpeed;
         }
         UpdateAnimations();
     }

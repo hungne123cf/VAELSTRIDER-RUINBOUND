@@ -295,6 +295,36 @@ public class SurvivalCraftingSystem : MonoBehaviour
                 },
                 hintVi = "Xiên Nướng",
                 hintEn = "Roast Skewer"
+            },
+            // 3. Giường Ngủ: 5 Gỗ + 1 Đá (hình chiếc giường 3x2: hàng trên Gỗ-Đá-Gỗ, hàng dưới Gỗ-Gỗ-Gỗ)
+            new CraftRecipe
+            {
+                outputItem = SurvivalItemType.Bed,
+                outputAmount = 1,
+                shapeless = false,
+                pattern = new SurvivalItemType?[]
+                {
+                    W, S, W,
+                    W, W, W,
+                    _, _, _
+                },
+                hintVi = "Giường Ngủ",
+                hintEn = "Bed"
+            },
+            // 4. Rương Đồ: 8 Gỗ bao quanh 1 Đá ở tâm (chuẩn công thức Rương Minecraft 3x3)
+            new CraftRecipe
+            {
+                outputItem = SurvivalItemType.Chest,
+                outputAmount = 1,
+                shapeless = false,
+                pattern = new SurvivalItemType?[]
+                {
+                    W, W, W,
+                    W, S, W,
+                    W, W, W
+                },
+                hintVi = "Rương Đồ",
+                hintEn = "Storage Chest"
             }
         };
     }
@@ -1379,7 +1409,7 @@ public class SurvivalCraftingSystem : MonoBehaviour
         }
         AddOutline(bookCover, new Color(0.16f, 0.09f, 0.05f, 1f), 5f);
 
-        // 4 Thẻ Đánh Dấu Trang (Bookmark Tabs) nhô ra mép phải cuốn sách!
+        // 5 Thẻ Đánh Dấu Trang (Bookmark Tabs) nhô ra mép phải cuốn sách!
         encBookmarkTabRts.Clear();
         encBookmarkTabLabels.Clear();
         Color[] tabColors = new Color[]
@@ -1387,16 +1417,17 @@ public class SurvivalCraftingSystem : MonoBehaviour
             new Color(0.76f, 0.28f, 0.22f, 1f), // Đỏ: Chế tạo
             new Color(0.82f, 0.52f, 0.16f, 1f), // Vàng cam: Món chín
             new Color(0.24f, 0.52f, 0.30f, 1f), // Xanh rừng: Tài nguyên
-            new Color(0.23f, 0.37f, 0.62f, 1f)  // Xanh lam cổ ngữ: Nhiệm vụ
+            new Color(0.23f, 0.37f, 0.62f, 1f), // Xanh lam cổ ngữ: Nhiệm vụ
+            new Color(0.56f, 0.34f, 0.16f, 1f)  // Nâu gỗ: Xây dựng
         };
-        string[] tabNamesVi = new string[] { "CHẾ TẠO", "MÓN CHÍN", "TÀI NGUYÊN", "NHIỆM VỤ" };
-        string[] tabNamesEn = new string[] { "CRAFT", "COOKED", "LOOT", "QUESTS" };
-        for (int t = 0; t < 4; t++)
+        string[] tabNamesVi = new string[] { "CHẾ TẠO", "MÓN CHÍN", "TÀI NGUYÊN", "NHIỆM VỤ", "XÂY NHÀ" };
+        string[] tabNamesEn = new string[] { "CRAFT", "COOKED", "LOOT", "QUESTS", "BUILD" };
+        for (int t = 0; t < 5; t++)
         {
             int capturedTab = t;
             GameObject tabObj = CreatePanel(bookCover.transform, "BookmarkTab_" + t,
                 new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(0f, 1f),
-                new Vector2(-4f, -110f - t * 96f), new Vector2(168f, 74f), tabColors[t]);
+                new Vector2(-4f, -100f - t * 88f), new Vector2(168f, 70f), tabColors[t]);
             AddOutline(tabObj, new Color(0.18f, 0.10f, 0.06f, 1f), 3f);
             var tbBtn = tabObj.AddComponent<Button>();
             tbBtn.onClick.AddListener(() => FlipToEncyclopediaSpread(capturedTab));
@@ -1568,7 +1599,7 @@ public class SurvivalCraftingSystem : MonoBehaviour
         public bool handCraftTable;
     }
 
-    private static readonly int ENC_TOTAL_SPREADS = 4;
+    private static readonly int ENC_TOTAL_SPREADS = 5;
 
     private void FlipToEncyclopediaSpread(int targetSpread)
     {
@@ -1653,14 +1684,14 @@ public class SurvivalCraftingSystem : MonoBehaviour
         if (encLeftPageNumText != null) encLeftPageNumText.text = (spreadIdx * 2 + 1).ToString();
         if (encRightPageNumText != null) encRightPageNumText.text = (spreadIdx * 2 + 2).ToString();
 
-        // Cập nhật vị trí nhô ra & chữ song ngữ cho 4 thẻ Bookmark bên phải
-        string[] tabVi = new string[] { "CHẾ TẠO", "MÓN CHÍN", "TÀI NGUYÊN", "NHIỆM VỤ" };
-        string[] tabEn = new string[] { "CRAFT", "COOKED", "LOOT", "QUESTS" };
+        // Cập nhật vị trí nhô ra & chữ song ngữ cho 5 thẻ Bookmark bên phải
+        string[] tabVi = new string[] { "CHẾ TẠO", "MÓN CHÍN", "TÀI NGUYÊN", "NHIỆM VỤ", "XÂY NHÀ" };
+        string[] tabEn = new string[] { "CRAFT", "COOKED", "LOOT", "QUESTS", "BUILD" };
         for (int i = 0; i < encBookmarkTabRts.Count; i++)
         {
             bool active = (i == spreadIdx);
             if (encBookmarkTabRts[i] != null)
-                encBookmarkTabRts[i].anchoredPosition = new Vector2(active ? 12f : -4f, -110f - i * 96f);
+                encBookmarkTabRts[i].anchoredPosition = new Vector2(active ? 12f : -4f, -100f - i * 88f);
             if (i < encBookmarkTabLabels.Count && encBookmarkTabLabels[i] != null)
                 encBookmarkTabLabels[i].text = LocalizationManager.T(tabVi[i], tabEn[i]);
         }
@@ -1669,6 +1700,14 @@ public class SurvivalCraftingSystem : MonoBehaviour
         {
             SurvivalQuestManager.EnsureInstance()?.BuildBookPages(
                 encLeftPageContent, encRightPageContent, encLeftHeaderText, encRightHeaderText);
+            GameFontManager.EnsureInitialized();
+            GameFontManager.ApplyFontsGlobally(encyclopediaModalPanel);
+            return;
+        }
+
+        if (spreadIdx == 4)
+        {
+            RenderBuildingHandbookPages();
             GameFontManager.EnsureInitialized();
             GameFontManager.ApplyFontsGlobally(encyclopediaModalPanel);
             return;
@@ -1689,10 +1728,16 @@ public class SurvivalCraftingSystem : MonoBehaviour
                     recipeEn = "Hand-craft: 4 Wood.\nInfinite use (100% return). Opens 3x3 grid!", handCraftTable = true },
                 new EncEntry { item = SurvivalItemType.Campfire,
                     recipeVi = "Bàn 3x3: 3 Gỗ chụm quanh 1 Đá.\nCho 1 Gỗ + chém 1 phát để đánh lửa!",
-                    recipeEn = "3x3 Table: 3 Wood around 1 Stone.\nAdd 1 Wood + strike once to spark fire!" }
+                    recipeEn = "3x3 Table: 3 Wood around 1 Stone.\nAdd 1 Wood + strike once to spark fire!" },
+                new EncEntry { item = SurvivalItemType.Bed,
+                    recipeVi = "Bàn 3x3: Hàng trên Gỗ-Đá-Gỗ, hàng dưới 3 Gỗ (5 Gỗ + 1 Đá).\nĐặt trong nhà để hồi sinh & ngủ qua đêm!",
+                    recipeEn = "3x3 Table: Top Wood-Stone-Wood, bottom 3 Wood (5 Wood + 1 Stone).\nPlace inside to set respawn & sleep!" }
             };
             rightItems = new EncEntry[]
             {
+                new EncEntry { item = SurvivalItemType.Chest,
+                    recipeVi = "Bàn 3x3: 8 Gỗ bao quanh 1 Đá ở tâm.\nCất đồ không tính cân nặng, an toàn khi chết!",
+                    recipeEn = "3x3 Table: 8 Wood around 1 Stone center.\nWeight-free storage, safe on death!" },
                 new EncEntry { item = SurvivalItemType.CookedMeal,
                     recipeVi = "Bàn 3x3: 1 Gỗ + 1 Thịt/Hải sản bất kỳ.\nĂn hồi +70 Máu và +75% Độ No!",
                     recipeEn = "3x3 Table: 1 Wood + Any 1 Raw Meat/Seafood.\nRestores +70 HP and +75% Hunger!" }
@@ -1762,6 +1807,108 @@ public class SurvivalCraftingSystem : MonoBehaviour
 
         GameFontManager.EnsureInitialized();
         GameFontManager.ApplyFontsGlobally(encyclopediaModalPanel);
+    }
+
+    private void RenderBuildingHandbookPages()
+    {
+        if (encLeftHeaderText != null)
+            encLeftHeaderText.text = LocalizationManager.T("CHƯƠNG V — NHÀ GỖ & THÁP", "CH. V — WOOD & TOWER");
+        if (encRightHeaderText != null)
+            encRightHeaderText.text = LocalizationManager.T("CHƯƠNG V — CĂN CỨ LỚN", "CH. V — LARGE BASES");
+
+        var leftIds = new SurvivalHouseBlueprintId[]
+        {
+            SurvivalHouseBlueprintId.WoodHut,
+            SurvivalHouseBlueprintId.WatchTower,
+            SurvivalHouseBlueprintId.WoodBarn
+        };
+        var rightIds = new SurvivalHouseBlueprintId[]
+        {
+            SurvivalHouseBlueprintId.WoodCabin,
+            SurvivalHouseBlueprintId.StoneKeep,
+            SurvivalHouseBlueprintId.StoneManor
+        };
+
+        PopulateHouseBlueprintCards(encLeftPageContent, leftIds);
+        PopulateHouseBlueprintCards(encRightPageContent, rightIds);
+    }
+
+    private void PopulateHouseBlueprintCards(Transform pageParent, SurvivalHouseBlueprintId[] ids)
+    {
+        if (pageParent == null || ids == null) return;
+        Color paperDark = new Color(0.24f, 0.16f, 0.08f, 1f);
+        const float cardH = 182f;
+        const float gap = 18f;
+
+        for (int i = 0; i < ids.Length; i++)
+        {
+            var def = SurvivalHouseBlueprints.Get(ids[i]);
+            GameObject card = CreatePanel(pageParent, "HouseCard_" + def.id,
+                new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f),
+                new Vector2(0f, -i * (cardH + gap)), new Vector2(0f, cardH), new Color(0.91f, 0.85f, 0.72f, 1f));
+            AddOutline(card, new Color(0.46f, 0.34f, 0.20f, 0.9f), 2f);
+
+            const float iconBoxSz = 88f;
+            GameObject icBox = CreatePanel(card.transform, "IconFrame",
+                new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f),
+                new Vector2(16f, 0f), new Vector2(iconBoxSz, iconBoxSz), new Color(0.84f, 0.77f, 0.63f, 1f));
+            AddOutline(icBox, paperDark, 2f);
+
+            GameObject ic = new GameObject("Icon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            ic.transform.SetParent(icBox.transform, false);
+            var iRt = ic.GetComponent<RectTransform>();
+            iRt.anchorMin = new Vector2(0.08f, 0.08f); iRt.anchorMax = new Vector2(0.92f, 0.92f);
+            iRt.offsetMin = Vector2.zero; iRt.offsetMax = Vector2.zero;
+            var iImg = ic.GetComponent<Image>();
+            iImg.sprite = SurvivalHouseBlueprints.GetPreviewIcon(def.id);
+            iImg.preserveAspect = true;
+
+            float textLeft = 16f + iconBoxSz + 18f;
+            float txtW = 644f - textLeft - 18f;
+            string titleLine = $"{LocalizationManager.T(def.nameVi, def.nameEn)} ({def.width}x{def.height})";
+            var titleT = CreateText(card.transform, "Name", titleLine,
+                22, paperDark, new Vector2(textLeft, -14f), new Vector2(txtW, 32f), TextAlignmentOptions.Left);
+            titleT.fontStyle = FontStyles.Bold;
+            titleT.textWrappingMode = TextWrappingModes.NoWrap;
+            titleT.enableAutoSizing = true;
+            titleT.fontSizeMin = 15f;
+            titleT.fontSizeMax = 22f;
+
+            string costLine = $"{SurvivalHouseBlueprints.GetCostText(def)}  -  {def.buildDurationSeconds:0.#}s\n{LocalizationManager.T(def.descVi, def.descEn)}";
+            var descT = CreateText(card.transform, "Desc", costLine,
+                15, new Color(0.36f, 0.25f, 0.14f), new Vector2(textLeft, -46f), new Vector2(txtW, 74f), TextAlignmentOptions.TopLeft);
+            descT.textWrappingMode = TextWrappingModes.Normal;
+
+            var inv = SurvivalInventorySystem.Instance;
+            int haveWood = inv != null ? inv.GetCount(SurvivalItemType.Wood) : 0;
+            int haveStone = inv != null ? inv.GetCount(SurvivalItemType.Iron) : 0;
+            bool canAfford = haveWood >= def.woodCost && haveStone >= def.stoneCost;
+            var capturedId = def.id;
+            Color btnCol = canAfford ? new Color(0.22f, 0.58f, 0.30f) : new Color(0.46f, 0.42f, 0.36f);
+            string missingLabel;
+            if (haveStone < def.stoneCost)
+                missingLabel = LocalizationManager.T($"THIẾU ĐÁ ({haveStone}/{def.stoneCost})", $"NEED STONE ({haveStone}/{def.stoneCost})");
+            else
+                missingLabel = LocalizationManager.T($"THIẾU GỖ ({haveWood}/{def.woodCost})", $"NEED WOOD ({haveWood}/{def.woodCost})");
+            GameObject buildBtn = CreateButton(card.transform, "Btn_Build_" + def.id,
+                canAfford
+                    ? LocalizationManager.T("XÂY NHÀ", "BUILD HOUSE")
+                    : missingLabel,
+                new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0f, 0f),
+                new Vector2(textLeft, 12f), new Vector2(270f, 42f), btnCol, Color.white, () =>
+                {
+                    CloseEncyclopediaModal();
+                    SurvivalBuildModeUI.EnsureInstance()?.EnterBuildMode(capturedId);
+                });
+            var bLbl = buildBtn.GetComponentInChildren<TextMeshProUGUI>();
+            if (bLbl != null)
+            {
+                bLbl.textWrappingMode = TextWrappingModes.NoWrap;
+                bLbl.enableAutoSizing = true;
+                bLbl.fontSizeMin = 12f;
+                bLbl.fontSizeMax = 17f;
+            }
+        }
     }
 
     private void PopulateBookPageCards(Transform pageParent, EncEntry[] items)

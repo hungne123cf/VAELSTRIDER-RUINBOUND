@@ -79,6 +79,7 @@ public class SurvivalFishingSystem : MonoBehaviour
     private float greenZoneCenter = 0.5f; // 0.025..0.975 tâm vùng xanh 5%
     private float greenZoneDir = -1f;     // hướng di chuyển vùng xanh
     private float greenZoneSpeed = 0.42f; // tốc độ di chuyển vùng xanh
+    private float bitePointerSpeed = 1.08f; // tốc độ di chuyển thanh trắng khi cá cắn (tăng mạnh theo độ hiếm)
     private RectTransform greenZoneRt;
     private bool isPerfectCast = false;
 
@@ -136,6 +137,17 @@ public class SurvivalFishingSystem : MonoBehaviour
     private TextMeshProUGUI castGaugeTitle;
     private RectTransform castPointerRt;
     private const float GAUGE_BAR_W = 296f;
+
+    // Banner thông báo kết quả câu cá (chữ to rõ, hiện lần lượt 2 dòng, giữ lâu 3s để dễ đọc trên điện thoại)
+    private GameObject catchBannerRoot;
+    private CanvasGroup catchBannerCg;
+    private TextMeshProUGUI catchSpeciesText;
+    private CanvasGroup catchLootCg;
+    private TextMeshProUGUI catchLootText;
+    private float catchBannerElapsed = -1f;
+    private const float CATCH_LOOT_DELAY = 0.65f;
+    private const float CATCH_HOLD_DURATION = 3.0f;
+    private const float CATCH_FADE_DURATION = 0.5f;
 
     private static readonly Color CoreBgNormal  = new Color(0.08f, 0.10f, 0.14f, 0.94f);
     private static readonly Color CoreBgCharge  = new Color(0.24f, 0.18f, 0.08f, 0.96f);
@@ -274,6 +286,8 @@ public class SurvivalFishingSystem : MonoBehaviour
 
         if (Time.timeScale <= 0.001f) return;
 
+        UpdateCatchBanner(Time.deltaTime);
+
         CachePlayer();
         if (playerTf == null) return;
 
@@ -320,6 +334,13 @@ public class SurvivalFishingSystem : MonoBehaviour
 
         SetFishButtonVisible(true);
 
+        // Nếu mặt nước nơi thả phao vừa bị đóng băng -> tự thu cần ngừng câu ngay!
+        if (InteractivePixelWater2D.IsLakeFrozen || InteractivePixelWater2D.IsPointOnFrozenIce(targetWaterPoint))
+        {
+            CancelFishing(false);
+            return;
+        }
+
         // Nếu đang chờ cá mà đẩy Joystick di chuyển mạnh -> thu cần mượt mà
         if ((state == FishingState.Waiting || state == FishingState.Biting) && playerCtrl != null)
         {
@@ -365,7 +386,7 @@ public class SurvivalFishingSystem : MonoBehaviour
     private void OnFishPointerDown()
     {
         if (PlayerHealth.IsPlayerDead || Time.timeScale <= 0.001f) return;
-        if (InteractivePixelWater2D.IsPlayerDeepSwimming || SurvivalBossGolem.IsPlayerStunned) return;
+        if (InteractivePixelWater2D.IsPlayerDeepSwimming || InteractivePixelWater2D.IsLakeFrozen || SurvivalBossGolem.IsPlayerStunned) return;
         CachePlayer();
         if (playerTf == null) return;
 
@@ -729,10 +750,26 @@ public class SurvivalFishingSystem : MonoBehaviour
         float biteGreenSpeed;
         switch (sz)
         {
-            case SurvivalLakeEcosystem.ShadowSize.Small:  biteWindowDuration = 3.20f; biteGreenSpeed = 0.44f; break;
-            case SurvivalLakeEcosystem.ShadowSize.Large:  biteWindowDuration = 2.80f; biteGreenSpeed = 0.58f; break;
-            case SurvivalLakeEcosystem.ShadowSize.Giant:  biteWindowDuration = 2.60f; biteGreenSpeed = 0.68f; break;
-            default:                                      biteWindowDuration = 3.00f; biteGreenSpeed = 0.50f; break;
+            case SurvivalLakeEcosystem.ShadowSize.Small:
+                biteWindowDuration = 3.40f;
+                bitePointerSpeed = 0.85f;
+                biteGreenSpeed = 0.36f;
+                break;
+            case SurvivalLakeEcosystem.ShadowSize.Large:
+                biteWindowDuration = 2.85f;
+                bitePointerSpeed = 1.55f;
+                biteGreenSpeed = 0.78f;
+                break;
+            case SurvivalLakeEcosystem.ShadowSize.Giant:
+                biteWindowDuration = 2.65f;
+                bitePointerSpeed = 2.05f;
+                biteGreenSpeed = 1.10f;
+                break;
+            default: // Medium
+                biteWindowDuration = 3.10f;
+                bitePointerSpeed = 1.15f;
+                biteGreenSpeed = 0.52f;
+                break;
         }
 
         castPower = Random.value < 0.5f ? 0.05f : 0.95f;
@@ -761,8 +798,8 @@ public class SurvivalFishingSystem : MonoBehaviour
         int shakeFrame = (Mathf.FloorToInt(stateTimer * 14f) % 2 == 0) ? 4 : 5;
         ApplyPlayerFishingFrame(strip, shakeFrame);
 
-        // Chạy thanh lực kéo cá (kim + vùng xanh 5% cùng di chuyển qua lại)
-        StepMovingGauge(dt, 1.08f);
+        // Chạy thanh lực kéo cá (cả kim trắng lẫn đốm xanh 5% di chuyển nhanh hơn theo độ hiếm sinh vật)
+        StepMovingGauge(dt, bitePointerSpeed);
         UpdateCastGaugeVisual();
 
         if (fishBtnRt != null)
@@ -844,6 +881,19 @@ public class SurvivalFishingSystem : MonoBehaviour
             }
         }
 
+        // Hiện banner to rõ, hiện lần lượt (Dòng 1: Tên loài -> sau 0.65s hiện Dòng 2: Vật phẩm nhận được), giữ lâu 3s
+        {
+            SurvivalItemType previewDrop = MapSpeciesToLootItem(caughtSpeciesIdx, out int previewAmt);
+            string spName = GetSpeciesDisplayName(caughtSpeciesIdx);
+            string lootName = SurvivalInventorySystem.GetItemNameVN(previewDrop);
+            Color popCol = caughtShadowSize == SurvivalLakeEcosystem.ShadowSize.Giant
+                ? new Color(1f, 0.86f, 0.25f)
+                : (caughtShadowSize == SurvivalLakeEcosystem.ShadowSize.Large
+                    ? new Color(0.45f, 0.92f, 1f)
+                    : new Color(0.98f, 0.96f, 0.86f));
+            ShowCatchBanner($"{spName}!", $"+{previewAmt} {lootName.ToUpper()}", popCol);
+        }
+
         UpdateButtonVisual(btnIconReel, CoreBgReel, 1.06f);
     }
 
@@ -899,8 +949,11 @@ public class SurvivalFishingSystem : MonoBehaviour
             SurvivalItemType dropType = MapSpeciesToLootItem(caughtSpeciesIdx, out int dropAmount);
             SurvivalLootDrop.Spawn(dropType, playerTf.position + new Vector3(0f, 0.45f, 0f), dropAmount);
             SurvivalQuestEvents.Raise(SurvivalQuestEventType.FishCaught);
+            SurvivalQuestEvents.Raise(SurvivalQuestEventType.FishSpeciesCaught, 1, caughtSpeciesIdx);
             if (caughtShadowSize >= SurvivalLakeEcosystem.ShadowSize.Large)
                 SurvivalQuestEvents.Raise(SurvivalQuestEventType.BigFishCaught);
+            if (caughtShadowSize == SurvivalLakeEcosystem.ShadowSize.Giant)
+                SurvivalQuestEvents.Raise(SurvivalQuestEventType.RareFishCaught);
 
             FinishFishingCleanly();
         }
@@ -1102,6 +1155,26 @@ public class SurvivalFishingSystem : MonoBehaviour
     {
         int[] indices = new int[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 14 };
         return indices[Random.Range(0, indices.Length)];
+    }
+
+    private static string GetSpeciesDisplayName(int spIdx)
+    {
+        switch (spIdx)
+        {
+            case 0:  return LocalizationManager.T("CÁ HỒI", "SALMON");
+            case 1:  return LocalizationManager.T("CÁ HỀ", "CLOWNFISH");
+            case 2:  return LocalizationManager.T("CÁ BƠN", "FLOUNDER");
+            case 3:  return LocalizationManager.T("BẠCH TUỘC", "OCTOPUS");
+            case 4:  return LocalizationManager.T("CÁ THÁI DƯƠNG", "SUNFISH");
+            case 5:  return LocalizationManager.T("CÁ BETTA XANH", "BLUE BETTA");
+            case 6:  return LocalizationManager.T("ỐC HỒ", "LAKE SNAIL");
+            case 7:  return LocalizationManager.T("KỲ NHÔNG HỒNG", "PINK AXOLOTL");
+            case 8:  return LocalizationManager.T("CÁ BÓNG ĐÊM", "SHADOW FISH");
+            case 9:  return LocalizationManager.T("CÁ CHÉP VÀNG", "GOLD CARP");
+            case 12: return LocalizationManager.T("SÒ HỒ", "LAKE CLAM");
+            case 14: return LocalizationManager.T("SAO BIỂN", "STARFISH");
+            default: return LocalizationManager.T("CÁ HỒ", "LAKE FISH");
+        }
     }
 
     private static SurvivalItemType MapSpeciesToLootItem(int spIdx, out int amount)
@@ -1349,6 +1422,99 @@ public class SurvivalFishingSystem : MonoBehaviour
         pOl.effectDistance = new Vector2(1.5f, -1.5f);
 
         castGaugeRoot.SetActive(false);
+
+        // 3. Banner kết quả câu cá (chữ to rõ, hiện lần lượt 2 dòng, giữ lâu 3s không chồng chữ)
+        catchBannerRoot = new GameObject("CatchNoticePanel", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(CanvasGroup));
+        catchBannerRoot.transform.SetParent(fishCanvas.transform, false);
+        var cbRt = catchBannerRoot.GetComponent<RectTransform>();
+        cbRt.anchorMin = new Vector2(0.5f, 0.78f);
+        cbRt.anchorMax = new Vector2(0.5f, 0.78f);
+        cbRt.pivot = new Vector2(0.5f, 0.5f);
+        cbRt.anchoredPosition = Vector2.zero;
+        cbRt.sizeDelta = new Vector2(640f, 132f);
+        var cbBg = catchBannerRoot.GetComponent<Image>();
+        cbBg.color = new Color(0.10f, 0.08f, 0.06f, 0.88f);
+        cbBg.raycastTarget = false;
+        var cbOl = catchBannerRoot.AddComponent<Outline>();
+        cbOl.effectColor = new Color(0.76f, 0.60f, 0.32f, 0.95f);
+        cbOl.effectDistance = new Vector2(3f, -3f);
+        catchBannerCg = catchBannerRoot.GetComponent<CanvasGroup>();
+        catchBannerCg.blocksRaycasts = false;
+        catchBannerCg.interactable = false;
+
+        GameObject spTxtObj = new GameObject("SpeciesText", typeof(RectTransform), typeof(CanvasRenderer));
+        spTxtObj.transform.SetParent(catchBannerRoot.transform, false);
+        var spRt = spTxtObj.GetComponent<RectTransform>();
+        spRt.anchorMin = new Vector2(0f, 0.48f);
+        spRt.anchorMax = new Vector2(1f, 0.96f);
+        spRt.offsetMin = new Vector2(18f, 0f);
+        spRt.offsetMax = new Vector2(-18f, -4f);
+        catchSpeciesText = spTxtObj.AddComponent<TextMeshProUGUI>();
+        catchSpeciesText.fontSize = 36f;
+        catchSpeciesText.fontStyle = FontStyles.Bold;
+        catchSpeciesText.alignment = TextAlignmentOptions.Center;
+        catchSpeciesText.textWrappingMode = TextWrappingModes.NoWrap;
+        catchSpeciesText.raycastTarget = false;
+
+        GameObject lootTxtObj = new GameObject("LootText", typeof(RectTransform), typeof(CanvasRenderer), typeof(CanvasGroup));
+        lootTxtObj.transform.SetParent(catchBannerRoot.transform, false);
+        var ltRt = lootTxtObj.GetComponent<RectTransform>();
+        ltRt.anchorMin = new Vector2(0f, 0.04f);
+        ltRt.anchorMax = new Vector2(1f, 0.48f);
+        ltRt.offsetMin = new Vector2(18f, 4f);
+        ltRt.offsetMax = new Vector2(-18f, 0f);
+        catchLootCg = lootTxtObj.GetComponent<CanvasGroup>();
+        catchLootCg.alpha = 0f;
+        catchLootText = lootTxtObj.AddComponent<TextMeshProUGUI>();
+        catchLootText.fontSize = 28f;
+        catchLootText.fontStyle = FontStyles.Bold;
+        catchLootText.color = new Color(0.98f, 0.95f, 0.84f, 1f);
+        catchLootText.alignment = TextAlignmentOptions.Center;
+        catchLootText.textWrappingMode = TextWrappingModes.NoWrap;
+        catchLootText.raycastTarget = false;
+
+        catchBannerRoot.SetActive(false);
+    }
+
+    private void ShowCatchBanner(string speciesLine, string lootLine, Color speciesColor)
+    {
+        if (catchBannerRoot == null || catchSpeciesText == null || catchLootText == null) return;
+        catchSpeciesText.text = speciesLine;
+        catchSpeciesText.color = speciesColor;
+        catchLootText.text = lootLine;
+        catchBannerElapsed = 0f;
+        if (catchBannerCg != null) catchBannerCg.alpha = 1f;
+        if (catchLootCg != null) catchLootCg.alpha = 0f;
+        catchBannerRoot.SetActive(true);
+    }
+
+    private void UpdateCatchBanner(float dt)
+    {
+        if (catchBannerElapsed < 0f || catchBannerRoot == null) return;
+        catchBannerElapsed += dt;
+
+        // Hiện lần lượt dòng 2 (+1 vật phẩm) sau 0.65s để người chơi đọc kịp tên loài trước
+        if (catchLootCg != null)
+        {
+            if (catchBannerElapsed < CATCH_LOOT_DELAY)
+                catchLootCg.alpha = 0f;
+            else
+                catchLootCg.alpha = Mathf.Clamp01((catchBannerElapsed - CATCH_LOOT_DELAY) / 0.25f);
+        }
+
+        if (catchBannerElapsed >= CATCH_HOLD_DURATION)
+        {
+            float fadeT = (catchBannerElapsed - CATCH_HOLD_DURATION) / CATCH_FADE_DURATION;
+            if (fadeT >= 1f)
+            {
+                catchBannerElapsed = -1f;
+                catchBannerRoot.SetActive(false);
+            }
+            else if (catchBannerCg != null)
+            {
+                catchBannerCg.alpha = 1f - fadeT;
+            }
+        }
     }
 
     private static void AddGaugeZone(Transform barParent, float xMin, float xMax, Color col)

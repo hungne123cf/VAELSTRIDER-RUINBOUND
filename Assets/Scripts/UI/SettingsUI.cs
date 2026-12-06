@@ -74,6 +74,10 @@ public class SettingsUI : MonoBehaviour
     private TextMeshProUGUI languageLabel;
     private Button languageToggleButton;
     private TextMeshProUGUI languageButtonText;
+    private Button graphicsTierButton;
+    private TextMeshProUGUI graphicsTierButtonText;
+    private Button targetFpsButton;
+    private TextMeshProUGUI targetFpsButtonText;
 
     [Header("Control Settings")]
     private GameObject controlsCard;
@@ -488,6 +492,12 @@ public class SettingsUI : MonoBehaviour
         languageLabel.fontSize = 22f;
         languageToggleButton = CreateStyledButton(pageAudioLang.transform, "Btn_LanguageToggle", new Vector2(35f, -440f), new Vector2(1150f, 70f), new Color(0.16f, 0.24f, 0.38f), out languageButtonText);
         languageButtonText.fontSize = 22f;
+
+        // 2 nút tối ưu hiệu năng cho điện thoại (Đồ Họa Thấp/Trung Bình/Cao & Giới hạn 30/60 FPS)
+        graphicsTierButton = CreateStyledButton(pageAudioLang.transform, "Btn_GraphicsTier", new Vector2(35f, -535f), new Vector2(560f, 68f), new Color(0.14f, 0.30f, 0.24f), out graphicsTierButtonText);
+        graphicsTierButtonText.fontSize = 20f;
+        targetFpsButton = CreateStyledButton(pageAudioLang.transform, "Btn_TargetFps", new Vector2(625f, -535f), new Vector2(560f, 68f), new Color(0.28f, 0.22f, 0.14f), out targetFpsButtonText);
+        targetFpsButtonText.fontSize = 20f;
 
         // --- PAGE 2: TOUCH CONTROLS ---
         pageControls = CreatePage(contentPanel.transform, "Page_Controls");
@@ -1048,6 +1058,26 @@ public class SettingsUI : MonoBehaviour
             languageToggleButton.onClick.RemoveAllListeners();
             languageToggleButton.onClick.AddListener(OnLanguageToggleClicked);
         }
+        if (graphicsTierButton != null)
+        {
+            graphicsTierButton.onClick.RemoveAllListeners();
+            graphicsTierButton.onClick.AddListener(() =>
+            {
+                SoundManager.Instance?.PlayButtonClick();
+                SurvivalPerformanceProfile.CycleQualityTier();
+                RefreshPerformanceButtonsText();
+            });
+        }
+        if (targetFpsButton != null)
+        {
+            targetFpsButton.onClick.RemoveAllListeners();
+            targetFpsButton.onClick.AddListener(() =>
+            {
+                SoundManager.Instance?.PlayButtonClick();
+                SurvivalPerformanceProfile.ToggleTargetFps();
+                RefreshPerformanceButtonsText();
+            });
+        }
         if (closeButton != null)
         {
             closeButton.onClick.RemoveAllListeners();
@@ -1150,6 +1180,7 @@ public class SettingsUI : MonoBehaviour
                 WhiteIconLoader.SetButtonIconAndText(languageToggleButton, "Language_Globe", languageButtonText.text, new Color(0.4f, 0.85f, 1f), Color.white, true);
             }
         }
+        RefreshPerformanceButtonsText();
 
         // Page 2
         if (pageControlsHeader != null) pageControlsHeader.text = isVi ? "<b><color=#55EFC4>2. NÚT ĐIỀU KHIỂN CẢM ỨNG</color></b>" : "<b><color=#55EFC4>2. TOUCH CONTROLS SETTINGS</color></b>";
@@ -1280,6 +1311,23 @@ public class SettingsUI : MonoBehaviour
         {
             resetNoBtnText.text = isVi ? "HỦY BỎ" : "CANCEL";
             if (resetConfirmNoBtn != null) WhiteIconLoader.SetButtonIconAndText(resetConfirmNoBtn, "Cross", resetNoBtnText.text, Color.white, Color.white, true);
+        }
+    }
+
+    private void RefreshPerformanceButtonsText()
+    {
+        if (graphicsTierButtonText != null)
+        {
+            graphicsTierButtonText.text = LocalizationManager.T(
+                $"ĐỒ HỌA: {SurvivalPerformanceProfile.GetQualityLabel()}",
+                $"GRAPHICS: {SurvivalPerformanceProfile.GetQualityLabel()}");
+        }
+        if (targetFpsButtonText != null)
+        {
+            int fps = SurvivalPerformanceProfile.TargetFps;
+            targetFpsButtonText.text = LocalizationManager.T(
+                $"KHUNG HÌNH: {fps} FPS",
+                $"FRAME RATE: {fps} FPS");
         }
     }
 

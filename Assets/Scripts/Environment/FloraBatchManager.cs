@@ -213,7 +213,7 @@ public class FloraBatchManager : MonoBehaviour
 
     private void UpdateFlowersInCameraView(float dt)
     {
-        if (flowerGrid.Count == 0) return;
+        if (flowerGrid.Count == 0 || !SurvivalPerformanceProfile.EnableFlowerSway) return;
 
         if (cachedCam == null) cachedCam = Camera.main;
         if (cachedCam == null) return;

@@ -24,7 +24,9 @@ Trên máy tính game chạy bình thường, nhưng xuất ra APK Android thì 
 Thư viện `UnityEditor.AssetDatabase` bị Unity loại bỏ 100% khi đóng gói build. Mọi hàm gọi `AssetDatabase.LoadAssetAtPath` sẽ không tồn tại hoặc trả về `null`.
 
 ### Quy tắc bất di bất dịch:
-1. **Tuyệt đối không để sót `AssetDatabase` trong luồng chạy runtime:**
+1. **ZERO MANUAL MENU STEPS (KHÔNG BẮT NGƯỜI DÙNG BẤM MENU `Tools → ... → Bake` THỦ CÔNG):**
+   Mọi bước import texture/sprite (`AssetPostprocessor`), gán cấu hình, hoặc cập nhật scene/hệ thống phải **tự động chạy** (qua `AssetPostprocessor`, `[InitializeOnLoad]`, hoặc tự khởi tạo an toàn `EnsureInstance()`), tuyệt đối không bắt người dùng tự bấm menu Editor mới chạy được.
+2. **Tuyệt đối không để sót `AssetDatabase` trong luồng chạy runtime:**
    Mọi tài nguyên cần nạp động (Dynamic Loading) tại runtime phải nằm trong thư mục `Assets/.../Resources/` hoặc được gán cứng (Serialized Field) trực tiếp vào Scene/Prefab.
 2. **Cấm dùng `System.IO.File` đọc asset trên Android:**
    Trên Android, `Application.dataPath` trỏ vào bên trong file nén APK (`/data/app/.../base.apk`). `File.Exists(path)` và `File.ReadAllBytes(path)` luôn trả về `false` hoặc gây lỗi.

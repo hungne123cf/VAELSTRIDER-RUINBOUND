@@ -232,7 +232,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         }
 
         DamagePopup.CreateText(transform.position + new Vector3(0f, 1.45f, 0f),
-            LocalizationManager.T($"SÉT ĐÁNH -{damage}!", $"LIGHTNING -{damage}!"),
+            $"-{damage}",
             new Color(0.50f, 0.95f, 1f));
 
         if (currentHealth <= 0)

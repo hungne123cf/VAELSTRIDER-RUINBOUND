@@ -22,6 +22,16 @@ public class SurvivalQuestSaveData
     public List<int> dailyProgress = new List<int>();
     public List<bool> dailyClaimed = new List<bool>();
     public bool dailyBonusClaimed = false;
+
+    // 500 Nhiệm Vụ Hệ Thống (25 chuỗi x 20 bậc — lưu cực gọn chỉ 50 số nguyên, tương thích ngược 100%)
+    public int[] systemTrackCounts = new int[SurvivalQuestDatabase.SYSTEM_TRACK_COUNT];
+    public int[] systemTrackClaimedMask = new int[SurvivalQuestDatabase.SYSTEM_TRACK_COUNT];
+
+    // Hợp Đồng Vô Hạn (3 slot song song, nhận xong tự sinh hợp đồng mới mãi mãi)
+    public int endlessCompleted = 0;
+    public int endlessNextNumber = 4;
+    public int[] endlessSlotNumbers = new int[] { 1, 2, 3 };
+    public int[] endlessSlotProgress = new int[] { 0, 0, 0 };
 }
 
 /// <summary>
@@ -49,8 +59,29 @@ public class SurvivalQuestManager : MonoBehaviour
     private readonly List<bool> dailyClaimed = new List<bool>(3);
     private bool dailyBonusClaimed = false;
 
+    // 500 Nhiệm Vụ Hệ Thống (O(1) per event, 0 GC)
+    private readonly int[] systemTrackCounts = new int[SurvivalQuestDatabase.SYSTEM_TRACK_COUNT];
+    private readonly int[] systemTrackClaimedMask = new int[SurvivalQuestDatabase.SYSTEM_TRACK_COUNT];
+
+    // Hợp Đồng Vô Hạn (3 slot song song — không bao giờ hết nhiệm vụ)
+    public const int ENDLESS_SLOT_COUNT = 3;
+    private int endlessCompleted = 0;
+    private int endlessNextNumber = 4;
+    private readonly int[] endlessSlotNumbers = new int[] { 1, 2, 3 };
+    private readonly int[] endlessSlotProgress = new int[] { 0, 0, 0 };
+    private readonly SurvivalQuestDef[] endlessSlotDefs = new SurvivalQuestDef[ENDLESS_SLOT_COUNT];
+
+    // Trạng thái xem trong Sổ Tay Sinh Tồn (Tab 4: Hành Trình / Hệ Thống 500 / Vô Hạn)
+    private enum QuestBookView { JourneyDaily = 0, System500 = 1, Endless = 2 }
+    private QuestBookView bookView = QuestBookView.JourneyDaily;
+    private int systemDiffFilter = -1; // -1 = Tất Cả, 0..3 = Medium/Hard/Extreme/Demon
+    private int systemPageIndex = 0;
+    private const int SYSTEM_CARDS_PER_PAGE = 6; // 3 thẻ trái + 3 thẻ phải
+
     private bool hasImportedState = false;
     private Transform cachedPlayer;
+
+    public int EndlessCompleted => endlessCompleted;
 
     public int JourneyIndex => journeyIndex;
     public int JourneyProgress => journeyProgress;
@@ -93,6 +124,7 @@ public class SurvivalQuestManager : MonoBehaviour
         {
             int curDay = GetCurrentGameDay();
             RollDailyForDay(curDay, autoGrantUnclaimed: false, showPopup: false);
+            EnsureEndlessSlotsReady();
             NotifyChanged();
         }
 
@@ -202,6 +234,56 @@ public class SurvivalQuestManager : MonoBehaviour
             }
         }
 
+        // 3. Kiểm tra 500 Nhiệm Vụ Hệ Thống (O(1) quét đúng 25 chuỗi thành tích — 0 GC!)
+        var tracks = SurvivalQuestDatabase.SystemTracks;
+        var sysQuests = SurvivalQuestDatabase.SystemQuests;
+        for (int t = 0; t < tracks.Length; t++)
+        {
+            var tr = tracks[t];
+            if (tr.evt != type || (tr.param >= 0 && tr.param != param)) continue;
+
+            int prev = systemTrackCounts[t];
+            int next = prev + amount;
+            systemTrackCounts[t] = next;
+            changed = true;
+
+            // Kiểm tra xem có vừa vượt qua mốc nào chưa nhận trong 20 bậc của chuỗi này không
+            int mask = systemTrackClaimedMask[t];
+            int baseIdx = t * SurvivalQuestDatabase.SYSTEM_TIERS_PER_TRACK;
+            for (int tier = 0; tier < SurvivalQuestDatabase.SYSTEM_TIERS_PER_TRACK; tier++)
+            {
+                if ((mask & (1 << tier)) != 0) continue;
+                int target = tr.targets[tier];
+                if (prev < target && next >= target)
+                {
+                    AnnounceCompleted(sysQuests[baseIdx + tier], target);
+                    break;
+                }
+            }
+        }
+
+        // 4. Kiểm tra 3 Hợp Đồng Vô Hạn
+        EnsureEndlessSlotsReady();
+        for (int s = 0; s < ENDLESS_SLOT_COUNT; s++)
+        {
+            var eDef = endlessSlotDefs[s];
+            if (eDef == null) continue;
+            int target = eDef.minTarget;
+            if (endlessSlotProgress[s] >= target) continue;
+            if (!eDef.Matches(type, param)) continue;
+
+            int next = Mathf.Min(target, endlessSlotProgress[s] + amount);
+            if (next != endlessSlotProgress[s])
+            {
+                endlessSlotProgress[s] = next;
+                changed = true;
+                if (endlessSlotProgress[s] >= target)
+                {
+                    AnnounceCompleted(eDef, target);
+                }
+            }
+        }
+
         if (changed)
         {
             NotifyChanged();
@@ -219,7 +301,116 @@ public class SurvivalQuestManager : MonoBehaviour
             if (IsDailyReadyToClaim(i)) return true;
         }
         if (IsDailyBonusReadyToClaim()) return true;
+        if (CountSystemClaimable() > 0) return true;
+        if (CountEndlessClaimable() > 0) return true;
         return false;
+    }
+
+    public bool IsSystemQuestClaimed(int trackIdx, int tierIdx)
+    {
+        if (trackIdx < 0 || trackIdx >= systemTrackClaimedMask.Length || tierIdx < 0 || tierIdx >= SurvivalQuestDatabase.SYSTEM_TIERS_PER_TRACK) return false;
+        return (systemTrackClaimedMask[trackIdx] & (1 << tierIdx)) != 0;
+    }
+
+    public bool IsSystemQuestReady(int trackIdx, int tierIdx)
+    {
+        if (IsSystemQuestClaimed(trackIdx, tierIdx)) return false;
+        var tracks = SurvivalQuestDatabase.SystemTracks;
+        if (trackIdx < 0 || trackIdx >= tracks.Length) return false;
+        return systemTrackCounts[trackIdx] >= tracks[trackIdx].targets[tierIdx];
+    }
+
+    public int CountSystemClaimable()
+    {
+        int count = 0;
+        var tracks = SurvivalQuestDatabase.SystemTracks;
+        for (int t = 0; t < tracks.Length; t++)
+        {
+            int cur = systemTrackCounts[t];
+            int mask = systemTrackClaimedMask[t];
+            var targets = tracks[t].targets;
+            for (int tier = 0; tier < targets.Length; tier++)
+            {
+                if ((mask & (1 << tier)) == 0 && cur >= targets[tier]) count++;
+            }
+        }
+        return count;
+    }
+
+    public int CountSystemCompleted()
+    {
+        int count = 0;
+        for (int t = 0; t < systemTrackClaimedMask.Length; t++)
+        {
+            int mask = systemTrackClaimedMask[t];
+            for (int tier = 0; tier < SurvivalQuestDatabase.SYSTEM_TIERS_PER_TRACK; tier++)
+            {
+                if ((mask & (1 << tier)) != 0) count++;
+            }
+        }
+        return count;
+    }
+
+    public bool ClaimSystemQuest(int trackIdx, int tierIdx)
+    {
+        if (!IsSystemQuestReady(trackIdx, tierIdx)) return false;
+        int idx = trackIdx * SurvivalQuestDatabase.SYSTEM_TIERS_PER_TRACK + tierIdx;
+        var def = SurvivalQuestDatabase.SystemQuests[idx];
+        systemTrackClaimedMask[trackIdx] |= (1 << tierIdx);
+
+        GrantReward(def.rewardExp, def.hasRewardItem ? (SurvivalItemType?)def.rewardItem : null, def.rewardAmount);
+        if (SoundManager.Instance != null) SoundManager.Instance.PlayUpgradeSuccess();
+        NotifyChanged();
+        SurvivalWorldSaveManager.Instance?.SaveWorldState();
+        return true;
+    }
+
+    private void EnsureEndlessSlotsReady()
+    {
+        for (int s = 0; s < ENDLESS_SLOT_COUNT; s++)
+        {
+            if (endlessSlotNumbers[s] <= 0)
+            {
+                endlessSlotNumbers[s] = endlessNextNumber++;
+                endlessSlotProgress[s] = 0;
+            }
+            if (endlessSlotDefs[s] == null || endlessSlotDefs[s].id != $"endless_{endlessSlotNumbers[s]}")
+            {
+                endlessSlotDefs[s] = SurvivalQuestDatabase.GenerateEndlessContract(endlessSlotNumbers[s]);
+            }
+        }
+    }
+
+    public int CountEndlessClaimable()
+    {
+        EnsureEndlessSlotsReady();
+        int c = 0;
+        for (int s = 0; s < ENDLESS_SLOT_COUNT; s++)
+        {
+            if (endlessSlotDefs[s] != null && endlessSlotProgress[s] >= endlessSlotDefs[s].minTarget) c++;
+        }
+        return c;
+    }
+
+    public bool ClaimEndlessContract(int slotIdx)
+    {
+        if (slotIdx < 0 || slotIdx >= ENDLESS_SLOT_COUNT) return false;
+        EnsureEndlessSlotsReady();
+        var def = endlessSlotDefs[slotIdx];
+        if (def == null || endlessSlotProgress[slotIdx] < def.minTarget) return false;
+
+        GrantReward(def.rewardExp, def.hasRewardItem ? (SurvivalItemType?)def.rewardItem : null, def.rewardAmount);
+        endlessCompleted++;
+
+        // Sinh ngay Hợp Đồng Vô Hạn kế tiếp với độ khó & phần thưởng tăng dần mãi mãi!
+        endlessSlotNumbers[slotIdx] = endlessNextNumber++;
+        endlessSlotProgress[slotIdx] = 0;
+        endlessSlotDefs[slotIdx] = SurvivalQuestDatabase.GenerateEndlessContract(endlessSlotNumbers[slotIdx]);
+
+        if (SoundManager.Instance != null) SoundManager.Instance.PlayUpgradeSuccess();
+        NotifyChanged();
+        SurvivalWorldSaveManager.Instance?.SaveWorldState();
+        return true;
     }
 
     public bool IsDailyReadyToClaim(int index)
@@ -426,28 +617,416 @@ public class SurvivalQuestManager : MonoBehaviour
 
     public void BuildBookPages(Transform leftParent, Transform rightParent, TextMeshProUGUI leftHeader, TextMeshProUGUI rightHeader)
     {
-        if (leftHeader != null)
-        {
-            leftHeader.text = LocalizationManager.T(
-                $"HÀNH TRÌNH ({Mathf.Min(journeyIndex, SurvivalQuestDatabase.Journey.Length)}/{SurvivalQuestDatabase.Journey.Length})",
-                $"JOURNEY ({Mathf.Min(journeyIndex, SurvivalQuestDatabase.Journey.Length)}/{SurvivalQuestDatabase.Journey.Length})");
-        }
-        if (rightHeader != null)
-        {
-            rightHeader.text = LocalizationManager.T(
-                $"HẰNG NGÀY - NGÀY {dailyDay}",
-                $"DAILY QUESTS - DAY {dailyDay}");
-        }
+        EnsureEndlessSlotsReady();
 
-        BuildJourneyLeftPage(leftParent);
-        BuildDailyRightPage(rightParent);
+        // Thanh 3 nút chuyển mục ở đầu trang trái: HÀNH TRÌNH | HỆ THỐNG (500) | VÔ HẠN
+        float topOffset = BuildBookSubTabs(leftParent);
+
+        if (bookView == QuestBookView.JourneyDaily)
+        {
+            if (leftHeader != null)
+            {
+                leftHeader.text = LocalizationManager.T(
+                    $"HÀNH TRÌNH ({Mathf.Min(journeyIndex, SurvivalQuestDatabase.Journey.Length)}/{SurvivalQuestDatabase.Journey.Length})",
+                    $"JOURNEY ({Mathf.Min(journeyIndex, SurvivalQuestDatabase.Journey.Length)}/{SurvivalQuestDatabase.Journey.Length})");
+            }
+            if (rightHeader != null)
+            {
+                rightHeader.text = LocalizationManager.T(
+                    $"HẰNG NGÀY - NGÀY {dailyDay}",
+                    $"DAILY QUESTS - DAY {dailyDay}");
+            }
+            BuildJourneyLeftPage(leftParent, topOffset);
+            BuildDailyRightPage(rightParent);
+        }
+        else if (bookView == QuestBookView.System500)
+        {
+            int done500 = CountSystemCompleted();
+            int ready500 = CountSystemClaimable();
+            if (leftHeader != null)
+            {
+                leftHeader.text = LocalizationManager.T(
+                    $"HỆ THỐNG ({done500}/{SurvivalQuestDatabase.SYSTEM_QUEST_TOTAL})",
+                    $"SYSTEM ({done500}/{SurvivalQuestDatabase.SYSTEM_QUEST_TOTAL})");
+            }
+            if (rightHeader != null)
+            {
+                rightHeader.text = ready500 > 0
+                    ? LocalizationManager.T($"CHỜ NHẬN: {ready500}", $"READY TO CLAIM: {ready500}")
+                    : LocalizationManager.T("THÀNH TÍCH SINH TỒN", "SURVIVAL MILESTONES");
+            }
+            BuildSystem500Pages(leftParent, rightParent, topOffset);
+        }
+        else // QuestBookView.Endless
+        {
+            if (leftHeader != null)
+            {
+                leftHeader.text = LocalizationManager.T(
+                    $"HỢP ĐỒNG VÔ HẠN (ĐÃ XONG: {endlessCompleted})",
+                    $"ENDLESS CONTRACTS (DONE: {endlessCompleted})");
+            }
+            if (rightHeader != null)
+            {
+                rightHeader.text = LocalizationManager.T("BẢNG ĐỘ KHÓ & PHẦN THƯỞNG", "DIFFICULTY & REWARDS");
+            }
+            BuildEndlessPages(leftParent, rightParent, topOffset);
+        }
     }
 
-    private void BuildJourneyLeftPage(Transform parent)
+    private float BuildBookSubTabs(Transform leftParent)
+    {
+        if (leftParent == null) return 0f;
+
+        int readySys = CountSystemClaimable();
+        int readyEnd = CountEndlessClaimable();
+        string sysLbl = readySys > 0
+            ? LocalizationManager.T($"HỆ THỐNG ({readySys})", $"SYSTEM ({readySys})")
+            : LocalizationManager.T("HỆ THỐNG 500", "SYSTEM 500");
+        string endLbl = readyEnd > 0
+            ? LocalizationManager.T($"VÔ HẠN ({readyEnd})", $"ENDLESS ({readyEnd})")
+            : LocalizationManager.T("VÔ HẠN", "ENDLESS");
+
+        BuildSubTabBtn(leftParent, "SubTab_Journey",
+            LocalizationManager.T("HÀNH TRÌNH", "JOURNEY"),
+            0f, 206f, bookView == QuestBookView.JourneyDaily, () =>
+            {
+                bookView = QuestBookView.JourneyDaily;
+                RefreshBookIfOpen();
+            });
+
+        BuildSubTabBtn(leftParent, "SubTab_System500", sysLbl,
+            214f, 214f, bookView == QuestBookView.System500, () =>
+            {
+                bookView = QuestBookView.System500;
+                RefreshBookIfOpen();
+            });
+
+        BuildSubTabBtn(leftParent, "SubTab_Endless", endLbl,
+            436f, 206f, bookView == QuestBookView.Endless, () =>
+            {
+                bookView = QuestBookView.Endless;
+                RefreshBookIfOpen();
+            });
+
+        return -52f;
+    }
+
+    private void BuildSubTabBtn(Transform parent, string name, string label, float x, float w, bool active, Action onClick)
+    {
+        Color bg = active ? SurvivalQuestUI.QuestBlue : new Color(0.76f, 0.68f, 0.54f, 1f);
+        var btn = SurvivalQuestUI.Button(parent, name, label,
+            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
+            new Vector2(x, 0f), new Vector2(w, 42f), bg, true, () =>
+            {
+                if (SoundManager.Instance != null) SoundManager.Instance.PlayButtonClick();
+                onClick?.Invoke();
+            });
+        var txt = btn.GetComponentInChildren<TextMeshProUGUI>();
+        if (txt != null)
+        {
+            txt.fontSize = 17f;
+            txt.enableAutoSizing = true;
+            txt.fontSizeMin = 13f;
+            txt.fontSizeMax = 17f;
+            txt.color = active ? Color.white : SurvivalQuestUI.PaperDark;
+        }
+    }
+
+    private void BuildSystem500Pages(Transform leftParent, Transform rightParent, float leftStartY)
+    {
+        if (leftParent == null || rightParent == null) return;
+
+        // Hàng 5 nút lọc độ khó ở đầu trang trái (ngay dưới SubTab)
+        float filterY = leftStartY;
+        string[] fLabels = new string[]
+        {
+            LocalizationManager.T("TẤT CẢ", "ALL"),
+            LocalizationManager.T("T.BÌNH", "MED"),
+            LocalizationManager.T("KHÓ", "HARD"),
+            LocalizationManager.T("C.KHÓ", "EXT."),
+            LocalizationManager.T("ÁC QUỶ", "DEMON")
+        };
+        float fw = 122f;
+        for (int i = 0; i < 5; i++)
+        {
+            int filterVal = i - 1; // -1, 0, 1, 2, 3
+            bool sel = systemDiffFilter == filterVal;
+            Color bg = sel
+                ? (filterVal < 0 ? SurvivalQuestUI.PaperDark : SurvivalQuestDatabase.GetDifficultyColor((SurvivalQuestDifficulty)filterVal))
+                : new Color(0.84f, 0.77f, 0.64f, 1f);
+            var fBtn = SurvivalQuestUI.Button(leftParent, "Filter_" + i, fLabels[i],
+                new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
+                new Vector2(i * (fw + 7f), filterY), new Vector2(fw, 36f), bg, true, () =>
+                {
+                    if (SoundManager.Instance != null) SoundManager.Instance.PlayButtonClick();
+                    systemDiffFilter = filterVal;
+                    systemPageIndex = 0;
+                    RefreshBookIfOpen();
+                });
+            var fTxt = fBtn.GetComponentInChildren<TextMeshProUGUI>();
+            if (fTxt != null)
+            {
+                fTxt.fontSize = 15f;
+                fTxt.enableAutoSizing = true;
+                fTxt.fontSizeMin = 11f;
+                fTxt.fontSizeMax = 15f;
+                fTxt.color = sel ? Color.white : SurvivalQuestUI.PaperDark;
+            }
+        }
+
+        // Lọc & sắp xếp: 1) Chờ Nhận (Ready) lên đầu -> 2) Đang Làm -> 3) Đã Nhận xuống cuối
+        var all = SurvivalQuestDatabase.SystemQuests;
+        var filtered = new List<SurvivalQuestDef>(all.Length);
+        for (int i = 0; i < all.Length; i++)
+        {
+            if (systemDiffFilter >= 0 && (int)all[i].difficulty != systemDiffFilter) continue;
+            filtered.Add(all[i]);
+        }
+
+        filtered.Sort((a, b) =>
+        {
+            int pa = GetSystemSortBucket(a);
+            int pb = GetSystemSortBucket(b);
+            if (pa != pb) return pa.CompareTo(pb);
+            if (a.tierIndex != b.tierIndex) return a.tierIndex.CompareTo(b.tierIndex);
+            return a.trackIndex.CompareTo(b.trackIndex);
+        });
+
+        int totalPages = Mathf.Max(1, (filtered.Count + SYSTEM_CARDS_PER_PAGE - 1) / SYSTEM_CARDS_PER_PAGE);
+        systemPageIndex = Mathf.Clamp(systemPageIndex, 0, totalPages - 1);
+
+        int startIdx = systemPageIndex * SYSTEM_CARDS_PER_PAGE;
+        int endIdx = Mathf.Min(filtered.Count, startIdx + SYSTEM_CARDS_PER_PAGE);
+
+        // 3 thẻ trang trái (bắt đầu từ filterY - 46)
+        float yL = filterY - 46f;
+        // 3 thẻ trang phải (bắt đầu từ 0)
+        float yR = 0f;
+        const float cardH = 156f;
+        const float gap = 10f;
+
+        for (int i = startIdx; i < endIdx; i++)
+        {
+            int local = i - startIdx;
+            bool isLeft = local < 3;
+            Transform targetParent = isLeft ? leftParent : rightParent;
+            float y = isLeft ? yL : yR;
+
+            BuildSystemQuestCard(targetParent, filtered[i], y, cardH);
+
+            if (isLeft) yL -= (cardH + gap);
+            else yR -= (cardH + gap);
+        }
+
+        // Thanh chuyển trang ở đáy trang phải (< TRƯỚC | TRANG X/Y | SAU >)
+        float navY = -514f;
+        SurvivalQuestUI.Button(rightParent, "Btn_SysPrev",
+            LocalizationManager.T("< TRƯỚC", "< PREV"),
+            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
+            new Vector2(10f, navY), new Vector2(166f, 46f),
+            systemPageIndex > 0 ? SurvivalQuestUI.QuestBlue : SurvivalQuestUI.DisabledBtn,
+            systemPageIndex > 0, () =>
+            {
+                if (SoundManager.Instance != null) SoundManager.Instance.PlayButtonClick();
+                systemPageIndex = Mathf.Max(0, systemPageIndex - 1);
+                RefreshBookIfOpen();
+            });
+
+        var pgTxt = SurvivalQuestUI.Text(rightParent, "SysPageNum",
+            LocalizationManager.T($"TRANG {systemPageIndex + 1}/{totalPages} ({filtered.Count} NV)",
+                                  $"PAGE {systemPageIndex + 1}/{totalPages} ({filtered.Count})"),
+            19, SurvivalQuestUI.PaperDark, new Vector2(182f, navY - 4f), new Vector2(280f, 38f), TextAlignmentOptions.Center);
+        pgTxt.fontStyle = FontStyles.Bold;
+        pgTxt.enableAutoSizing = true; pgTxt.fontSizeMin = 14f; pgTxt.fontSizeMax = 19f;
+
+        SurvivalQuestUI.Button(rightParent, "Btn_SysNext",
+            LocalizationManager.T("SAU >", "NEXT >"),
+            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f),
+            new Vector2(-10f, navY), new Vector2(166f, 46f),
+            systemPageIndex < totalPages - 1 ? SurvivalQuestUI.QuestBlue : SurvivalQuestUI.DisabledBtn,
+            systemPageIndex < totalPages - 1, () =>
+            {
+                if (SoundManager.Instance != null) SoundManager.Instance.PlayButtonClick();
+                systemPageIndex = Mathf.Min(totalPages - 1, systemPageIndex + 1);
+                RefreshBookIfOpen();
+            });
+    }
+
+    private int GetSystemSortBucket(SurvivalQuestDef q)
+    {
+        if (IsSystemQuestReady(q.trackIndex, q.tierIndex)) return 0;   // Chờ Nhận lên đầu!
+        if (!IsSystemQuestClaimed(q.trackIndex, q.tierIndex)) return 1; // Đang làm
+        return 2;                                                       // Đã nhận xuống cuối
+    }
+
+    private void BuildSystemQuestCard(Transform parent, SurvivalQuestDef def, float y, float cardH)
+    {
+        int trackIdx = def.trackIndex;
+        int tierIdx = def.tierIndex;
+        int target = def.minTarget;
+        int cur = Mathf.Min(target, trackIdx >= 0 && trackIdx < systemTrackCounts.Length ? systemTrackCounts[trackIdx] : 0);
+        bool claimed = IsSystemQuestClaimed(trackIdx, tierIdx);
+        bool ready = !claimed && cur >= target;
+        float pct = target > 0 ? (float)cur / target : 0f;
+        Color diffCol = SurvivalQuestDatabase.GetDifficultyColor(def.difficulty);
+
+        Color cardBg = claimed
+            ? new Color(0.86f, 0.82f, 0.72f, 0.82f)
+            : (ready ? new Color(0.96f, 0.91f, 0.74f, 1f) : SurvivalQuestUI.PaperCard);
+
+        GameObject card = SurvivalQuestUI.Panel(parent, "SysCard_" + def.id,
+            new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f),
+            new Vector2(0f, y), new Vector2(0f, cardH), cardBg);
+        SurvivalQuestUI.AddOutline(card, ready ? new Color(0.88f, 0.62f, 0.12f, 1f) : diffCol, ready ? 2.5f : 2f);
+
+        // Nhãn độ khó + bậc (vd: ÁC QUỶ - BẬC 16/20)
+        string badgeStr = $"{SurvivalQuestDatabase.GetDifficultyLabel(def.difficulty)}  -  {LocalizationManager.T("BẬC", "TIER")} {tierIdx + 1}/20";
+        var badge = SurvivalQuestUI.Text(card.transform, "DiffBadge", badgeStr, 15, diffCol,
+            new Vector2(14f, -6f), new Vector2(440f, 24f), TextAlignmentOptions.MidlineLeft);
+        badge.fontStyle = FontStyles.Bold;
+
+        string titleStr = claimed
+            ? def.GetTitle(target) + " - " + LocalizationManager.T("XONG", "DONE")
+            : def.GetTitle(target);
+        var title = SurvivalQuestUI.Text(card.transform, "Title", titleStr, 20,
+            claimed ? SurvivalQuestUI.PaperFaded : SurvivalQuestUI.PaperDark,
+            new Vector2(14f, -30f), new Vector2(616f, 36f), TextAlignmentOptions.MidlineLeft);
+        title.fontStyle = FontStyles.Bold;
+        title.enableAutoSizing = true; title.fontSizeMin = 15f; title.fontSizeMax = 20f;
+
+        SurvivalQuestUI.ProgressBar(card.transform, "Bar",
+            new Vector2(14f, -72f), new Vector2(320f, 20f), pct,
+            claimed ? SurvivalQuestUI.PaperFaded : (ready ? SurvivalQuestUI.ClaimGreen : diffCol));
+
+        var pTxt = SurvivalQuestUI.Text(card.transform, "Prog", $"{cur:N0}/{target:N0}", 18, SurvivalQuestUI.PaperDark,
+            new Vector2(344f, -68f), new Vector2(130f, 28f), TextAlignmentOptions.MidlineLeft);
+        pTxt.fontStyle = FontStyles.Bold;
+        pTxt.enableAutoSizing = true; pTxt.fontSizeMin = 13f; pTxt.fontSizeMax = 18f;
+
+        var rewTxt = SurvivalQuestUI.Text(card.transform, "Reward",
+            LocalizationManager.T("Thưởng: ", "Reward: ") + def.GetRewardText(),
+            17, SurvivalQuestUI.PaperInk, new Vector2(14f, -106f), new Vector2(442f, 36f), TextAlignmentOptions.MidlineLeft);
+        rewTxt.fontStyle = FontStyles.Bold;
+        rewTxt.enableAutoSizing = true; rewTxt.fontSizeMin = 13f; rewTxt.fontSizeMax = 17f;
+
+        string btnLbl = claimed
+            ? LocalizationManager.T("ĐÃ NHẬN", "CLAIMED")
+            : (ready ? LocalizationManager.T("NHẬN", "CLAIM") : LocalizationManager.T("ĐANG LÀM", "ACTIVE"));
+
+        SurvivalQuestUI.Button(card.transform, "Btn_ClaimSys", btnLbl,
+            new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f),
+            new Vector2(-12f, 12f), new Vector2(150f, 46f),
+            ready ? SurvivalQuestUI.ClaimGreen : SurvivalQuestUI.DisabledBtn,
+            ready, () =>
+            {
+                if (ClaimSystemQuest(trackIdx, tierIdx)) RefreshBookIfOpen();
+            });
+    }
+
+    private void BuildEndlessPages(Transform leftParent, Transform rightParent, float leftStartY)
+    {
+        if (leftParent == null || rightParent == null) return;
+
+        float y = leftStartY - 6f;
+        const float cardH = 166f;
+        const float gap = 12f;
+
+        for (int s = 0; s < ENDLESS_SLOT_COUNT; s++)
+        {
+            int capturedSlot = s;
+            var def = endlessSlotDefs[s];
+            if (def == null) continue;
+
+            int num = endlessSlotNumbers[s];
+            int target = def.minTarget;
+            int cur = Mathf.Min(target, endlessSlotProgress[s]);
+            bool ready = cur >= target;
+            float pct = target > 0 ? (float)cur / target : 0f;
+            Color diffCol = SurvivalQuestDatabase.GetDifficultyColor(def.difficulty);
+
+            GameObject card = SurvivalQuestUI.Panel(leftParent, "EndlessCard_" + s,
+                new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f),
+                new Vector2(0f, y), new Vector2(0f, cardH),
+                ready ? new Color(0.96f, 0.91f, 0.74f, 1f) : SurvivalQuestUI.PaperCard);
+            SurvivalQuestUI.AddOutline(card, ready ? new Color(0.88f, 0.62f, 0.12f, 1f) : diffCol, 2.5f);
+
+            string tagStr = LocalizationManager.T(
+                $"VÔ HẠN #{num}  -  {SurvivalQuestDatabase.GetDifficultyLabel(def.difficulty)}",
+                $"ENDLESS #{num}  -  {SurvivalQuestDatabase.GetDifficultyLabel(def.difficulty)}");
+            var tag = SurvivalQuestUI.Text(card.transform, "Tag", tagStr, 16, diffCol,
+                new Vector2(16f, -8f), new Vector2(460f, 26f), TextAlignmentOptions.MidlineLeft);
+            tag.fontStyle = FontStyles.Bold;
+
+            var title = SurvivalQuestUI.Text(card.transform, "Title", def.GetTitle(target), 21, SurvivalQuestUI.PaperDark,
+                new Vector2(16f, -36f), new Vector2(612f, 38f), TextAlignmentOptions.MidlineLeft);
+            title.fontStyle = FontStyles.Bold;
+            title.enableAutoSizing = true; title.fontSizeMin = 16f; title.fontSizeMax = 21f;
+
+            SurvivalQuestUI.ProgressBar(card.transform, "Bar",
+                new Vector2(16f, -80f), new Vector2(320f, 20f), pct,
+                ready ? SurvivalQuestUI.ClaimGreen : diffCol);
+
+            var pTxt = SurvivalQuestUI.Text(card.transform, "Prog", $"{cur:N0}/{target:N0}", 19, SurvivalQuestUI.PaperDark,
+                new Vector2(346f, -76f), new Vector2(126f, 28f), TextAlignmentOptions.MidlineLeft);
+            pTxt.fontStyle = FontStyles.Bold;
+
+            var rewTxt = SurvivalQuestUI.Text(card.transform, "Reward",
+                LocalizationManager.T("Thưởng: ", "Reward: ") + def.GetRewardText(),
+                18, SurvivalQuestUI.PaperInk, new Vector2(16f, -114f), new Vector2(436f, 36f), TextAlignmentOptions.MidlineLeft);
+            rewTxt.fontStyle = FontStyles.Bold;
+            rewTxt.enableAutoSizing = true; rewTxt.fontSizeMin = 14f; rewTxt.fontSizeMax = 18f;
+
+            SurvivalQuestUI.Button(card.transform, "Btn_ClaimEndless_" + s,
+                ready ? LocalizationManager.T("NHẬN & ĐỔI MỚI", "CLAIM & NEXT") : LocalizationManager.T("ĐANG LÀM", "ACTIVE"),
+                new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f),
+                new Vector2(-12f, 14f), new Vector2(162f, 48f),
+                ready ? SurvivalQuestUI.ClaimGreen : SurvivalQuestUI.DisabledBtn,
+                ready, () =>
+                {
+                    if (ClaimEndlessContract(capturedSlot)) RefreshBookIfOpen();
+                });
+
+            y -= (cardH + gap);
+        }
+
+        // Trang phải: Giải thích cơ chế Vô Hạn & 4 bậc độ khó
+        GameObject infoBox = SurvivalQuestUI.Panel(rightParent, "EndlessInfoCard",
+            new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f),
+            new Vector2(0f, 0f), new Vector2(0f, 520f), new Color(0.94f, 0.89f, 0.77f, 1f));
+        SurvivalQuestUI.AddOutline(infoBox, SurvivalQuestUI.PaperDark, 2f);
+
+        string infoBody = LocalizationManager.T(
+            $"ĐÃ HOÀN THÀNH: {endlessCompleted} HỢP ĐỒNG VÔ HẠN\n" +
+            $"THÀNH TÍCH HỆ THỐNG: {CountSystemCompleted()}/{SurvivalQuestDatabase.SYSTEM_QUEST_TOTAL}\n\n" +
+            "CƠ CHẾ NHIỆM VỤ VÔ HẠN:\n" +
+            "- Hoàn thành 1 hợp đồng sẽ TỰ SINH hợp đồng mới ngay lập tức, không bao giờ hết nhiệm vụ!\n" +
+            "- Độ khó xoay vòng 4 cấp & tăng dần mãi mãi:\n\n" +
+            "1. TRUNG BÌNH: Dễ hoàn thành, thưởng EXP + nguyên liệu.\n" +
+            "2. KHÓ: Mục tiêu cao hơn, thưởng gấp 2.2x EXP + đồ quý.\n" +
+            "3. CỰC KHÓ: Thử thách lớn, thưởng gấp 4.8x EXP + Tinh Thể Xanh.\n" +
+            "4. ÁC QUỶ: Siêu thử thách, thưởng gấp 10x EXP + rất nhiều Tinh Thể Xanh!",
+            $"COMPLETED: {endlessCompleted} ENDLESS CONTRACTS\n" +
+            $"SYSTEM MILESTONES: {CountSystemCompleted()}/{SurvivalQuestDatabase.SYSTEM_QUEST_TOTAL}\n\n" +
+            "ENDLESS QUEST MECHANIC:\n" +
+            "- Claiming a contract IMMEDIATELY spawns a new scaled contract forever!\n" +
+            "- Difficulty rotates across 4 tiers with infinite scaling:\n\n" +
+            "1. MEDIUM: Balanced goals, EXP + resources.\n" +
+            "2. HARD: Higher targets, 2.2x EXP + rare food.\n" +
+            "3. EXTREME: Tough challenge, 4.8x EXP + Star Crystals.\n" +
+            "4. DEMON: Brutal challenge, 10x EXP + massive Star Crystals!");
+
+        var infoTxt = SurvivalQuestUI.Text(infoBox.transform, "InfoText", infoBody, 20, SurvivalQuestUI.PaperDark,
+            Vector2.zero, Vector2.zero, TextAlignmentOptions.TopLeft);
+        SurvivalQuestUI.Stretch(infoTxt.rectTransform, new Vector2(22f, 18f), new Vector2(-22f, -18f));
+        infoTxt.textWrappingMode = TextWrappingModes.Normal;
+        infoTxt.enableAutoSizing = true; infoTxt.fontSizeMin = 15f; infoTxt.fontSizeMax = 20f;
+    }
+
+    private void BuildJourneyLeftPage(Transform parent, float startY = 0f)
     {
         if (parent == null) return;
 
-        float y = 0f;
+        float y = startY;
 
         // 1. Thẻ nổi bật cho bước Hành Trình đang hoạt động (hoặc thẻ chúc mừng hoàn tất)
         if (!IsJourneyComplete)
@@ -518,7 +1097,7 @@ public class SurvivalQuestManager : MonoBehaviour
         }
 
         // 2. Danh sách 12 bước (chữ to rõ, không dùng ký tự [ ] tránh thiếu glyph trên DreamsUnwound)
-        float rowH = 35f;
+        float rowH = 31f;
         for (int i = 0; i < SurvivalQuestDatabase.Journey.Length; i++)
         {
             var step = SurvivalQuestDatabase.Journey[i];
@@ -683,7 +1262,13 @@ public class SurvivalQuestManager : MonoBehaviour
             dailyTargets = new List<int>(dailyTargets),
             dailyProgress = new List<int>(dailyProgress),
             dailyClaimed = new List<bool>(dailyClaimed),
-            dailyBonusClaimed = dailyBonusClaimed
+            dailyBonusClaimed = dailyBonusClaimed,
+            systemTrackCounts = (int[])systemTrackCounts.Clone(),
+            systemTrackClaimedMask = (int[])systemTrackClaimedMask.Clone(),
+            endlessCompleted = endlessCompleted,
+            endlessNextNumber = endlessNextNumber,
+            endlessSlotNumbers = (int[])endlessSlotNumbers.Clone(),
+            endlessSlotProgress = (int[])endlessSlotProgress.Clone()
         };
     }
 
@@ -729,6 +1314,35 @@ public class SurvivalQuestManager : MonoBehaviour
             RollDailyForDay(currentDay, autoGrantUnclaimed: false, showPopup: false);
         }
 
+        // Khôi phục 500 Nhiệm Vụ Hệ Thống (tương thích ngược với save cũ chưa có trường này)
+        Array.Clear(systemTrackCounts, 0, systemTrackCounts.Length);
+        Array.Clear(systemTrackClaimedMask, 0, systemTrackClaimedMask.Length);
+        if (data.systemTrackCounts != null)
+        {
+            int len = Mathf.Min(systemTrackCounts.Length, data.systemTrackCounts.Length);
+            for (int i = 0; i < len; i++) systemTrackCounts[i] = Mathf.Max(0, data.systemTrackCounts[i]);
+        }
+        if (data.systemTrackClaimedMask != null)
+        {
+            int len = Mathf.Min(systemTrackClaimedMask.Length, data.systemTrackClaimedMask.Length);
+            for (int i = 0; i < len; i++) systemTrackClaimedMask[i] = data.systemTrackClaimedMask[i];
+        }
+
+        // Khôi phục 3 Hợp Đồng Vô Hạn
+        endlessCompleted = Mathf.Max(0, data.endlessCompleted);
+        endlessNextNumber = Mathf.Max(4, data.endlessNextNumber);
+        if (data.endlessSlotNumbers != null && data.endlessSlotNumbers.Length == ENDLESS_SLOT_COUNT)
+        {
+            for (int s = 0; s < ENDLESS_SLOT_COUNT; s++)
+            {
+                endlessSlotNumbers[s] = Mathf.Max(1, data.endlessSlotNumbers[s]);
+                endlessSlotProgress[s] = (data.endlessSlotProgress != null && s < data.endlessSlotProgress.Length)
+                    ? Mathf.Max(0, data.endlessSlotProgress[s]) : 0;
+                endlessSlotDefs[s] = null;
+            }
+        }
+        EnsureEndlessSlotsReady();
+
         NotifyChanged();
     }
 
@@ -762,6 +1376,17 @@ public class SurvivalQuestManager : MonoBehaviour
         journeyIndex = 0;
         journeyProgress = 0;
         journeyClaimPending = false;
+        Array.Clear(systemTrackCounts, 0, systemTrackCounts.Length);
+        Array.Clear(systemTrackClaimedMask, 0, systemTrackClaimedMask.Length);
+        endlessCompleted = 0;
+        endlessNextNumber = 4;
+        for (int s = 0; s < ENDLESS_SLOT_COUNT; s++)
+        {
+            endlessSlotNumbers[s] = s + 1;
+            endlessSlotProgress[s] = 0;
+            endlessSlotDefs[s] = null;
+        }
+        EnsureEndlessSlotsReady();
         RollDailyForDay(GetCurrentGameDay(), autoGrantUnclaimed: false, showPopup: false);
         NotifyChanged();
         SurvivalWorldSaveManager.Instance?.SaveWorldState();
