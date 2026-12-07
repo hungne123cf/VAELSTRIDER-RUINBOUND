@@ -26,7 +26,12 @@ public enum SurvivalItemType
     CookedOctopus,
     CookedShellfish,
     Bed,
-    Chest
+    Chest,
+    Tomato,
+    Strawberry,
+    Scallion,
+    Potato,
+    Onion
 }
 
 /// <summary>
@@ -222,6 +227,11 @@ public class SurvivalInventorySystem : MonoBehaviour
         LoadFullTextureItemSprite(SurvivalItemType.CookedShellfish, "Survival/Items/item_cooked_shellfish");
         LoadFullTextureItemSprite(SurvivalItemType.Bed,             "Survival/Building/bed");
         LoadFullTextureItemSprite(SurvivalItemType.Chest,           "Survival/Building/chest_closed");
+        LoadFullTextureItemSprite(SurvivalItemType.Tomato,          "Survival/Farming/item_tomato");
+        LoadFullTextureItemSprite(SurvivalItemType.Strawberry,      "Survival/Farming/item_strawberry");
+        LoadFullTextureItemSprite(SurvivalItemType.Scallion,        "Survival/Farming/item_scallion");
+        LoadFullTextureItemSprite(SurvivalItemType.Potato,          "Survival/Farming/item_potato");
+        LoadFullTextureItemSprite(SurvivalItemType.Onion,           "Survival/Farming/item_onion");
     }
 
     private static void LoadFullTextureItemSprite(SurvivalItemType type, string resPath)
@@ -283,6 +293,11 @@ public class SurvivalInventorySystem : MonoBehaviour
             case SurvivalItemType.Iron:            return LocalizationManager.T("Đá", "Stone");
             case SurvivalItemType.Bed:             return LocalizationManager.T("Giường Ngủ", "Bed");
             case SurvivalItemType.Chest:           return LocalizationManager.T("Rương Đồ", "Storage Chest");
+            case SurvivalItemType.Tomato:          return LocalizationManager.T("Cà Chua", "Tomato");
+            case SurvivalItemType.Strawberry:      return LocalizationManager.T("Dâu Tây", "Strawberry");
+            case SurvivalItemType.Scallion:        return LocalizationManager.T("Hành Lá", "Scallion");
+            case SurvivalItemType.Potato:          return LocalizationManager.T("Khoai Tây", "Potato");
+            case SurvivalItemType.Onion:           return LocalizationManager.T("Hành Tây", "Onion");
             default: return type.ToString();
         }
     }
@@ -327,6 +342,11 @@ public class SurvivalInventorySystem : MonoBehaviour
             case SurvivalItemType.Chest:           return 3.8f;
             case SurvivalItemType.ProFishingRod:   return 1.2f;
             case SurvivalItemType.StarCrystal:     return 0.5f;
+            case SurvivalItemType.Tomato:          return 0.25f;
+            case SurvivalItemType.Strawberry:      return 0.20f;
+            case SurvivalItemType.Scallion:        return 0.15f;
+            case SurvivalItemType.Potato:          return 0.30f;
+            case SurvivalItemType.Onion:           return 0.25f;
             default:                               return 0.2f;
         }
     }
@@ -722,6 +742,31 @@ public class SurvivalInventorySystem : MonoBehaviour
                         "Rương chứa đồ chế tạo từ Bàn 3x3 (8 Gỗ + 1 Đá).\nBấm ĐẶT XUỐNG để cất trữ vật phẩm không tính cân nặng, an toàn khi chết!",
                         "Storage Chest crafted at the 3x3 Table (8 Wood + 1 Stone).\nTap PLACE to store items weight-free and safe on death!");
                     break;
+                case SurvivalItemType.Tomato:
+                    detailDescText.text = LocalizationManager.T(
+                        "Cà chua chín mọng do Nông Dân tự trồng và thu hoạch bỏ vào rương nhà.\nĂn trực tiếp hồi +32 Máu, +35% Độ No và +8 Tinh Thần!",
+                        "Fresh ripe tomato grown and harvested by your Farmer NPC.\nEat directly to restore +32 HP, +35% Hunger, and +8 Sanity!");
+                    break;
+                case SurvivalItemType.Strawberry:
+                    detailDescText.text = LocalizationManager.T(
+                        "Dâu tây đỏ ngọt do Nông Dân tự chăm bón & thu hoạch bỏ vào rương nhà.\nĂn trực tiếp hồi +35 Máu, +30% Độ No và +15 Tinh Thần!",
+                        "Sweet ripe strawberry grown by your Farmer NPC.\nEat directly to restore +35 HP, +30% Hunger, and +15 Sanity!");
+                    break;
+                case SurvivalItemType.Scallion:
+                    detailDescText.text = LocalizationManager.T(
+                        "Hành lá tươi xanh từ vườn nhà Nông Dân.\nĂn trực tiếp hồi +20 Máu, +28% Độ No và +6 Tinh Thần!",
+                        "Fresh green scallion harvested from your home garden.\nEat directly to restore +20 HP, +28% Hunger, and +6 Sanity!");
+                    break;
+                case SurvivalItemType.Potato:
+                    detailDescText.text = LocalizationManager.T(
+                        "Khoai tây chắc củ từ vườn nhà Nông Dân.\nĂn trực tiếp hồi +28 Máu và +45% Độ No!",
+                        "Hearty potato harvested from your home garden.\nEat directly to restore +28 HP and +45% Hunger!");
+                    break;
+                case SurvivalItemType.Onion:
+                    detailDescText.text = LocalizationManager.T(
+                        "Hành tây thơm ngọt từ vườn nhà Nông Dân.\nĂn trực tiếp hồi +26 Máu, +34% Độ No và +8 Tinh Thần!",
+                        "Crisp onion harvested from your home garden.\nEat directly to restore +26 HP, +34% Hunger, and +8 Sanity!");
+                    break;
                 default:
                     detailDescText.text = LocalizationManager.T(
                         "Tài nguyên thu thập được trong thế giới sinh tồn.",
@@ -746,7 +791,12 @@ public class SurvivalInventorySystem : MonoBehaviour
                             selectedDetailItem == SurvivalItemType.CookedMeat ||
                             selectedDetailItem == SurvivalItemType.CookedFish ||
                             selectedDetailItem == SurvivalItemType.CookedOctopus ||
-                            selectedDetailItem == SurvivalItemType.CookedShellfish;
+                            selectedDetailItem == SurvivalItemType.CookedShellfish ||
+                            selectedDetailItem == SurvivalItemType.Tomato ||
+                            selectedDetailItem == SurvivalItemType.Strawberry ||
+                            selectedDetailItem == SurvivalItemType.Scallion ||
+                            selectedDetailItem == SurvivalItemType.Potato ||
+                            selectedDetailItem == SurvivalItemType.Onion;
             detailUseBtnObj.SetActive(isEdible || isPlaceable);
             if (detailUseBtnText != null)
             {
@@ -809,6 +859,55 @@ public class SurvivalInventorySystem : MonoBehaviour
         {
             if (ConsumeItem(SurvivalItemType.CookedShellfish, 1))
                 HealAndFeed(50, 58f, LocalizationManager.T("Đã ăn Sò Ốc Nướng (+50 Máu, +58 No)", "Ate Roasted Shellfish (+50 HP, +58 Hunger)"), true);
+            RefreshItemDetailPopup();
+            return;
+        }
+        if (selectedDetailItem == SurvivalItemType.Tomato)
+        {
+            if (ConsumeItem(SurvivalItemType.Tomato, 1))
+            {
+                HealAndFeed(32, 35f, LocalizationManager.T("Đã ăn Cà Chua tươi (+32 Máu, +35 No, +8 Tinh Thần)", "Ate Fresh Tomato (+32 HP, +35 Hunger, +8 Sanity)"), false);
+                SurvivalStatusSystem.Instance?.AddSanity(8f);
+            }
+            RefreshItemDetailPopup();
+            return;
+        }
+        if (selectedDetailItem == SurvivalItemType.Strawberry)
+        {
+            if (ConsumeItem(SurvivalItemType.Strawberry, 1))
+            {
+                HealAndFeed(35, 30f, LocalizationManager.T("Đã ăn Dâu Tây ngọt (+35 Máu, +30 No, +15 Tinh Thần)", "Ate Sweet Strawberry (+35 HP, +30 Hunger, +15 Sanity)"), false);
+                SurvivalStatusSystem.Instance?.AddSanity(15f);
+            }
+            RefreshItemDetailPopup();
+            return;
+        }
+        if (selectedDetailItem == SurvivalItemType.Scallion)
+        {
+            if (ConsumeItem(SurvivalItemType.Scallion, 1))
+            {
+                HealAndFeed(20, 28f, LocalizationManager.T("Đã ăn Hành Lá tươi (+20 Máu, +28 No, +6 Tinh Thần)", "Ate Fresh Scallion (+20 HP, +28 Hunger, +6 Sanity)"), false);
+                SurvivalStatusSystem.Instance?.AddSanity(6f);
+            }
+            RefreshItemDetailPopup();
+            return;
+        }
+        if (selectedDetailItem == SurvivalItemType.Potato)
+        {
+            if (ConsumeItem(SurvivalItemType.Potato, 1))
+            {
+                HealAndFeed(28, 45f, LocalizationManager.T("Đã ăn Khoai Tây (+28 Máu, +45 No)", "Ate Hearty Potato (+28 HP, +45 Hunger)"), false);
+            }
+            RefreshItemDetailPopup();
+            return;
+        }
+        if (selectedDetailItem == SurvivalItemType.Onion)
+        {
+            if (ConsumeItem(SurvivalItemType.Onion, 1))
+            {
+                HealAndFeed(26, 34f, LocalizationManager.T("Đã ăn Hành Tây (+26 Máu, +34 No, +8 Tinh Thần)", "Ate Crisp Onion (+26 HP, +34 Hunger, +8 Sanity)"), false);
+                SurvivalStatusSystem.Instance?.AddSanity(8f);
+            }
             RefreshItemDetailPopup();
             return;
         }
@@ -1215,7 +1314,7 @@ public class SurvivalInventorySystem : MonoBehaviour
             new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f),
             new Vector2(0f, -84f), new Vector2(-52f, 3f), new Color(0.52f, 0.39f, 0.24f, 0.65f));
 
-        // 17 ô tài nguyên, đồ ăn sống/chín, tinh thể Boss & công trình chế tạo (Lưới 5 cột x 4 hàng rộng thoáng!)
+        // 21 ô tài nguyên, đồ ăn sống/chín, nông sản vườn nhà & công trình chế tạo (Lưới 6 cột x 4 hàng gọn đẹp!)
         SurvivalItemType[] activeItems = new SurvivalItemType[]
         {
             SurvivalItemType.Wood,
@@ -1234,20 +1333,24 @@ public class SurvivalInventorySystem : MonoBehaviour
             SurvivalItemType.CraftingTable,
             SurvivalItemType.Campfire,
             SurvivalItemType.Bed,
-            SurvivalItemType.Chest
+            SurvivalItemType.Chest,
+            SurvivalItemType.Strawberry,
+            SurvivalItemType.Scallion,
+            SurvivalItemType.Potato,
+            SurvivalItemType.Onion
         };
 
         for (int i = 0; i < activeItems.Length; i++)
         {
             SurvivalItemType t = activeItems[i];
-            int col = i % 5;
-            int row = i / 5;
-            float sx = 24f + col * 234f;
+            int col = i % 6;
+            int row = i / 6;
+            float sx = 24f + col * 195f;
             float sy = -106f - row * 170f;
 
             GameObject slot = CreatePanel(bagInner.transform, "Slot_" + t,
                 new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
-                new Vector2(sx, sy), new Vector2(220f, 158f), new Color(0.86f, 0.79f, 0.65f, 1f));
+                new Vector2(sx, sy), new Vector2(184f, 158f), new Color(0.86f, 0.79f, 0.65f, 1f));
             AddOutline(slot, paperEdge, 2.5f);
 
             var slotBtn = slot.AddComponent<Button>();
@@ -1506,8 +1609,8 @@ public class SurvivalInventorySystem : MonoBehaviour
         if (bagWeightSummaryText != null)
         {
             string statusTag = bagIsOverloaded
-                ? LocalizationManager.T("  [QUÁ TẢI -45% TỐC ĐỘ!]", "  [OVERLOADED -45% SPD!]")
-                : (bagIsHeavy ? LocalizationManager.T("  [NẶNG -18% TỐC ĐỘ]", "  [HEAVY -18% SPD]") : "");
+                ? LocalizationManager.T("  (QUÁ TẢI -45% TỐC ĐỘ!)", "  (OVERLOADED -45% SPD!)")
+                : (bagIsHeavy ? LocalizationManager.T("  (NẶNG -18% TỐC ĐỘ)", "  (HEAVY -18% SPD)") : "");
             bagWeightSummaryText.text = LocalizationManager.T(
                 $"TRỌNG LƯỢNG TÚI:  {curW:0.#} / {maxW:0.#} KG{statusTag}",
                 $"BAG WEIGHT:  {curW:0.#} / {maxW:0.#} KG{statusTag}");

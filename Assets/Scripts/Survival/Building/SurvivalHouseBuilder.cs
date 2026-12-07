@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using TMPro;
 
@@ -65,7 +66,18 @@ public class SurvivalHouseBuilder : MonoBehaviour
     private readonly Dictionary<BuiltHouseSave, HouseVisualRig> visualRigs = new Dictionary<BuiltHouseSave, HouseVisualRig>(16);
 
     private Transform cachedPlayerTf;
+    private Camera cachedMainCam;
     private static Material sharedUnlitMat;
+
+    // Popup sửa nhà khi chạm trực tiếp vào ngôi nhà đang bị hư hại
+    private Canvas repairPopupCanvas;
+    private GameObject repairPopupPanel;
+    private TextMeshProUGUI repairTitleText;
+    private TextMeshProUGUI repairDetailText;
+    private TextMeshProUGUI repairConfirmBtnText;
+    private TextMeshProUGUI repairDemolishBtnText;
+    private HouseRepairInfo activeRepairInfo;
+    public bool IsRepairPopupOpen => repairPopupPanel != null && repairPopupPanel.activeSelf;
     private static Sprite cachedShadowSprite;
     private static Sprite[] cachedCrackSprites;
     private int nextInteriorSlotIndex = 0;
@@ -106,12 +118,134 @@ public class SurvivalHouseBuilder : MonoBehaviour
     private void OnDestroy()
     {
         if (Instance == this) Instance = null;
+        if (repairPopupCanvas != null) Destroy(repairPopupCanvas.gameObject);
     }
 
     public Vector3 GetHouseWorldCenter(BuiltHouseSave house)
     {
         var def = SurvivalHouseBlueprints.Get((SurvivalHouseBlueprintId)house.blueprintId);
         return new Vector3(house.originX + def.width * 0.5f, house.originY + def.height * 0.5f, 0f);
+    }
+
+    public Vector3 GetHouseFrontDoorWorldPos(BuiltHouseSave house)
+    {
+        if (house == null) return Vector3.zero;
+        var def = SurvivalHouseBlueprints.Get((SurvivalHouseBlueprintId)house.blueprintId);
+        int doorOffset = def.width / 2;
+        if (def.layoutRows != null && def.height > 0 && def.height <= def.layoutRows.Length)
+        {
+            string bottomRow = def.layoutRows[def.height - 1];
+            if (!string.IsNullOrEmpty(bottomRow))
+            {
+                int idx = bottomRow.IndexOf('D');
+                if (idx >= 0) doorOffset = idx;
+            }
+        }
+        return new Vector3(house.originX + doorOffset + 0.5f, house.originY - 0.55f, 0f);
+    }
+
+    public SurvivalInteractiveHouseDoor FindFrontDoorForHouse(BuiltHouseSave house)
+    {
+        if (house == null) return null;
+        if (visualRigs.TryGetValue(house, out var rig) && rig != null && rig.root != null)
+        {
+            var doors = rig.root.GetComponentsInChildren<SurvivalInteractiveHouseDoor>(true);
+            if (doors != null && doors.Length > 0 && doors[0] != null)
+                return doors[0];
+        }
+        Vector3 doorPos = GetHouseFrontDoorWorldPos(house);
+        var allDoors = FindObjectsByType<SurvivalInteractiveHouseDoor>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+        SurvivalInteractiveHouseDoor best = null;
+        float bestDist = 2.5f;
+        for (int i = 0; i < allDoors.Length; i++)
+        {
+            if (allDoors[i] == null) continue;
+            float d = Vector2.Distance(allDoors[i].transform.position, doorPos);
+            if (d < bestDist)
+            {
+                bestDist = d;
+                best = allDoors[i];
+            }
+        }
+        return best;
+    }
+
+    public SurvivalHouseInteriorRoom GetInteriorRoomForHouse(BuiltHouseSave house)
+    {
+        if (house != null && visualRigs.TryGetValue(house, out var rig) && rig != null)
+            return rig.interiorRoom;
+        return null;
+    }
+
+    /// <summary>
+    /// Tìm Rương Đồ đầu tiên thuộc ngôi nhà (quét theo tọa độ trong phòng nội thất riêng trước,
+    /// sau đó tới Rương trong lòng nhà ngoài trời — đảm bảo tìm trúng 100% Rương trong nhà!).
+    /// </summary>
+    public SurvivalStorageChest FindChestForHouse(BuiltHouseSave house)
+    {
+        if (house == null) return null;
+        var allChests = FindObjectsByType<SurvivalStorageChest>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+
+        if (visualRigs.TryGetValue(house, out var rig) && rig != null && rig.interiorRoom != null)
+        {
+            Vector2 bMin = rig.interiorRoom.BoundsMin;
+            Vector2 bMax = rig.interiorRoom.BoundsMax;
+            for (int i = 0; i < allChests.Length; i++)
+            {
+                var c = allChests[i];
+                if (c == null) continue;
+                Vector3 p = c.transform.position;
+                if (p.x >= bMin.x && p.x <= bMax.x && p.y >= bMin.y && p.y <= bMax.y)
+                    return c;
+            }
+        }
+
+        var def = SurvivalHouseBlueprints.Get((SurvivalHouseBlueprintId)house.blueprintId);
+        for (int i = 0; i < allChests.Length; i++)
+        {
+            var c = allChests[i];
+            if (c == null) continue;
+            Vector3 p = c.transform.position;
+            if (p.x >= house.originX - 0.5f && p.x <= house.originX + def.width + 0.5f &&
+                p.y >= house.originY - 0.5f && p.y <= house.originY + def.height + 0.5f)
+                return c;
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// Tìm Giường Ngủ bên trong ngôi nhà (phòng nội thất riêng hoặc trong lòng nhà ngoài trời).
+    /// </summary>
+    public SurvivalBed FindBedForHouse(BuiltHouseSave house)
+    {
+        if (house == null) return null;
+        var allBeds = FindObjectsByType<SurvivalBed>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+
+        if (visualRigs.TryGetValue(house, out var rig) && rig != null && rig.interiorRoom != null)
+        {
+            Vector2 bMin = rig.interiorRoom.BoundsMin;
+            Vector2 bMax = rig.interiorRoom.BoundsMax;
+            for (int i = 0; i < allBeds.Length; i++)
+            {
+                var b = allBeds[i];
+                if (b == null) continue;
+                Vector3 p = b.transform.position;
+                if (p.x >= bMin.x && p.x <= bMax.x && p.y >= bMin.y && p.y <= bMax.y)
+                    return b;
+            }
+        }
+
+        var def = SurvivalHouseBlueprints.Get((SurvivalHouseBlueprintId)house.blueprintId);
+        for (int i = 0; i < allBeds.Length; i++)
+        {
+            var b = allBeds[i];
+            if (b == null) continue;
+            Vector3 p = b.transform.position;
+            if (p.x >= house.originX - 0.5f && p.x <= house.originX + def.width + 0.5f &&
+                p.y >= house.originY - 0.5f && p.y <= house.originY + def.height + 0.5f)
+                return b;
+        }
+        return null;
     }
 
     public bool CanPlaceBlueprint(HouseBlueprintDef def, Vector2Int originCell)
@@ -189,13 +323,16 @@ public class SurvivalHouseBuilder : MonoBehaviour
             elapsed += Time.deltaTime;
             float p = Mathf.Clamp01(elapsed / duration);
 
-            // Đặt dần các mảnh móng/tường/cửa/nội thất (nhà nhỏ đặt cả Giường/Rương ngoài map; nhà lớn đặt bên trong Phòng Nội Thất riêng!)
+            // Đặt dần các mảnh tường/cửa (nhà có Phòng Nội Thất riêng KHÔNG đặt nền XayDung_Nen ngoài trời để không bị lòi gạch xám sau mái/dưới cửa!)
             int targetIdx = Mathf.Min(entries.Count, Mathf.FloorToInt(p * entries.Count));
             while (placedIdx < targetIdx)
             {
                 var e = entries[placedIdx];
                 bool skipOutdoorFurniture = def.usesDedicatedInterior &&
-                    (e.pieceType == SurvivalBuildPieceType.Bed || e.pieceType == SurvivalBuildPieceType.Chest);
+                    (e.pieceType == SurvivalBuildPieceType.Bed ||
+                     e.pieceType == SurvivalBuildPieceType.Chest ||
+                     e.pieceType == SurvivalBuildPieceType.FloorWood ||
+                     e.pieceType == SurvivalBuildPieceType.FloorStone);
                 if (!skipOutdoorFurniture && grid != null)
                 {
                     Vector2Int wc = origin + e.localCell;
@@ -313,6 +450,17 @@ public class SurvivalHouseBuilder : MonoBehaviour
 
         if (grid != null)
         {
+            // Dọn sạch các ô nền XayDung_Nen cũ còn sót dưới nhà có Phòng Nội Thất (khắc phục 100% mảng gạch xám lòi sau mái/dưới cửa!)
+            if (def.usesDedicatedInterior)
+            {
+                var allCells = def.GetAllLocalCells();
+                for (int i = 0; i < allCells.Count; i++)
+                {
+                    Vector2Int wc = origin + allCells[i];
+                    if (grid.HasFloorAt(wc))
+                        grid.RemoveFloorAt(wc, refund: false);
+                }
+            }
             grid.RegisterBlueprintRoofCells(origin, def.GetAllLocalCells());
             grid.RecomputeRooms();
             SetHouseInteriorPiecesAlpha(record, def, grid, 0f);
@@ -321,42 +469,71 @@ public class SurvivalHouseBuilder : MonoBehaviour
         // Gắn Phòng Nội Thất riêng + Cổng vào & Cánh Cửa Đóng/Mở thủ công (bấm vào cửa để mở/đóng, không popup!)
         if (def.usesDedicatedInterior && rig.interiorRoom == null)
         {
-            Vector3 doorWorldPos = new Vector3(record.originX + def.width * 0.5f, record.originY + 0.52f, 0f);
-            rig.interiorRoom = SurvivalHouseInteriorRoom.Create(nextInteriorSlotIndex++, def, doorWorldPos, transform);
+            // StoneManor (Biệt Thự Đá) có 2 cửa ở Trái (originX + 2.55) & Phải (originX + 5.45), ở giữa là cửa sổ!
+            // Các nhà còn lại có 1 cửa chính giữa (originX + def.width * 0.5f).
+            float[] doorOffsetsX = def.id == SurvivalHouseBlueprintId.StoneManor
+                ? new[] { 2.55f, 5.45f }
+                : new[] { def.width * 0.5f };
 
-            GameObject portalObj = new GameObject("HouseEntryDoorPortal");
-            portalObj.transform.SetParent(rig.root.transform, false);
-            portalObj.transform.position = doorWorldPos;
-            var col = portalObj.AddComponent<BoxCollider2D>();
-            col.isTrigger = true;
-            col.size = new Vector2(1.35f, 0.95f);
+            Vector3 primaryDoorWorldPos = new Vector3(record.originX + doorOffsetsX[0], record.originY + 0.52f, 0f);
+            rig.interiorRoom = SurvivalHouseInteriorRoom.Create(nextInteriorSlotIndex++, def, primaryDoorWorldPos, transform);
 
-            var portal = portalObj.AddComponent<SurvivalIndoorDoorPortal>();
-            portal.ConfigureForPlayerHouse(
-                rig.interiorRoom.EntranceSpawnPoint,
-                isIndoor: true,
-                def.nameVi.ToUpper(),
-                def.nameEn.ToUpper(),
-                rig.interiorRoom.BoundsMin,
-                rig.interiorRoom.BoundsMax);
-            rig.entryPortalObj = portalObj;
-
-            // Gắn cánh cửa đóng/mở đồng bộ (cùng mẫu cánh gỗ bản lề sắt tay nắm vòng với cửa trong nhà) khớp khít 100% trong khung cửa!
             Sprite doorLeafSp = SurvivalBuildPieceDatabase.SafeLoadSprite("Survival/Building/door_leaf_match", 22f)
                                 ?? SurvivalBuildPieceDatabase.GetPrimarySprite(SurvivalBuildPieceType.DoorWood);
             int doorOrder = AutoDepthSort.GetSortingOrderForY(record.originY + 0.35f) + 5;
-            // Căn tâm cánh cửa khớp chính xác vào lòng khung cửa (nằm gọn phía trên bậc thềm gỗ, không hở mép trên/trái/phải)
-            Vector3 doorLeafCenter = new Vector3(record.originX + def.width * 0.5f, record.originY + 1.16f, 0f);
-            SurvivalInteractiveHouseDoor.AttachToDoor(
-                rig.root.transform,
-                doorLeafCenter,
-                doorLeafSp,
-                0.86f,
-                1.30f,
-                doorOrder,
-                col,
-                addDarkBackplate: false);
+
+            for (int d = 0; d < doorOffsetsX.Length; d++)
+            {
+                Vector3 doorWorldPos = new Vector3(record.originX + doorOffsetsX[d], record.originY + 0.52f, 0f);
+
+                GameObject portalObj = new GameObject(d == 0 ? "HouseEntryDoorPortal" : $"HouseEntryDoorPortal_{d}");
+                portalObj.transform.SetParent(rig.root.transform, false);
+                portalObj.transform.position = doorWorldPos;
+                var col = portalObj.AddComponent<BoxCollider2D>();
+                col.isTrigger = true;
+                col.size = new Vector2(1.25f, 0.95f);
+
+                var portal = portalObj.AddComponent<SurvivalIndoorDoorPortal>();
+                portal.ConfigureForPlayerHouse(
+                    rig.interiorRoom.EntranceSpawnPoint,
+                    isIndoor: true,
+                    def.nameVi.ToUpper(),
+                    def.nameEn.ToUpper(),
+                    rig.interiorRoom.BoundsMin,
+                    rig.interiorRoom.BoundsMax);
+                if (d == 0) rig.entryPortalObj = portalObj;
+
+                // Gắn cánh cửa đóng/mở đồng bộ + addDarkBackplate: true để che kín cánh cửa vẽ sẵn trên facade (KHÔNG còn hiện 2 lớp cửa!)
+                Vector3 doorLeafCenter = new Vector3(record.originX + doorOffsetsX[d], record.originY + 1.16f, 0f);
+                var outdoorDoor = SurvivalInteractiveHouseDoor.AttachToDoor(
+                    rig.root.transform,
+                    doorLeafCenter,
+                    doorLeafSp,
+                    0.90f,
+                    1.32f,
+                    doorOrder,
+                    col,
+                    addDarkBackplate: true);
+
+                // Đồng bộ 2 chiều giữa Cửa Ngoài và Cửa Trong Phòng -> mở cửa bên trong đi ra ngoài thì cửa ngoài vẫn ĐANG MỞ, không tự đóng!
+                if (d == 0 && rig.interiorRoom.ExitDoor != null)
+                {
+                    outdoorDoor.LinkPairedDoor(rig.interiorRoom.ExitDoor);
+                }
+            }
+
+            // Gắn ghế ngồi tương tác lên chiếc ghế băng gỗ trước hiên Nhà Gỗ Lớn (WoodCabin) — ép sortingOrder cao hơn mặt tiền nhà để nhân vật KHÔNG bị ẩn sau tường!
+            if (def.id == SurvivalHouseBlueprintId.WoodCabin)
+            {
+                GameObject porchBench = new GameObject("OutdoorPorchBenchSeat");
+                porchBench.transform.SetParent(rig.root.transform, false);
+                porchBench.transform.position = new Vector3(record.originX + 5.25f, record.originY + 0.62f, 0f);
+                int frontOrder = (rig.facadeSr != null ? rig.facadeSr.sortingOrder : doorOrder) + 12;
+                SurvivalChair.Attach(porchBench, Vector3.zero, 1.35f, ChairFacing.Down, frontOrder);
+            }
         }
+
+        MinimapHUD.RefreshSurvivalMinimap();
     }
 
     // ─── KIỂM TRA HƯ HẠI & SỬA TỪNG PHẦN ────────────────────────────────────
@@ -404,7 +581,10 @@ public class SurvivalHouseBuilder : MonoBehaviour
         {
             var e = entries[i];
             if (def.usesDedicatedInterior &&
-                (e.pieceType == SurvivalBuildPieceType.Bed || e.pieceType == SurvivalBuildPieceType.Chest))
+                (e.pieceType == SurvivalBuildPieceType.Bed ||
+                 e.pieceType == SurvivalBuildPieceType.Chest ||
+                 e.pieceType == SurvivalBuildPieceType.FloorWood ||
+                 e.pieceType == SurvivalBuildPieceType.FloorStone))
                 continue;
 
             Vector2Int cell = origin + e.localCell;
@@ -485,7 +665,10 @@ public class SurvivalHouseBuilder : MonoBehaviour
         {
             var e = entries[i];
             if (info.def.usesDedicatedInterior &&
-                (e.pieceType == SurvivalBuildPieceType.Bed || e.pieceType == SurvivalBuildPieceType.Chest))
+                (e.pieceType == SurvivalBuildPieceType.Bed ||
+                 e.pieceType == SurvivalBuildPieceType.Chest ||
+                 e.pieceType == SurvivalBuildPieceType.FloorWood ||
+                 e.pieceType == SurvivalBuildPieceType.FloorStone))
                 continue;
 
             Vector2Int cell = origin + e.localCell;
@@ -567,7 +750,10 @@ public class SurvivalHouseBuilder : MonoBehaviour
         {
             var e = entries[i];
             if (def.usesDedicatedInterior &&
-                (e.pieceType == SurvivalBuildPieceType.Bed || e.pieceType == SurvivalBuildPieceType.Chest))
+                (e.pieceType == SurvivalBuildPieceType.Bed ||
+                 e.pieceType == SurvivalBuildPieceType.Chest ||
+                 e.pieceType == SurvivalBuildPieceType.FloorWood ||
+                 e.pieceType == SurvivalBuildPieceType.FloorStone))
                 continue;
 
             var pDef = SurvivalBuildPieceDatabase.GetDef(e.pieceType);
@@ -694,6 +880,7 @@ public class SurvivalHouseBuilder : MonoBehaviour
 
         Vector2Int origin = new Vector2Int(house.originX, house.originY);
         grid.UnregisterBlueprintRoofAndFloorCells(origin, def.GetAllLocalCells());
+        MinimapHUD.RefreshSurvivalMinimap();
 
         SurvivalInventorySystem.Instance?.ShowToast(LocalizationManager.T(
             $"{def.nameVi.ToUpper()} ĐÃ BỊ PHÁ SẬP HOÀN TOÀN!",
@@ -886,6 +1073,9 @@ public class SurvivalHouseBuilder : MonoBehaviour
 
         Vector3 pPos = cachedPlayerTf.position;
         float fadeSpeed = Time.deltaTime / 0.24f;
+
+        if (!SurvivalIndoorDoorPortal.IsPlayerIndoors)
+            HandleDamagedHouseTap();
 
         for (int i = 0; i < builtHouses.Count; i++)
         {
@@ -1163,5 +1353,296 @@ public class SurvivalHouseBuilder : MonoBehaviour
         GameFontManager.EnsureInitialized();
         GameFontManager.ApplyFontsGlobally(root);
         return root;
+    }
+
+    // ─── CHẠM TRỰC TIẾP VÀO NHÀ HƯ HẠI -> HIỆN POPUP SỬA & GIÁ SỬA ──────────
+
+    private void HandleDamagedHouseTap()
+    {
+        if (PlayerHealth.IsPlayerDead || Time.timeScale <= 0.001f) return;
+        if (IsRepairPopupOpen) return;
+        if (SurvivalBuildModeUI.Instance != null && SurvivalBuildModeUI.Instance.IsBuildModeActive) return;
+        if (SurvivalStorageChestUI.Instance != null && SurvivalStorageChestUI.Instance.IsOpen) return;
+        if (SurvivalBedUI.Instance != null && SurvivalBedUI.Instance.IsOpen) return;
+        if (SurvivalInventorySystem.Instance != null && SurvivalInventorySystem.Instance.IsBagOpen) return;
+        if (SurvivalCraftingSystem.Instance != null && SurvivalCraftingSystem.Instance.IsAnyModalOpen) return;
+        if (SurvivalNpcDialogueUI.Instance != null && SurvivalNpcDialogueUI.Instance.IsOpen) return;
+
+        bool tapped = false;
+        Vector2 screenPos = Vector2.zero;
+        int pointerId = -1;
+
+        if (Input.touchCount == 1 && Input.GetTouch(0).phase == TouchPhase.Began)
+        {
+            var t = Input.GetTouch(0);
+            tapped = true;
+            screenPos = t.position;
+            pointerId = t.fingerId;
+        }
+        else if (Input.GetMouseButtonDown(0))
+        {
+            tapped = true;
+            screenPos = Input.mousePosition;
+        }
+        if (!tapped) return;
+
+        if (EventSystem.current != null)
+        {
+            bool overUI = pointerId >= 0
+                ? EventSystem.current.IsPointerOverGameObject(pointerId)
+                : EventSystem.current.IsPointerOverGameObject();
+            if (overUI) return;
+        }
+
+        if (cachedMainCam == null) cachedMainCam = Camera.main;
+        if (cachedMainCam == null) return;
+
+        Vector3 wp = cachedMainCam.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, -cachedMainCam.transform.position.z));
+        wp.z = 0f;
+
+        for (int i = 0; i < builtHouses.Count; i++)
+        {
+            var h = builtHouses[i];
+            if (h == null || !h.completed || constructingNow.Contains(h)) continue;
+            if (!visualRigs.TryGetValue(h, out var rig) || rig == null) continue;
+            if (rig.currentIntegrity >= 0.995f) continue; // Chỉ mở popup với ngôi nhà đang bị hư hại!
+
+            Vector3 doorPos = GetHouseFrontDoorWorldPos(h);
+            if (Vector2.Distance(wp, doorPos + new Vector3(0f, 0.7f, 0f)) <= 1.05f) continue;
+
+            var def = SurvivalHouseBlueprints.Get((SurvivalHouseBlueprintId)h.blueprintId);
+            bool hitHouse = wp.x >= h.originX - 0.3f && wp.x <= h.originX + def.width + 0.3f &&
+                            wp.y >= h.originY - 0.2f && wp.y <= h.originY + def.height + 1.4f;
+            if (!hitHouse) continue;
+
+            if (TryFindDamagedHouseNear(GetHouseWorldCenter(h), 4.5f, out HouseRepairInfo info) && info.NeedsRepair)
+            {
+                OpenRepairPopup(info, Mathf.RoundToInt((1f - rig.currentIntegrity) * 100f));
+                return;
+            }
+        }
+    }
+
+    private void EnsureRepairPopupBuilt()
+    {
+        if (repairPopupPanel != null) return;
+
+        GameObject cObj = new GameObject("HouseRepairPopup_Canvas");
+        repairPopupCanvas = cObj.AddComponent<Canvas>();
+        repairPopupCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        repairPopupCanvas.sortingOrder = 135;
+
+        var scaler = cObj.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920f, 1080f);
+        scaler.matchWidthOrHeight = 0.5f;
+        cObj.AddComponent<GraphicRaycaster>();
+
+        repairPopupPanel = new GameObject("RepairBackdrop", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        repairPopupPanel.transform.SetParent(cObj.transform, false);
+        var bRt = repairPopupPanel.GetComponent<RectTransform>();
+        bRt.anchorMin = Vector2.zero; bRt.anchorMax = Vector2.one;
+        bRt.offsetMin = Vector2.zero; bRt.offsetMax = Vector2.zero;
+        repairPopupPanel.GetComponent<Image>().color = new Color(0.04f, 0.03f, 0.02f, 0.62f);
+
+        GameObject card = new GameObject("RepairCard", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        card.transform.SetParent(repairPopupPanel.transform, false);
+        var cRt = card.GetComponent<RectTransform>();
+        cRt.anchorMin = new Vector2(0.5f, 0.5f); cRt.anchorMax = new Vector2(0.5f, 0.5f); cRt.pivot = new Vector2(0.5f, 0.5f);
+        cRt.sizeDelta = new Vector2(790f, 365f);
+        card.GetComponent<Image>().color = new Color(0.94f, 0.89f, 0.78f, 0.98f);
+        var ol = card.AddComponent<Outline>();
+        ol.effectColor = new Color(0.28f, 0.18f, 0.10f, 1f);
+        ol.effectDistance = new Vector2(4f, -4f);
+
+        GameObject titleObj = new GameObject("Title", typeof(RectTransform), typeof(CanvasRenderer));
+        titleObj.transform.SetParent(card.transform, false);
+        var tRt = titleObj.GetComponent<RectTransform>();
+        tRt.anchorMin = new Vector2(0.5f, 1f); tRt.anchorMax = new Vector2(0.5f, 1f); tRt.pivot = new Vector2(0.5f, 1f);
+        tRt.anchoredPosition = new Vector2(0f, -24f); tRt.sizeDelta = new Vector2(720f, 46f);
+        repairTitleText = titleObj.AddComponent<TextMeshProUGUI>();
+        repairTitleText.fontSize = 30f;
+        repairTitleText.fontStyle = FontStyles.Bold;
+        repairTitleText.alignment = TextAlignmentOptions.Center;
+        repairTitleText.color = new Color(0.24f, 0.14f, 0.08f, 1f);
+
+        GameObject detObj = new GameObject("Details", typeof(RectTransform), typeof(CanvasRenderer));
+        detObj.transform.SetParent(card.transform, false);
+        var dRt = detObj.GetComponent<RectTransform>();
+        dRt.anchorMin = new Vector2(0.5f, 0.5f); dRt.anchorMax = new Vector2(0.5f, 0.5f); dRt.pivot = new Vector2(0.5f, 0.5f);
+        dRt.anchoredPosition = new Vector2(0f, 14f); dRt.sizeDelta = new Vector2(720f, 140f);
+        repairDetailText = detObj.AddComponent<TextMeshProUGUI>();
+        repairDetailText.fontSize = 24f;
+        repairDetailText.fontStyle = FontStyles.Bold;
+        repairDetailText.alignment = TextAlignmentOptions.Center;
+        repairDetailText.color = new Color(0.32f, 0.22f, 0.12f, 1f);
+
+        // 1. Nút SỬA NGAY (trái)
+        GameObject okBtnObj = new GameObject("Btn_ConfirmRepair", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+        okBtnObj.transform.SetParent(card.transform, false);
+        var okRt = okBtnObj.GetComponent<RectTransform>();
+        okRt.anchorMin = new Vector2(0.5f, 0f); okRt.anchorMax = new Vector2(0.5f, 0f); okRt.pivot = new Vector2(0.5f, 0f);
+        okRt.anchoredPosition = new Vector2(-248f, 28f); okRt.sizeDelta = new Vector2(226f, 64f);
+        okBtnObj.GetComponent<Image>().color = new Color(0.80f, 0.48f, 0.14f, 1f);
+        okBtnObj.GetComponent<Button>().onClick.AddListener(() =>
+        {
+            if (RepairHouse(activeRepairInfo))
+                CloseRepairPopup();
+        });
+        GameObject okTxtObj = new GameObject("Lbl", typeof(RectTransform), typeof(CanvasRenderer));
+        okTxtObj.transform.SetParent(okBtnObj.transform, false);
+        var oktRt = okTxtObj.GetComponent<RectTransform>();
+        oktRt.anchorMin = Vector2.zero; oktRt.anchorMax = Vector2.one; oktRt.offsetMin = Vector2.zero; oktRt.offsetMax = Vector2.zero;
+        repairConfirmBtnText = okTxtObj.AddComponent<TextMeshProUGUI>();
+        repairConfirmBtnText.fontSize = 22f; repairConfirmBtnText.fontStyle = FontStyles.Bold;
+        repairConfirmBtnText.alignment = TextAlignmentOptions.Center; repairConfirmBtnText.color = Color.white;
+
+        // 2. Nút PHÁ VỠ (giữa — phá hủy nhà, rơi toàn bộ đồ trong rương ra đất + hoàn 50% gỗ/đá!)
+        GameObject demBtnObj = new GameObject("Btn_DemolishHouse", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+        demBtnObj.transform.SetParent(card.transform, false);
+        var demRt = demBtnObj.GetComponent<RectTransform>();
+        demRt.anchorMin = new Vector2(0.5f, 0f); demRt.anchorMax = new Vector2(0.5f, 0f); demRt.pivot = new Vector2(0.5f, 0f);
+        demRt.anchoredPosition = new Vector2(0f, 28f); demRt.sizeDelta = new Vector2(226f, 64f);
+        demBtnObj.GetComponent<Image>().color = new Color(0.72f, 0.18f, 0.16f, 1f);
+        demBtnObj.GetComponent<Button>().onClick.AddListener(() =>
+        {
+            if (activeRepairInfo.house != null)
+                DemolishHouse(activeRepairInfo.house);
+            CloseRepairPopup();
+        });
+        GameObject demTxtObj = new GameObject("Lbl", typeof(RectTransform), typeof(CanvasRenderer));
+        demTxtObj.transform.SetParent(demBtnObj.transform, false);
+        var demtRt = demTxtObj.GetComponent<RectTransform>();
+        demtRt.anchorMin = Vector2.zero; demtRt.anchorMax = Vector2.one; demtRt.offsetMin = Vector2.zero; demtRt.offsetMax = Vector2.zero;
+        repairDemolishBtnText = demTxtObj.AddComponent<TextMeshProUGUI>();
+        repairDemolishBtnText.fontSize = 22f; repairDemolishBtnText.fontStyle = FontStyles.Bold;
+        repairDemolishBtnText.alignment = TextAlignmentOptions.Center; repairDemolishBtnText.color = Color.white;
+
+        // 3. Nút ĐÓNG (phải)
+        GameObject noBtnObj = new GameObject("Btn_CancelRepair", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+        noBtnObj.transform.SetParent(card.transform, false);
+        var noRt = noBtnObj.GetComponent<RectTransform>();
+        noRt.anchorMin = new Vector2(0.5f, 0f); noRt.anchorMax = new Vector2(0.5f, 0f); noRt.pivot = new Vector2(0.5f, 0f);
+        noRt.anchoredPosition = new Vector2(248f, 28f); noRt.sizeDelta = new Vector2(226f, 64f);
+        noBtnObj.GetComponent<Image>().color = new Color(0.45f, 0.36f, 0.28f, 1f);
+        noBtnObj.GetComponent<Button>().onClick.AddListener(CloseRepairPopup);
+        GameObject noTxtObj = new GameObject("Lbl", typeof(RectTransform), typeof(CanvasRenderer));
+        noTxtObj.transform.SetParent(noBtnObj.transform, false);
+        var notRt = noTxtObj.GetComponent<RectTransform>();
+        notRt.anchorMin = Vector2.zero; notRt.anchorMax = Vector2.one; notRt.offsetMin = Vector2.zero; notRt.offsetMax = Vector2.zero;
+        var noTmp = noTxtObj.AddComponent<TextMeshProUGUI>();
+        noTmp.text = LocalizationManager.T("ĐÓNG", "CLOSE");
+        noTmp.fontSize = 22f; noTmp.fontStyle = FontStyles.Bold;
+        noTmp.alignment = TextAlignmentOptions.Center; noTmp.color = Color.white;
+
+        repairPopupPanel.SetActive(false);
+        GameFontManager.EnsureInitialized();
+        GameFontManager.ApplyFontsGlobally(cObj);
+    }
+
+    private void OpenRepairPopup(HouseRepairInfo info, int damagePct)
+    {
+        EnsureRepairPopupBuilt();
+        activeRepairInfo = info;
+        var inv = SurvivalInventorySystem.Instance;
+        int curWood = inv != null ? inv.GetCount(SurvivalItemType.Wood) : 0;
+        int curStone = inv != null ? inv.GetCount(SurvivalItemType.Iron) : 0;
+
+        string houseName = info.def != null ? LocalizationManager.T(info.def.nameVi, info.def.nameEn) : LocalizationManager.T("Ngôi Nhà", "House");
+        if (repairTitleText != null)
+            repairTitleText.text = LocalizationManager.T($"SỬA NHÀ: {houseName}", $"REPAIR: {houseName}");
+        if (repairDetailText != null)
+        {
+            repairDetailText.text = LocalizationManager.T(
+                $"Mức hư hại: {damagePct}% ({info.damagedCount + info.missingCount} phần)\nChi phí sửa: {info.woodCost} Gỗ (có {curWood})  -  {info.stoneCost} Đá (có {curStone})",
+                $"Damage: {damagePct}% ({info.damagedCount + info.missingCount} parts)\nRepair Cost: {info.woodCost} Wood ({curWood})  -  {info.stoneCost} Stone ({curStone})");
+        }
+        if (repairConfirmBtnText != null)
+            repairConfirmBtnText.text = LocalizationManager.T("SỬA NGAY", "REPAIR NOW");
+        if (repairDemolishBtnText != null)
+            repairDemolishBtnText.text = LocalizationManager.T("PHÁ VỠ", "DEMOLISH");
+
+        repairPopupPanel.SetActive(true);
+        SoundManager.Instance?.PlayButtonClick();
+    }
+
+    /// <summary>Phá dỡ hoàn toàn ngôi nhà, rơi lại đồ trong rương ra nền đất và hoàn 50% nguyên liệu.</summary>
+    public void DemolishHouse(BuiltHouseSave house)
+    {
+        if (house == null) return;
+        var grid = SurvivalBuildingGrid.EnsureInstance();
+        var def = SurvivalHouseBlueprints.Get((SurvivalHouseBlueprintId)house.blueprintId);
+        Vector3 center = GetHouseWorldCenter(house);
+
+        // Rơi toàn bộ đồ trong mọi Rương thuộc nhà ra nền đất để không bị mất oan
+        var allChests = FindObjectsByType<SurvivalStorageChest>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        SurvivalHouseInteriorRoom room = GetInteriorRoomForHouse(house);
+        for (int i = 0; i < allChests.Length; i++)
+        {
+            var c = allChests[i];
+            if (c == null) continue;
+            Vector3 p = c.transform.position;
+            bool inInterior = room != null && p.x >= room.BoundsMin.x && p.x <= room.BoundsMax.x && p.y >= room.BoundsMin.y && p.y <= room.BoundsMax.y;
+            bool inOutdoor = p.x >= house.originX - 0.5f && p.x <= house.originX + def.width + 0.5f && p.y >= house.originY - 0.5f && p.y <= house.originY + def.height + 0.5f;
+            if (inInterior || inOutdoor)
+            {
+                c.transform.position = center;
+                c.DropAllStoredItemsOnBreak();
+            }
+        }
+
+        // Xóa toàn bộ mảnh xây dựng thuộc nhà trên lưới
+        if (grid != null)
+        {
+            var cells = def.GetAllLocalCells();
+            Vector2Int origin = new Vector2Int(house.originX, house.originY);
+            for (int i = 0; i < cells.Count; i++)
+            {
+                Vector2Int wc = origin + cells[i];
+                grid.RemoveAllPiecesAtCell(wc);
+            }
+            if (room != null)
+            {
+                int minX = Mathf.FloorToInt(room.BoundsMin.x);
+                int maxX = Mathf.CeilToInt(room.BoundsMax.x);
+                int minY = Mathf.FloorToInt(room.BoundsMin.y);
+                int maxY = Mathf.CeilToInt(room.BoundsMax.y);
+                for (int x = minX; x <= maxX; x++)
+                    for (int y = minY; y <= maxY; y++)
+                        grid.RemoveAllPiecesAtCell(new Vector2Int(x, y));
+            }
+            grid.UnregisterBlueprintRoofAndFloorCells(origin, cells);
+        }
+
+        if (visualRigs.TryGetValue(house, out var rig) && rig != null)
+        {
+            if (rig.interiorRoom != null) Destroy(rig.interiorRoom.gameObject);
+            if (rig.root != null) Destroy(rig.root);
+            visualRigs.Remove(house);
+        }
+        builtHouses.Remove(house);
+
+        // Hoàn lại 50% gỗ & đá xây nhà
+        int refundWood = Mathf.Max(0, def.woodCost / 2);
+        int refundStone = Mathf.Max(0, def.stoneCost / 2);
+        if (refundWood > 0) SurvivalInventorySystem.Instance?.AddItemSilent(SurvivalItemType.Wood, refundWood);
+        if (refundStone > 0) SurvivalInventorySystem.Instance?.AddItemSilent(SurvivalItemType.Iron, refundStone);
+
+        SpawnBuildDustBurst(center, 18);
+        SoundManager.Instance?.PlayHitImpact();
+        MinimapHUD.RefreshSurvivalMinimap();
+        SurvivalInventorySystem.Instance?.ShowToast(LocalizationManager.T(
+            $"ĐÃ PHÁ VỠ {def.nameVi.ToUpper()} (+{refundWood} Gỗ, +{refundStone} Đá)",
+            $"DEMOLISHED {def.nameEn.ToUpper()} (+{refundWood} Wood, +{refundStone} Stone)"));
+        SurvivalWorldSaveManager.Instance?.SaveWorldState();
+    }
+
+    public void CloseRepairPopup()
+    {
+        if (repairPopupPanel != null && repairPopupPanel.activeSelf)
+        {
+            repairPopupPanel.SetActive(false);
+            SoundManager.Instance?.PlayButtonClick();
+        }
     }
 }

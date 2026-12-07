@@ -130,6 +130,8 @@ public class SurvivalBuildPiece : MonoBehaviour
     private void Update()
     {
         if (PieceType != SurvivalBuildPieceType.DoorWood || boxCol == null) return;
+        // Nếu là mảnh cửa ẩn bên trong khung nhà dựng sẵn (đã có SurvivalInteractiveHouseDoor riêng) -> giữ collider đóng cứng, TUYỆT ĐỐI không tự mở cho Player đi xuyên tường/cửa!
+        if (sr != null && sr.color.a < 0.1f) return;
 
         doorCheckTimer -= Time.deltaTime;
         if (doorCheckTimer > 0f) return;

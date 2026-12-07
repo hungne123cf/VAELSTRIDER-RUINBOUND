@@ -16,10 +16,13 @@ public class SurvivalInteractiveHouseDoor : MonoBehaviour
     private SpriteRenderer lightBeamSr;
     private Collider2D portalTriggerCol;
     private Collider2D solidClosedCol;
+    private SurvivalInteractiveHouseDoor pairedDoor;
 
     private Vector3 closedLeafScale = Vector3.one;
     private float animProgress = 0f; // 0 = đóng, 1 = mở
-    private float tapRadius = 0.95f;
+    private float doorBoxW = 1.0f;
+    private float doorBoxH = 1.2f;
+    private float tapRadius = 1.15f;
     private bool isIndoorExitDoor = false;
 
     private Transform cachedPlayerTf;
@@ -74,7 +77,7 @@ public class SurvivalInteractiveHouseDoor : MonoBehaviour
         }
         else if (addDarkBackplate)
         {
-            // Cửa ngoài nhà nhìn vào trong: nền tối bên trong nhà
+            // Cửa ngoài nhà nhìn vào trong: che kín hoàn toàn hình cánh cửa vẽ sẵn trên facade -> khi mở chỉ thấy lối vào tối (KHÔNG còn 2 lớp cửa!)
             GameObject back = new GameObject("DoorwayDarkOpening");
             back.transform.SetParent(root.transform, false);
             back.transform.localPosition = Vector3.zero;
@@ -83,7 +86,7 @@ public class SurvivalInteractiveHouseDoor : MonoBehaviour
             if (mat != null) bSr.material = mat;
             bSr.color = new Color(0.05f, 0.04f, 0.04f, 1f);
             bSr.sortingOrder = sortingOrder - 1;
-            back.transform.localScale = new Vector3(doorW * 0.78f, doorH * 0.84f, 1f);
+            back.transform.localScale = new Vector3(doorW * 0.96f, doorH * 0.96f, 1f);
         }
 
         // Trục bản lề đặt ở mép trái cánh cửa để xoay mở sang trái tự nhiên
@@ -121,9 +124,19 @@ public class SurvivalInteractiveHouseDoor : MonoBehaviour
         door.closedLeafScale = Vector3.one;
         door.portalTriggerCol = portalTrigger;
         door.solidClosedCol = solidCol;
-        door.tapRadius = Mathf.Max(0.85f, Mathf.Max(doorW, doorH) * 0.75f);
+        door.doorBoxW = doorW;
+        door.doorBoxH = doorH;
+        door.tapRadius = Mathf.Max(1.05f, Mathf.Max(doorW, doorH) * 0.85f);
         door.ApplyStateImmediate(open: false);
         return door;
+    }
+
+    /// <summary>Đồng bộ 2 chiều giữa Cửa Ngoài Nhà và Cửa Trong Phòng để mở/đóng bên nào bên kia cũng giữ đúng trạng thái!</summary>
+    public void LinkPairedDoor(SurvivalInteractiveHouseDoor other)
+    {
+        if (other == null || other == this) return;
+        pairedDoor = other;
+        other.pairedDoor = this;
     }
 
     public void ApplyStateImmediate(bool open)
@@ -135,13 +148,22 @@ public class SurvivalInteractiveHouseDoor : MonoBehaviour
 
     public void ToggleDoor()
     {
-        IsOpen = !IsOpen;
-        if (SoundManager.Instance != null)
+        SetOpenState(!IsOpen, playSound: true, syncPair: true);
+    }
+
+    public void SetOpenState(bool open, bool playSound, bool syncPair)
+    {
+        IsOpen = open;
+        if (playSound && SoundManager.Instance != null)
         {
             if (IsOpen) SoundManager.Instance.PlayChestOpen();
             else SoundManager.Instance.PlayHitImpact();
         }
         UpdateVisualAndColliders();
+        if (syncPair && pairedDoor != null && pairedDoor.IsOpen != open)
+        {
+            pairedDoor.ApplyStateImmediate(open);
+        }
     }
 
     private void UpdateVisualAndColliders()
@@ -228,7 +250,11 @@ public class SurvivalInteractiveHouseDoor : MonoBehaviour
 
         Vector3 wp = cachedMainCam.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, -cachedMainCam.transform.position.z));
         wp.z = 0f;
-        if (Vector2.Distance(wp, transform.position) > tapRadius) return;
+        // Kiểm tra chạm trên TOÀN BỘ khung cửa (kể cả khi cửa đang MỞ và cánh thu hẹp lại -> đóng cửa siêu dễ!)
+        float pad = Application.isMobilePlatform ? 0.42f : 0.30f;
+        bool inDoorFrame = Mathf.Abs(wp.x - transform.position.x) <= (doorBoxW * 0.5f + pad)
+                        && Mathf.Abs(wp.y - transform.position.y) <= (doorBoxH * 0.5f + pad);
+        if (!inDoorFrame && !SurvivalChair.IsTapInsideSpriteBounds(wp, doorLeafSr, transform.position, tapRadius, 0.38f)) return;
 
         if (cachedPlayerTf == null)
         {
@@ -237,7 +263,8 @@ public class SurvivalInteractiveHouseDoor : MonoBehaviour
             else return;
         }
 
-        if (Vector2.Distance(cachedPlayerTf.position, transform.position) <= 2.9f)
+        // Tầm với thoải mái 4.2m để đứng hơi xa một chút vẫn đóng/mở cửa dễ dàng!
+        if (Vector2.Distance(cachedPlayerTf.position, transform.position) <= 4.2f)
         {
             ToggleDoor();
         }

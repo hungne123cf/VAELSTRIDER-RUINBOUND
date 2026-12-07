@@ -22,6 +22,13 @@ public class CameraFollow : MonoBehaviour
     [SerializeField] private Vector2 minBounds = new Vector2(-16f, -11f);
     [SerializeField] private Vector2 maxBounds = new Vector2(16f, 11f);
 
+    // Kẹp biên theo từng dải hàng Y cho bản đồ Sinh Tồn hình chữ L (khuyết góc dưới trái -> không bao giờ hở nền xanh ngoài tường!)
+    private bool useRowShapeClamp = false;
+    private float rowOriginY = 0f;
+    private float rowStepY = 1f;
+    private float[] rowMinWorldX;
+    private float[] rowMaxWorldX;
+
     public static CameraFollow Instance { get; private set; }
 
     private Camera cam;
@@ -126,15 +133,35 @@ public class CameraFollow : MonoBehaviour
         float vertExtent = cam.orthographicSize;
         float horzExtent = vertExtent * cam.aspect;
 
-        float minX = minBounds.x + horzExtent;
-        float maxX = maxBounds.x - horzExtent;
         float minY = minBounds.y + vertExtent;
         float maxY = maxBounds.y - vertExtent;
-
-        // Nếu bản đồ hẹp hơn cả chiều ngang màn hình thì cố định ở giữa
-        float clampedX = (minX > maxX) ? (minBounds.x + maxBounds.x) * 0.5f : Mathf.Clamp(pos.x, minX, maxX);
-        // Nếu bản đồ thấp hơn cả chiều dọc màn hình thì cố định ở giữa
         float clampedY = (minY > maxY) ? (minBounds.y + maxBounds.y) * 0.5f : Mathf.Clamp(pos.y, minY, maxY);
+
+        float effMinX = minBounds.x;
+        float effMaxX = maxBounds.x;
+
+        // Bản đồ hình chữ L / khuyết góc (Map4_CrimsonLair): đo chính xác mép trái/phải thực tế của MatDat ngay tại vùng Y Camera đang nhìn!
+        if (useRowShapeClamp && rowMinWorldX != null && rowMinWorldX.Length > 0)
+        {
+            int rStart = Mathf.Clamp(Mathf.FloorToInt((clampedY - vertExtent - rowOriginY) / rowStepY), 0, rowMinWorldX.Length - 1);
+            int rEnd   = Mathf.Clamp(Mathf.CeilToInt((clampedY + vertExtent - rowOriginY) / rowStepY), 0, rowMinWorldX.Length - 1);
+            float tightMinX = effMinX;
+            float tightMaxX = effMaxX;
+            for (int r = rStart; r <= rEnd; r++)
+            {
+                if (rowMinWorldX[r] > tightMinX) tightMinX = rowMinWorldX[r];
+                if (rowMaxWorldX[r] < tightMaxX) tightMaxX = rowMaxWorldX[r];
+            }
+            if (tightMaxX - tightMinX > horzExtent * 1.5f)
+            {
+                effMinX = tightMinX;
+                effMaxX = tightMaxX;
+            }
+        }
+
+        float minX = effMinX + horzExtent;
+        float maxX = effMaxX - horzExtent;
+        float clampedX = (minX > maxX) ? (effMinX + effMaxX) * 0.5f : Mathf.Clamp(pos.x, minX, maxX);
 
         return new Vector3(clampedX, clampedY, pos.z);
     }
@@ -144,6 +171,7 @@ public class CameraFollow : MonoBehaviour
         minBounds = min;
         maxBounds = max;
         enableBoundsClamp = true;
+        useRowShapeClamp = false;
     }
 
     /// <summary>
@@ -173,13 +201,14 @@ public class CameraFollow : MonoBehaviour
             // (tránh các ô lẻ/công trình ngoài rìa làm giãn biên khiến Camera quay ra vùng nền trống ngoài map!)
             var m4Tilemaps = FindObjectsByType<UnityEngine.Tilemaps.Tilemap>(FindObjectsSortMode.None);
             UnityEngine.Tilemaps.Tilemap matDatTm = null;
+            UnityEngine.Tilemaps.Tilemap tuongTm = null;
             for (int i = 0; i < m4Tilemaps.Length; i++)
             {
-                if (m4Tilemaps[i] != null && string.Equals(m4Tilemaps[i].name, "MatDat", System.StringComparison.OrdinalIgnoreCase))
-                {
+                if (m4Tilemaps[i] == null) continue;
+                if (string.Equals(m4Tilemaps[i].name, "MatDat", System.StringComparison.OrdinalIgnoreCase))
                     matDatTm = m4Tilemaps[i];
-                    break;
-                }
+                else if (string.Equals(m4Tilemaps[i].name, "Tuong", System.StringComparison.OrdinalIgnoreCase))
+                    tuongTm = m4Tilemaps[i];
             }
 
             if (matDatTm != null)
@@ -189,8 +218,24 @@ public class CameraFollow : MonoBehaviour
                 {
                     Vector3 wMin = matDatTm.transform.TransformPoint(matDatTm.localBounds.min);
                     Vector3 wMax = matDatTm.transform.TransformPoint(matDatTm.localBounds.max);
-                    // Thu nhẹ 0.5m vào sát tường bao để khung hình không bao giờ hở viền nền xanh bên ngoài map
+
+                    // Nếu có lớp tường bao "Tuong": kẹp chặt theo giao của MatDat & Tuong để Camera DỪNG KHÍT TẠI BỨC TƯỜNG, KHÔNG BAO GIỜ hở nền xanh ngoài map!
+                    if (tuongTm != null)
+                    {
+                        tuongTm.CompressBounds();
+                        if (tuongTm.GetUsedTilesCount() > 0)
+                        {
+                            Vector3 tMin = tuongTm.transform.TransformPoint(tuongTm.localBounds.min);
+                            Vector3 tMax = tuongTm.transform.TransformPoint(tuongTm.localBounds.max);
+                            wMin.x = Mathf.Max(wMin.x, tMin.x);
+                            wMin.y = Mathf.Max(wMin.y, tMin.y);
+                            wMax.x = Mathf.Min(wMax.x, tMax.x);
+                            wMax.y = Mathf.Min(wMax.y, tMax.y);
+                        }
+                    }
+
                     SetMapBounds(new Vector2(wMin.x + 0.5f, wMin.y + 0.5f), new Vector2(wMax.x - 0.5f, wMax.y - 0.5f));
+                    BuildSurvivalRowShapeBounds(matDatTm);
                     return;
                 }
             }
@@ -345,6 +390,54 @@ public class CameraFollow : MonoBehaviour
         currentZoomSmoothTime = smoothTime;
         targetOrthoSize = defaultOrthoSize;
         targetOffset = defaultOffset;
+    }
+
+    /// <summary>
+    /// Quét 1 lần duy nhất (<1ms) mép trái/phải thực tế của MatDat theo từng hàng Y cho map hình chữ L (khuyết góc dưới trái)
+    /// để Camera luôn dừng sát tường rìa tại mọi vị trí, không bao giờ quay ra khoảng nền xanh trống!
+    /// </summary>
+    private void BuildSurvivalRowShapeBounds(UnityEngine.Tilemaps.Tilemap matDatTm)
+    {
+        if (matDatTm == null) return;
+        BoundsInt cb = matDatTm.cellBounds;
+        int w = cb.size.x;
+        int h = cb.size.y;
+        if (w <= 0 || h <= 0) return;
+
+        var tiles = matDatTm.GetTilesBlock(cb);
+        rowMinWorldX = new float[h];
+        rowMaxWorldX = new float[h];
+
+        Vector3 cellOriginW = matDatTm.CellToWorld(new Vector3Int(cb.xMin, cb.yMin, 0));
+        Vector3 cellStepW   = matDatTm.CellToWorld(new Vector3Int(cb.xMin + 1, cb.yMin + 1, 0)) - cellOriginW;
+        rowOriginY = cellOriginW.y;
+        rowStepY = Mathf.Max(0.1f, Mathf.Abs(cellStepW.y));
+        float stepX = Mathf.Max(0.1f, Mathf.Abs(cellStepW.x));
+
+        for (int y = 0; y < h; y++)
+        {
+            int row = y * w;
+            int firstX = -1, lastX = -1;
+            for (int x = 0; x < w; x++)
+            {
+                if (tiles[row + x] != null)
+                {
+                    if (firstX < 0) firstX = x;
+                    lastX = x;
+                }
+            }
+            if (firstX >= 0)
+            {
+                rowMinWorldX[y] = cellOriginW.x + firstX * stepX + 0.5f;
+                rowMaxWorldX[y] = cellOriginW.x + (lastX + 1) * stepX - 0.5f;
+            }
+            else
+            {
+                rowMinWorldX[y] = minBounds.x;
+                rowMaxWorldX[y] = maxBounds.x;
+            }
+        }
+        useRowShapeClamp = true;
     }
 
     [Header("Screen Shake Settings")]

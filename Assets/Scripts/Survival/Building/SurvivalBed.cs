@@ -32,6 +32,7 @@ public class SurvivalBed : MonoBehaviour
         if (SurvivalStorageChestUI.Instance != null && SurvivalStorageChestUI.Instance.IsOpen) return;
         if (SurvivalInventorySystem.Instance != null && SurvivalInventorySystem.Instance.IsBagOpen) return;
         if (SurvivalCraftingSystem.Instance != null && SurvivalCraftingSystem.Instance.IsAnyModalOpen) return;
+        if (SurvivalNpcDialogueUI.Instance != null && SurvivalNpcDialogueUI.Instance.IsOpen) return;
 
         bool tapped = false;
         Vector2 screenPos = Vector2.zero;
@@ -65,7 +66,8 @@ public class SurvivalBed : MonoBehaviour
 
         Vector3 wp = cachedMainCam.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, -cachedMainCam.transform.position.z));
         wp.z = 0f;
-        if (Vector2.Distance(wp, transform.position) > 0.72f) return;
+        var bedSr = GetComponent<SpriteRenderer>();
+        if (!SurvivalChair.IsTapInsideSpriteBounds(wp, bedSr, transform.position, 0.88f, 0.32f)) return;
 
         if (cachedPlayerTf == null)
         {
@@ -74,9 +76,17 @@ public class SurvivalBed : MonoBehaviour
             else return;
         }
 
-        if (Vector2.Distance(cachedPlayerTf.position, transform.position) <= 2.6f)
+        if (Vector2.Distance(cachedPlayerTf.position, transform.position) <= 2.9f)
         {
-            SurvivalBedUI.EnsureInstance()?.OpenForBed(this);
+            // Nếu NPC Lina đang ở cạnh Giường -> CHỈ mở khung đối thoại buổi tối cùng NPC (KHÔNG chồng popup Giường!)
+            if (SurvivalFarmerNPC.Instance != null && SurvivalFarmerNPC.Instance.IsNpcBesideBed(this))
+            {
+                SurvivalFarmerNPC.Instance.OpenBedsideNightDialogue(this);
+            }
+            else
+            {
+                SurvivalBedUI.EnsureInstance()?.OpenForBed(this);
+            }
         }
         else
         {
@@ -253,6 +263,21 @@ public class SurvivalBedUI : MonoBehaviour
         currentBed = bed;
         panelObj.SetActive(true);
         RefreshTexts();
+    }
+
+    public void TriggerSleepDirectly(SurvivalBed bed)
+    {
+        if (bed == null || isSleeping) return;
+        currentBed = bed;
+        if (panelObj != null) panelObj.SetActive(false);
+        OnSleepClicked();
+    }
+
+    public void SetSpawnDirectly(SurvivalBed bed)
+    {
+        if (bed == null) return;
+        currentBed = bed;
+        OnSetSpawnClicked();
     }
 
     public void Close()

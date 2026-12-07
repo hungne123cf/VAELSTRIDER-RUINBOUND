@@ -38,6 +38,7 @@ public class SurvivalStatusSystem : MonoBehaviour
     public float AmbientTemperature { get; private set; } = 22f;
     public float Wetness { get; private set; } = 0f;     // 0..100
     public float Sanity { get; private set; } = 100f;    // 0..100
+    public void AddSanity(float amount) => Sanity = Mathf.Clamp(Sanity + amount, 0f, 100f);
 
     public bool IsFreezing => BodyTemperature < 5f;
     public bool IsOverheating => BodyTemperature > 42f;
@@ -211,6 +212,7 @@ public class SurvivalStatusSystem : MonoBehaviour
             (SurvivalInventorySystem.Instance != null && SurvivalInventorySystem.Instance.IsBagOpen) ||
             (SurvivalCraftingSystem.Instance != null && SurvivalCraftingSystem.Instance.IsAnyModalOpen) ||
             (SurvivalStorageChestUI.Instance != null && SurvivalStorageChestUI.Instance.IsOpen) ||
+            (SurvivalNpcDialogueUI.Instance != null && SurvivalNpcDialogueUI.Instance.IsOpen) ||
             (SurvivalBedUI.Instance != null && SurvivalBedUI.Instance.IsOpen);
 
         if (statusCanvas != null && statusCanvas.enabled == hideHud)
@@ -258,6 +260,10 @@ public class SurvivalStatusSystem : MonoBehaviour
                     float f = 1f - (d / 8.0f);
                     if (f > fireWarmthFactor) fireWarmthFactor = f;
                 }
+            }
+            if (inPlayerHouse && SurvivalIndoorFireplace.IsPlayerNearLitFireplace(pPos))
+            {
+                fireWarmthFactor = Mathf.Max(fireWarmthFactor, 0.95f);
             }
         }
 

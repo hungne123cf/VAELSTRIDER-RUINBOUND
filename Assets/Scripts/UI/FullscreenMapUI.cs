@@ -40,10 +40,16 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler, I
     private RectTransform playerMarkerRt;
     private Image playerMarkerImg;
 
-    // Zoom & Pan
+    // Zoom & Pan mượt mà (Google-Maps style: hỗ trợ cả New Input System Touchscreen lẫn Legacy Input trên Android!)
     private float currentZoom = 1.0f;
-    private const float MIN_ZOOM = 0.6f;
-    private const float MAX_ZOOM = 2.4f;
+    private float targetZoom = 1.0f;
+    private const float MIN_ZOOM = 0.45f;
+    private const float MAX_ZOOM = 3.2f;
+    private bool isPinching = false;
+    private float prevPinchDist = 0f;
+    private Vector2 prevPinchMid = Vector2.zero;
+    private float pinchSuppressUntil = 0f;
+    private Canvas cachedMapCanvas;
     private const float MAP_SCALE = 12f; // 1 mét trong game = 12 pixel trên Map Content
 
     // Entity Markers Pool
@@ -118,33 +124,83 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler, I
 
         if (!isOpen) return;
 
-        // Xử lý cuộn chuột để Zoom
-        float scroll = Input.GetAxis("Mouse ScrollWheel");
+        float unscaledDt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+
+        // 1. Cuộn chuột trên PC (hỗ trợ cả New Input System & Legacy Input)
+        float scroll = 0f;
+#if ENABLE_INPUT_SYSTEM
+        if (UnityEngine.InputSystem.Mouse.current != null)
+            scroll = UnityEngine.InputSystem.Mouse.current.scroll.ReadValue().y / 120f;
+#endif
+#if ENABLE_LEGACY_INPUT_MANAGER
+        if (Mathf.Abs(scroll) < 0.001f)
+            scroll = Input.GetAxis("Mouse ScrollWheel") * 10f;
+#endif
         if (Mathf.Abs(scroll) > 0.01f)
         {
-            AdjustZoom(scroll * 1.5f);
+            targetZoom = Mathf.Clamp(targetZoom * Mathf.Pow(1.18f, scroll), MIN_ZOOM, MAX_ZOOM);
         }
 
-        // Cử chỉ chạm 2 ngón tay Pinch-to-zoom mượt mà trên Mobile:
-        // Mở 2 ngón từ trong ra ngoài -> Phóng to (Zoom In)
-        // Chụm 2 ngón từ ngoài vào trong -> Thu nhỏ (Zoom Out)
-        if (Input.touchCount == 2)
+        // 2. Cử chỉ chụm/mở 2 ngón tay (Pinch-to-Zoom) chuẩn Android trên cả New Input System lẫn Legacy Input!
+        if (TryGetTwoActiveTouches(out Vector2 p0, out Vector2 p1))
         {
-            Touch touchZero = Input.GetTouch(0);
-            Touch touchOne = Input.GetTouch(1);
+            float curDist = Vector2.Distance(p0, p1);
+            Vector2 curMid = (p0 + p1) * 0.5f;
 
-            Vector2 touchZeroPrevPos = touchZero.position - touchZero.deltaPosition;
-            Vector2 touchOnePrevPos = touchOne.position - touchOne.deltaPosition;
-
-            float prevTouchDeltaMag = (touchZeroPrevPos - touchOnePrevPos).magnitude;
-            float touchDeltaMag = (touchZero.position - touchOne.position).magnitude;
-
-            float deltaMagnitudeDiff = touchDeltaMag - prevTouchDeltaMag;
-
-            if (Mathf.Abs(deltaMagnitudeDiff) > 0.05f)
+            if (!isPinching)
             {
-                AdjustZoom(deltaMagnitudeDiff * 0.004f);
+                isPinching = true;
+                prevPinchDist = Mathf.Max(12f, curDist);
+                prevPinchMid = curMid;
             }
+            else if (curDist > 12f && prevPinchDist > 12f)
+            {
+                float ratio = curDist / prevPinchDist;
+                float prevTarget = targetZoom;
+                targetZoom = Mathf.Clamp(targetZoom * ratio, MIN_ZOOM, MAX_ZOOM);
+
+                // Kéo lia mượt theo tâm 2 ngón tay & giữ điểm giữa 2 ngón cố định trên bản đồ (chuẩn Google Maps!)
+                if (mapContentRt != null)
+                {
+                    if (cachedMapCanvas == null) cachedMapCanvas = GetComponentInParent<Canvas>();
+                    float sf = (cachedMapCanvas != null && cachedMapCanvas.scaleFactor > 0.01f) ? cachedMapCanvas.scaleFactor : 1f;
+                    Vector2 midDelta = (curMid - prevPinchMid) / sf;
+                    mapContentRt.anchoredPosition += midDelta;
+
+                    if (mapViewportRt != null && Mathf.Abs(targetZoom - prevTarget) > 0.0005f)
+                    {
+                        RectTransformUtility.ScreenPointToLocalPointInRectangle(mapViewportRt, curMid, null, out Vector2 vpLocal);
+                        float scaleRatio = targetZoom / Mathf.Max(0.01f, prevTarget);
+                        mapContentRt.anchoredPosition = vpLocal + (mapContentRt.anchoredPosition - vpLocal) * scaleRatio;
+                    }
+                }
+                prevPinchDist = curDist;
+                prevPinchMid = curMid;
+            }
+            pinchSuppressUntil = Time.unscaledTime + 0.16f;
+        }
+        else if (isPinching)
+        {
+            isPinching = false;
+            pinchSuppressUntil = Time.unscaledTime + 0.16f;
+        }
+
+        // 3. Nội suy mượt cấp số mũ (không khựng giật khi zoom trên điện thoại!)
+        if (Mathf.Abs(currentZoom - targetZoom) > 0.0008f)
+        {
+            float prevZ = currentZoom;
+            currentZoom = Mathf.Lerp(currentZoom, targetZoom, 1f - Mathf.Exp(-20f * unscaledDt));
+            if (Mathf.Abs(currentZoom - targetZoom) < 0.001f) currentZoom = targetZoom;
+
+            if (mapContentRt != null)
+            {
+                // Nếu zoom từ chuột/nút (không phải pinch) -> giữ tâm màn hình cố định khi phóng to/thu nhỏ
+                if (!isPinching && prevZ > 0.01f)
+                    mapContentRt.anchoredPosition *= (currentZoom / prevZ);
+                mapContentRt.localScale = Vector3.one * currentZoom;
+            }
+            if (zoomLevelText != null)
+                zoomLevelText.text = $"{Mathf.RoundToInt(currentZoom * 100f)}%";
         }
 
         // Cập nhật vị trí các chấm thực thể thời gian thực
@@ -155,6 +211,41 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler, I
             UpdateRealtimeEntities();
             UpdateStatsAndHints();
         }
+    }
+
+    private static bool TryGetTwoActiveTouches(out Vector2 pos0, out Vector2 pos1)
+    {
+        pos0 = Vector2.zero;
+        pos1 = Vector2.zero;
+#if ENABLE_INPUT_SYSTEM
+        var ts = UnityEngine.InputSystem.Touchscreen.current;
+        if (ts != null)
+        {
+            int found = 0;
+            var touches = ts.touches;
+            for (int i = 0; i < touches.Count; i++)
+            {
+                var t = touches[i];
+                if (!t.press.isPressed) continue;
+                if (found == 0) pos0 = t.position.ReadValue();
+                else if (found == 1)
+                {
+                    pos1 = t.position.ReadValue();
+                    return true;
+                }
+                found++;
+            }
+        }
+#endif
+#if ENABLE_LEGACY_INPUT_MANAGER
+        if (Input.touchCount >= 2)
+        {
+            pos0 = Input.GetTouch(0).position;
+            pos1 = Input.GetTouch(1).position;
+            return true;
+        }
+#endif
+        return false;
     }
 
     private void FindPlayer()
@@ -262,19 +353,24 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler, I
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        if (isPinching || Time.unscaledTime < pinchSuppressUntil) return;
         dragStartScreenPos = eventData.position;
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        if (mapContentRt == null) return;
-        mapContentRt.anchoredPosition += eventData.delta;
+        if (mapContentRt == null || isPinching || Time.unscaledTime < pinchSuppressUntil) return;
+        // Chia theo canvas.scaleFactor để tốc độ kéo lia khớp 1:1 với ngón tay trên mọi độ phân giải điện thoại!
+        if (cachedMapCanvas == null) cachedMapCanvas = GetComponentInParent<Canvas>();
+        float sf = (cachedMapCanvas != null && cachedMapCanvas.scaleFactor > 0.01f) ? cachedMapCanvas.scaleFactor : 1f;
+        mapContentRt.anchoredPosition += eventData.delta / sf;
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        // Chạm 1 ngón vào bất kỳ đâu trên bản đồ Sinh Tồn -> chọn điểm Dịch Chuyển (bỏ qua nếu vừa kéo lia bản đồ!)
+        // Chạm 1 ngón vào bất kỳ đâu trên bản đồ Sinh Tồn -> chọn điểm Dịch Chuyển (bỏ qua nếu vừa kéo lia hoặc vừa pinch!)
         if (!isOpen || !SurvivalWorldSaveManager.IsSurvivalScene() || mapContentRt == null) return;
+        if (isPinching || Time.unscaledTime < pinchSuppressUntil) return;
         if (eventData.dragging || Vector2.Distance(eventData.pressPosition, eventData.position) > 16f) return;
         if (mapViewportRt != null && !RectTransformUtility.RectangleContainsScreenPoint(mapViewportRt, eventData.position, eventData.pressEventCamera)) return;
 
@@ -289,14 +385,15 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler, I
 
     public void AdjustZoom(float delta)
     {
-        currentZoom = Mathf.Clamp(currentZoom + delta, MIN_ZOOM, MAX_ZOOM);
+        targetZoom = Mathf.Clamp(targetZoom + delta, MIN_ZOOM, MAX_ZOOM);
+        currentZoom = targetZoom;
         if (mapContentRt != null)
         {
             mapContentRt.localScale = Vector3.one * currentZoom;
         }
         if (zoomLevelText != null)
         {
-            zoomLevelText.text = $"{(int)(currentZoom * 100)}%";
+            zoomLevelText.text = $"{Mathf.RoundToInt(currentZoom * 100f)}%";
         }
     }
 
@@ -553,6 +650,17 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler, I
             }
         }
 
+        // 1c. Quét NPC Nông Dân Sinh Tồn trên Bản Đồ Toàn Cảnh (giống hệt icon Player!)
+        if (SurvivalFarmerNPC.Instance != null && SurvivalFarmerNPC.Instance.IsNpcActiveInWorld)
+        {
+            Vector2 npcPos = (Vector2)SurvivalFarmerNPC.Instance.NpcWorldPos;
+            Sprite npcSpr = SurvivalFarmerNPC.GetFarmerAvatarSprite();
+            if (npcSpr != null)
+            {
+                SpawnTeammateMarker(npcPos, npcSpr, SurvivalFarmerNPC.Instance.NpcFacingSign, "LINA");
+            }
+        }
+
         // 2. Quét Kẻ Thù Thường & Boss (Chấm ĐỎ và Đầu Lâu Đỏ)
         var enemies = MinimapHUD.GetAllEnemies();
         foreach (var enemy in enemies)
@@ -711,19 +819,19 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler, I
             txtObj.layer = 5;
             txtObj.transform.SetParent(mObj.transform, false);
             RectTransform tRt = txtObj.GetComponent<RectTransform>();
-            tRt.anchorMin = new Vector2(0.5f, 0f);
-            tRt.anchorMax = new Vector2(0.5f, 0f);
-            tRt.pivot = new Vector2(0.5f, 1f);
-            tRt.anchoredPosition = new Vector2(0f, -2f);
-            tRt.sizeDelta = new Vector2(160f, 20f);
+            tRt.anchorMin = new Vector2(0.5f, 1f);
+            tRt.anchorMax = new Vector2(0.5f, 1f);
+            tRt.pivot = new Vector2(0.5f, 0f);
+            tRt.anchoredPosition = new Vector2(0f, 4f);
+            tRt.sizeDelta = new Vector2(140f, 26f);
 
             var tmp = txtObj.AddComponent<TextMeshProUGUI>();
-            tmp.fontSize = 11f;
+            tmp.fontSize = 20f;
             tmp.fontStyle = FontStyles.Bold;
             tmp.alignment = TextAlignmentOptions.Center;
             tmp.color = new Color(0.40f, 0.95f, 1f, 1f);
             tmp.raycastTarget = false;
-            SoulslikeHUDStyler.SetSafeOutline(tmp, 0.35f, Color.black);
+            SoulslikeHUDStyler.SetSafeOutline(tmp, 0.40f, Color.black);
         }
 
         RectTransform rt = mObj.GetComponent<RectTransform>();
@@ -741,7 +849,7 @@ public class FullscreenMapUI : MonoBehaviour, IDragHandler, IBeginDragHandler, I
         if (labelTmp != null)
         {
             labelTmp.transform.localScale = new Vector3(facingX, 1f, 1f);
-            labelTmp.text = $"◆ {label.ToUpper()} ◆";
+            labelTmp.text = $"<b>{label.ToUpper()}</b>";
         }
 
         activeTeammateMarkers.Add(mObj);

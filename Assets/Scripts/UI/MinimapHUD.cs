@@ -382,6 +382,15 @@ public class MinimapHUD : MonoBehaviour
         }
     }
 
+    /// <summary>Gọi sau khi xây nhà mới, load nhà hoặc nhà bị phá sập để cập nhật ngay dấu nhà trên Minimap & Bản Đồ Toàn Cảnh.</summary>
+    public static void RefreshSurvivalMinimap()
+    {
+        if (Instance != null && SurvivalWorldSaveManager.IsSurvivalScene())
+        {
+            Instance.BuildSurvivalOpenWorldTerrainMap();
+        }
+    }
+
     /// <summary>
     /// Dựng bản đồ địa hình siêu tốc (<5ms, 0 lag Android) cho thế giới mở Sinh Tồn (MatDat, MatHo, DatCao, BacThem, Cay, Da, Tuong).
     /// </summary>
@@ -516,6 +525,40 @@ public class MinimapHUD : MonoBehaviour
         paintLayer(tmCayGoc, treeCol, 1);
         paintLayer(tmDa, rockCol, 0);
         paintLayer(tmTuong, wallCol, 0);
+
+        // 4. Sơn tất cả các ngôi nhà đã xây (SurvivalHouseBuilder) lên Minimap & Bản Đồ Toàn Cảnh!
+        if (SurvivalHouseBuilder.Instance != null)
+        {
+            var houses = SurvivalHouseBuilder.Instance.BuiltHouses;
+            Color32 woodHouseCol  = new Color32(204, 124, 58, 255);
+            Color32 stoneHouseCol = new Color32(138, 174, 214, 255);
+            Color32 houseBorder   = new Color32(42, 26, 16, 255);
+
+            for (int i = 0; i < houses.Count; i++)
+            {
+                var h = houses[i];
+                if (h == null || !h.completed) continue;
+                var hDef = SurvivalHouseBlueprints.Get((SurvivalHouseBlueprintId)h.blueprintId);
+                Color32 fillCol = hDef.isStone ? stoneHouseCol : woodHouseCol;
+
+                int px0 = Mathf.Clamp(Mathf.FloorToInt(((h.originX - wMin.x) / worldW) * texW), 0, texW - 1);
+                int px1 = Mathf.Clamp(Mathf.CeilToInt(((h.originX + hDef.width - wMin.x) / worldW) * texW), 0, texW - 1);
+                int py0 = Mathf.Clamp(Mathf.FloorToInt(((h.originY - wMin.y) / worldH) * texH), 0, texH - 1);
+                int py1 = Mathf.Clamp(Mathf.CeilToInt(((h.originY + hDef.height - wMin.y) / worldH) * texH), 0, texH - 1);
+
+                if (px1 - px0 < 3) { px0 = Mathf.Max(0, px0 - 1); px1 = Mathf.Min(texW - 1, px1 + 1); }
+                if (py1 - py0 < 3) { py0 = Mathf.Max(0, py0 - 1); py1 = Mathf.Min(texH - 1, py1 + 1); }
+
+                for (int py = py0; py <= py1; py++)
+                {
+                    for (int px = px0; px <= px1; px++)
+                    {
+                        bool isBorder = (px == px0 || px == px1 || py == py0 || py == py1);
+                        pixels[py * texW + px] = isBorder ? houseBorder : fillCol;
+                    }
+                }
+            }
+        }
 
         Texture2D tex = new Texture2D(texW, texH, TextureFormat.RGBA32, false);
         tex.wrapMode = TextureWrapMode.Clamp;
@@ -864,6 +907,23 @@ public class MinimapHUD : MonoBehaviour
                 float facing = tm.transform.localScale.x >= 0 ? 1f : -1f;
                 Sprite tmSpr = GetAvatarSpriteForHero(tm.OpponentHeroId) ?? GetPlayerAvatarSprite();
                 SpawnTeammateBlip(uiPos, tmSpr, facing, tm.OpponentName);
+            }
+        }
+
+        // 0b. Quét NPC Nông Dân Sinh Tồn (Avatar Chân Dung, Viền Ngọc Bích, Hướng Quay Mặt giống hệt Player!)
+        if (SurvivalFarmerNPC.Instance != null && SurvivalFarmerNPC.Instance.IsNpcActiveInWorld)
+        {
+            Vector2 offset = (Vector2)(SurvivalFarmerNPC.Instance.NpcWorldPos - playerPos);
+            float dist = offset.magnitude;
+            Vector2 uiPos = (offset / radarRadius) * mapUiRadius;
+            if (dist > radarRadius)
+            {
+                uiPos = offset.normalized * mapUiRadius;
+            }
+            Sprite npcSpr = SurvivalFarmerNPC.GetFarmerAvatarSprite();
+            if (npcSpr != null)
+            {
+                SpawnTeammateBlip(uiPos, npcSpr, SurvivalFarmerNPC.Instance.NpcFacingSign, LocalizationManager.T("LINA", "LINA"));
             }
         }
 

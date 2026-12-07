@@ -291,6 +291,29 @@ public class SurvivalBuildingGrid : MonoBehaviour
     public bool HasStructureAt(Vector2Int cell) => structurePieces.ContainsKey(cell);
     public SurvivalBuildPiece GetStructureAt(Vector2Int cell) => structurePieces.TryGetValue(cell, out var p) ? p : null;
     public bool HasFloorAt(Vector2Int cell) => floorCells.ContainsKey(cell);
+    public void RemoveFloorAt(Vector2Int cell, bool refund = false)
+    {
+        if (!floorCells.TryGetValue(cell, out var type)) return;
+        floorCells.Remove(cell);
+        if (floorTilemap != null) floorTilemap.SetTile(new Vector3Int(cell.x, cell.y, 0), null);
+        if (refund) SurvivalBuildPieceDatabase.SpawnRefundLoot(type, CellToWorldCenter(cell));
+    }
+
+    public void RemoveAllPiecesAtCell(Vector2Int cell)
+    {
+        RemoveFloorAt(cell, false);
+        if (structurePieces.TryGetValue(cell, out var sp))
+        {
+            structurePieces.Remove(cell);
+            if (sp != null) Destroy(sp.gameObject);
+        }
+        if (roofRenderers.TryGetValue(cell, out var rr))
+        {
+            roofRenderers.Remove(cell);
+            if (rr != null) Destroy(rr.gameObject);
+        }
+        if (HasBedSpawn && BedSpawnCell == cell) HasBedSpawn = false;
+    }
     public bool HasRoofAt(Vector2Int cell) => roofRenderers.ContainsKey(cell);
 
     public bool HasAnyPieceNear(Vector2 worldPos, float radius)

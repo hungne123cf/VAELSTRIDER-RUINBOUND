@@ -60,6 +60,9 @@ public class SurvivalWorldSaveManager : MonoBehaviour
         public bool hasBedSpawn = false;
         public int bedCellX = 0;
         public int bedCellY = 0;
+
+        // NPC Nông Dân Tự Động & Vườn Cà Chua
+        public FarmerSaveData farmer = new FarmerSaveData();
     }
 
     private static readonly HashSet<string> unlockedDoors = new HashSet<string>();
@@ -125,6 +128,7 @@ public class SurvivalWorldSaveManager : MonoBehaviour
             SurvivalBloodMoonRaid.EnsureInstance();
             SurvivalWinterSnowSystem.EnsureInstance();
             SurvivalSunShadowSystem.EnsureInstance();
+            SurvivalFarmerNPC.EnsureInstance();
         }
         LoadWorldState();
         SurvivalAntiWallStuckGuard.EnsureInstance();
@@ -279,6 +283,10 @@ public class SurvivalWorldSaveManager : MonoBehaviour
             {
                 data.builtHouses = SurvivalHouseBuilder.Instance.ExportHouses();
             }
+            if (SurvivalFarmerNPC.Instance != null)
+            {
+                data.farmer = SurvivalFarmerNPC.Instance.ExportSaveData();
+            }
 
             string json = JsonUtility.ToJson(data, false);
             string targetPath = SaveFilePath;
@@ -398,6 +406,10 @@ public class SurvivalWorldSaveManager : MonoBehaviour
                     SurvivalIndoorDoorPortal.EnterPlayerHouseInteriorImmediate(
                         p.transform.position, loadedRoom.BoundsMin, loadedRoom.BoundsMax);
                 }
+            }
+            if (data.farmer != null && data.farmer.hasGarden)
+            {
+                SurvivalFarmerNPC.EnsureInstance()?.ImportSaveData(data.farmer);
             }
 
             Debug.Log($"<color=#34D399>[SURVIVAL WORLD]</color> Đã tải lại thế giới Sinh Tồn (Ngày {data.dayNumber}, Cấp {data.survivalLevel}, {data.campfireX.Count} lửa trại)!");

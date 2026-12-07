@@ -13,6 +13,7 @@ public class SurvivalHouseInteriorRoom : MonoBehaviour
         new System.Collections.Generic.List<SurvivalHouseInteriorRoom>(16);
 
     public Transform EntranceSpawnPoint { get; private set; }
+    public SurvivalInteractiveHouseDoor ExitDoor { get; private set; }
     public Vector2 BoundsMin { get; private set; }
     public Vector2 BoundsMax { get; private set; }
     public Rect InnerFloorRect { get; private set; }
@@ -139,37 +140,76 @@ public class SurvivalHouseInteriorRoom : MonoBehaviour
         Sprite tableSp = SurvivalBuildPieceDatabase.SafeLoadSprite("Survival/Building/Interior/int_table", 32f);
         Sprite cabSp   = SurvivalBuildPieceDatabase.SafeLoadSprite("Survival/Building/Interior/int_cabinet", 32f);
         Sprite plantSp = SurvivalBuildPieceDatabase.SafeLoadSprite("Survival/Building/Interior/int_plant", 32f);
-        Sprite benchSp = SurvivalBuildPieceDatabase.SafeLoadSprite("Survival/Building/Interior/int_bench", 32f);
-        Sprite winSp   = SurvivalBuildPieceDatabase.SafeLoadSprite("Survival/Building/Interior/int_window", 32f);
-        Sprite doorSp  = SurvivalBuildPieceDatabase.SafeLoadSprite("Survival/Building/Interior/int_door", 32f);
+        Sprite benchSp      = SurvivalBuildPieceDatabase.SafeLoadSprite("Survival/Building/Interior/int_bench", 32f);
+        Sprite chairFrontSp = SurvivalBuildPieceDatabase.SafeLoadSprite("Survival/Building/Interior/int_chair_front", 32f);
+        Sprite chairSideSp  = SurvivalBuildPieceDatabase.SafeLoadSprite("Survival/Building/Interior/int_chair_side", 32f);
+        Sprite winSp        = SurvivalBuildPieceDatabase.SafeLoadSprite("Survival/Building/Interior/int_window", 32f);
+        Sprite doorSp       = SurvivalBuildPieceDatabase.SafeLoadSprite("Survival/Building/Interior/int_door", 32f);
 
         // Thảm xanh ở chính giữa phòng
         SpawnTileSprite("Rug", rugSp, origin + new Vector3(w * 0.5f, h * 0.45f, 0f), Mathf.Min(2.8f, w - 3.2f), Mathf.Min(2.2f, h - 3.2f), -430);
 
-        // Lò sưởi ấm áp ở giữa tường Bắc (chỉ đặt ở nhà đủ rộng >= 8 ô)
-        if (w >= 8)
-            SpawnProp("Fireplace", fireSp, origin + new Vector3(w * 0.5f, h - 1.15f, 0f), 1.8f, 2.4f, solid: true);
+        // Lò sưởi HOẠT ĐỘNG THẬT ở giữa tường Bắc (chỉ đặt ở nhà ở >= 9 ô và KHÔNG phải Nhà Kho WoodBarn để Nhà Kho rộng rãi xếp 3 Rương!)
+        bool hasFireplace = w >= 9 && def.id != SurvivalHouseBlueprintId.WoodBarn;
+        if (hasFireplace)
+        {
+            GameObject fireGo = SpawnProp("Fireplace", fireSp, origin + new Vector3(w * 0.5f, h - 1.15f, 0f), 1.8f, 2.4f, solid: true);
+            if (fireGo != null) SurvivalIndoorFireplace.Attach(fireGo);
+        }
 
-        // Cửa sổ sáng trên tường Bắc
+        // Cửa sổ sáng nổi rõ TRÊN tường Bắc (sortingOrder cao hơn tường Bắc -> không bao giờ bị tường che!)
+        int northWallOrder = AutoDepthSort.GetSortingOrderForY(origin.y + h - 0.95f);
+        int windowOrder = northWallOrder + 15;
         if (w >= 8)
         {
-            SpawnTileSprite("WindowL", winSp, origin + new Vector3(2.5f, h - 0.55f, 0f), 1.4f, 1.0f, 15000);
-            SpawnTileSprite("WindowR", winSp, origin + new Vector3(w - 2.5f, h - 0.55f, 0f), 1.4f, 1.0f, 15000);
+            SpawnTileSprite("WindowL", winSp, origin + new Vector3(2.5f, h - 0.52f, 0f), 1.35f, 0.96f, windowOrder);
+            SpawnTileSprite("WindowR", winSp, origin + new Vector3(w - 2.5f, h - 0.52f, 0f), 1.35f, 0.96f, windowOrder);
         }
         else
         {
-            SpawnTileSprite("WindowC", winSp, origin + new Vector3(w * 0.5f, h - 0.55f, 0f), 1.4f, 1.0f, 15000);
+            SpawnTileSprite("WindowC", winSp, origin + new Vector3(w * 0.5f, h - 0.52f, 0f), 1.35f, 0.96f, windowOrder);
         }
 
-        // Bàn ăn, tủ & cây cảnh (chỉ bố trí thêm ở nhà vừa & lớn để phòng nhỏ luôn rộng thoáng)
+        // Bàn ăn gỗ ngang nguyên vẹn 4 chân + 2 Ghế gỗ xếp chuẩn góc nhìn thực tế (ghế trên lùi sau mép bàn & xếp DƯỚI mặt bàn!) + Ghế băng dài ngồi được!
         if (w >= 9)
         {
-            SpawnProp("DiningTable", tableSp, origin + new Vector3(w - 2.6f, h * 0.45f, 0f), 1.4f, 1.9f, solid: true);
-            SpawnProp("Bench", benchSp, origin + new Vector3(w * 0.5f, h - 2.65f, 0f), 1.6f, 0.85f, solid: true);
+            Vector3 tablePos = origin + new Vector3(w - 2.65f, h * 0.46f, 0f);
+            GameObject tableGo = SpawnProp("DiningTable", tableSp, tablePos, 2.05f, 1.32f, solid: true);
+            int tableOrder = tableGo != null && tableGo.GetComponent<SpriteRenderer>() != null
+                ? tableGo.GetComponent<SpriteRenderer>().sortingOrder
+                : AutoDepthSort.GetSortingOrderForY(tablePos.y - 0.50f);
+
+            // Ghế phía trên bàn: đặt sau cạnh trên bàn & sortingOrder = tableOrder - 3 -> cả chân ghế LẪN chân nhân vật khi ngồi đều khuất gọn DƯỚI mặt bàn giống đời thật!
+            GameObject chairTop = SpawnProp("ChairTop", chairFrontSp, tablePos + new Vector3(0f, 0.78f, 0f), 0.56f, 0.90f, solid: true);
+            if (chairTop != null)
+            {
+                var ctSr = chairTop.GetComponent<SpriteRenderer>();
+                if (ctSr != null) ctSr.sortingOrder = tableOrder - 3;
+                SurvivalChair.Attach(chairTop, new Vector3(0f, -0.02f, 0f), 0.72f, ChairFacing.Down);
+            }
+
+            // Ghế bên trái bàn: quay mặt sang PHẢI hướng vào bàn ăn -> nhân vật ngồi cũng xoay ngang sang phải!
+            GameObject chairLeft = SpawnProp("ChairLeft", chairSideSp ?? chairFrontSp, tablePos + new Vector3(-1.34f, -0.05f, 0f), 0.56f, 0.90f, solid: true);
+            if (chairLeft != null)
+            {
+                var clSr = chairLeft.GetComponent<SpriteRenderer>();
+                if (clSr != null) clSr.sortingOrder = tableOrder - 1;
+                SurvivalChair.Attach(chairLeft, new Vector3(0.04f, -0.02f, 0f), 0.72f, ChairFacing.Right);
+            }
+
+            // Ghế băng dài trước lò sưởi: đặt lui xuống 1 chút cho thoáng trước hốc lửa
+            GameObject benchGo = SpawnProp("Bench", benchSp, origin + new Vector3(w * 0.5f, h - 2.85f, 0f), 1.6f, 0.85f, solid: true);
+            if (benchGo != null) SurvivalChair.Attach(benchGo, new Vector3(0f, -0.06f, 0f), 0.95f, ChairFacing.Down);
+
             SpawnProp("Cabinet", cabSp, origin + new Vector3(2.2f, h - 1.45f, 0f), 1.5f, 1.4f, solid: true);
         }
-        SpawnProp("PlantL", plantSp, origin + new Vector3(1.5f, 1.8f, 0f), 0.7f, 1.2f, solid: false);
-        SpawnProp("PlantR", plantSp, origin + new Vector3(w - 1.5f, 1.8f, 0f), 0.7f, 1.2f, solid: false);
+        else if (w >= 6)
+        {
+            GameObject chairSmall = SpawnProp("ChairSmall", chairFrontSp, origin + new Vector3(w - 1.65f, h * 0.42f, 0f), 0.56f, 0.90f, solid: true);
+            if (chairSmall != null) SurvivalChair.Attach(chairSmall, new Vector3(0f, -0.04f, 0f), 0.72f, ChairFacing.Down);
+        }
+        SpawnProp("PlantL", plantSp, origin + new Vector3(1.5f, 1.8f, 0f), 0.7f, 1.2f, solid: true);
+        SpawnProp("PlantR", plantSp, origin + new Vector3(w - 1.5f, 1.8f, 0f), 0.7f, 1.2f, solid: true);
 
         // 4. Giường ngủ thật (đặt điểm hồi sinh + ngủ qua đêm; riêng Nhà Kho không có giường)
         var grid = SurvivalBuildingGrid.EnsureInstance();
@@ -182,11 +222,22 @@ public class SurvivalHouseInteriorRoom : MonoBehaviour
             }
         }
 
-        // 5. Các Rương Đồ thật (1-3 rương tùy mẫu nhà) dọc tường phải trên
+        // 5. Các Rương Đồ thật (1-3 rương tùy mẫu nhà) xếp gọn gàng KHÔNG bao giờ chồng lên Lò Sưởi!
         int chestCount = Mathf.Clamp(def.interiorChestCount, 1, 3);
         for (int c = 0; c < chestCount; c++)
         {
-            Vector2Int chestCell = new Vector2Int(Mathf.FloorToInt(origin.x + w - 2.1f - c), Mathf.FloorToInt(origin.y + h - 2.0f));
+            Vector2Int chestCell;
+            if (def.id == SurvivalHouseBlueprintId.WoodBarn)
+            {
+                // Nhà Kho: xếp 3 rương thẳng hàng đẹp mắt ở trung tâm sát tường Bắc (cách nhau 2 ô rộng thoáng!)
+                int cx = Mathf.FloorToInt(origin.x + w * 0.5f) + (c - 1) * 2;
+                chestCell = new Vector2Int(cx, Mathf.FloorToInt(origin.y + h - 1.9f));
+            }
+            else
+            {
+                // Nhà có Lò Sưởi ở giữa: xếp rương lệch hẳn về góc phải trên (tránh hoàn toàn lò sưởi!)
+                chestCell = new Vector2Int(Mathf.FloorToInt(origin.x + w - 1.8f - c * 1.15f), Mathf.FloorToInt(origin.y + h - 2.0f));
+            }
             if (grid != null)
             {
                 grid.PlacePiece(SurvivalBuildPieceType.Chest, chestCell, consumeMaterials: false, saveNow: false);
@@ -223,7 +274,7 @@ public class SurvivalHouseInteriorRoom : MonoBehaviour
 
         int exitDoorOrder = AutoDepthSort.GetSortingOrderForY(exitDoorPos.y) + 4;
         Sprite doorLeafSp = SurvivalBuildPieceDatabase.SafeLoadSprite("Survival/Building/door_leaf_match", 22f) ?? doorSp;
-        SurvivalInteractiveHouseDoor.AttachToDoor(
+        ExitDoor = SurvivalInteractiveHouseDoor.AttachToDoor(
             transform,
             exitDoorPos,
             doorLeafSp,
@@ -267,9 +318,9 @@ public class SurvivalHouseInteriorRoom : MonoBehaviour
         col.size = new Vector2(w * sx, h * sy);
     }
 
-    private void SpawnProp(string name, Sprite sp, Vector3 pos, float w, float h, bool solid)
+    private GameObject SpawnProp(string name, Sprite sp, Vector3 pos, float w, float h, bool solid)
     {
-        if (sp == null) return;
+        if (sp == null) return null;
         GameObject go = new GameObject(name);
         go.transform.SetParent(transform, false);
         go.transform.position = pos;
@@ -284,8 +335,10 @@ public class SurvivalHouseInteriorRoom : MonoBehaviour
             var col = go.AddComponent<BoxCollider2D>();
             float sx = go.transform.localScale.x > 0.01f ? 1f / go.transform.localScale.x : 1f;
             float sy = go.transform.localScale.y > 0.01f ? 1f / go.transform.localScale.y : 1f;
-            col.size = new Vector2(w * 0.78f * sx, h * 0.55f * sy);
-            col.offset = new Vector2(0f, -h * 0.16f * sy);
+            // Phủ khít 96% ngang x 98% dọc (nhích lên +0.06m) để Player tuyệt đối KHÔNG BAO GIỜ leo lên mép trên mặt bàn ăn hay đi xuyên chậu!
+            col.size = new Vector2(w * 0.96f * sx, h * 0.98f * sy);
+            col.offset = new Vector2(0f, 0.06f * sy);
         }
+        return go;
     }
 }

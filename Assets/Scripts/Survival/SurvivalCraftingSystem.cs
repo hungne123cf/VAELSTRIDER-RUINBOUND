@@ -1057,52 +1057,76 @@ public class SurvivalCraftingSystem : MonoBehaviour
         ApplyCustomControlLayout();
         craftBtnObj.SetActive(false);
 
-        // 2. Modal Bàn Chế Tạo 3x3 Paper UI Book
+        // 2. Modal Bàn Chế Tạo 3x3 Paper UI Book FULL MÀN HÌNH (đồng bộ Túi Đồ Sinh Tồn!)
         Color paperBg = new Color(0.93f, 0.87f, 0.74f, 0.98f);
         Color paperDark = new Color(0.24f, 0.16f, 0.08f, 1f);
         Color slotBg = new Color(0.84f, 0.77f, 0.63f, 1f);
 
         modalPanel = CreatePanel(canvasObj.transform, "CraftingTableModal",
-            new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-            Vector2.zero, new Vector2(820f, 520f), paperBg);
-        AddOutline(modalPanel, paperDark, 4f);
+            Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f),
+            Vector2.zero, Vector2.zero, new Color(0.06f, 0.04f, 0.03f, 0.86f));
+        modalPanel.GetComponent<RectTransform>().offsetMin = Vector2.zero;
+        modalPanel.GetComponent<RectTransform>().offsetMax = Vector2.zero;
 
-        modalTitleText = CreateText(modalPanel.transform, "Title",
+        GameObject craftInner = CreatePanel(modalPanel.transform, "CraftFullFrame",
+            new Vector2(0.035f, 0.045f), new Vector2(0.965f, 0.955f), new Vector2(0.5f, 0.5f),
+            Vector2.zero, Vector2.zero, paperBg);
+        craftInner.GetComponent<RectTransform>().offsetMin = Vector2.zero;
+        craftInner.GetComponent<RectTransform>().offsetMax = Vector2.zero;
+        AddOutline(craftInner, paperDark, 5f);
+
+        modalTitleText = CreateText(craftInner.transform, "Title",
             LocalizationManager.T("BÀN CHẾ TẠO (3x3)", "CRAFTING TABLE (3x3)"),
-            26, paperDark, new Vector2(0f, -14f), new Vector2(460f, 36f), TextAlignmentOptions.Center);
+            36, paperDark, new Vector2(0f, -20f), new Vector2(680f, 48f), TextAlignmentOptions.Center);
         modalTitleText.rectTransform.anchorMin = new Vector2(0.5f, 1f);
         modalTitleText.rectTransform.anchorMax = new Vector2(0.5f, 1f);
         modalTitleText.rectTransform.pivot = new Vector2(0.5f, 1f);
         modalTitleText.fontStyle = FontStyles.Bold;
 
-        GameObject closeObj = CreateButton(modalPanel.transform, "Btn_Close",
+        GameObject closeObj = CreateButton(craftInner.transform, "Btn_Close",
             LocalizationManager.T("ĐÓNG", "CLOSE"),
             new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f),
-            new Vector2(-14f, -12f), new Vector2(96f, 38f), new Color(0.76f, 0.28f, 0.24f), Color.white, CloseCraftingModal);
+            new Vector2(-26f, -18f), new Vector2(150f, 52f), new Color(0.76f, 0.28f, 0.24f), Color.white, CloseCraftingModal);
         closeBtnText = closeObj.GetComponentInChildren<TextMeshProUGUI>();
+        if (closeBtnText != null) closeBtnText.fontSize = 18f;
 
-        // 2A. Sổ Công Thức bên trái (bấm để xem bóng mờ hướng dẫn tự xếp!)
-        GameObject bookPanel = CreatePanel(modalPanel.transform, "RecipeBookPanel",
-            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
-            new Vector2(20f, -64f), new Vector2(215f, 290f), new Color(0.88f, 0.81f, 0.68f, 1f));
-        AddOutline(bookPanel, paperDark, 2f);
+        // Đường kẻ phân cách header
+        CreatePanel(craftInner.transform, "HeaderDivider",
+            new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f),
+            new Vector2(0f, -84f), new Vector2(-52f, 3f), new Color(0.52f, 0.39f, 0.24f, 0.65f));
+
+        // 2A. Sổ Công Thức bên trái (chiếm trọn cột trái 28% chiều rộng, phóng to dễ bấm trên Mobile!)
+        GameObject bookPanel = CreatePanel(craftInner.transform, "RecipeBookPanel",
+            new Vector2(0.025f, 0.265f), new Vector2(0.305f, 0.885f), new Vector2(0.5f, 0.5f),
+            Vector2.zero, Vector2.zero, new Color(0.88f, 0.81f, 0.68f, 1f));
+        bookPanel.GetComponent<RectTransform>().offsetMin = Vector2.zero;
+        bookPanel.GetComponent<RectTransform>().offsetMax = Vector2.zero;
+        AddOutline(bookPanel, paperDark, 3f);
 
         recipeHeaderText = CreateText(bookPanel.transform, "Header",
             LocalizationManager.T("SỔ CÔNG THỨC", "RECIPE BOOK"),
-            15, paperDark, new Vector2(0f, -8f), new Vector2(200f, 24f), TextAlignmentOptions.Center);
+            24, paperDark, new Vector2(0f, -14f), new Vector2(440f, 34f), TextAlignmentOptions.Center);
         recipeHeaderText.rectTransform.anchorMin = new Vector2(0.5f, 1f);
         recipeHeaderText.rectTransform.anchorMax = new Vector2(0.5f, 1f);
         recipeHeaderText.rectTransform.pivot = new Vector2(0.5f, 1f);
         recipeHeaderText.fontStyle = FontStyles.Bold;
 
         recipeBtnLabels.Clear();
+        int recipeCount = Mathf.Max(1, recipes.Count);
+        float recipeZoneTop = 0.89f;
+        float recipeZoneBottom = 0.04f;
+        float recipeSlice = (recipeZoneTop - recipeZoneBottom) / recipeCount;
         for (int i = 0; i < recipes.Count; i++)
         {
             int captured = i;
+            float yMax = recipeZoneTop - i * recipeSlice - 0.012f;
+            float yMin = recipeZoneTop - (i + 1) * recipeSlice + 0.012f;
             GameObject rBtn = CreatePanel(bookPanel.transform, "Recipe_" + i,
-                new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
-                new Vector2(0f, -38f - i * 60f), new Vector2(196f, 52f), new Color(0.95f, 0.90f, 0.79f, 1f));
-            AddOutline(rBtn, paperDark, 1.5f);
+                new Vector2(0.045f, yMin), new Vector2(0.955f, yMax), new Vector2(0.5f, 0.5f),
+                Vector2.zero, Vector2.zero, new Color(0.95f, 0.90f, 0.79f, 1f));
+            rBtn.GetComponent<RectTransform>().offsetMin = Vector2.zero;
+            rBtn.GetComponent<RectTransform>().offsetMax = Vector2.zero;
+            AddOutline(rBtn, paperDark, 2f);
             var btn = rBtn.AddComponent<Button>();
             btn.onClick.AddListener(() => OnRecipeHintClicked(captured));
 
@@ -1110,36 +1134,54 @@ public class SurvivalCraftingSystem : MonoBehaviour
             ri.transform.SetParent(rBtn.transform, false);
             var riRt = ri.GetComponent<RectTransform>();
             riRt.anchorMin = new Vector2(0f, 0.5f); riRt.anchorMax = new Vector2(0f, 0.5f); riRt.pivot = new Vector2(0f, 0.5f);
-            riRt.anchoredPosition = new Vector2(8f, 0f); riRt.sizeDelta = new Vector2(38f, 38f);
+            riRt.anchoredPosition = new Vector2(18f, 0f); riRt.sizeDelta = new Vector2(76f, 76f);
             var riImg = ri.GetComponent<Image>();
             riImg.sprite = SurvivalInventorySystem.GetItemSprite(recipes[i].outputItem);
             riImg.preserveAspect = true;
+            riImg.raycastTarget = false;
 
             var rLbl = CreateText(rBtn.transform, "Lbl",
                 LocalizationManager.T(recipes[i].hintVi, recipes[i].hintEn),
-                14, paperDark, new Vector2(52f, -14f), new Vector2(138f, 24f), TextAlignmentOptions.Left);
+                22, paperDark, Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
+            rLbl.rectTransform.anchorMin = new Vector2(0f, 0f);
+            rLbl.rectTransform.anchorMax = new Vector2(1f, 1f);
+            rLbl.rectTransform.offsetMin = new Vector2(108f, 6f);
+            rLbl.rectTransform.offsetMax = new Vector2(-14f, -6f);
             rLbl.fontStyle = FontStyles.Bold;
+            rLbl.enableAutoSizing = true;
+            rLbl.fontSizeMin = 15f;
+            rLbl.fontSizeMax = 22f;
+            rLbl.raycastTarget = false;
             recipeBtnLabels.Add(rLbl);
         }
 
-        // 2B. Lưới Chế Tạo 3x3 ở giữa (9 ô thả nguyên liệu)
-        float gridStartX = 264f;
-        float gridStartY = -74f;
-        const float cellSize = 82f;
-        const float cellGap = 8f;
+        // 2B. Lưới Chế Tạo 3x3 ở giữa (9 ô lớn phóng to sắc nét, căn giữa hoàn hảo!)
+        GameObject gridZone = new GameObject("GridZone", typeof(RectTransform));
+        gridZone.transform.SetParent(craftInner.transform, false);
+        var gzRt = gridZone.GetComponent<RectTransform>();
+        gzRt.anchorMin = new Vector2(0.32f, 0.265f);
+        gzRt.anchorMax = new Vector2(0.69f, 0.885f);
+        gzRt.offsetMin = Vector2.zero;
+        gzRt.offsetMax = Vector2.zero;
+
+        const float cellSize = 154f;
+        const float cellGap = 14f;
+        float gridTotalW = 3f * cellSize + 2f * cellGap;
+        float gridLeft = -gridTotalW * 0.5f + cellSize * 0.5f;
+        float gridTopY = cellSize + cellGap + 26f;
 
         for (int r = 0; r < 3; r++)
         {
             for (int c = 0; c < 3; c++)
             {
                 int idx = r * 3 + c;
-                float cx = gridStartX + c * (cellSize + cellGap);
-                float cy = gridStartY - r * (cellSize + cellGap);
+                float cx = gridLeft + c * (cellSize + cellGap);
+                float cy = gridTopY - r * (cellSize + cellGap);
 
-                GameObject cellObj = CreatePanel(modalPanel.transform, "GridSlot_" + idx,
-                    new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
+                GameObject cellObj = CreatePanel(gridZone.transform, "GridSlot_" + idx,
+                    new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                     new Vector2(cx, cy), new Vector2(cellSize, cellSize), slotBg);
-                AddOutline(cellObj, paperDark, 2.5f);
+                AddOutline(cellObj, paperDark, 3.5f);
                 gridSlotRts[idx] = cellObj.GetComponent<RectTransform>();
 
                 int capturedIdx = idx;
@@ -1150,7 +1192,7 @@ public class SurvivalCraftingSystem : MonoBehaviour
                 GameObject gObj = new GameObject("Ghost", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
                 gObj.transform.SetParent(cellObj.transform, false);
                 var gRt = gObj.GetComponent<RectTransform>();
-                gRt.anchorMin = new Vector2(0.16f, 0.16f); gRt.anchorMax = new Vector2(0.84f, 0.84f);
+                gRt.anchorMin = new Vector2(0.14f, 0.14f); gRt.anchorMax = new Vector2(0.86f, 0.86f);
                 gRt.offsetMin = Vector2.zero; gRt.offsetMax = Vector2.zero;
                 var gImg = gObj.GetComponent<Image>();
                 gImg.color = new Color(1f, 1f, 1f, 0.34f);
@@ -1163,7 +1205,7 @@ public class SurvivalCraftingSystem : MonoBehaviour
                 GameObject itObj = new GameObject("Item", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
                 itObj.transform.SetParent(cellObj.transform, false);
                 var itRt = itObj.GetComponent<RectTransform>();
-                itRt.anchorMin = new Vector2(0.14f, 0.14f); itRt.anchorMax = new Vector2(0.86f, 0.86f);
+                itRt.anchorMin = new Vector2(0.12f, 0.12f); itRt.anchorMax = new Vector2(0.88f, 0.88f);
                 itRt.offsetMin = Vector2.zero; itRt.offsetMax = Vector2.zero;
                 var itImg = itObj.GetComponent<Image>();
                 itImg.preserveAspect = true;
@@ -1173,24 +1215,35 @@ public class SurvivalCraftingSystem : MonoBehaviour
             }
         }
 
-        // Nút XÓA LƯỚI dưới 3x3
-        GameObject clearObj = CreateButton(modalPanel.transform, "Btn_ClearGrid",
+        // Nút XÓA LƯỚI căn giữa ngay dưới lưới 3x3
+        GameObject clearObj = CreateButton(gridZone.transform, "Btn_ClearGrid",
             LocalizationManager.T("XÓA LƯỚI", "CLEAR"),
-            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
-            new Vector2(gridStartX + 76f, gridStartY - 3 * (cellSize + cellGap) - 4f),
-            new Vector2(110f, 32f), new Color(0.55f, 0.42f, 0.28f), Color.white, OnClearGridClicked);
+            new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
+            new Vector2(0f, gridTopY - 2f * (cellSize + cellGap) - cellSize * 0.5f - 36f),
+            new Vector2(210f, 48f), new Color(0.55f, 0.42f, 0.28f), Color.white, OnClearGridClicked);
         clearBtnText = clearObj.GetComponentInChildren<TextMeshProUGUI>();
-        if (clearBtnText != null) clearBtnText.fontSize = 13f;
+        if (clearBtnText != null) clearBtnText.fontSize = 18f;
 
-        // 2C. Mũi tên -> + Ô Thành Phẩm bên phải (căn khoảng cách rộng rãi, TUYỆT ĐỐI không chồng chữ!)
-        var arrowTxt = CreateText(modalPanel.transform, "Arrow", "→", 42, paperDark,
-            new Vector2(548f, -138f), new Vector2(50f, 52f), TextAlignmentOptions.Center);
+        // 2C. Mũi tên -> + Ô Thành Phẩm bên phải (rộng rãi, sắc nét, nút CHẾ TẠO to dễ bấm!)
+        GameObject outZone = new GameObject("OutputZone", typeof(RectTransform));
+        outZone.transform.SetParent(craftInner.transform, false);
+        var ozRt = outZone.GetComponent<RectTransform>();
+        ozRt.anchorMin = new Vector2(0.695f, 0.265f);
+        ozRt.anchorMax = new Vector2(0.975f, 0.885f);
+        ozRt.offsetMin = Vector2.zero;
+        ozRt.offsetMax = Vector2.zero;
+
+        var arrowTxt = CreateText(outZone.transform, "Arrow", "→", 68, paperDark,
+            new Vector2(18f, 52f), new Vector2(84f, 84f), TextAlignmentOptions.Center);
+        arrowTxt.rectTransform.anchorMin = new Vector2(0f, 0.5f);
+        arrowTxt.rectTransform.anchorMax = new Vector2(0f, 0.5f);
+        arrowTxt.rectTransform.pivot = new Vector2(0f, 0.5f);
         arrowTxt.fontStyle = FontStyles.Bold;
 
-        GameObject outSlot = CreatePanel(modalPanel.transform, "OutputSlot",
-            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
-            new Vector2(624f, -104f), new Vector2(102f, 102f), slotBg);
-        AddOutline(outSlot, paperDark, 3.5f);
+        GameObject outSlot = CreatePanel(outZone.transform, "OutputSlot",
+            new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
+            new Vector2(36f, 66f), new Vector2(186f, 186f), slotBg);
+        AddOutline(outSlot, paperDark, 4.5f);
         outputSlotBg = outSlot.GetComponent<Image>();
         var outSlotBtn = outSlot.AddComponent<Button>();
         outSlotBtn.onClick.AddListener(OnCraftExecuteClicked);
@@ -1198,46 +1251,63 @@ public class SurvivalCraftingSystem : MonoBehaviour
         GameObject outIc = new GameObject("OutIcon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
         outIc.transform.SetParent(outSlot.transform, false);
         var oRt = outIc.GetComponent<RectTransform>();
-        oRt.anchorMin = new Vector2(0.15f, 0.15f); oRt.anchorMax = new Vector2(0.85f, 0.85f);
+        oRt.anchorMin = new Vector2(0.14f, 0.14f); oRt.anchorMax = new Vector2(0.86f, 0.86f);
         oRt.offsetMin = Vector2.zero; oRt.offsetMax = Vector2.zero;
         outputIconImg = outIc.GetComponent<Image>();
         outputIconImg.preserveAspect = true;
         outputIconImg.raycastTarget = false;
         outputIconImg.enabled = false;
 
-        outputNameText = CreateText(modalPanel.transform, "OutputName", "", 14, paperDark,
-            new Vector2(585f, -216f), new Vector2(180f, 26f), TextAlignmentOptions.Center);
+        outputNameText = CreateText(outZone.transform, "OutputName", "", 22, paperDark,
+            new Vector2(36f, -58f), new Vector2(360f, 38f), TextAlignmentOptions.Center);
+        outputNameText.rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
+        outputNameText.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+        outputNameText.rectTransform.pivot = new Vector2(0.5f, 0.5f);
         outputNameText.fontStyle = FontStyles.Bold;
         outputNameText.textWrappingMode = TextWrappingModes.NoWrap;
         outputNameText.enableAutoSizing = true;
-        outputNameText.fontSizeMin = 10f;
-        outputNameText.fontSizeMax = 14f;
+        outputNameText.fontSizeMin = 15f;
+        outputNameText.fontSizeMax = 22f;
 
-        GameObject craftBtn = CreateButton(modalPanel.transform, "Btn_CraftExecute",
+        GameObject craftBtn = CreateButton(outZone.transform, "Btn_CraftExecute",
             LocalizationManager.T("CHẾ TẠO", "CRAFT"),
-            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
-            new Vector2(606f, -252f), new Vector2(138f, 44f), new Color(0.22f, 0.58f, 0.28f), Color.white, OnCraftExecuteClicked);
+            new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
+            new Vector2(36f, -132f), new Vector2(260f, 68f), new Color(0.22f, 0.58f, 0.28f), Color.white, OnCraftExecuteClicked);
         craftActionBtn = craftBtn.GetComponent<Button>();
         craftActionBtnText = craftBtn.GetComponentInChildren<TextMeshProUGUI>();
+        if (craftActionBtnText != null) craftActionBtnText.fontSize = 24f;
 
-        // 2D. Dải Nguyên Liệu Kéo-Thả ở đáy (kéo trực tiếp từ đây lên lưới 3x3!)
-        invStripLabelText = CreateText(modalPanel.transform, "InvHint",
+        // 2D. Dải Nguyên Liệu Kéo-Thả ở đáy FULL CHIỀU NGANG (7 ô chia đều 100% bề rộng!)
+        GameObject stripZone = new GameObject("MaterialStripZone", typeof(RectTransform));
+        stripZone.transform.SetParent(craftInner.transform, false);
+        var szRt = stripZone.GetComponent<RectTransform>();
+        szRt.anchorMin = new Vector2(0.025f, 0.025f);
+        szRt.anchorMax = new Vector2(0.975f, 0.245f);
+        szRt.offsetMin = Vector2.zero;
+        szRt.offsetMax = Vector2.zero;
+
+        invStripLabelText = CreateText(stripZone.transform, "InvHint",
             LocalizationManager.T("GIỮ & KÉO NGUYÊN LIỆU VÀO LƯỚI 3x3 (CHẠM Ô ĐỂ LẤY LẠI)", "DRAG MATERIALS INTO 3x3 GRID (TAP CELL TO RETURN)"),
-            13, new Color(0.42f, 0.28f, 0.14f), new Vector2(0f, 118f), new Vector2(780f, 22f), TextAlignmentOptions.Center);
-        invStripLabelText.rectTransform.anchorMin = new Vector2(0.5f, 0f);
-        invStripLabelText.rectTransform.anchorMax = new Vector2(0.5f, 0f);
-        invStripLabelText.rectTransform.pivot = new Vector2(0.5f, 0f);
+            20, new Color(0.42f, 0.28f, 0.14f), new Vector2(0f, -2f), new Vector2(1400f, 32f), TextAlignmentOptions.Center);
+        invStripLabelText.rectTransform.anchorMin = new Vector2(0.5f, 1f);
+        invStripLabelText.rectTransform.anchorMax = new Vector2(0.5f, 1f);
+        invStripLabelText.rectTransform.pivot = new Vector2(0.5f, 1f);
         invStripLabelText.fontStyle = FontStyles.Bold;
 
         matCountTexts.Clear();
-        float stripStartX = 24f;
-        for (int i = 0; i < DraggableMaterials.Length; i++)
+        int matTotal = DraggableMaterials.Length;
+        for (int i = 0; i < matTotal; i++)
         {
             SurvivalItemType mat = DraggableMaterials[i];
-            GameObject mSlot = CreatePanel(modalPanel.transform, "MatDrag_" + mat,
-                new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0f, 0f),
-                new Vector2(stripStartX + i * 111f, 20f), new Vector2(102f, 92f), new Color(0.86f, 0.79f, 0.65f, 1f));
-            AddOutline(mSlot, paperDark, 2f);
+            float xMin = (float)i / matTotal;
+            float xMax = (float)(i + 1) / matTotal;
+            GameObject mSlot = CreatePanel(stripZone.transform, "MatDrag_" + mat,
+                new Vector2(xMin, 0f), new Vector2(xMax, 0.80f), new Vector2(0.5f, 0.5f),
+                Vector2.zero, Vector2.zero, new Color(0.86f, 0.79f, 0.65f, 1f));
+            var msRt = mSlot.GetComponent<RectTransform>();
+            msRt.offsetMin = new Vector2(8f, 4f);
+            msRt.offsetMax = new Vector2(-8f, -4f);
+            AddOutline(mSlot, paperDark, 2.5f);
 
             var dragger = mSlot.AddComponent<CraftMaterialDragger>();
             dragger.Init(this, mat);
@@ -1246,14 +1316,17 @@ public class SurvivalCraftingSystem : MonoBehaviour
             mIc.transform.SetParent(mSlot.transform, false);
             var mRt = mIc.GetComponent<RectTransform>();
             mRt.anchorMin = new Vector2(0.5f, 1f); mRt.anchorMax = new Vector2(0.5f, 1f); mRt.pivot = new Vector2(0.5f, 1f);
-            mRt.anchoredPosition = new Vector2(0f, -8f); mRt.sizeDelta = new Vector2(46f, 46f);
+            mRt.anchoredPosition = new Vector2(0f, -14f); mRt.sizeDelta = new Vector2(82f, 82f);
             var mImg = mIc.GetComponent<Image>();
             mImg.sprite = SurvivalInventorySystem.GetItemSprite(mat);
             mImg.preserveAspect = true;
             mImg.raycastTarget = false;
 
-            var cTxt = CreateText(mSlot.transform, "Cnt", "x0", 17, new Color(0.55f, 0.25f, 0.08f),
-                new Vector2(0f, -58f), new Vector2(100f, 24f), TextAlignmentOptions.Center);
+            var cTxt = CreateText(mSlot.transform, "Cnt", "x0", 24, new Color(0.55f, 0.25f, 0.08f),
+                new Vector2(0f, 12f), new Vector2(180f, 34f), TextAlignmentOptions.Center);
+            cTxt.rectTransform.anchorMin = new Vector2(0.5f, 0f);
+            cTxt.rectTransform.anchorMax = new Vector2(0.5f, 0f);
+            cTxt.rectTransform.pivot = new Vector2(0.5f, 0f);
             cTxt.fontStyle = FontStyles.Bold;
             cTxt.raycastTarget = false;
             matCountTexts[mat] = cTxt;
@@ -1263,7 +1336,7 @@ public class SurvivalCraftingSystem : MonoBehaviour
         dragGhostObj = new GameObject("CraftDragGhost", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
         dragGhostObj.transform.SetParent(canvasObj.transform, false);
         dragGhostRt = dragGhostObj.GetComponent<RectTransform>();
-        dragGhostRt.sizeDelta = new Vector2(64f, 64f);
+        dragGhostRt.sizeDelta = new Vector2(96f, 96f);
         dragGhostImg = dragGhostObj.GetComponent<Image>();
         dragGhostImg.preserveAspect = true;
         dragGhostImg.raycastTarget = false;
@@ -1283,35 +1356,59 @@ public class SurvivalCraftingSystem : MonoBehaviour
 
     private void BuildCampfireCookingModal(Transform parent, Color paperBg, Color paperDark)
     {
+        // Modal Nấu Ăn Lửa Trại FULL MÀN HÌNH (đồng bộ Túi Đồ & Bàn Chế Tạo!)
         campfireModalPanel = CreatePanel(parent, "CampfireCookingModal",
-            new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-            Vector2.zero, new Vector2(520f, 420f), paperBg);
-        AddOutline(campfireModalPanel, paperDark, 4f);
+            Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f),
+            Vector2.zero, Vector2.zero, new Color(0.06f, 0.04f, 0.03f, 0.86f));
+        campfireModalPanel.GetComponent<RectTransform>().offsetMin = Vector2.zero;
+        campfireModalPanel.GetComponent<RectTransform>().offsetMax = Vector2.zero;
 
-        campfireTitleText = CreateText(campfireModalPanel.transform, "Title",
+        GameObject cfInner = CreatePanel(campfireModalPanel.transform, "CampfireFullFrame",
+            new Vector2(0.035f, 0.045f), new Vector2(0.965f, 0.955f), new Vector2(0.5f, 0.5f),
+            Vector2.zero, Vector2.zero, paperBg);
+        cfInner.GetComponent<RectTransform>().offsetMin = Vector2.zero;
+        cfInner.GetComponent<RectTransform>().offsetMax = Vector2.zero;
+        AddOutline(cfInner, paperDark, 5f);
+
+        campfireTitleText = CreateText(cfInner.transform, "Title",
             LocalizationManager.T("NẤU ĂN LỬA TRẠI", "CAMPFIRE COOKING"),
-            24, paperDark, new Vector2(0f, -14f), new Vector2(380f, 34f), TextAlignmentOptions.Center);
+            36, paperDark, new Vector2(0f, -20f), new Vector2(720f, 48f), TextAlignmentOptions.Center);
         campfireTitleText.rectTransform.anchorMin = new Vector2(0.5f, 1f);
         campfireTitleText.rectTransform.anchorMax = new Vector2(0.5f, 1f);
         campfireTitleText.rectTransform.pivot = new Vector2(0.5f, 1f);
         campfireTitleText.fontStyle = FontStyles.Bold;
 
-        CreateButton(campfireModalPanel.transform, "Btn_CloseCF", "X",
+        GameObject cfCloseBtn = CreateButton(cfInner.transform, "Btn_CloseCF",
+            LocalizationManager.T("ĐÓNG", "CLOSE"),
             new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f),
-            new Vector2(-12f, -12f), new Vector2(40f, 36f), new Color(0.76f, 0.28f, 0.24f), Color.white, ToggleCampfireModal);
+            new Vector2(-26f, -18f), new Vector2(150f, 52f), new Color(0.76f, 0.28f, 0.24f), Color.white, ToggleCampfireModal);
+        var cfCloseTxt = cfCloseBtn.GetComponentInChildren<TextMeshProUGUI>();
+        if (cfCloseTxt != null) cfCloseTxt.fontSize = 18f;
 
-        campfireStatusText = CreateText(campfireModalPanel.transform, "Status", "", 14, paperDark,
-            new Vector2(0f, -52f), new Vector2(480f, 24f), TextAlignmentOptions.Center);
-        campfireStatusText.rectTransform.anchorMin = new Vector2(0.5f, 1f);
-        campfireStatusText.rectTransform.anchorMax = new Vector2(0.5f, 1f);
-        campfireStatusText.rectTransform.pivot = new Vector2(0.5f, 1f);
+        // Đường kẻ phân cách header
+        CreatePanel(cfInner.transform, "HeaderDivider",
+            new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f),
+            new Vector2(0f, -84f), new Vector2(-52f, 3f), new Color(0.52f, 0.39f, 0.24f, 0.65f));
+
+        // Dòng trạng thái lửa nằm gọn dưới đường kẻ ngang (1 dòng duy nhất, không bao giờ đè nút Đóng!)
+        campfireStatusText = CreateText(cfInner.transform, "Status", "", 24, paperDark,
+            Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
+        campfireStatusText.rectTransform.anchorMin = new Vector2(0.04f, 0.835f);
+        campfireStatusText.rectTransform.anchorMax = new Vector2(0.96f, 0.90f);
+        campfireStatusText.rectTransform.offsetMin = Vector2.zero;
+        campfireStatusText.rectTransform.offsetMax = Vector2.zero;
         campfireStatusText.fontStyle = FontStyles.Bold;
+        campfireStatusText.textWrappingMode = TextWrappingModes.NoWrap;
+        campfireStatusText.enableAutoSizing = true;
+        campfireStatusText.fontSizeMin = 16f;
+        campfireStatusText.fontSizeMax = 24f;
 
-        campfireRelightBtnObj = CreateButton(campfireModalPanel.transform, "Btn_Relight",
+        campfireRelightBtnObj = CreateButton(cfInner.transform, "Btn_Relight",
             LocalizationManager.T("NHÓM LẠI (1 GỖ)", "RELIGHT (1 WOOD)"),
             new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
-            new Vector2(0f, 16f), new Vector2(210f, 40f), new Color(0.84f, 0.44f, 0.14f), Color.white, OnCampfireRelightClicked);
+            new Vector2(0f, 22f), new Vector2(380f, 66f), new Color(0.84f, 0.44f, 0.14f), Color.white, OnCampfireRelightClicked);
         campfireRelightBtnText = campfireRelightBtnObj.GetComponentInChildren<TextMeshProUGUI>();
+        if (campfireRelightBtnText != null) campfireRelightBtnText.fontSize = 22f;
         campfireRelightBtnObj.SetActive(false);
 
         SurvivalItemType[] rawFoods = new SurvivalItemType[]
@@ -1322,57 +1419,85 @@ public class SurvivalCraftingSystem : MonoBehaviour
             SurvivalItemType.ShellfishMeat
         };
 
+        // Vùng 4 hàng nướng thịt/hải sản chiếm trọn trung tâm màn hình
+        GameObject rowsContainer = new GameObject("CookRowsContainer", typeof(RectTransform));
+        rowsContainer.transform.SetParent(cfInner.transform, false);
+        var rcRt = rowsContainer.GetComponent<RectTransform>();
+        rcRt.anchorMin = new Vector2(0.04f, 0.12f);
+        rcRt.anchorMax = new Vector2(0.96f, 0.82f);
+        rcRt.offsetMin = Vector2.zero;
+        rcRt.offsetMax = Vector2.zero;
+
         cookRowCountTexts.Clear();
         cookRowNameTexts.Clear();
+        float rowSlice = 1f / rawFoods.Length;
         for (int i = 0; i < rawFoods.Length; i++)
         {
             SurvivalItemType raw = rawFoods[i];
             SurvivalItemType cooked = SurvivalInventorySystem.GetCookedVariant(raw);
-            GameObject row = CreatePanel(campfireModalPanel.transform, "CookRow_" + raw,
-                new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
-                new Vector2(0f, -88f - i * 66f), new Vector2(476f, 58f), new Color(0.87f, 0.80f, 0.67f, 1f));
-            AddOutline(row, paperDark, 1.5f);
+            float yMax = 1f - i * rowSlice;
+            float yMin = 1f - (i + 1) * rowSlice;
+
+            GameObject row = CreatePanel(rowsContainer.transform, "CookRow_" + raw,
+                new Vector2(0f, yMin), new Vector2(1f, yMax), new Vector2(0.5f, 0.5f),
+                Vector2.zero, Vector2.zero, new Color(0.87f, 0.80f, 0.67f, 1f));
+            var rowRt = row.GetComponent<RectTransform>();
+            rowRt.offsetMin = new Vector2(0f, 10f);
+            rowRt.offsetMax = new Vector2(0f, -10f);
+            AddOutline(row, paperDark, 2.5f);
 
             // Icon đồ sống bên trái
             GameObject ic = new GameObject("Icon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             ic.transform.SetParent(row.transform, false);
             var iRt = ic.GetComponent<RectTransform>();
             iRt.anchorMin = new Vector2(0f, 0.5f); iRt.anchorMax = new Vector2(0f, 0.5f); iRt.pivot = new Vector2(0f, 0.5f);
-            iRt.anchoredPosition = new Vector2(10f, 0f); iRt.sizeDelta = new Vector2(40f, 40f);
+            iRt.anchoredPosition = new Vector2(28f, 0f); iRt.sizeDelta = new Vector2(104f, 104f);
             var iImg = ic.GetComponent<Image>();
             iImg.sprite = SurvivalInventorySystem.GetItemSprite(raw);
             iImg.preserveAspect = true;
+            iImg.raycastTarget = false;
 
-            // Icon món chín tương ứng ngay bên phải nút nướng
+            // Icon món chín tương ứng ngay bên trái nút NƯỚNG
             GameObject cIc = new GameObject("CookedIcon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             cIc.transform.SetParent(row.transform, false);
             var ciRt = cIc.GetComponent<RectTransform>();
             ciRt.anchorMin = new Vector2(1f, 0.5f); ciRt.anchorMax = new Vector2(1f, 0.5f); ciRt.pivot = new Vector2(1f, 0.5f);
-            ciRt.anchoredPosition = new Vector2(-124f, 0f); ciRt.sizeDelta = new Vector2(40f, 40f);
+            ciRt.anchoredPosition = new Vector2(-286f, 0f); ciRt.sizeDelta = new Vector2(104f, 104f);
             var ciImg = cIc.GetComponent<Image>();
             ciImg.sprite = SurvivalInventorySystem.GetItemSprite(cooked);
             ciImg.preserveAspect = true;
+            ciImg.raycastTarget = false;
 
             var nameT = CreateText(row.transform, "Name",
                 $"{SurvivalInventorySystem.GetItemNameVN(raw)} → {SurvivalInventorySystem.GetItemNameVN(cooked)}",
-                14, paperDark, new Vector2(58f, -8f), new Vector2(248f, 22f), TextAlignmentOptions.Left);
+                28, paperDark, Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
+            nameT.rectTransform.anchorMin = new Vector2(0f, 0.48f);
+            nameT.rectTransform.anchorMax = new Vector2(1f, 0.92f);
+            nameT.rectTransform.offsetMin = new Vector2(158f, 0f);
+            nameT.rectTransform.offsetMax = new Vector2(-410f, 0f);
             nameT.fontStyle = FontStyles.Bold;
             nameT.textWrappingMode = TextWrappingModes.NoWrap;
             nameT.enableAutoSizing = true;
-            nameT.fontSizeMin = 10f;
-            nameT.fontSizeMax = 14f;
+            nameT.fontSizeMin = 18f;
+            nameT.fontSizeMax = 28f;
             cookRowNameTexts[raw] = nameT;
 
-            var cntT = CreateText(row.transform, "Cnt", "x0", 14, new Color(0.55f, 0.25f, 0.08f),
-                new Vector2(58f, -32f), new Vector2(120f, 20f), TextAlignmentOptions.Left);
+            var cntT = CreateText(row.transform, "Cnt", "x0", 26, new Color(0.55f, 0.25f, 0.08f),
+                Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
+            cntT.rectTransform.anchorMin = new Vector2(0f, 0.10f);
+            cntT.rectTransform.anchorMax = new Vector2(0.5f, 0.50f);
+            cntT.rectTransform.offsetMin = new Vector2(158f, 0f);
+            cntT.rectTransform.offsetMax = Vector2.zero;
             cntT.fontStyle = FontStyles.Bold;
             cookRowCountTexts[raw] = cntT;
 
             SurvivalItemType captured = raw;
-            CreateButton(row.transform, "Btn_Grill", LocalizationManager.T("NƯỚNG", "GRILL"),
+            GameObject grillBtn = CreateButton(row.transform, "Btn_Grill", LocalizationManager.T("NƯỚNG", "GRILL"),
                 new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f),
-                new Vector2(-10f, 0f), new Vector2(104f, 38f), new Color(0.82f, 0.42f, 0.14f), Color.white,
+                new Vector2(-26f, 0f), new Vector2(230f, 84f), new Color(0.82f, 0.42f, 0.14f), Color.white,
                 () => OnGrillRawItemClicked(captured));
+            var grillTxt = grillBtn.GetComponentInChildren<TextMeshProUGUI>();
+            if (grillTxt != null) grillTxt.fontSize = 24f;
         }
 
         campfireModalPanel.SetActive(false);
@@ -1825,8 +1950,7 @@ public class SurvivalCraftingSystem : MonoBehaviour
         var rightIds = new SurvivalHouseBlueprintId[]
         {
             SurvivalHouseBlueprintId.WoodCabin,
-            SurvivalHouseBlueprintId.StoneKeep,
-            SurvivalHouseBlueprintId.StoneManor
+            SurvivalHouseBlueprintId.StoneKeep
         };
 
         PopulateHouseBlueprintCards(encLeftPageContent, leftIds);

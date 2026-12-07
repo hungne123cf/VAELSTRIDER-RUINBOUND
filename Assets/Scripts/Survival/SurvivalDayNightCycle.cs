@@ -15,8 +15,8 @@ public class SurvivalDayNightCycle : MonoBehaviour
     public static event System.Action<int> OnNewDay;
 
     [Header("Thời Lượng Chu Kỳ Ngày & Đêm")]
-    [Tooltip("Tổng số giây cho 1 ngày trọn vẹn (7200s = 2 tiếng / ngày)")]
-    [SerializeField] private float fullDayDurationSeconds = 7200f;
+    [Tooltip("Tổng số giây cho 1 ngày trọn vẹn (1800s = 30 phút / ngày)")]
+    [SerializeField] private float fullDayDurationSeconds = 1800f;
 
     [Range(0f, 1f)]
     [SerializeField] private float timeOfDay = 0.28f; // Bắt đầu vào buổi sáng trong trẻo
@@ -255,7 +255,9 @@ public class SurvivalDayNightCycle : MonoBehaviour
                 (SurvivalCraftingSystem.Instance != null && SurvivalCraftingSystem.Instance.IsAnyModalOpen) ||
                 (SurvivalStorageChestUI.Instance != null && SurvivalStorageChestUI.Instance.IsOpen) ||
                 (SurvivalBedUI.Instance != null && SurvivalBedUI.Instance.IsOpen) ||
-                (SurvivalBuildModeUI.Instance != null && SurvivalBuildModeUI.Instance.IsBuildModeActive);
+                (SurvivalBuildModeUI.Instance != null && SurvivalBuildModeUI.Instance.IsBuildModeActive) ||
+                (SurvivalHouseBuilder.Instance != null && SurvivalHouseBuilder.Instance.IsRepairPopupOpen) ||
+                (SurvivalNpcDialogueUI.Instance != null && SurvivalNpcDialogueUI.Instance.IsOpen);
             int desiredOrder = anyPopupOpen ? -50 : 26;
             if (atmosphereCanvas.sortingOrder != desiredOrder)
                 atmosphereCanvas.sortingOrder = desiredOrder;

@@ -236,33 +236,6 @@ public static class SurvivalHouseBlueprints
                 "S....S",
                 "SSSDSS"
             }
-        },
-        new HouseBlueprintDef
-        {
-            id = SurvivalHouseBlueprintId.StoneManor,
-            nameVi = "Biệt Thự Đá",
-            nameEn = "Grand Manor",
-            descVi = "Đại bản doanh đá cổ 8x7 siêu rộng với 2 cửa, Giường & 3 Rương. Thi công 10s.",
-            descEn = "Grand 8x7 stone manor with 2 doors, Bed & 3 Storage Chests. Builds in 10s.",
-            width = 8, height = 7,
-            buildDurationSeconds = 10.0f,
-            woodCost = 32, stoneCost = 56,
-            isStone = true,
-            usesDedicatedInterior = true,
-            interiorWidth = 14, interiorHeight = 10, interiorChestCount = 3,
-            exteriorSpritePath = "Survival/Building/Houses/house_stone_manor",
-            facadeSpritePath = "Survival/Building/Layers/facade_stone_manor",
-            roofSpritePath = "Survival/Building/Layers/roof_stone_manor",
-            layoutRows = new[]
-            {
-                "SSSSSSSS",
-                "SB.C.C.S",
-                "S.....CS",
-                "S......S",
-                "S......S",
-                "S......S",
-                "SSDSSDSS"
-            }
         }
     };
 

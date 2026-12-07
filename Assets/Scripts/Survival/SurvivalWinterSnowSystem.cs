@@ -48,6 +48,8 @@ public class SurvivalWinterSnowSystem : MonoBehaviour
     private Material groundSnowMat;
     private Material propSnowMat;
     private Tilemap tmHoa;
+    private Tilemap tmCayCanopy;
+    private Tilemap tmCayGoc;
     private bool tilemapsCached = false;
 
     private Camera cachedMainCam;
@@ -164,6 +166,23 @@ public class SurvivalWinterSnowSystem : MonoBehaviour
         tex.Apply(false, false);
         cachedSnowflakeTex = tex;
         return cachedSnowflakeTex;
+    }
+
+    /// <summary>Để lại dấu chân rãnh tuyết & bụi tuyết cho NPC thân thiện (như Lina) khi đi ngoài trời mùa Đông!</summary>
+    public void StampNpcSnowStep(Vector2 footPos, Vector2 moveDir)
+    {
+        if (SnowCoverage < 0.25f || SurvivalIndoorDoorPortal.IsPlayerIndoors) return;
+        if (InteractivePixelWater2D.IsAnyPointInWater(footPos, 0.05f)) return;
+        if (moveDir.sqrMagnitude < 0.0001f) return;
+        Vector2 dir = moveDir.normalized;
+        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f;
+        float trenchScale = Mathf.Lerp(0.68f, 0.94f, SnowCoverage);
+        StampFootprint(footPos, angle, trenchScale, 20f);
+        if (SnowCoverage >= 0.55f && puffCooldown <= 0f)
+        {
+            puffCooldown = 0.16f;
+            SpawnSnowKickPuff(footPos, -dir);
+        }
     }
 
     private static Material GetUnlitMaterial()
@@ -363,12 +382,21 @@ public class SurvivalWinterSnowSystem : MonoBehaviour
             var ren = tm.GetComponent<Renderer>();
             if (ren != null && snowSh != null)
             {
+                // Lớp tán cây "Cay" giữ nguyên Shader CanopyCircularCutout (vừa nhìn xuyên tán 100%, vừa nhận cùng tham số _SnowBlend!)
+                bool isTreeCanopy = string.Equals(n, "Cay", System.StringComparison.OrdinalIgnoreCase) ||
+                                    n.IndexOf("Canopy", System.StringComparison.OrdinalIgnoreCase) >= 0;
+                if (isTreeCanopy)
+                {
+                    tmCayCanopy = tm;
+                    continue;
+                }
+
                 if (!originalMaterials.ContainsKey(ren))
                     originalMaterials[ren] = ren.sharedMaterial;
 
+                // Chỉ phủ tuyết đậm (groundSnowMat) cho đúng lớp nền đất/thềm/cầu thang (KHÔNG phủ đậm lên "Co" vì "Co" chứa chân trụ cổng đá -> tránh cắt đôi màu trụ cổng!)
                 bool isGroundSurface =
                     n.IndexOf("MatDat", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
-                    string.Equals(n, "Co", System.StringComparison.OrdinalIgnoreCase) ||
                     n.IndexOf("DatCao", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
                     string.Equals(n, "BacThem", System.StringComparison.OrdinalIgnoreCase);
 
@@ -394,9 +422,13 @@ public class SurvivalWinterSnowSystem : MonoBehaviour
                 var sr = srs[i];
                 if (sr == null) continue;
                 string n = sr.gameObject.name;
-                if (n.IndexOf("Interior", System.StringComparison.OrdinalIgnoreCase) >= 0) continue;
+                string rootN = sr.transform.root != null ? sr.transform.root.name : "";
+                if (n.IndexOf("Interior", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    rootN.IndexOf("Interior", System.StringComparison.OrdinalIgnoreCase) >= 0) continue;
+
                 bool isOutdoorLandmark =
                     n.IndexOf("Ruin", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    rootN.IndexOf("RuinTerrace", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
                     n.IndexOf("Temple", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
                     n.IndexOf("Shrine", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
                     n.IndexOf("Monument", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
@@ -406,6 +438,25 @@ public class SurvivalWinterSnowSystem : MonoBehaviour
                     originalMaterials[sr] = sr.sharedMaterial;
                 sr.sharedMaterial = propSnowMat;
                 propSnowRenderers.Add(sr);
+
+                // Trụ/Tháp Đền Cổ cao ngoài trời (bounds.size.y >= 2.2m, vd RuinTerrace_Northwest):
+                // 1. Căn sortingOrder theo chân đế thật để khi Player đi vòng ra sau tháp sẽ NẤP SAU NÓC THÁP (không đè lên đỉnh tháp!).
+                // 2. Thêm Collider rắn phủ kín thân & nóc trụ nếu chưa có để Player không đi xuyên qua đỉnh tháp gây hiểu lầm là leo lên tháp!
+                if (sr.bounds.size.y >= 2.2f && n.IndexOf("Floor", System.StringComparison.OrdinalIgnoreCase) < 0)
+                {
+                    int baseOrder = AutoDepthSort.GetSortingOrderForY(sr.bounds.min.y + 0.55f);
+                    if (sr.sortingOrder < baseOrder) sr.sortingOrder = baseOrder;
+
+                    if (sr.GetComponent<Collider2D>() == null)
+                    {
+                        var towerCol = sr.gameObject.AddComponent<BoxCollider2D>();
+                        float invX = Mathf.Abs(sr.transform.lossyScale.x) > 0.01f ? 1f / Mathf.Abs(sr.transform.lossyScale.x) : 1f;
+                        float invY = Mathf.Abs(sr.transform.lossyScale.y) > 0.01f ? 1f / Mathf.Abs(sr.transform.lossyScale.y) : 1f;
+                        // Chặn từ thân lên nóc trụ (chừa phần cửa vào ở đáy để Player vẫn bước vào cổng Hang Ngầm bình thường!)
+                        towerCol.size = new Vector2(sr.bounds.size.x * 0.88f * invX, sr.bounds.size.y * 0.62f * invY);
+                        towerCol.offset = new Vector2(0f, sr.bounds.size.y * 0.18f * invY);
+                    }
+                }
             }
         }
 
@@ -541,20 +592,40 @@ public class SurvivalWinterSnowSystem : MonoBehaviour
 
         float effective = indoors ? 0f : SnowCoverage;
 
-        // Phủ tuyết trực tiếp trên GPU cho ĐÚNG từng ô đất, cỏ, thềm cao DatCao_Tang1/2, cầu thang, tường & đền cổ!
-        // -> KHÔNG dùng tấm phủ toàn màn hình nên TUYỆT ĐỐI không che mất Cổng Đá hay Hồ Nước, và 0% overdraw lag!
+        // Phủ tuyết trắng mịn đồng đều trên GPU:
+        // - Nền đất/thềm/cầu thang (groundSnowMat): 68% tuyết trắng
+        // - Toàn bộ Cổng Đá, Tường, Cây (Cay & Cay_Goc), Đá & Đền Cổ: ĐỒNG NHẤT 42% tuyết trắng (giữ nguyên nhìn xuyên tán cây 100%!)
+        float propSnow = effective * 0.42f;
         if (groundSnowMat != null) groundSnowMat.SetFloat(PropSnowBlend, effective * 0.68f);
-        if (propSnowMat != null)   propSnowMat.SetFloat(PropSnowBlend, effective * 0.36f);
+        if (propSnowMat != null)   propSnowMat.SetFloat(PropSnowBlend, propSnow);
 
-        // Hoa (Hoa) bị tuyết dày vùi mờ dần xuống dưới (alpha 1 -> 0.28) và nở sáng lại khi sang mùa Xuân!
+        if (tmCayCanopy != null)
+        {
+            var cRen = tmCayCanopy.GetComponent<Renderer>();
+            if (cRen != null && cRen.sharedMaterial != null && cRen.sharedMaterial.HasProperty(PropSnowBlend))
+                cRen.sharedMaterial.SetFloat(PropSnowBlend, propSnow);
+            tmCayCanopy.color = Color.white;
+        }
         float flowerAlpha = effective >= 0.45f ? Mathf.Lerp(1f, 0.28f, (effective - 0.45f) / 0.55f) : 1f;
         if (tmHoa != null) tmHoa.color = new Color(0.92f, 0.96f, 1f, flowerAlpha);
+        for (int i = 0; i < outdoorTilemaps.Count; i++)
+        {
+            var tm = outdoorTilemaps[i];
+            if (tm != null && tm != tmHoa && tm != tmCayCanopy) tm.color = Color.white;
+        }
     }
 
     private void RestoreTilemapColors()
     {
         if (groundSnowMat != null) groundSnowMat.SetFloat(PropSnowBlend, 0f);
         if (propSnowMat != null)   propSnowMat.SetFloat(PropSnowBlend, 0f);
+        if (tmCayCanopy != null)
+        {
+            var cRen = tmCayCanopy.GetComponent<Renderer>();
+            if (cRen != null && cRen.sharedMaterial != null && cRen.sharedMaterial.HasProperty(PropSnowBlend))
+                cRen.sharedMaterial.SetFloat(PropSnowBlend, 0f);
+            tmCayCanopy.color = Color.white;
+        }
         foreach (var kv in originalMaterials)
         {
             if (kv.Key != null && kv.Value != null)
@@ -562,6 +633,7 @@ public class SurvivalWinterSnowSystem : MonoBehaviour
         }
         originalMaterials.Clear();
         if (tmHoa != null) tmHoa.color = Color.white;
+        if (tmCayGoc != null) tmCayGoc.color = Color.white;
     }
 
     /// <summary>Gọi khi chặt cây trong mùa Đông: làm rơi bụi tuyết trắng rào rào từ trên tán cây xuống (0 GC alloc).</summary>

@@ -137,7 +137,8 @@ public class SurvivalStorageChest : MonoBehaviour
 
         Vector3 wp = cachedMainCam.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, -cachedMainCam.transform.position.z));
         wp.z = 0f;
-        if (Vector2.Distance(wp, transform.position) > 0.72f) return;
+        var chestSr = GetComponent<SpriteRenderer>();
+        if (!SurvivalChair.IsTapInsideSpriteBounds(wp, chestSr, transform.position, 0.88f, 0.32f)) return;
 
         if (cachedPlayerTf == null)
         {
@@ -146,7 +147,7 @@ public class SurvivalStorageChest : MonoBehaviour
             else return;
         }
 
-        if (Vector2.Distance(cachedPlayerTf.position, transform.position) <= 2.6f)
+        if (Vector2.Distance(cachedPlayerTf.position, transform.position) <= 2.9f)
         {
             SurvivalStorageChestUI.EnsureInstance()?.OpenForChest(this);
         }
@@ -215,6 +216,12 @@ public class SurvivalStorageChestUI : MonoBehaviour
     private static readonly Color BorderNormal   = new Color(0.38f, 0.31f, 0.23f, 0.95f);
 
     public bool IsOpen => rootPanel != null && rootPanel.activeSelf;
+
+    public void RefreshIfOpen()
+    {
+        if (IsOpen && activeChest != null)
+            RefreshUI();
+    }
 
     public static SurvivalStorageChestUI EnsureInstance()
     {

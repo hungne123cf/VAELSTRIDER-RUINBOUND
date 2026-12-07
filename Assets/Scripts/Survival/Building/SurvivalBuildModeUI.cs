@@ -416,17 +416,10 @@ public class SurvivalBuildModeUI : MonoBehaviour
         if (buildToggleBtnObj != null && buildToggleBtnObj.activeSelf)
             buildToggleBtnObj.SetActive(false);
 
-        if (repairBtn != null)
+        // Đã chuyển Sửa Nhà sang chạm trực tiếp vào ngôi nhà bị hư hại -> luôn ẩn nút SỬA trong thanh Xây Nhà!
+        if (repairBtn != null && repairBtn.gameObject.activeSelf)
         {
-            bool showRepair = IsBuildModeActive && hasNearbyDamagedHouse;
-            if (repairBtn.gameObject.activeSelf != showRepair)
-                repairBtn.gameObject.SetActive(showRepair);
-            if (showRepair && repairBtnText != null)
-            {
-                repairBtnText.text = LocalizationManager.T(
-                    $"SỬA ({nearbyRepairInfo.woodCost}G/{nearbyRepairInfo.stoneCost}Đ)",
-                    $"FIX ({nearbyRepairInfo.woodCost}W/{nearbyRepairInfo.stoneCost}S)");
-            }
+            repairBtn.gameObject.SetActive(false);
         }
     }
 

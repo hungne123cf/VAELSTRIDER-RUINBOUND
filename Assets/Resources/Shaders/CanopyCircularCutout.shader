@@ -9,6 +9,8 @@ Shader "Vaelstrider/CanopyCircularCutout"
         _CutoutSoftness ("Cutout Softness", Float) = 0.55
         _CutoutStrength ("Cutout Strength", Range(0, 1)) = 0
         _MinAlpha ("Min Alpha Inside Circle", Range(0.05, 0.85)) = 0.22
+        _SnowBlend ("Winter Snow Blend", Range(0, 1)) = 0
+        _SnowColor ("Winter Snow Color", Color) = (0.91, 0.96, 1.0, 1.0)
     }
 
     SubShader
@@ -56,6 +58,8 @@ Shader "Vaelstrider/CanopyCircularCutout"
             float _CutoutSoftness;
             float _CutoutStrength;
             float _MinAlpha;
+            float _SnowBlend;
+            fixed4 _SnowColor;
 
             v2f vert(appdata_t IN)
             {
@@ -71,6 +75,7 @@ Shader "Vaelstrider/CanopyCircularCutout"
             fixed4 frag(v2f IN) : SV_Target
             {
                 fixed4 c = tex2D(_MainTex, IN.texcoord) * IN.color;
+                c.rgb = lerp(c.rgb, _SnowColor.rgb, _SnowBlend);
 
                 // Vòng tròn nhìn xuyên thấu mượt mà quanh thân Player khi thực sự đứng sau tán lá
                 float dist = distance(IN.worldPos, _CutoutCenter.xy);
